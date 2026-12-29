@@ -1,7 +1,20 @@
+import { languageSource } from "./languageExamples"
+import { assertLanguageCheck } from "./languageSkillChecks"
+import { wheelDependency } from "./wheelRequirements"
+import { validateSkillProgram } from "./validateSkillProgram"
+import { expressionDiagnostic } from "./compilerDiagnostics"
+import { verifySkillBatch } from "./verifySkillBatch"
 import { test, expect } from "bun:test"
 import { skillFolder, parseSkillFiles } from "./verifySkillTree"
 import { renderSkillFiles, assertSkillExample } from "./renderSkillFiles"
-import { skillCheckVersions, validateSkillProgram, verifySkillEntry } from "./runSkillCheck"
+import {
+	matchesRuntimeMinimum,
+	matchesNodeMinimum,
+	decodeStoredValue,
+	storedValueReadResult,
+	skillCheckVersions,
+	verifySkillEntry,
+} from "./runSkillCheck"
 import type { SkillEntry } from "./packageSkills"
 const entry: SkillEntry = {
 	id: "adapter",
@@ -167,4 +180,269 @@ test("bind the receiver of a qualified type and keep restricted names blocked", 
 		validateSkillProgram(header + "declare const option: Other.Options; declare const ok: Api"),
 	).toThrow()
 	expect(() => validateSkillProgram(header + "declare const option: Api.process")).toThrow()
+})
+
+// Check fixture independence and reject tampering with the count or the source.
+test("coverage is data and the guide must match the canonical skill", () => {
+	const files = renderSkillFiles("hono", [entry], 2)
+	expect(parseSkillFiles(files)).toHaveLength(1)
+	const doc = "skills/hono/SKILL.md"
+	expect(files[doc]).toContain("Covers 1 of 3 listed changes")
+	expect(() => parseSkillFiles({ ...files, [doc]: files[doc]!.replace("of 3", "of 1") })).toThrow()
+	expect(() =>
+		parseSkillFiles({ ...files, ["skills/hono/coverage.json"]: JSON.stringify({ missing: -1 }) }),
+	).toThrow()
+	expect(() => parseSkillFiles({ ...files, [doc]: files[doc]!.replace("github.com", "example.invalid") })).toThrow()
+})
+test("accept only a single data parameter in an isolated reader", () => {
+	const prefix = "import {Hono} from 'hono'\nexport default async"
+	const reader = prefix + "(value:string)=>new Hono().get(value)"
+	expect(() => validateSkillProgram(reader, true)).not.toThrow()
+	expect(() => validateSkillProgram(reader)).toThrow()
+	for (const suffix of [
+		"(a?:string)=>new Hono()",
+		"(a:number)=>new Hono()",
+		"(...a)=>new Hono()",
+		"()=>new Hono()",
+		"(a,b)=>new Hono()",
+		"(a=other)=>new Hono()",
+		"(a)=>process.env",
+		"(a)=>new Hono()[a]",
+		"(a)=>fetch(a)",
+	]) {
+		expect(() => validateSkillProgram(prefix + suffix, true)).toThrow()
+	}
+})
+test("reject compiler overrides and unscoped inputs before provisioning images", async () => {
+	const check = {
+		mode: "compiler",
+		path: "hono/cookie",
+		setting: "node10",
+		replacement: "bundler",
+		diagnostic: 2307,
+	} as const
+	const candidate = {
+		...entry,
+		api: "node10",
+		lookFor: "node10 imports",
+		why: "node10 reports TS2307.",
+		fix: "Use bundler.",
+		check,
+	}
+	for (const patch of [
+		{ path: "hono/../other" },
+		{ setting: "node99" },
+		{ plugins: ["other"] },
+		{ diagnostic: 0 },
+	]) {
+		await expect(
+			verifySkillEntry({ ...candidate, check: { ...check, ...patch } } as SkillEntry, []),
+		).rejects.toThrow()
+	}
+})
+
+test("bound decoded storage and allow only boolean read receipts", () => {
+	const encode = (value: unknown) => "value:" + JSON.stringify(value)
+	for (const value of ["a".repeat(512), '"'.repeat(512), "é".repeat(256)]) {
+		expect(decodeStoredValue(encode(value))).toBe(value)
+		expect(() => decodeStoredValue(encode(value + "a"))).toThrow()
+	}
+	for (const junk of [true, "", 1, null, {}]) expect(() => decodeStoredValue(encode(junk))).toThrow()
+	for (const bit of [true, false]) expect(storedValueReadResult(encode(bit))).toBe(encode(bit))
+	for (const other of [encode("value"), "error:TypeError", "value:null", false, {}])
+		expect(() => storedValueReadResult(other)).toThrow()
+})
+
+import { canonicalSkillPackage, skillPackageKey, toSkillSlug } from "./packageSkills"
+import { languageDockerfile } from "./languageImages"
+import { offlineOptions } from "./runSkillCheck"
+import { goModuleAt } from "./publishedVersions"
+import { verifiedSkillEntry } from "./renderSkillFiles"
+
+test("verify registry identity before selecting the folder, release or native runner", () => {
+	const foreign = {
+		...entry,
+		registry: "pypi" as const,
+		name: "hono",
+		api: "OldType",
+		lookFor: "Uses of OldType.",
+		why: "OldType was removed.",
+		fix: "Remove this reference from affected code.",
+		check: { mode: "removed" as const, member: "OldType" },
+	}
+	expect(verifiedSkillEntry(foreign).name).toBe("hono")
+	expect(toSkillSlug(skillPackageKey(foreign))).toBe("python-hono")
+	expect(() => renderSkillFiles("hono", [foreign])).toThrow()
+	expect(() => verifiedSkillEntry({ ...foreign, registry: "npm" })).toThrow()
+	expect(() => verifiedSkillEntry({ ...foreign, name: "../outside" })).toThrow()
+	expect(canonicalSkillPackage({ registry: "pypi", name: "ACME_lib" }).name).toBe("acme-lib")
+})
+
+test("compile only the requested toolchain and keep install hooks out of networked stages", () => {
+	for (const registry of ["pypi", "cargo", "maven", "nuget", "rubygems", "go", "composer"] as const) {
+		const recipe = languageDockerfile(registry)
+		for (const from of recipe.split("\n").filter((l) => l.startsWith("FROM ")))
+			expect(from).toMatch(/@sha256:[a-f0-9]{64}/)
+		expect(recipe).toContain("USER 65534:65534")
+		expect(recipe).not.toMatch(
+			/RUN (?:gem install|cargo (?:build|run)|go (?:build|install)|dotnet|javac|pip install)/,
+		)
+		expect(recipe.includes("composer require")).toBe(registry === "composer")
+		expect(recipe).not.toContain("fetchKotlinCompiler")
+	}
+	expect(languageDockerfile("maven", true)).toContain("fetchKotlinCompiler")
+	expect(languageDockerfile("composer")).toContain("--no-plugins --no-scripts")
+	for (const flag of [
+		"--network=none",
+		"--read-only",
+		"--cap-drop=ALL",
+		"--security-opt=no-new-privileges",
+		"--user=65534:65534",
+		"--memory=768m",
+		"--pids-limit=96",
+	]) {
+		expect(offlineOptions(true)).toContain(flag)
+	}
+	expect(offlineOptions(true).join(" ")).not.toMatch(/--env|--volume|--mount/)
+})
+
+test("compare the previous module through its own Go path and accept native stable version shapes", () => {
+	expect(goModuleAt("example.org/pkg/v3", "v2.2.0")).toBe("example.org/pkg/v2")
+	expect(goModuleAt("example.org/pkg/v2", "v1.9.0")).toBe("example.org/pkg")
+	const range = {
+		...entry,
+		registry: "nuget" as const,
+		range: ">=4.0.0.1 <5.0.0",
+		changedAt: "4.0.0.1",
+		checkedThrough: "4.0.0.10",
+	}
+	expect(skillCheckVersions(range, ["3.1.0", "4.0.0.10", "4.0.0.2", "4.0.0.1", "4.0.0.11-beta"])).toEqual([
+		"3.1.0",
+		"4.0.0.1",
+		"4.0.0.10",
+	])
+})
+
+test("keep language expressions finite, package-bound and non-interactive", () => {
+	const sample = {
+		...entry,
+		registry: "pypi" as const,
+		api: "OldType",
+		lookFor: "Calls to OldType.",
+		why: "OldType raises TypeError.",
+		fix: "Omit the argument.",
+		check: {
+			mode: "example" as const,
+			bad: "pkg.OldType(None)",
+			good: "pkg.OldType()",
+			before: "value:0",
+			after: "error:TypeError",
+			corrected: "value:0",
+		},
+	}
+	expect(verifiedSkillEntry(sample).registry).toBe("pypi")
+	for (const bad of [
+		"other.OldType()",
+		"pkg.OldType(open('x'))",
+		"pkg.OldType(os.getenv('X'))",
+		"pkg.OldType(); import time",
+		"pkg.OldType(__import__('io'))",
+	]) {
+		expect(() => verifiedSkillEntry({ ...sample, check: { ...sample.check, bad } })).toThrow()
+	}
+})
+
+test("compare only unambiguous lower bounds and keep unsupported ranges out", () => {
+	expect(matchesRuntimeMinimum(">= 3.11", "3.11.0", false)).toBe(true)
+	expect(matchesRuntimeMinimum("^8.1", "8.2", true)).toBe(true)
+	expect(matchesRuntimeMinimum("netstandard", "8.0", true)).toBe(true)
+	expect(matchesRuntimeMinimum("netstandard", "8.0", false)).toBe(false)
+	expect(() => matchesRuntimeMinimum(">=2 || ^4", "4", false)).toThrow()
+	expect(() => matchesRuntimeMinimum(">3", "3", false)).toThrow()
+})
+
+test("never turn missing references or compound compiler failures into a migration", () => {
+	const java = "Proof.java:1:3: compiler.err.cant.apply.symbol: method"
+	expect(expressionDiagnostic("java", java)).toBe("diagnostic:compiler.err.cant.apply.symbol")
+	expect(() => expressionDiagnostic("java", java + "\n" + java)).toThrow()
+	expect(() => expressionDiagnostic("java", "Proof.java:1:4: compiler.err.cant.access: dependency")).toThrow()
+	expect(() => expressionDiagnostic("csharp", "Proof.cs(1,2): error CS0012: assembly is not referenced")).toThrow()
+	expect(
+		expressionDiagnostic("kotlin", 'Proof.kt:1:2: error: [UNRESOLVED_REFERENCE] call\nprintln("error:")'),
+	).toBe("diagnostic:UNRESOLVED_REFERENCE")
+})
+test("report unavailable checks under a deadline, preserving independent entry IDs", async () => {
+	const rows = await verifySkillBatch(
+		[entry, { ...entry, id: "two" }].map((e) => ({ entry: e, versions: [] })),
+		0,
+	)
+	expect(rows.map((r) => [r.id, r.status])).toEqual([
+		[entry.id, "unrun"],
+		["two", "unrun"],
+	])
+	expect(rows[0]!.digest).not.toBe(rows[1]!.digest)
+})
+
+test("bind Ruby and C# calls to a complete namespace outside string arguments", () => {
+	for (const registry of ["rubygems", "nuget"] as const) {
+		const sample = { ...entry, registry, name: "demo" }
+		const check = {
+			mode: "example" as const,
+			bad: "Demo.Parse(1)",
+			good: "Demo.Parse(2)",
+			before: "value:1",
+			after: "error:TypeError",
+			corrected: "value:1",
+		}
+		// Check both expressions independently of the package name in string literals.
+		expect(assertLanguageCheck({ ...sample, check })).toBe(true)
+		for (const call of ['Other.Parse("Demo.Name")', "OtherDemo.Parse(1)"]) {
+			expect(() => assertLanguageCheck({ ...sample, check: { ...check, bad: call } })).toThrow("namespace")
+			expect(() => assertLanguageCheck({ ...sample, check: { ...check, good: call } })).toThrow("namespace")
+		}
+	}
+})
+
+test("reject options, local paths and direct references before calling the wheel resolver", () => {
+	for (const spec of [
+		"--no-binary",
+		"-r",
+		"file:///tmp/example",
+		"../example",
+		"pkg @ https://example.org",
+		"name\noption",
+		false,
+	])
+		expect(() => wheelDependency(spec)).toThrow()
+	for (const spec of ["typing-extensions >= 4.1", "packaging (>=17.0)", "some_name", "a.b~=2.1"])
+		expect(wheelDependency(spec)).toBe(spec)
+})
+
+test("an engine change needs a lower prior minimum and an exact new lower bound", () => {
+	expect(matchesNodeMinimum(">=20", "22.0.0", true)).toBeTrue()
+	expect(matchesNodeMinimum(">=22", "22.0.0", false)).toBeTrue()
+	expect(matchesNodeMinimum(">=22.0", "22.0.0", true)).toBeFalse()
+	expect(matchesNodeMinimum(">=22.12", "22.0.0", true)).toBeFalse()
+	expect(matchesNodeMinimum(">=22.12", "22.0.0", false)).toBeFalse()
+	expect(matchesNodeMinimum("absent", "22.0.0", false)).toBeFalse()
+	expect(() => matchesNodeMinimum(">=18 || >=22", "22.0.0", false)).toThrow()
+})
+
+test("resolve nested Java types by their binary name without guessing an ambiguous class", () => {
+	const owner = "tools.Example.Nested"
+	const binary = "tools.Example$Nested"
+	const metadata = {
+		registry: "maven" as const,
+		classNames: [binary],
+		namespacePrefixes: [],
+		module: "",
+		name: "tools:example",
+		artifact: "",
+		version: "1.0",
+		minimum: "",
+	}
+	const input = { mode: "removed" as const, member: owner + "::read" }
+	expect(languageSource(metadata, input)).toContain(binary + "::read")
+	expect(languageSource(metadata, { ...input, member: owner })).toContain(binary)
+	expect(() => languageSource({ ...metadata, classNames: [owner, binary] }, input)).toThrow("Ambiguous JAR class")
 })

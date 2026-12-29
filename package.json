@@ -3,6 +3,7 @@
 	"private": true,
 	"type": "module",
 	"dependencies": {
+		"fflate": "0.8.2",
 		"typescript": "5.9.3",
 		"zod": "4.6.7"
 	}

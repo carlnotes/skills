@@ -78,6 +78,7 @@ addHonoRuntimeCheck(
 )
 for (const member of ["mount", "fire"])
 	addHonoCheck(member, { mode: "export", path: "hono", member: "Hono.prototype." + member })
+addHonoCheck("HonoRequest", { mode: "export", path: "hono/request", member: "HonoRequest.prototype.routePath" })
 addHonoRuntimeCheck(
 	"files",
 	"export default async()=>{const app=new Hono();app.get('/files/*/:name?',c=>c.text('ok'));return (await app.request('/files/x/y')).status}",
@@ -121,6 +122,29 @@ addHonoRuntimeCheck(
 	"value:200",
 	false,
 )
+
+// Measure these additional compatibility cases separately from the nine migration labels.
+addHonoCheck("CommonJS", { mode: "commonjs", path: "hono" })
+addHonoCheck("node10", {
+	mode: "compiler",
+	path: "hono/cookie",
+	setting: "node10",
+	replacement: "bundler",
+	diagnostic: 2307,
+})
+addHonoCheck("node16", {
+	mode: "compiler",
+	path: "hono",
+	setting: "node16",
+	replacement: "nodenext",
+	diagnostic: 1479,
+})
+addHonoCheck("getSignedCookie", {
+	mode: "storedValue",
+	write:
+		"import {Hono} from 'hono'\nimport {setSignedCookie} from 'hono/cookie'\nexport default async()=>{const app=new Hono();app.get('/',async c=>{await setSignedCookie(c,'cart','item','fixture');return c.text('ok')});return (await app.request('/')).headers.get('set-cookie').split(';')[0]}",
+	read: "import {Hono} from 'hono'\nimport {getSignedCookie} from 'hono/cookie'\nexport default async(cookie)=>{const app=new Hono();let valid=false;app.get('/',async c=>{valid=(await getSignedCookie(c,'fixture','cart'))==='item';return c.text('ok')});await app.request('/',{headers:{cookie:cookie}});return valid}",
+})
 
 try {
 	for (const entry of entries) {

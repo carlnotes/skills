@@ -2,3 +2,13 @@
 !observeSkillExample.ts
 !package.json
 !bun.lock
+!runLanguageExample.ts
+!languageExamples.ts
+!fetchSkillArtifacts.ts
+
+!fetchKotlinCompiler.ts
+
+!boundedDownload.ts
+!compilerDiagnostics.ts
+!composerArchives.php
+!wheelRequirements.ts

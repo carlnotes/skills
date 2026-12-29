@@ -1,8 +1,14 @@
+import { skillContainsVersion } from "./renderSkillFiles"
+import { languageDockerfile } from "./languageImages"
+import { goModuleAt } from "./publishedVersions"
+import { toVersionRules } from "./registryVersions"
+import { skillPackageKey, type SkillRegistry } from "./packageSkills"
 import type { SkillEntry, SkillCheck } from "./packageSkills"
 import { verifiedSkillEntry } from "./renderSkillFiles"
-import ts from "typescript"
+import { validateSkillProgram } from "./validateSkillProgram"
 import { randomUUID } from "node:crypto"
 
+const verificationDeadline = Date.now() + 30 * 60_000
 const checkImages = new Map<string, Promise<string>>()
 const checkImagePrefix = "package-proof-" + randomUUID()
 export async function removeCheckImages() {
@@ -14,13 +20,16 @@ export async function removeCheckImages() {
 }
 
 // Build a fresh install for this run and this exact release.
-async function buildCheckImage(name: string, pin: string) {
+async function buildCheckImage(name: string, pin: string, registry: SkillRegistry = "npm", kotlin = false) {
+	const file = registry === "npm" ? null : languageDockerfile(registry, kotlin)
 	const image = checkImagePrefix + ":" + checkImages.size
 	const build = Bun.spawn(
 		[
 			"docker",
-			"build",
-			"--no-cache",
+			...(Bun.env.SKILL_CI_BUILDER === "package-skills"
+				? ["buildx", "build", "--builder", "package-skills", "--load", "--ulimit", "fsize=524288000:524288000"]
+				: ["build"]),
+			...(file ? ["--file", "-"] : ["--no-cache"]),
 			"--build-arg",
 			"PACKAGE=" + name,
 			"--build-arg",
@@ -29,166 +38,60 @@ async function buildCheckImage(name: string, pin: string) {
 			image,
 			".",
 		],
-		{ stdout: "ignore", stderr: "ignore", timeout: 120000 },
+		{
+			...(file ? { stdin: new TextEncoder().encode(file) } : {}),
+			stdout: "ignore",
+			stderr: "ignore",
+			timeout: 180000,
+		},
 	)
 	if ((await build.exited) !== 0) throw Error("Install unavailable")
 	return image
 }
-function getCheckImage(name: string, pin: string) {
-	const key = name + "@" + pin
-	if (!checkImages.has(key)) checkImages.set(key, buildCheckImage(name, pin))
+export function getCheckImage(name: string, pin: string, registry: SkillRegistry = "npm", kotlin = false) {
+	const key = skillPackageKey({ registry, name }) + "@" + pin + (kotlin ? "-kt" : "")
+	if (
+		!checkImages.has(key) &&
+		(Date.now() > verificationDeadline || checkImages.size >= (Bun.env.SKILL_CI_BUILDER ? 8 : 32))
+	)
+		throw Error("Proof image budget reached")
+	if (!checkImages.has(key))
+		checkImages.set(key, buildCheckImage(registry === "go" ? goModuleAt(name, pin) : name, pin, registry, kotlin))
 	return checkImages.get(key)!
 }
 
-// Refuse computed property tricks, alternate imports and unconditional throws.
-export function validateSkillProgram(code: string) {
-	const file = ts.createSourceFile("case.ts", code, ts.ScriptTarget.Latest, true)
-	const names = new Set<string>()
-	const imported = new Set<string>()
-	const used = new Set<string>()
-	const globals = new Set([
-		"JSON",
-		"Object",
-		"Array",
-		"Boolean",
-		"Number",
-		"String",
-		"URL",
-		"URLSearchParams",
-		"Request",
-		"Response",
-		"Headers",
-		"FormData",
-		"Map",
-		"Set",
-		"Promise",
-		"Uint8Array",
-		"Infinity",
-		"NaN",
-		"undefined",
-		"Error",
-		"TypeError",
-		"RegExp",
-		"TextEncoder",
-		"TextDecoder",
-		"Symbol",
-		"BigInt",
-		"unknown",
-	])
-	function visit(node: ts.Node) {
-		if (ts.isImportClause(node) && node.name) imported.add(node.name.text)
-		if (ts.isImportSpecifier(node) || ts.isNamespaceImport(node)) imported.add(node.name.text)
-		if (
-			ts.isVariableDeclaration(node) ||
-			ts.isParameter(node) ||
-			ts.isBindingElement(node) ||
-			ts.isFunctionDeclaration(node) ||
-			ts.isTypeAliasDeclaration(node) ||
-			ts.isTypeParameterDeclaration(node)
-		) {
-			if (node.name && ts.isIdentifier(node.name)) names.add(node.name.text)
-		}
-		ts.forEachChild(node, visit)
-	}
-	visit(file)
-	function inspect(node: ts.Node, depth = 0) {
-		if (ts.isIdentifier(node)) {
-			const parent = node.parent
-			const label =
-				(ts.isPropertyAccessExpression(parent) && parent.name === node) ||
-				// Treat the right side of a qualified type as a member, keeping the receiver bound.
-				(ts.isQualifiedName(parent) && parent.right === node) ||
-				(ts.isPropertyAssignment(parent) && parent.name === node) ||
-				ts.isImportSpecifier(parent) ||
-				ts.isImportClause(parent) ||
-				ts.isNamespaceImport(parent) ||
-				(ts.isPropertySignature(parent) && parent.name === node)
-			if (!label) {
-				if (!globals.has(node.text) && !names.has(node.text) && !imported.has(node.text))
-					throw Error("Unknown binding")
-				used.add(node.text)
-			}
-		}
-		if (
-			(ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) ||
-			node.kind === ts.SyntaxKind.ThisKeyword ||
-			node.kind === ts.SyntaxKind.SuperKeyword ||
-			ts.isClassDeclaration(node) ||
-			ts.isClassExpression(node) ||
-			ts.isWithStatement(node) ||
-			ts.isLabeledStatement(node)
-		)
-			throw Error("Invalid program")
-		if (
-			ts.isExportAssignment(node) &&
-			!(
-				ts.isArrowFunction(node.expression) &&
-				node.expression.parameters.length === 0 &&
-				node.expression.modifiers?.some((mod) => mod.kind === ts.SyntaxKind.AsyncKeyword)
-			)
-		)
-			throw Error("Expected one async example")
-		if (
-			ts.isReturnStatement(node) &&
-			node.expression &&
-			ts.isLiteralExpression(node.expression) &&
-			ts.isBlock(node.parent) &&
-			ts.isArrowFunction(node.parent.parent) &&
-			ts.isExportAssignment(node.parent.parent.parent)
-		)
-			throw Error("Constant observation")
-		if (
-			depth > 48 ||
-			(ts.isElementAccessExpression(node) && !ts.isNumericLiteral(node.argumentExpression)) ||
-			ts.isImportEqualsDeclaration(node) ||
-			ts.isImportTypeNode(node) ||
-			ts.isMetaProperty(node) ||
-			ts.isExportDeclaration(node) ||
-			ts.isComputedPropertyName(node) ||
-			ts.isRegularExpressionLiteral(node) ||
-			ts.isDecorator(node) ||
-			(ts.isThrowStatement(node) && !ts.isStringLiteral(node.expression)) ||
-			(ts.isIdentifier(node) &&
-				/^(?:constructor|prototype|process|eval|require|fetch|globalThis|Bun|console)$/.test(node.text))
-		)
-			throw Error("Unsafe expression")
-		ts.forEachChild(node, (child) => inspect(child, depth + 1))
-	}
-	inspect(file)
-	if (![...imported].some((binding) => used.has(binding))) throw Error("Unused package")
-}
-
-// Use an empty read-only container for every observation.
-async function observeSkillExample(image: string, payload: object) {
-	const id = checkImagePrefix + "-" + randomUUID()
-	const args = [
-		"docker",
-		"run",
-		"--name",
-		id,
+export function offlineOptions(native: boolean) {
+	return [
 		"--rm",
 		"-i",
 		"--network=none",
 		"--read-only",
 		"--tmpfs",
-		"/test/examples:rw,noexec,nosuid,nodev,size=1m,uid=65534,gid=65534",
+		native
+			? "/work:rw,exec,nosuid,nodev,size=384m,uid=65534,gid=65534"
+			: "/test/examples:rw,noexec,nosuid,nodev,size=1m,uid=65534,gid=65534",
 		"--user=65534:65534",
-		"--pids-limit=64",
+		native ? "--pids-limit=96" : "--pids-limit=64",
 		"--cpus=1",
-		"--memory=512m",
-		"--memory-swap=512m",
+		native ? "--memory=768m" : "--memory=512m",
+		native ? "--memory-swap=768m" : "--memory-swap=512m",
 		"--cap-drop=ALL",
 		"--security-opt=no-new-privileges",
 		"--ulimit",
-		"nofile=256:256",
+		native ? "nofile=512:512" : "nofile=256:256",
 		"--log-driver=none",
-		image,
 	]
+}
+// Use an empty read-only container for every observation.
+async function observeSkillExample(image: string, payload: object, native = false) {
+	if (Date.now() > verificationDeadline) throw Error("Proof deadline reached")
+	const id = checkImagePrefix + "-" + randomUUID()
+	const args = ["docker", "run", "--name", id, ...offlineOptions(native), image]
 	const job = Bun.spawn(args, {
 		stdin: new TextEncoder().encode(JSON.stringify(payload)),
 		stdout: "pipe",
 		stderr: "ignore",
-		timeout: 18000,
+		timeout: native ? 50000 : 18000,
 	})
 	let result = ""
 	try {
@@ -215,14 +118,49 @@ function boundedObservation(value: unknown): string {
 
 // Observe both examples without giving the sandbox the expected answer.
 async function observePackageVersion(image: string, name: string, check: SkillCheck, before: boolean) {
+	if (check.mode === "example") {
+		const sample = async (expression: string) =>
+			boundedObservation(
+				await observeSkillExample(image, { mode: "example", expression, language: check.language }, true),
+			)
+		const bad = await sample(check.bad)
+		const good = before ? null : await sample(check.good)
+		return { bad, good, passed: before ? bad === check.before : bad === check.after && good === check.corrected }
+	}
+	if (check.mode === "modifier") {
+		const bad = boundedObservation(await observeSkillExample(image, check, true))
+		return { bad, good: null, passed: bad === (before ? "value:false" : "value:true") }
+	}
+	if (check.mode === "removed" || check.mode === "minimum") {
+		const bad = boundedObservation(
+			await observeSkillExample(image, check.mode === "removed" ? check : { mode: "minimum" }, true),
+		)
+		if (check.mode === "removed")
+			return { bad, good: null, passed: bad === (before ? "value:true" : "value:false") }
+		if (!bad.startsWith("value:")) throw Error("Unknown runtime")
+		const minimum = JSON.parse(bad.slice(6))
+		const expected = check.minimum
+		return { bad, good: null, passed: matchesRuntimeMinimum(minimum, expected, before) }
+	}
+	if (check.mode === "storedValue") throw Error("Expected paired releases")
+	if (check.mode === "compiler") {
+		const compile = async (setting: string) =>
+			boundedObservation(await observeSkillExample(image, { name, mode: check.mode, path: check.path, setting }))
+		const bad = await compile(check.setting)
+		const good = before ? null : await compile(check.replacement)
+		return {
+			bad,
+			good,
+			passed: before ? bad === "[]" : bad === JSON.stringify([check.diagnostic]) && good === "[]",
+		}
+	}
+	if (check.mode === "commonjs") {
+		const actual = await observeSkillExample(image, { name, mode: check.mode, path: check.path })
+		return { bad: boundedObservation(actual), good: null, passed: actual === (before ? "commonjs" : "module") }
+	}
 	if (!("bad" in check)) {
 		const actual = await observeSkillExample(image, { name, ...check })
-		const passed =
-			check.mode === "engines"
-				? before
-					? actual !== ">=" + check.minimum
-					: actual === ">=" + check.minimum
-				: actual === before
+		const passed = check.mode === "engines" ? matchesNodeMinimum(actual, check.minimum, before) : actual === before
 		return { bad: boundedObservation(actual), good: null, passed }
 	}
 	const sample = (code: string) => observeSkillExample(image, { mode: check.mode, name, code })
@@ -249,9 +187,24 @@ async function observePackageVersion(image: string, name: string, check: SkillCh
 	return { bad: boundedObservation(bad), good: before ? null : boundedObservation(good), passed }
 }
 
+const orderedReleases = new WeakMap<string[], Map<SkillRegistry, string[]>>()
+function stableReleases(versions: string[], registry: SkillRegistry) {
+	let known = orderedReleases.get(versions)
+	if (!known) {
+		known = new Map()
+		orderedReleases.set(versions, known)
+	}
+	const previous = known.get(registry)
+	if (previous) return previous
+	const { compareVersions, isStableVersion } = toVersionRules(registry)
+	const stable = Array.from(new Set(versions.filter(isStableVersion))).sort(compareVersions)
+	known.set(registry, stable)
+	return stable
+}
+
 export function skillCheckVersions(entry: SkillEntry, versions: string[]) {
-	const stable = versions.filter((v) => /^\d+\.\d+\.\d+$/.test(v)).sort((a, b) => Bun.semver.order(a, b))
-	const inside = stable.filter((v) => Bun.semver.satisfies(v, entry.range))
+	const stable = stableReleases(versions, entry.registry)
+	const inside = stable.filter((v) => skillContainsVersion(entry, v))
 	const first = inside[0],
 		last = inside.at(-1)
 	const previous = entry.changedAt ? stable[stable.indexOf(first!) - 1] : undefined
@@ -260,11 +213,66 @@ export function skillCheckVersions(entry: SkillEntry, versions: string[]) {
 	return [...new Set([previous, first, last].filter(Boolean))] as string[]
 }
 
+// Apply the byte limit to the data, inside the independent transport cap.
+export function decodeStoredValue(observation: unknown) {
+	if (typeof observation !== "string" || !observation.startsWith("value:")) throw Error("Missing stored value")
+	const stored: unknown = JSON.parse(observation.slice(6))
+	if (typeof stored !== "string" || !stored || new TextEncoder().encode(stored).length > 512)
+		throw Error("Invalid stored value")
+	return stored
+}
+
+// Keep the data out of every receipt, including a failed reader.
+export function storedValueReadResult(observation: unknown) {
+	if (observation !== "value:true" && observation !== "value:false") throw Error("Expected a boolean reader result")
+	return observation
+}
+
+// Keep the predecessor's value in the trusted coordinator. Never splice it into source or a command.
+async function storedValueObservations(entry: SkillEntry, versions: string[]) {
+	const check = entry.check
+	if (check.mode !== "storedValue" || !entry.changedAt || versions.length < 2) throw Error("Predecessor required")
+	const name = entry.name
+	const observations = []
+	let previousValue: string | undefined
+	for (const version of versions) {
+		const image = await getCheckImage(name, version)
+		const currentValue = decodeStoredValue(
+			await observeSkillExample(image, { mode: "write", name, code: check.write }),
+		)
+		const read = async (stored: string) =>
+			storedValueReadResult(await observeSkillExample(image, { mode: "read", name, code: check.read, stored }))
+		const currentRead = await read(currentValue)
+		if (currentRead !== "value:true") throw Error("Missing same-release control")
+		if (previousValue === undefined) {
+			previousValue = currentValue
+			observations.push({ version, bad: currentRead, good: null, passed: true })
+		} else {
+			const previousRead = await read(previousValue)
+			observations.push({
+				version,
+				bad: previousRead,
+				good: currentRead,
+				passed: previousRead === "value:false",
+			})
+		}
+	}
+	return observations
+}
+
 // Report genuine discrepancies separately from setup errors.
 export async function verifySkillEntry(input: SkillEntry, versions: string[]) {
 	const entry = verifiedSkillEntry(input)
 	const { check, name, id } = entry
-	if ("bad" in check) {
+	if (check.mode === "storedValue") {
+		try {
+			validateSkillProgram(check.write)
+			validateSkillProgram(check.read, true)
+		} catch {
+			return { id, status: "unrun", versions: [] }
+		}
+	}
+	if ("bad" in check && check.mode !== "example") {
 		try {
 			validateSkillProgram(check.bad)
 			validateSkillProgram(check.good)
@@ -275,10 +283,15 @@ export async function verifySkillEntry(input: SkillEntry, versions: string[]) {
 	let tested: string[] = []
 	try {
 		tested = skillCheckVersions(entry, versions)
-		const observations = []
-		for (const version of tested) {
-			const image = await getCheckImage(name, version)
-			const before = !Bun.semver.satisfies(version, entry.range)
+		const observations = check.mode === "storedValue" ? await storedValueObservations(entry, tested) : []
+		for (const version of check.mode === "storedValue" ? [] : tested) {
+			const image = await getCheckImage(
+				name,
+				version,
+				entry.registry,
+				check.mode === "example" && check.language === "kotlin",
+			)
+			const before = !skillContainsVersion(entry, version)
 			const observed = await observePackageVersion(image, name, check, before)
 			observations.push({ version, ...observed })
 		}
@@ -288,4 +301,26 @@ export async function verifySkillEntry(input: SkillEntry, versions: string[]) {
 	} catch {
 		return { id, status: "unrun", versions: tested }
 	}
+}
+
+// Compare a single declared lower bound. Disjoint runtime ranges stay unproved.
+export function matchesRuntimeMinimum(declaration: string, expected: string, before: boolean) {
+	function version(value: string) {
+		const match = value.match(/^(?:>=\s*|~\s*|\^)?(\d+(?:\.\d+){0,2})$/)
+		if (!match) throw Error("Unclear minimum")
+		return (match[1]! + ".0.0").split(".").slice(0, 3).join(".")
+	}
+	// A .NET Standard assembly can run on pre-.NET 5 runtimes.
+	if (declaration === "netstandard") return before && Bun.semver.order(version(expected), "5.0.0") >= 0
+	const order = Bun.semver.order(version(declaration), version(expected))
+	return before ? order < 0 : order === 0
+}
+
+// Compare equivalent whole and dotted releases, rejecting decreases and disjoint engine ranges.
+export function matchesNodeMinimum(declaration: unknown, minimum: string, before: boolean) {
+	if (declaration === "absent") return before
+	if (typeof declaration !== "string" || !/^>=\s*\d+(?:\.\d+){0,2}$/.test(declaration)) {
+		throw Error("Unclear Node minimum")
+	}
+	return matchesRuntimeMinimum(declaration, minimum, before)
 }

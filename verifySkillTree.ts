@@ -1,6 +1,8 @@
+import { verifySkillBatch } from "./verifySkillBatch"
+import { publishedVersions } from "./publishedVersions"
 import { canonicalSkillJson, skillDigest, renderSkillFiles, verifiedSkillEntry } from "./renderSkillFiles"
-import { removeCheckImages, verifySkillEntry } from "./runSkillCheck"
-import { toSkillSlug, type SkillEntry } from "./packageSkills"
+import { removeCheckImages } from "./runSkillCheck"
+import { skillPackageKey, toSkillSlug, type SkillEntry } from "./packageSkills"
 
 function readSkillGit(...args: string[]) {
 	const command = Bun.spawnSync(["git", ...args], { maxBuffer: 8 * 1024 * 1024 })
@@ -12,9 +14,10 @@ function checkCommitSha(sha: string) {
 	return sha
 }
 export function skillFolder(path: string) {
-	const match = /^skills\/([a-z0-9][a-z0-9-]{0,63})\/(?:SKILL\.md|(?:entries|checks)\/[a-z0-9-]{1,64}\.json)$/.exec(
-		path,
-	)
+	const match =
+		/^skills\/([a-z0-9][a-z0-9-]{0,63})\/(?:SKILL\.md|coverage\.json|(?:entries|checks)\/[a-z0-9-]{1,64}\.json)$/.exec(
+			path,
+		)
 	if (!match) throw Error("Outside package")
 	return match[1]!
 }
@@ -27,13 +30,18 @@ export function parseSkillFiles(files: Record<string, string>) {
 			...JSON.parse(text),
 			check: JSON.parse(files[path.replace("/entries/", "/checks/")]!),
 		})
-		if (toSkillSlug(entry.name) !== slug) throw Error("Wrong folder")
+		if (toSkillSlug(skillPackageKey(entry)) !== slug) throw Error("Wrong folder")
 		entries.push(entry)
 	}
+	const countFile = entries.length
+		? files["skills/" + toSkillSlug(skillPackageKey(entries[0]!)) + "/coverage.json"]
+		: undefined
+	const missing = countFile ? JSON.parse(countFile).missing : 0
 	if (
 		Object.keys(files).length &&
 		(!entries.length ||
-			canonicalSkillJson(renderSkillFiles(entries[0]!.name, entries)) !== canonicalSkillJson(files))
+			canonicalSkillJson(renderSkillFiles(skillPackageKey(entries[0]!), entries, missing)) !==
+				canonicalSkillJson(files))
 	)
 		throw Error("Unmatched proposal")
 	return entries
@@ -43,7 +51,7 @@ function readSkillFolder(sha: string, slug: string) {
 	const rows = readSkillGit("ls-tree", "-rlz", sha, "--", "skills/" + slug + "/")
 		.split("\0")
 		.filter(Boolean)
-	if (rows.length > 401) throw Error("Too many files")
+	if (rows.length > 402) throw Error("Too many files")
 	let bytes = 0
 	for (const line of rows) {
 		const match = /^100644 blob ([a-f0-9]{40}) +([0-9]+)\t(.+)$/.exec(line)
@@ -54,26 +62,15 @@ function readSkillFolder(sha: string, slug: string) {
 	}
 	return files
 }
-// Resolve releases from npm independently of proposed version lists.
-async function npmPackageVersions(name: string): Promise<string[]> {
-	const response = await fetch("https://registry.npmjs.org/" + encodeURIComponent(name), {
-		redirect: "error",
-		signal: AbortSignal.timeout(12000),
-	})
-	if (!response.ok) throw Error("Registry unavailable")
-	const metadata = await response.json()
-	if (metadata.name !== name || !metadata.versions) throw Error("Wrong package")
-	return Object.keys(metadata.versions)
-}
-
 async function verifySkillTree() {
+	const deadline = Date.now() + 30 * 60_000
 	const event = await Bun.file(Bun.env.GITHUB_EVENT_PATH!).json()
 	const pr = event.pull_request
 	const head = checkCommitSha(pr?.head.sha ?? event.after)
 	const base = checkCommitSha(pr?.base.sha ?? event.before)
 	if (
 		event.repository.default_branch !== "main" ||
-		(pr && pr.base.ref !== "main") ||
+		(pr && (pr.base.ref !== "main" || pr.head.repo?.id !== event.repository.id)) ||
 		readSkillGit("rev-parse", "HEAD").trim() !== (pr ? base : head)
 	)
 		throw Error("Unexpected base")
@@ -102,18 +99,23 @@ async function verifySkillTree() {
 		if (pr && canonicalSkillJson(before) !== canonicalSkillJson(readSkillFolder(base, slug)))
 			throw Error("Same package changed on main")
 		const old = parseSkillFiles(before)
-		if (old.length && entries.length && old[0]!.name !== entries[0]!.name) throw Error("Identity changed")
-		const results = []
+		if (old.length && entries.length && skillPackageKey(old[0]!) !== skillPackageKey(entries[0]!))
+			throw Error("Identity changed")
+
 		// Keep an unavailable registry visible as an unrun result on every affected entry.
-		const versions = entries.length ? await npmPackageVersions(entries[0]!.name).catch(() => []) : []
-		for (const entry of entries) {
-			const result = await verifySkillEntry(entry, versions)
-			results.push({ ...result, digest: skillDigest(entry) })
+		const versions =
+			entries.length && Date.now() < deadline ? await publishedVersions(entries[0]!).catch(() => []) : []
+		const results = await verifySkillBatch(
+			entries.map((entry) => ({ entry, versions })),
+			deadline,
+		)
+		await removeCheckImages()
+		for (const result of results) {
 			summary.push(
 				"| " +
 					slug +
 					" | " +
-					entry.id +
+					result.id +
 					" | " +
 					result.versions.join(", ") +
 					" | " +

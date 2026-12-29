@@ -22,7 +22,17 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile --ignore-scripts --no-cache
       - run: bun test ./verifySkillTree.test.ts
+      - name: Limit the acquisition builder
+        run: |
+          docker buildx create --name package-skills --driver docker-container \
+            --driver-opt image=moby/buildkit:buildx-stable-1@sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c \
+            --driver-opt memory=2g,memory-swap=2g,cpu-quota=150000 \
+            --buildkitd-config skillBuilder.toml
       - run: bun verifySkillTree.ts
+        env:
+          SKILL_CI_BUILDER: package-skills
+      - if: always()
+        run: docker buildx rm package-skills
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

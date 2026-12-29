@@ -2,7 +2,7 @@ import ts from "typescript"
 import { createRequire } from "node:module"
 
 // Only the parent receives the expected observation.
-const { mode, code, name, path, member } = await Bun.stdin.json()
+const { mode, code, name, path, member, setting, stored } = await Bun.stdin.json()
 const packageRoot = "/test/node_modules/" + name
 const resolvePackage = createRequire("/test/entry.js")
 const writeObservation = process.stdout.write.bind(process.stdout)
@@ -11,10 +11,55 @@ function sendObservation(value: unknown) {
 	writeObservation(serializeObservation(value) + "\n")
 }
 
+// Resolve the same package file that a CommonJS consumer selects. A require call may load ESM.
+async function resolvedModuleFormat() {
+	const file = resolvePackage.resolve(path)
+	if (!file.startsWith(packageRoot + "/")) throw Error("Foreign entry point")
+	if (file.endsWith(".mjs")) return "module"
+	if (file.endsWith(".cjs")) return "commonjs"
+	if (!file.endsWith(".js")) throw Error("Unknown module format")
+	let directory = file.slice(0, file.lastIndexOf("/"))
+	while (directory.startsWith(packageRoot)) {
+		const manifest = Bun.file(directory + "/package.json")
+		if (await manifest.exists()) return (await manifest.json()).type === "module" ? "module" : "commonjs"
+		directory = directory.slice(0, directory.lastIndexOf("/"))
+	}
+	throw Error("Missing package metadata")
+}
+
+// Limit compiler options to static, compatible pairs. Never load a project, plugin or caller source.
+async function compilerDiagnostics() {
+	const settings = {
+		node10: [ts.ModuleKind.CommonJS, ts.ModuleResolutionKind.Node10],
+		node16: [ts.ModuleKind.Node16, ts.ModuleResolutionKind.Node16],
+		nodenext: [ts.ModuleKind.NodeNext, ts.ModuleResolutionKind.NodeNext],
+		bundler: [ts.ModuleKind.ESNext, ts.ModuleResolutionKind.Bundler],
+	} as const
+	if (!Object.hasOwn(settings, setting)) throw Error("Unknown compiler setting")
+	const [module, moduleResolution] = settings[setting as keyof typeof settings]
+	const file = "/test/examples/consumer.ts"
+	await Bun.write(file, "import * as dependency from " + JSON.stringify(path) + ";")
+	const options = {
+		noEmit: true,
+		strict: true,
+		skipLibCheck: true,
+		target: ts.ScriptTarget.ES2022,
+		module,
+		moduleResolution,
+		types: [],
+	}
+	const program = ts.createProgram([file], options)
+	const errors = ts.getPreEmitDiagnostics(program)
+	if (errors.some((e) => e.file?.fileName !== file || e.start === undefined)) throw Error("Unrelated diagnostic")
+	return errors.map((e) => e.code)
+}
+
 // Establish that the exact package was installed.
 const packageMetadata = await Bun.file(packageRoot + "/package.json").json()
 if (packageMetadata.name !== name) throw Error("Unexpected install")
-if (mode === "engines") sendObservation(packageMetadata.engines?.node ?? "absent")
+if (mode === "commonjs") sendObservation(await resolvedModuleFormat())
+else if (mode === "compiler") sendObservation(await compilerDiagnostics())
+else if (mode === "engines") sendObservation(packageMetadata.engines?.node ?? "absent")
 else if (mode === "import") {
 	let exists = true
 	try {
@@ -26,9 +71,13 @@ else if (mode === "import") {
 	}
 	sendObservation(exists)
 } else if (mode === "export") {
+	// Check for a public member without evaluating its getter on an uninitialized request.
+	const hasMember = Reflect.has
+	const parts = member.split(".")
+	const last = parts.pop()
 	let target = await import(resolvePackage.resolve(path))
-	for (const part of member.split(".")) target = part === "prototype" ? new target() : target?.[part]
-	sendObservation(target !== undefined)
+	for (const part of parts) target = part === "prototype" ? new target() : target?.[part]
+	sendObservation(target != null && hasMember(Object(target), last))
 } else {
 	const file = "/test/examples/case.ts"
 	await Bun.write(file, code)
@@ -53,7 +102,9 @@ else if (mode === "import") {
 	} else {
 		const sample = await import(file)
 		try {
-			const value = await sample.default()
+			const value = mode === "read" ? await sample.default(stored) : await sample.default()
+			if ((mode === "read" && typeof value !== "boolean") || (mode === "write" && typeof value !== "string"))
+				process.exit(42)
 			if (!["boolean", "string", "number"].includes(typeof value) && value !== null) process.exit(42)
 			// Prevent JSON from reporting a nonfinite number as a successful null observation.
 			if (typeof value === "number" && !Number.isFinite(value)) process.exit(42)

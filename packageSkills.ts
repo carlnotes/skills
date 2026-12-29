@@ -10,25 +10,106 @@ export const npmPackageName = z
 		/^(?:@[a-z0-9][a-z0-9._-]*\/[a-z0-9_-]|[a-z0-9])[a-z0-9._-]*$/,
 		"Enter the npm package name without a version.",
 	)
-export const packageSkill = z.strictObject({ registry: z.literal("npm"), name: npmPackageName })
+const skillRegistryIds = ["npm", "go", "pypi", "cargo", "maven", "composer", "nuget", "rubygems"] as const
+export const skillLanguages = {
+	npm: "JavaScript / TypeScript",
+	pypi: "Python",
+	go: "Go",
+	cargo: "Rust",
+	maven: "Java / Kotlin",
+	nuget: "C#",
+	composer: "PHP",
+	rubygems: "Ruby",
+} as const
+export type SkillRegistry = keyof typeof skillLanguages
+const skillRegistry = z.enum(skillRegistryIds)
+const packageNamePatterns: Record<Exclude<SkillRegistry, "npm">, RegExp> = {
+	pypi: /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/,
+	go: /^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[a-zA-Z0-9][\w.-]*)+$/,
+	cargo: /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/,
+	maven: /^[\w-]+(?:\.[\w-]+)*:[\w][\w.-]*$/,
+	nuget: /^[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*$/,
+	composer: /^[a-z0-9]+(?:[_.-][a-z0-9]+)*\/[a-z0-9]+(?:[_.-][a-z0-9]+)*$/,
+	rubygems: /^[A-Za-z0-9][A-Za-z0-9_.-]*$/,
+}
+const registryPackageName = z.string().trim().min(1).max(240)
+export const packageSkill = z
+	.strictObject({ registry: skillRegistry, name: registryPackageName })
+	.refine(
+		({ registry, name }) =>
+			registry === "npm"
+				? npmPackageName.safeParse(name).success
+				: packageNamePatterns[registry].test(name) &&
+					!name.includes("..") &&
+					!/(?:^|\/)v(?:0|1|0\d+)$/.test(registry === "go" ? name : ""),
+		"Enter the package name for this registry, without a version.",
+	)
 export type PackageSkill = z.infer<typeof packageSkill>
 
-// Keep the selector stable across releases and separate scoped names from plain names.
-export function toSkillSlug(name: string): string {
-	if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) && name.length <= 64 && !name.startsWith("npm-")) {
-		return name
-	}
-	// Hash every character, including punctuation removed in the display stem.
+// Normalize only identities whose registries ignore these spelling differences.
+export function canonicalSkillPackage({ registry, name }: PackageSkill): PackageSkill {
+	const canonicalName =
+		registry === "pypi"
+			? name.toLowerCase().replace(/[._-]+/g, "-")
+			: registry === "nuget"
+				? name.toLowerCase()
+				: name
+	return packageSkill.parse({ registry, name: canonicalName })
+}
+
+// Keep npm keys byte-compatible. No allowed npm name contains a colon.
+export function skillPackageKey(packageIdentity: PackageSkill): string {
+	const { registry, name } = canonicalSkillPackage(packageIdentity)
+	return registry === "npm" ? name : registry + ":" + name
+}
+export function skillPackageFromKey(key: string): PackageSkill {
+	const colon = key.indexOf(":")
+	const packageIdentity =
+		colon < 0
+			? { registry: "npm" as const, name: key }
+			: packageSkill.parse({ registry: key.slice(0, colon), name: key.slice(colon + 1) })
+	if (skillPackageKey(packageIdentity) !== key) throw Error("Noncanonical package key")
+	return packageIdentity
+}
+const languagePrefix = {
+	pypi: "python",
+	go: "go",
+	cargo: "rust",
+	maven: "java",
+	nuget: "csharp",
+	composer: "php",
+	rubygems: "ruby",
+} as const
+export function toSkillSlug(key: string): string {
+	const { registry, name } = skillPackageFromKey(key)
+	if (registry === "npm") return npmSkillSlug(name)
+	const prefix = languagePrefix[registry]
+	const stem = name
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-|-$/g, "")
+	const shortSlug = prefix + "-" + stem
+	if (stem === name && shortSlug.length <= 64) return shortSlug
+	// Disambiguate case, coordinates, scoped paths and shortened names.
+	return prefix + "-" + stem.slice(0, 43).replace(/-$/, "") + "-" + skillNameHash(key)
+}
+function skillNameHash(name: string) {
 	let hash = 2166136261
 	for (const character of name) {
 		hash = Math.imul(hash ^ character.charCodeAt(0), 16777619)
+	}
+	return (hash >>> 0).toString(36)
+}
+function npmSkillSlug(name: string): string {
+	if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) && name.length <= 64 && !name.startsWith("npm-")) {
+		return name
 	}
 	// Strip punctuation from the stem after hashing the original name.
 	const stem = name
 		.replace(/[^a-z0-9]+/g, "-")
 		.slice(0, 44)
 		.replace(/^-|-$/g, "")
-	return `npm-${stem}-${(hash >>> 0).toString(36)}`
+	return `npm-${stem}-${skillNameHash(name)}`
 }
 
 // Keep markup, links and instructions out of the generated skill.
@@ -47,14 +128,64 @@ const plain = z
 	)
 const version = z
 	.string()
-	.max(35)
-	.regex(/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/)
+	.max(55)
+	.regex(/^v?[0-9]+(?:[.][0-9]+){0,7}(?:[.-](?:Final|RELEASE|post[0-9]+)|[+]incompatible)?$/i)
 const program = z.string().min(5).max(4096)
 const observation = z.string().min(1).max(512)
 const examples = { bad: program, good: program }
 
+const moduleFormatCheck = z.strictObject({ mode: z.literal("commonjs"), path: z.string().max(256) })
+const compilerCheck = z.strictObject({
+	mode: z.literal("compiler"),
+	path: z.string().max(256),
+	setting: z.enum(["node10", "node16"]),
+	replacement: z.enum(["bundler", "nodenext"]),
+	diagnostic: z.union([z.literal(2307), z.literal(1479)]),
+})
+// Transfer a single string between two isolated program invocations.
+const storedValueCheck = z.strictObject({ mode: z.literal("storedValue"), write: program, read: program })
+
 // Compare one observable result outside the code under test.
+// Compare the original and corrected expressions against their expected results.
+const languageCheck = z.strictObject({
+	mode: z.literal("example"),
+	language: z.literal("kotlin").optional(),
+	bad: program,
+	good: program,
+	before: observation,
+	after: observation,
+	corrected: observation,
+})
+const removedMemberCheck = z.strictObject({
+	mode: z.literal("removed"),
+	member: z
+		.string()
+		.max(180)
+		.regex(/^[A-Za-z_]\w*(?:(?:\.|::)[A-Za-z_]\w*)*$/),
+})
+const minimumRuntimeCheck = z.strictObject({
+	mode: z.literal("minimum"),
+	minimum: z
+		.string()
+		.max(64)
+		.regex(/^[><~=^]*[0-9][0-9., <>=~|^]*$/),
+})
+const classModifierCheck = z.strictObject({
+	mode: z.literal("modifier"),
+	member: z
+		.string()
+		.max(100)
+		.regex(/^[A-Za-z_]\w*(?:\.\w+)+$/),
+	modifier: z.enum(["final", "readonly"]),
+})
 const skillCheck = z.discriminatedUnion("mode", [
+	classModifierCheck,
+	languageCheck,
+	removedMemberCheck,
+	minimumRuntimeCheck,
+	moduleFormatCheck,
+	compilerCheck,
+	storedValueCheck,
 	z.strictObject({
 		mode: z.literal("runtime"),
 		...examples,
@@ -88,7 +219,7 @@ export const skillFact = z.strictObject({
 	range: z
 		.string()
 		.max(90)
-		.regex(/^>=\d+\.\d+\.\d+ <\d+\.\d+\.\d+$/),
+		.regex(/^>=v?[0-9][a-zA-Z0-9.+-]* <v?[0-9][a-zA-Z0-9.+-]*$/),
 	changedAt: version.nullable(),
 	lookFor: plain,
 	why: plain,
@@ -98,8 +229,8 @@ export const skillFact = z.strictObject({
 })
 export const skillEntry = skillFact.extend({
 	id: z.string().regex(/^[a-z0-9-]{1,64}$/),
-	name: npmPackageName,
-	registry: z.literal("npm"),
+	name: registryPackageName,
+	registry: skillRegistry,
 	source: z.url({ protocol: /^https$/ }).max(1024),
 	checkedThrough: version,
 })
