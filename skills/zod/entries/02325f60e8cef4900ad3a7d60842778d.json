@@ -1,0 +1,16 @@
+{
+  "api": "base64url",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Supply unpadded strings to z.base64url().",
+  "id": "02325f60e8cef4900ad3a7d60842778d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "base64url() schemas that receive padded strings",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "base64url() throws a ZodError for a padded string."
+}

@@ -1,0 +1,16 @@
+{
+  "api": "ZodEffects",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "ZodPipe and ZodTransform for transforms, checks inside the schema for refinements",
+  "id": "4b31a07d365a247aa5f919ea51304f0f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of ZodEffects.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "ZodEffects was removed."
+}

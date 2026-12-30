@@ -1,0 +1,8 @@
+{
+  "after": "error:ZodError",
+  "bad": "import { z } from \"zod\"; export default async () => { return z.string().base64url().parse(\"YQ==\") === \"YQ==\"; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { return z.base64url().parse(\"YQ\") === \"YQ\"; }",
+  "mode": "runtime"
+}

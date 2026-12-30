@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  return z.number().int().safeParse(9007199254740992).success;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  return z.bigint().safeParse(BigInt(\"9007199254740992\")).success;\n};",
+  "mode": "runtime"
+}

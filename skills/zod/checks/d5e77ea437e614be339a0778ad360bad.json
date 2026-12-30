@@ -1,0 +1,8 @@
+{
+  "after": "value:true",
+  "bad": "import { z } from \"zod\"; export default async () => { return \"a\" in z.object({ a: z.string().default(\"tuna\").optional() }).parse({}); }",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { z } from \"zod\"; export default async () => { return \"a\" in z.object({ a: z.string().optional() }).parse({}); }",
+  "mode": "runtime"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.preprocess((v) => v, z.string());\n  return schema.innerType().parse(\"a\");\n};",
+  "before": "value:\"a\"",
+  "corrected": "value:\"a\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.preprocess((v) => v, z.string());\n  return schema.out.parse(\"a\");\n};",
+  "mode": "runtime"
+}

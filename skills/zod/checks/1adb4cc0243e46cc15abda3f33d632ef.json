@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\ndeclare const schema: z.ZodType<string>;\nconst read = (value: z.input<typeof schema>): string => value;\nread(\"a\");",
+  "diagnostic": 2322,
+  "good": "import { z } from \"zod\";\ndeclare const schema: z.ZodType<string, string>;\nconst read = (value: z.input<typeof schema>): string => value;\nread(\"a\");",
+  "identifier": "value",
+  "line": 3,
+  "mode": "types"
+}

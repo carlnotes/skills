@@ -1,0 +1,16 @@
+{
+  "api": "errors",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the issues property on the same object.",
+  "id": "fe335c9d3beb0c0083b8db8f3096f4e9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of the errors property on a Zod validation failure object",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The errors property no longer holds the issue array."
+}

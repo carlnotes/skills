@@ -1,0 +1,16 @@
+{
+  "api": "int",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Use z.bigint() and supply bigint values for integers outside the safe range",
+  "id": "9443b43ca41aaacb30eb760af38844ed",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.number().int() schemas that receive integers outside the safe integer range",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.number().int() rejects an integer above the safe integer range"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "record",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Use z.partialRecord for the schema when enum keys are optional",
+  "id": "559a387dbadedb6337b4db17a14fe243",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.record calls with a z.enum key schema that parse input with missing enum keys",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.record rejects input that omits a key listed in its z.enum key schema"
+}

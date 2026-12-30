@@ -1,0 +1,16 @@
+{
+  "api": "uuid",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The schema can be changed to z.guid(), which accepts the UUID layout with nonstandard variant bits.",
+  "id": "e14ea3dd032c848eca713ecb2487fd08",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.string().uuid() schemas parsing identifiers with nonstandard variant bits",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.string().uuid() throws a ZodError when parsing an identifier with nonstandard variant bits."
+}

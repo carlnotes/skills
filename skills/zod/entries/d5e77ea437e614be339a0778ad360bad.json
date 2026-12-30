@@ -1,0 +1,16 @@
+{
+  "api": "z.object",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "An optional() field declared without default() keeps a missing key absent from the z.object() result",
+  "id": "d5e77ea437e614be339a0778ad360bad",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.object() schemas with fields that chain default() and optional(), where later code checks whether the key exists",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.object() parsing now includes the key for a missing optional field that contains a default"
+}

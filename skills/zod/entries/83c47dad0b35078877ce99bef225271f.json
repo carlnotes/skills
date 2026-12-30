@@ -1,0 +1,16 @@
+{
+  "api": "ZodType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Give ZodType an explicit Input generic as its second argument",
+  "id": "83c47dad0b35078877ce99bef225271f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ZodType annotations that give only the Output generic while the code reads the schema input type",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The Input generic of ZodType defaults to unknown when only Output is given"
+}

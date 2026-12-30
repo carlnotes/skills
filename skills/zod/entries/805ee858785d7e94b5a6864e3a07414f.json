@@ -1,0 +1,16 @@
+{
+  "api": "intersection",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Give both sides of z.intersection compatible outputs and apply the transform to the merged result",
+  "id": "805ee858785d7e94b5a6864e3a07414f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.intersection schemas whose two sides produce different output for the same input",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Parsing with z.intersection throws a regular Error when the two results cannot be merged"
+}

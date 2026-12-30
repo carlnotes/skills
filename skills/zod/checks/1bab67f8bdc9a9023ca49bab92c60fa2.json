@@ -1,0 +1,8 @@
+{
+  "after": "error:ZodError",
+  "bad": "import { z } from \"zod\"; export default async () => { return z.object({ foo: z.coerce.boolean() }).parse({}).foo; }",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { z } from \"zod\"; export default async () => { return z.object({ foo: z.coerce.boolean().default(false) }).parse({}).foo; }",
+  "mode": "runtime"
+}

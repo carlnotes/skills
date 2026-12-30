@@ -1,0 +1,8 @@
+{
+  "after": "error:ZodError",
+  "bad": "import { z } from \"zod\"; export default async () => { return z.number().safe().parse(1.5); }",
+  "before": "value:1.5",
+  "corrected": "value:1.5",
+  "good": "import { z } from \"zod\"; export default async () => { return z.number().min(Number.MIN_SAFE_INTEGER).max(Number.MAX_SAFE_INTEGER).parse(1.5); }",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "preprocess",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the wrapped schema from the out property of the schema returned by z.preprocess",
+  "id": "73f9e574d92a55c41b4fb2149c6f0a1a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "innerType calls on a schema returned by z.preprocess",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling innerType on the result of z.preprocess throws a TypeError"
+}

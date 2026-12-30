@@ -1,0 +1,16 @@
+{
+  "api": "formErrors",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replace the formErrors read with a call to z.treeifyError and use the errors property of its result.",
+  "id": "bd12d4b1b61d7f0596cce7522643aacf",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of the formErrors property on a validation failure object",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The formErrors property is absent from the validation failure object."
+}

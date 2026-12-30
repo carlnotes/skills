@@ -1,0 +1,16 @@
+{
+  "api": "ZodType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Remove the Def generic and pass the input type as the second generic of z.ZodType",
+  "id": "f3574b2ad31eccab18369f75adef6fd9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.ZodType annotations that pass Output, Def and Input as three generics",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The z.ZodType annotation fails to compile when the input type is the third generic"
+}

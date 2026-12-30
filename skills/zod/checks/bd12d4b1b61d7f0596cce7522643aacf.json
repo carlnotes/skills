@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\"; export default async () => { return Boolean(new z.ZodError([]).formErrors); }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { return Array.isArray(z.treeifyError(new z.ZodError([])).errors); }",
+  "mode": "runtime"
+}

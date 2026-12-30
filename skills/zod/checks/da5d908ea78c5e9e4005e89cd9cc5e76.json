@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\ndeclare const schema: z.ZodType<string>;\ndeclare const raw: z.input<typeof schema>;\nconst text: string = raw;",
+  "diagnostic": 2322,
+  "good": "import { z } from \"zod\";\ndeclare const schema: z.ZodType<string, string>;\ndeclare const raw: z.input<typeof schema>;\nconst text: string = raw;",
+  "identifier": "text",
+  "line": 4,
+  "mode": "types"
+}

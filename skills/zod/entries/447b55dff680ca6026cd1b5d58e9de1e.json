@@ -1,0 +1,16 @@
+{
+  "api": "record",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Use z.partialRecord when the enum keys are optional",
+  "id": "447b55dff680ca6026cd1b5d58e9de1e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Objects typed from a z.record schema with enum keys that leave out some keys",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The type inferred from z.record with an enum key schema rejects an object with a missing key"
+}
