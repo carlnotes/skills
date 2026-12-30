@@ -1,13 +1,14 @@
 import { verifySkillBatch } from "./verifySkillBatch"
 import { publishedVersions } from "./publishedVersions"
-import { canonicalSkillJson, skillDigest, renderSkillFiles, verifiedSkillEntry } from "./renderSkillFiles"
+import { canonicalSkillJson, skillDigest, verifiedSkillEntry } from "./renderSkillFiles"
+import { renderSkillPublication } from "./renderSkillPublication"
 import { removeCheckImages } from "./runSkillCheck"
 import { skillPackageKey, toSkillSlug, type SkillEntry } from "./packageSkills"
 
 function readSkillGit(...args: string[]) {
 	const command = Bun.spawnSync(["git", ...args], { maxBuffer: 8 * 1024 * 1024 })
 	if (command.exitCode !== 0) throw Error("Git read failed")
-	return new TextDecoder("utf-8", { fatal: true }).decode(command.stdout)
+	return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(command.stdout)
 }
 function checkCommitSha(sha: string) {
 	if (!/^[a-f0-9]{40}$/.test(sha)) throw Error("Bad ref")
@@ -15,7 +16,7 @@ function checkCommitSha(sha: string) {
 }
 export function skillFolder(path: string) {
 	const match =
-		/^skills\/([a-z0-9][a-z0-9-]{0,63})\/(?:SKILL\.md|coverage\.json|(?:entries|checks)\/[a-z0-9-]{1,64}\.json)$/.exec(
+		/^skills\/([a-z0-9][a-z0-9-]{0,63})\/(?:SKILL\.md|coverage\.json|references\/changes-[1-7]\.md|(?:entries|checks)\/[a-z0-9-]{1,64}\.json)$/.exec(
 			path,
 		)
 	if (!match) throw Error("Outside package")
@@ -36,12 +37,15 @@ export function parseSkillFiles(files: Record<string, string>) {
 	const countFile = entries.length
 		? files["skills/" + toSkillSlug(skillPackageKey(entries[0]!)) + "/coverage.json"]
 		: undefined
-	const missing = countFile ? JSON.parse(countFile).missing : 0
+	const coverage = countFile ? JSON.parse(countFile) : null
 	if (
 		Object.keys(files).length &&
 		(!entries.length ||
-			canonicalSkillJson(renderSkillFiles(skillPackageKey(entries[0]!), entries, missing)) !==
-				canonicalSkillJson(files))
+			!coverage ||
+			typeof coverage.topicId !== "string" ||
+			canonicalSkillJson(
+				renderSkillPublication(skillPackageKey(entries[0]!), entries, coverage.topicId, coverage.missing),
+			) !== canonicalSkillJson(files))
 	)
 		throw Error("Unmatched proposal")
 	return entries
@@ -51,7 +55,7 @@ function readSkillFolder(sha: string, slug: string) {
 	const rows = readSkillGit("ls-tree", "-rlz", sha, "--", "skills/" + slug + "/")
 		.split("\0")
 		.filter(Boolean)
-	if (rows.length > 402) throw Error("Too many files")
+	if (rows.length > 409) throw Error("Too many files")
 	let bytes = 0
 	for (const line of rows) {
 		const match = /^100644 blob ([a-f0-9]{40}) +([0-9]+)\t(.+)$/.exec(line)
@@ -62,16 +66,81 @@ function readSkillFolder(sha: string, slug: string) {
 	}
 	return files
 }
+type VerifierPullRequest = {
+	base: { ref: string }
+	head: { repo?: { id: number; fork?: boolean } }
+	user: { id: number; type: string }
+}
+
+// Read exactly one package as data from a same-repository branch or a fork.
+export function packagePullRequestFolder(
+	repository: { id: number; full_name: string },
+	pr: VerifierPullRequest,
+	paths: string[],
+) {
+	const source = pr.head.repo
+	if (
+		repository.full_name !== "carlnotes/skills" ||
+		pr.base.ref !== "main" ||
+		!source ||
+		!Number.isSafeInteger(source.id) ||
+		(source.id !== repository.id && source.fork !== true)
+	) throw Error("Unexpected package source")
+	const folders = new Set(paths.map(skillFolder))
+	if (folders.size !== 1) throw Error("One package required")
+	return folders.values().next().value!
+}
+
+// Keep verifier updates separate from package changes, even when the PR also changes the workflow.
+export function checkVerifierUpdate(
+	event: {
+		repository: { id: number; full_name: string }
+		sender?: { id: number; type: string }
+		pull_request: VerifierPullRequest
+	},
+	changedPaths: string[],
+	actorId: string | undefined,
+	repositoryRole: string | undefined,
+) {
+	const { repository, sender, pull_request: pr } = event
+	if (
+		repository.full_name !== "carlnotes/skills" ||
+		pr.base.ref !== "main" ||
+		pr.head.repo?.id !== repository.id ||
+		pr.user.type !== "User" ||
+		!Number.isSafeInteger(pr.user.id) ||
+		String(pr.user.id) !== actorId ||
+		(sender && (sender.type !== "User" || sender.id !== pr.user.id)) ||
+		(repositoryRole !== "admin" && repositoryRole !== "maintain")
+	) throw Error("Verifier updates require a maintainer")
+	// Treat renames and deletions under skills as package changes too.
+	if (!changedPaths.length || changedPaths.some((path) => path === "skills" || path.startsWith("skills/"))) {
+		throw Error("Keep verifier and package updates separate")
+	}
+}
+
+function checkPublishedFolders(base: string, head: string) {
+	// Compare the complete trees on both sides before rebuilding each installed document.
+	if (readSkillGit("diff", "--name-only", "--no-renames", "-z", base, head, "--", "skills")) {
+		throw Error("Published skills have changed since this branch was created")
+	}
+	const paths = readSkillGit("ls-tree", "-rz", "--name-only", base, "--", "skills").split("\0").filter(Boolean)
+	const folders = new Set(paths.map(skillFolder))
+	for (const folder of folders) parseSkillFiles(readSkillFolder(base, folder))
+	return folders.size
+}
+
 async function verifySkillTree() {
 	const deadline = Date.now() + 30 * 60_000
 	const event = await Bun.file(Bun.env.GITHUB_EVENT_PATH!).json()
 	const pr = event.pull_request
 	const head = checkCommitSha(pr?.head.sha ?? event.after)
 	const base = checkCommitSha(pr?.base.sha ?? event.before)
+	const verifierUpdate = Boolean(pr && Bun.env.SKILL_VERIFIER_UPDATE === "true")
 	if (
 		event.repository.default_branch !== "main" ||
-		(pr && (pr.base.ref !== "main" || pr.head.repo?.id !== event.repository.id)) ||
-		readSkillGit("rev-parse", "HEAD").trim() !== (pr ? base : head)
+		(pr && pr.base.ref !== "main") ||
+		readSkillGit("rev-parse", "HEAD").trim() !== (pr && !verifierUpdate ? base : head)
 	)
 		throw Error("Unexpected base")
 	if (pr) {
@@ -88,10 +157,19 @@ async function verifySkillTree() {
 	)
 		.split("\0")
 		.filter(Boolean)
-	const slugs = new Set(paths.filter((p) => pr || p.startsWith("skills/")).map(skillFolder))
-	if (pr && slugs.size !== 1) throw Error("One package required")
 	const reports = []
-	const summary = ["## Verify package skills", "", "| Package | Entry | Releases | Result |", "|---|---|---|---|"]
+	const summary = ["## Verify package skills", ""]
+	if (verifierUpdate) {
+		checkVerifierUpdate(event, paths, Bun.env.GITHUB_ACTOR_ID, Bun.env.SKILL_VERIFIER_ROLE)
+		const checkedFolders = checkPublishedFolders(base, head)
+		summary.push(`Verified maintenance by a maintainer. Rebuilt ${checkedFolders} unchanged Skill folders.`)
+	} else {
+		summary.push("| Package | Entry | Releases | Result |", "|---|---|---|---|")
+	}
+	// Only the default-branch verifier can issue package proofs for a pull request.
+	const slugs = pr && !verifierUpdate
+		? [packagePullRequestFolder(event.repository, pr, paths)]
+		: new Set(paths.filter((path) => path.startsWith("skills/")).map(skillFolder))
 	for (const slug of slugs) {
 		const files = readSkillFolder(head, slug)
 		const entries = parseSkillFiles(files)
@@ -109,7 +187,6 @@ async function verifySkillTree() {
 			entries.map((entry) => ({ entry, versions })),
 			deadline,
 		)
-		await removeCheckImages()
 		for (const result of results) {
 			summary.push(
 				"| " +

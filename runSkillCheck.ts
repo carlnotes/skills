@@ -9,12 +9,21 @@ import { validateSkillProgram } from "./validateSkillProgram"
 import { randomUUID } from "node:crypto"
 
 const verificationDeadline = Date.now() + 30 * 60_000
+export const maxSkillBatchImages = 8
+// Direct multi-language controls share their existing local cache. CI builds at most one batch at a time.
+const imageLimit = Bun.env.SKILL_CI_BUILDER ? maxSkillBatchImages : 32
 const checkImages = new Map<string, Promise<string>>()
 const checkImagePrefix = "package-proof-" + randomUUID()
 export async function removeCheckImages() {
 	for (const result of checkImages.values()) {
 		const id = await result.catch(() => null)
-		if (id) await Bun.spawn(["docker", "image", "rm", id], { stdout: "ignore", stderr: "ignore" }).exited
+		if (!id) continue
+		const removed = await Bun.spawn(["docker", "image", "rm", id], {
+			stdout: "ignore",
+			stderr: "ignore",
+			timeout: 30000,
+		}).exited
+		if (removed !== 0) throw Error("Release image cleanup failed")
 	}
 	checkImages.clear()
 }
@@ -50,10 +59,7 @@ async function buildCheckImage(name: string, pin: string, registry: SkillRegistr
 }
 export function getCheckImage(name: string, pin: string, registry: SkillRegistry = "npm", kotlin = false) {
 	const key = skillPackageKey({ registry, name }) + "@" + pin + (kotlin ? "-kt" : "")
-	if (
-		!checkImages.has(key) &&
-		(Date.now() > verificationDeadline || checkImages.size >= (Bun.env.SKILL_CI_BUILDER ? 8 : 32))
-	)
+	if (!checkImages.has(key) && (Date.now() > verificationDeadline || checkImages.size >= imageLimit))
 		throw Error("Proof image budget reached")
 	if (!checkImages.has(key))
 		checkImages.set(key, buildCheckImage(registry === "go" ? goModuleAt(name, pin) : name, pin, registry, kotlin))

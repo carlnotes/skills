@@ -3,10 +3,11 @@ import { assertLanguageCheck } from "./languageSkillChecks"
 import { wheelDependency } from "./wheelRequirements"
 import { validateSkillProgram } from "./validateSkillProgram"
 import { expressionDiagnostic } from "./compilerDiagnostics"
-import { verifySkillBatch } from "./verifySkillBatch"
+import { groupSkillChecksByRelease, verifySkillBatch } from "./verifySkillBatch"
 import { test, expect } from "bun:test"
-import { skillFolder, parseSkillFiles } from "./verifySkillTree"
-import { renderSkillFiles, assertSkillExample } from "./renderSkillFiles"
+import { checkVerifierUpdate, packagePullRequestFolder, skillFolder, parseSkillFiles } from "./verifySkillTree"
+import { renderSkillPublication } from "./renderSkillPublication"
+import { assertSkillExample } from "./renderSkillFiles"
 import {
 	matchesRuntimeMinimum,
 	matchesNodeMinimum,
@@ -16,6 +17,10 @@ import {
 	verifySkillEntry,
 } from "./runSkillCheck"
 import type { SkillEntry } from "./packageSkills"
+const topicId = "941f0e98-fd31-455b-b6ef-2cb99042d671"
+function renderSkillFiles(name: string, entries: SkillEntry[], missing = 0) {
+	return renderSkillPublication(name, entries, topicId, missing)
+}
 const entry: SkillEntry = {
 	id: "adapter",
 	name: "hono",
@@ -445,4 +450,208 @@ test("resolve nested Java types by their binary name without guessing an ambiguo
 	expect(languageSource(metadata, input)).toContain(binary + "::read")
 	expect(languageSource(metadata, { ...input, member: owner })).toContain(binary)
 	expect(() => languageSource({ ...metadata, classNames: [owner, binary] }, input)).toThrow("Ambiguous JAR class")
+})
+
+test("credit only a public Topic and describe the checked versions without changing proof inputs", () => {
+	const checkedEntry = entry
+	const path = "skills/hono/SKILL.md"
+	const files = renderSkillPublication("hono", [checkedEntry], topicId, 1)
+	const skillMarkdown = files[path]!
+	expect(skillMarkdown).toContain(
+		"# hono\n\nTested and kept up to date by [CarlNotes](https://carlnotes.com/topics/" + topicId + ")",
+	)
+	expect(skillMarkdown).toContain(
+		"Lists tested changes in the npm package hono, versions 5.0.0 to 5.0.6, with fixes. Use when writing, reviewing or upgrading code that imports hono.",
+	)
+	expect(skillMarkdown.split("---")[1]).not.toContain("CarlNotes")
+	expect(skillMarkdown).toContain("lockfile")
+	expect(skillMarkdown).toContain("target version")
+	expect(skillMarkdown).toContain("](#change-1)")
+	// Reject anything but the assigned ID, even if a proposed URL looks local.
+	for (const invalidTopicId of [
+		null,
+		"",
+		topicId + "\n",
+		topicId + "/../path",
+		"https://carlnotes.com@localhost",
+		topicId + "?x",
+	]) {
+		expect(() => renderSkillPublication("hono", [checkedEntry], invalidTopicId)).toThrow()
+	}
+	expect(renderSkillPublication("hono", [], null)).toEqual({})
+})
+
+test("bound the index, keep one link per guide and link every numbered detail", () => {
+	const checkedEntry = entry
+	const entries = Array.from({ length: 200 }, (_, i) => ({ ...checkedEntry, id: "item-" + i }))
+	const files = renderSkillPublication("hono", entries, topicId)
+	const skillIndex = files["skills/hono/SKILL.md"]!
+	expect(skillIndex.split("\n").length).toBeLessThanOrEqual(401)
+	expect(skillIndex.split(checkedEntry.source)).toHaveLength(2)
+	const detailLinks = Array.from(skillIndex.matchAll(/\]\((references\/changes-\d+\.md)#change-(\d+)\)/g))
+	expect(detailLinks).toHaveLength(200)
+	// Read every destination and check ordering against reversed input.
+	for (const detailLink of detailLinks) {
+		expect(files["skills/hono/" + detailLink[1]]).toContain("### Change " + detailLink[2] + "\n")
+	}
+	expect(renderSkillPublication("hono", [...entries].reverse(), topicId)).toEqual(files)
+	expect(() => renderSkillPublication("hono", [...entries, { ...checkedEntry, id: "extra" }], topicId)).toThrow()
+})
+
+test("rebuild attribution, guide references and every linked page from data", () => {
+	const linkedEntries = Array.from({ length: 50 }, (_, i) => ({ ...entry, id: "detail-" + i }))
+	const files = renderSkillFiles("hono", linkedEntries)
+	const skillPath = "skills/hono/SKILL.md"
+	expect(parseSkillFiles(files)).toHaveLength(50)
+	for (const invalidTopicPrefix of [
+		"http://carlnotes.com/topics/",
+		"https://carlnotes.com.evil.invalid/topics/",
+		"https://carlnotes.com@localhost/topics/",
+		"https://carlnotes.com/posts/",
+		"https://carlnotes.com/topics/../",
+	]) {
+		expect(() =>
+			parseSkillFiles({ ...files, [skillPath]: files[skillPath]!.replace("https://carlnotes.com/topics/", invalidTopicPrefix) }),
+		).toThrow()
+	}
+	const detailPath = "skills/hono/references/changes-1.md"
+	expect(() => parseSkillFiles({ ...files, [detailPath]: files[detailPath] + "more" })).toThrow()
+	expect(() => parseSkillFiles({ ...files, "skills/hono/references/deeper/file.md": "more" })).toThrow()
+	const { [detailPath]: omittedDetails, ...incompleteFolder } = files
+	expect(omittedDetails).toContain("### Change 1")
+	expect(() => parseSkillFiles(incompleteFolder)).toThrow()
+})
+
+test("list each checked major in registry order and keep long descriptions within the agent limit", () => {
+	const checkedEntry = entry
+	const entries = Array.from({ length: 100 }, (_, i) => {
+		const major = i + 1
+		return {
+			...checkedEntry,
+			id: "major-" + major,
+			range: ">=" + major + ".0.0 <" + (major + 1) + ".0.0",
+			changedAt: major + ".0.0",
+			checkedThrough: major + ".0.10",
+		}
+	})
+	// Confirm the ordered endpoints and a second guide each appear exactly once.
+	const earlierEntry = entries[1]!
+	const laterEntry = { ...entries[9]!, source: "https://github.com/honojs/hono/blob/main/docs/change.md" }
+	const twoMajorVersions = renderSkillPublication("hono", [laterEntry, earlierEntry], topicId)["skills/hono/SKILL.md"]!
+	expect(twoMajorVersions).toContain("versions 2.0.0 to 2.0.10, 10.0.0 to 10.0.10")
+	expect(twoMajorVersions.split(laterEntry.source)).toHaveLength(2)
+	expect(twoMajorVersions.split(earlierEntry.source)).toHaveLength(2)
+	// Fall back to major numbers without truncating a version.
+	const longHistory = renderSkillPublication("hono", entries, topicId)["skills/hono/SKILL.md"]!
+	const description = longHistory.split("\n")[2]!.slice("description: ".length)
+	expect(description.length).toBeLessThan(1024)
+	expect(description).toContain("major versions 1, 2, 3,")
+	expect(description).toContain("99, 100, with fixes.")
+})
+
+test("partition complete upgrades under the image limit without omitting a release or example", async () => {
+	const versions = Array.from({ length: 10 }, (_, i) => [i + ".0.0", i + ".0.1"]).flat()
+	const candidates = Array.from({ length: 9 }, (_, i) => {
+		const firstRelease = i + 1 + ".0.0"
+		return {
+			entry: {
+				...entry,
+				id: "entry-" + i,
+				range: ">=" + firstRelease + " <" + (i + 2) + ".0.0",
+				checkedThrough: i + 1 + ".0.1",
+				changedAt: firstRelease,
+			},
+			versions,
+		}
+	})
+	candidates.push({ ...candidates[0]!, entry: { ...candidates[0]!.entry, id: "shared" } })
+	candidates.push({ entry: { ...entry, id: "missing" }, versions: [] })
+	const batches = groupSkillChecksByRelease(candidates)
+	expect(batches.length).toBeGreaterThan(1)
+	expect(batches.flat().sort((a, b) => a - b)).toEqual(candidates.map((_, i) => i))
+	expect(batches[0]).toContain(9)
+	for (const batch of batches) {
+		const batchVersions = batch.flatMap((i) =>
+			candidates[i]!.versions.length ? skillCheckVersions(candidates[i]!.entry, versions) : [],
+		)
+		expect(new Set(batchVersions).size).toBeLessThanOrEqual(8)
+	}
+	const expiredResults = await verifySkillBatch(candidates, 0)
+	expect(expiredResults.map((row) => row.id)).toEqual(candidates.map((x) => x.entry.id))
+	expect(expiredResults.every((row) => row.status === "unrun")).toBe(true)
+})
+
+test("bind local interface names only at type references", () => {
+	const imports = "import { Hono } from 'hono'\n"
+	const shape = "interface Fields { id: string }\ntype Env = { Variables: Fields }\n"
+	expect(() => validateSkillProgram(imports + shape + "const app = new Hono<Env>()")).not.toThrow()
+	expect(() => validateSkillProgram(imports + shape + "const app = new Hono<Other>()")).toThrow()
+	expect(() => validateSkillProgram(imports + shape + "const app = new Hono(Fields)")).toThrow()
+	expect(() =>
+		validateSkillProgram(imports + "interface process { id: string }\nconst app = new Hono<process>()"),
+	).toThrow()
+})
+
+test("only a maintainer's own verifier update can run outside the package folder", () => {
+	const member = { id: 17, type: "User" }
+	const pr = {
+		base: { ref: "main" },
+		head: { repo: { id: 91 } },
+		user: member,
+		author_association: "MEMBER",
+	}
+	const event = { repository: { id: 91, full_name: "carlnotes/skills" }, sender: member, pull_request: pr }
+	const maintenance = ["README.md", ".github/workflows/verify.yml", "verifySkillTree.ts"]
+	for (const role of ["admin", "maintain"]) {
+		expect(() => checkVerifierUpdate(event, maintenance, "17", role)).not.toThrow()
+	}
+	// A membership label alone never grants write access to the verifier.
+	for (const role of ["write", "triage", "read", undefined]) {
+		expect(() => checkVerifierUpdate(event, maintenance, "17", role)).toThrow()
+	}
+	const contributor = { ...event, pull_request: { ...pr, author_association: "CONTRIBUTOR" } }
+	expect(() => checkVerifierUpdate(contributor, maintenance, "17", "write")).toThrow()
+	expect(() => checkVerifierUpdate(event, maintenance, "99", "admin")).toThrow()
+	expect(() => checkVerifierUpdate(event, maintenance, undefined, "maintain")).toThrow()
+	// Reject a package alone, mixed changes, a removed package tree and empty updates.
+	for (const paths of [[], ["skills"], ["skills/kit/entries/a.json"], [...maintenance, "skills/kit/SKILL.md"]]) {
+		expect(() => checkVerifierUpdate(event, paths, "17", "maintain")).toThrow()
+	}
+	// Keep inherited branches, forks and App-authored updates on the standard path.
+	const bot = { id: 18, type: "Bot" }
+	for (const untrusted of [
+		{ ...event, sender: bot },
+		{ ...event, sender: { ...member, id: 42 } },
+		{ ...event, sender: bot, pull_request: { ...pr, user: bot } },
+		{ ...event, pull_request: { ...pr, author_association: "CONTRIBUTOR", user: { ...member, id: 42 } } },
+		{ ...event, pull_request: { ...pr, head: { repo: { id: 99 } } } },
+		{ ...event, pull_request: { ...pr, base: { ref: "staging" } } },
+		{ ...event, repository: { ...event.repository, full_name: "other/skills" } },
+	]) {
+		expect(() => checkVerifierUpdate(untrusted, maintenance, "17", "admin")).toThrow()
+	}
+})
+
+test("the App, other bots and forks can only submit data for one Skill on main", () => {
+	const repository = { id: 91, full_name: "carlnotes/skills" }
+	const member = { id: 17, type: "User" }
+	const publishingApp = { id: 18, type: "Bot" }
+	const branch = { base: { ref: "main" }, head: { repo: repository }, author_association: "MEMBER" }
+	const packageFiles = ["skills/kit/entries/a.json", "skills/kit/checks/a.json", "skills/kit/SKILL.md"]
+	for (const pr of [
+		{ ...branch, user: publishingApp },
+		{ ...branch, user: { id: 19, type: "Bot" } },
+		{ ...branch, user: member, head: { repo: { id: 24, fork: true } } },
+	]) {
+		expect(packagePullRequestFolder(repository, pr, packageFiles)).toBe("kit")
+		const event = { repository, pull_request: pr, sender: pr.user }
+		expect(() => checkVerifierUpdate(event, ["verifySkillTree.ts"], String(pr.user.id), "admin")).toThrow()
+		for (const extra of ["skills/second/SKILL.md", ".github/workflows/verify.yml", "README.md", "verifySkillTree.ts"]) {
+			expect(() => packagePullRequestFolder(repository, pr, [...packageFiles, extra])).toThrow()
+		}
+		expect(() => packagePullRequestFolder(repository, pr, [])).toThrow()
+	}
+	const proposal = { ...branch, user: member }
+	expect(() => packagePullRequestFolder(repository, { ...proposal, head: {} }, packageFiles)).toThrow()
+	expect(() => packagePullRequestFolder(repository, { ...proposal, base: { ref: "test" } }, packageFiles)).toThrow()
 })

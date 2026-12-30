@@ -15,6 +15,7 @@ function isStoredValueParameter(parameter: ts.ParameterDeclaration) {
 export function validateSkillProgram(code: string, reader = false) {
 	const file = ts.createSourceFile("case.ts", code, ts.ScriptTarget.Latest, true)
 	const names = new Set<string>()
+	const interfaceNames = new Set<string>()
 	const imported = new Set<string>()
 	const used = new Set<string>()
 	const globals = new Set([
@@ -47,6 +48,7 @@ export function validateSkillProgram(code: string, reader = false) {
 		"unknown",
 	])
 	function visit(node: ts.Node) {
+		if (ts.isInterfaceDeclaration(node)) interfaceNames.add(node.name.text)
 		if (ts.isImportClause(node) && node.name) imported.add(node.name.text)
 		if (ts.isImportSpecifier(node) || ts.isNamespaceImport(node)) imported.add(node.name.text)
 		if (
@@ -65,7 +67,10 @@ export function validateSkillProgram(code: string, reader = false) {
 	function inspect(node: ts.Node, depth = 0) {
 		if (ts.isIdentifier(node)) {
 			const parent = node.parent
+			// An interface provides no value binding, including inside runtime examples.
 			const label =
+				(ts.isInterfaceDeclaration(parent) && parent.name === node) ||
+				(ts.isTypeReferenceNode(parent) && parent.typeName === node && interfaceNames.has(node.text)) ||
 				(ts.isPropertyAccessExpression(parent) && parent.name === node) ||
 				// Treat the right side of a qualified type as a member, keeping the receiver bound.
 				(ts.isQualifiedName(parent) && parent.right === node) ||
