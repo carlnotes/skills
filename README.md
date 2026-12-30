@@ -37,3 +37,13 @@ CI runs at most two proofs concurrently. It shares identical checks for the same
 The publisher supplies the count and guide URL from its verified sources. The public check reproduces the folder and measures the examples. It cannot establish the completeness or authority of an arbitrary submission by itself. A publication must also match the publisher’s exact expected tree and the protected workflow directory. The publishing App, other bots and forks can propose changes in only one Skill folder per pull request. The verifier reads these files as data while running on the trusted base branch. CarlNotes accepts publication results only for its own App’s branch in this repository.
 
 `skillAdviceChecks.ts` checks each claim against its observation. `validateSkillProgram.ts` limits TypeScript examples before `runSkillCheck.ts` starts the offline check.
+
+## Swift
+
+Enter the GitHub owner and repository. For example, `swift-vapor-vapor` follows `github.com/vapor/vapor`. Hummingbird uses `swift-hummingbird`. The owner is part of the package identity. A second package cannot take an installed name.
+
+The required **Verify package skills** check reads data from one changed folder on a package pull request. A push to main checks the changed folders again and reports every entry. A verifier update rebuilds the installed documents without starting Swift. No workflow runs contributor scripts to check a package.
+
+`fetchSwiftSources.ts` uses Git alone to read literal dependencies and fetch exact commits. For an unlocked dependency it considers compatible versions whose commits predate or coincide with the package commit. A lock must match the exact version and commit. Prerelease dependencies require an explicit prerelease constraint. The offline stage checks the immutable mirrors and compiles a control before measuring a value, an error, a compiler message, a removal or the Swift tools minimum. The official Swift 6.2.3 Linux image is pinned by digest. Each check runs as an unprivileged user with no network, a read-only root, 2 GiB of temporary files, 4 GiB of memory, two CPUs, 384 processes and at most five minutes. Swift checks run one at a time. Up to 32 names from one module share a dependency build. The compiler checks each name separately. Each executable example gets its own fresh container. Unknown graphs, incomplete builds, Apple-only targets and ambiguous diagnostics stay unverified.
+
+Run `bun test` for the offline suite. Run `bun swiftProofControls.ts` with Docker to exercise the hostile package, C target and true and false changes. The test image uses only synthetic inputs.

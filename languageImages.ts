@@ -1,4 +1,5 @@
 const baseImages = {
+	swift: "swift:6.2.3-noble@sha256:6dd90eb2359663a2cde8f03e9951f488b23134b3b8fce20e9dcb6cada75dd803",
 	cargo: "rust:1.100.1-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d",
 	pypi: "python:3.13-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7",
 	go: "golang:1.26-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0",
@@ -10,11 +11,30 @@ const baseImages = {
 } as const
 const bunImage = "oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d"
 const composerImage = "composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e"
+export const swiftObserverFiles = ["observeSwift.ts", "compilerDiagnostics.ts", "swiftGraph.ts", "swiftPackage.ts"]
 export type LanguageRegistry = keyof typeof baseImages
 
 // Build only the selected toolchain. Nothing from a PR enters the build context.
 export function languageDockerfile(registry: LanguageRegistry, kotlin = false) {
 	if (!Object.hasOwn(baseImages, registry)) throw Error("Unsupported registry")
+	if (registry === "swift")
+		return [
+			"FROM " + bunImage + " AS inputs",
+			"RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates",
+			"WORKDIR /tools",
+			"COPY swiftPackage.ts swiftGit.ts swiftGraph.ts fetchSwiftSources.ts ./",
+			"ARG PACKAGE",
+			"ARG VERSION",
+			"RUN bun --no-install /tools/fetchSwiftSources.ts",
+			"FROM " + baseImages.swift,
+			"COPY --from=inputs /usr/local/bin/bun /usr/local/bin/bun",
+			"COPY --chown=65534:65534 --from=inputs /proof /proof",
+			"COPY --chmod=0555 " + swiftObserverFiles.join(" ") + " /tools/",
+			"USER 65534:65534",
+			"ENV HOME=/work TMPDIR=/work",
+			"WORKDIR /work",
+			'ENTRYPOINT ["bun","--no-install","/tools/observeSwift.ts"]',
+		].join("\n")
 	const tools = [
 		"FROM " + bunImage + " AS tools",
 		"WORKDIR /tools",

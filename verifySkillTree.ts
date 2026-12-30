@@ -85,7 +85,8 @@ export function packagePullRequestFolder(
 		!source ||
 		!Number.isSafeInteger(source.id) ||
 		(source.id !== repository.id && source.fork !== true)
-	) throw Error("Unexpected package source")
+	)
+		throw Error("Unexpected package source")
 	const folders = new Set(paths.map(skillFolder))
 	if (folders.size !== 1) throw Error("One package required")
 	return folders.values().next().value!
@@ -112,7 +113,8 @@ export function checkVerifierUpdate(
 		String(pr.user.id) !== actorId ||
 		(sender && (sender.type !== "User" || sender.id !== pr.user.id)) ||
 		(repositoryRole !== "admin" && repositoryRole !== "maintain")
-	) throw Error("Verifier updates require a maintainer")
+	)
+		throw Error("Verifier updates require a maintainer")
 	// Treat renames and deletions under skills as package changes too.
 	if (!changedPaths.length || changedPaths.some((path) => path === "skills" || path.startsWith("skills/"))) {
 		throw Error("Keep verifier and package updates separate")
@@ -128,6 +130,26 @@ function checkPublishedFolders(base: string, head: string) {
 	const folders = new Set(paths.map(skillFolder))
 	for (const folder of folders) parseSkillFiles(readSkillFolder(base, folder))
 	return folders.size
+}
+
+// Select the same changed package on the PR and the main push that publishes its report.
+export function changedSkillFolders(
+	repository: { id: number; full_name: string },
+	pr: VerifierPullRequest | undefined,
+	paths: string[],
+	maintenance = false,
+) {
+	if (maintenance) return []
+	if (pr) return [packagePullRequestFolder(repository, pr, paths)]
+	return [...new Set(paths.filter((path) => path.startsWith("skills/")).map(skillFolder))]
+}
+
+// Reject a second repository that maps to an installed name, including a punctuation collision.
+export function checkSkillOwner(
+	before: Pick<SkillEntry, "registry" | "name"> | undefined,
+	after: Pick<SkillEntry, "registry" | "name"> | undefined,
+) {
+	if (before && after && skillPackageKey(before) !== skillPackageKey(after)) throw Error("Identity changed")
 }
 
 async function verifySkillTree() {
@@ -167,9 +189,7 @@ async function verifySkillTree() {
 		summary.push("| Package | Entry | Releases | Result |", "|---|---|---|---|")
 	}
 	// Only the default-branch verifier can issue package proofs for a pull request.
-	const slugs = pr && !verifierUpdate
-		? [packagePullRequestFolder(event.repository, pr, paths)]
-		: new Set(paths.filter((path) => path.startsWith("skills/")).map(skillFolder))
+	const slugs = changedSkillFolders(event.repository, pr, paths, verifierUpdate)
 	for (const slug of slugs) {
 		const files = readSkillFolder(head, slug)
 		const entries = parseSkillFiles(files)
@@ -177,8 +197,7 @@ async function verifySkillTree() {
 		if (pr && canonicalSkillJson(before) !== canonicalSkillJson(readSkillFolder(base, slug)))
 			throw Error("Same package changed on main")
 		const old = parseSkillFiles(before)
-		if (old.length && entries.length && skillPackageKey(old[0]!) !== skillPackageKey(entries[0]!))
-			throw Error("Identity changed")
+		checkSkillOwner(old[0], entries[0])
 
 		// Keep an unavailable registry visible as an unrun result on every affected entry.
 		const versions =
