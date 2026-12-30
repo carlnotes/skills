@@ -1,8 +1,0 @@
-{
-  "after": "value:null",
-  "bad": "import { Hono } from 'hono';\nimport { cloneRawRequest } from 'hono/request';\nexport default async () => {\n  let out: string | null = 'unset';\n  const app = new Hono();\n  app.post('/', async (c) => {\n    await c.req.text();\n    const clone = await cloneRawRequest(c.req);\n    out = clone.headers.get('Content-Length');\n    return c.text('ok');\n  });\n  await app.request('/', { method: 'POST', headers: { 'Content-Length': '5' }, body: new Uint8Array([239, 187, 191, 123, 125]) });\n  return out;\n};",
-  "before": "value:\"5\"",
-  "corrected": "value:2",
-  "good": "import { Hono } from 'hono';\nimport { cloneRawRequest } from 'hono/request';\nexport default async () => {\n  let out = 0;\n  const app = new Hono();\n  app.post('/', async (c) => {\n    await c.req.text();\n    const clone = await cloneRawRequest(c.req);\n    out = (await clone.arrayBuffer()).byteLength;\n    return c.text('ok');\n  });\n  await app.request('/', { method: 'POST', headers: { 'Content-Length': '5' }, body: new Uint8Array([239, 187, 191, 123, 125]) });\n  return out;\n};",
-  "mode": "runtime"
-}

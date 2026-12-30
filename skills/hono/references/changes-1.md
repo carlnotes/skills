@@ -74,29 +74,13 @@
 
 ### Change 10
 
-`SSG_DISABLED_RESPONSE` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
-
-- Look for Uses of SSG_DISABLED_RESPONSE.
-- **Why** SSG_DISABLED_RESPONSE was removed.
-- **Fix** X_HONO_DISABLE_SSG_HEADER_KEY in hono/ssg
-
-### Change 11
-
-`TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
-
-- Look for TrieRouter routes with a lone wildcard segment that receive an empty path segment
-- **Why** TrieRouter returns no handler for the wildcard route when the middle path segment is empty
-- **Fix** Pass TrieRouter a path with a nonempty middle segment
-
-### Change 12
-
 `UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
 - Look for Type imports of UnOfficalStatusCode from hono/utils/http-status
 - **Why** The module hono/utils/http-status has no exported member UnOfficalStatusCode
 - **Fix** Import UnofficialStatusCode from hono/utils/http-status
 
-### Change 13
+### Change 11
 
 `UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -104,7 +88,7 @@
 - **Why** The UnOfficalStatusCode type import fails type checking
 - **Fix** Import UnofficialStatusCode in place of UnOfficalStatusCode
 
-### Change 14
+### Change 12
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -112,7 +96,7 @@
 - **Why** toSSG does not call an afterGenerateHook set directly in its options
 - **Fix** Pass afterGenerateHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 15
+### Change 13
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -120,7 +104,7 @@
 - **Why** toSSG does not call the top level afterGenerateHook
 - **Fix** Pass afterGenerateHook in an object inside plugins
 
-### Change 16
+### Change 14
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -128,7 +112,7 @@
 - **Why** toSSG does not call the top level afterResponseHook
 - **Fix** Pass afterResponseHook in an object inside plugins
 
-### Change 17
+### Change 15
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -136,7 +120,7 @@
 - **Why** toSSG does not call an afterResponseHook set directly in its options
 - **Fix** Pass afterResponseHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 18
+### Change 16
 
 `basicAuth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 1.
 
@@ -144,7 +128,7 @@
 - **Why** The response status check for 401 returns false with the awaited basicAuth call
 - **Fix** Return the result of the nested basicAuth middleware from the handler
 
-### Change 19
+### Change 17
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -152,7 +136,7 @@
 - **Why** toSSG does not call a beforeRequestHook set directly in its options
 - **Fix** Pass beforeRequestHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 20
+### Change 18
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -160,7 +144,7 @@
 - **Why** toSSG does not call the top level beforeRequestHook
 - **Fix** Pass beforeRequestHook in an object inside plugins
 
-### Change 21
+### Change 19
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -168,7 +152,7 @@
 - **Why** c.json throws a TypeError when passed undefined
 - **Fix** Pass null to c.json as a JSON serializable value
 
-### Change 22
+### Change 20
 
 `c.req` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 1.
 
@@ -176,7 +160,7 @@
 - **Why** c.req instanceof Request evaluates to false inside the route handler
 - **Fix** Use c.req.raw where the native Request is needed
 
-### Change 23
+### Change 21
 
 `c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -184,15 +168,7 @@
 - **Why** Reading body.name from the untyped c.req.json result fails strict type checking
 - **Fix** Pass the expected body type explicitly to c.req.json
 
-### Change 24
-
-`c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
-
-- Look for Handlers that call c.req.json twice and mutate one of the results
-- **Why** Setting first.n to 2 makes second.n read 2
-- **Fix** Parse the result of c.req.text with JSON.parse to get a separate object for second
-
-### Change 25
+### Change 22
 
 `c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -200,7 +176,7 @@
 - **Why** The tags value from c.req.queries may be undefined and cannot be assigned to the string array list
 - **Fix** Provide an empty array fallback for tags before assigning it to list
 
-### Change 26
+### Change 23
 
 `c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -208,7 +184,7 @@
 - **Why** The name value from c.req.query may be undefined and cannot be assigned to the string text
 - **Fix** Provide an empty string fallback for name before assigning it to text
 
-### Change 27
+### Change 24
 
 `checkOptionalParameter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -216,23 +192,7 @@
 - **Why** checkOptionalParameter was removed.
 - **Fix** No replacement offered by the source, internal router helper
 
-### Change 28
-
-`cloneRawRequest` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
-
-- Look for Code that reads the Content-Length header from a cloneRawRequest result after the body was read as text
-- **Why** The Content-Length header of clone is null after c.req.text reads a body with a BOM
-- **Fix** Measure the byteLength of the clone arrayBuffer instead of reading the Content-Length header
-
-### Change 29
-
-`cookie` applies to `>=2.0.0 <3.0.0`. Checked through `2.7.8`. Guide 1.
-
-- Look for Uses of cookie.
-- **Why** cookie was removed.
-- **Fix** Default cookie functions on the request and context objects
-
-### Change 30
+### Change 25
 
 `docType` applies to `>=4.0.0 <5.0.0`. Checked through `4.13.28`. Guide 1.
 
@@ -240,7 +200,7 @@
 - **Why** The rendered response text starts with a doctype when docType is omitted.
 - **Fix** Set docType to false in the jsxRenderer options to keep the output without a doctype.
 
-### Change 31
+### Change 26
 
 `engines` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
@@ -248,10 +208,50 @@
 - **Why** Node.js 22.12.0 is required.
 - **Fix** Node.js 22.12.0 or later
 
-### Change 32
+### Change 27
 
 `getColorEnabledAsync` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
 
 - Look for Uses of getColorEnabledAsync.
 - **Why** getColorEnabledAsync was removed.
 - **Fix** getColorEnabled in hono/utils/color, passing the bindings on Cloudflare Workers
+
+### Change 28
+
+`getQueryStrings` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
+
+- Look for Uses of getQueryStrings.
+- **Why** getQueryStrings was removed.
+- **Fix** URL API
+
+### Change 29
+
+`hashFunction` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
+
+- Look for Basic Auth Middleware options with a hashFunction that returns a number
+- **Why** A Basic Auth Middleware hashFunction that returns a number fails type checking
+- **Fix** Return a string from the hashFunction given to Basic Auth Middleware
+
+### Change 30
+
+`hashFunction` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
+
+- Look for A hashFunction with an object parameter passed to bearerAuth
+- **Why** The bearerAuth hashFunction option rejects a function with an object parameter at type check
+- **Fix** Declare the hash input parameter as string
+
+### Change 31
+
+`hashFunction` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
+
+- Look for Bearer Auth Middleware options with a hashFunction that returns a number
+- **Why** A Bearer Auth Middleware hashFunction that returns a number fails type checking
+- **Fix** Return a string from the hashFunction given to Bearer Auth Middleware
+
+### Change 32
+
+`hono/aws-lambda` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.6`. Guide 1.
+
+- Look for Imports of hono/aws-lambda.
+- **Why** The hono/aws-lambda subpath no longer resolves.
+- **Fix** @hono/aws-lambda

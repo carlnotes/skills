@@ -1,8 +1,0 @@
-{
-  "after": "value:2",
-  "bad": "import { Hono } from 'hono';\nexport default async () => {\n  let out = 0;\n  const app = new Hono();\n  app.post('/', async (c) => {\n    const first = await c.req.json();\n    first.n = 2;\n    const second = await c.req.json();\n    out = second.n;\n    return c.text('ok');\n  });\n  await app.request('/', { method: 'POST', body: '{\"n\":1}' });\n  return out;\n};",
-  "before": "value:1",
-  "corrected": "value:1",
-  "good": "import { Hono } from 'hono';\nexport default async () => {\n  let out = 0;\n  const app = new Hono();\n  app.post('/', async (c) => {\n    const first = await c.req.json();\n    first.n = 2;\n    const second = JSON.parse(await c.req.text());\n    out = second.n;\n    return c.text('ok');\n  });\n  await app.request('/', { method: 'POST', body: '{\"n\":1}' });\n  return out;\n};",
-  "mode": "runtime"
-}
