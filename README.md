@@ -1,18 +1,20 @@
 # CarlNotes Skills
 
+[CarlNotes](https://carlnotes.com) follows the topics you choose and turns new research and release notes into findings, podcasts and films.
+
 A Skill Topic follows a package in one registry. npm folder names stay the same. Other names begin with the language, such as `python-django` or `rust-axum`. Use the folder on the Topic for names with punctuation or a Go major suffix. Each folder in `skills/` holds one agent skill with the version range, newest release checked, code to look for, reason, fix and source for each entry.
 
-The line below each skill title tells you how many listed changes have checks and links to the official guide. The total includes refused and untestable changes. It excludes disproved claims. The list can miss changes.
+Each Skill links to its Topic and the official guide, shows how many listed changes have checks and points to the entries for your version. For longer Skills the index links to details in `references/`. The total includes refused and untestable changes. It excludes disproved claims. The list can miss changes.
 
-Choose the folder name listed on the Topic. For example, once Hono is published, run `bunx --bun skills add carlnotes/skills --skill hono`. See the [skills CLI](https://github.com/vercel-labs/skills#readme).
+Choose the folder name listed on the Topic. For Hono, run `bunx --bun skills add carlnotes/skills --skill hono`. See the [skills CLI](https://github.com/vercel-labs/skills#readme).
 
 To correct an entry, open an issue with the package name, version and an official source link. CarlNotes replaces each package folder from its records. A direct edit would disappear.
 
 ## How a proposal is checked
 
-CarlNotes proposes one package per pull request. The **Verify package skills** job reads the trusted base branch and treats the proposed entries and checks as data. It compares every byte of SKILL.md against the renderer and installs exact releases with scripts disabled. Examples run separately in disposable offline Docker containers. The parent compares the observed value, exception or compiler diagnostic with the proposed observation. A missing import, removed export or changed Node engine uses a structural check. The verifier can also check a resolved module's format and compile a package import with fixed TypeScript settings. A stored-value check passes a bounded string between fresh containers, then compares the cross-version result with both same-version controls. An unavailable check blocks publication.
+CarlNotes proposes one package per pull request. The **Verify package skills** job reads the trusted base branch and treats the proposed entries and checks as data. It rebuilds SKILL.md and every linked detail file from the checked entries, coverage count and Topic ID, compares every byte and installs exact releases with scripts disabled. Examples run separately in disposable offline Docker containers. The parent compares the observed value, exception or compiler diagnostic with the proposed observation. A missing import, removed export or changed Node engine uses a structural check. The verifier can also check a resolved module's format and compile a package import with fixed TypeScript settings. A stored-value check passes a bounded string between fresh containers, then compares the cross-version result with both same-version controls. An unavailable check blocks publication.
 
-With Bun 1.4.4 and Docker, run `bun install --frozen-lockfile --ignore-scripts`, `bun test` and `bun honoProofControls.ts` from this folder. The Hono controls include two claims that must fail. Keep the regression controls out of extraction inputs.
+With Bun 1.4.4 and Docker, run `bun install --frozen-lockfile --ignore-scripts`, `bun test`, `bun honoProofControls.ts` and `bun zodProofControls.ts` from this folder. The Hono controls include two claims that must fail. The Zod controls check two removed methods and one that still works. If a constructor needs arguments, a missing prototype method needs a matching TypeScript diagnostic. Keep the regression controls out of extraction inputs.
 
 To check a saved set of blind extraction results locally, use `bun evaluateSkillEntries.ts < candidates.jsonl`. Each line supplies `entries` and an explicit `versions` array including the predecessor, first and newest eligible releases. The runner prints each digest and verdict in input order. A failed check includes the bounded observations from each release. Neither install failures nor missing diagnostics count as counterexamples. This command accepts a file of public examples on standard input. It needs no API key or network credentials.
 
@@ -28,7 +30,7 @@ Use `bun languageProofControls.ts` for the positive and negative controls. Run `
 
 ## Verification limits
 
-CI runs at most two proofs concurrently. It shares identical checks for the same package and release list. It stops starting new builds after eight release images for a folder and reserves the end of the job for reporting and cleanup. An unsupported version, a missing dependency or exhausted resources produce an unrun result. The required check stays red.
+CI runs at most two proofs concurrently. It shares identical checks for the same package and release list. Each batch uses at most eight release images. The job removes them before starting another batch. All batches share a single deadline with time reserved for reporting and cleanup. An unsupported version, a missing dependency or exhausted resources produce an unrun result. The required check stays red.
 
 The publisher supplies the count and guide URL from its verified sources. The public check reproduces the folder and measures the examples. It cannot establish the completeness or authority of an arbitrary submission by itself. A publication must also match the publisher’s exact expected tree and the protected workflow directory. Only a same-repository proposal can proceed.
 

@@ -1,14 +1,7 @@
 import { checkSkillClaims, checkSkillLiterals } from "./skillAdviceChecks"
 import { assertLanguageCheck } from "./languageSkillChecks"
 import { toVersionRules } from "./registryVersions"
-import {
-	type SkillEntry,
-	skillEntry,
-	toSkillSlug,
-	canonicalSkillPackage,
-	skillPackageFromKey,
-	skillPackageKey,
-} from "./packageSkills"
+import { type SkillEntry, skillEntry, toSkillSlug, canonicalSkillPackage, skillPackageKey } from "./packageSkills"
 
 // Keep all file names and imports under the one package.
 export function assertSkillExample(name: string, code: string) {
@@ -220,9 +213,8 @@ export function canonicalSkillJson(value: unknown): string {
 	)}\n`
 }
 // Emit one deterministic folder.
-export function renderSkillFiles(packageKey: string, entries: SkillEntry[], missingChangeCount = 0) {
+export function verifiedSkillFiles(packageKey: string, entries: SkillEntry[], missingChangeCount = 0) {
 	const slug = toSkillSlug(packageKey)
-	const packageIdentity = skillPackageFromKey(packageKey)
 	const root = `skills/${slug}/`
 	const files: Record<string, string> = {}
 	if (!entries.length) {
@@ -231,24 +223,7 @@ export function renderSkillFiles(packageKey: string, entries: SkillEntry[], miss
 	// Generate the count independently of the advice and the check digests.
 	if (!Number.isSafeInteger(missingChangeCount) || missingChangeCount < 0 || missingChangeCount > 1000000)
 		throw Error("Invalid coverage count")
-	if (missingChangeCount) files[root + "coverage.json"] = canonicalSkillJson({ missing: missingChangeCount })
-	const sources = entries.map((entry) => entry.source).sort()
-	const guide = sources.find((url) => /migrat|upgrade|changelog/i.test(url)) ?? sources[0]!
-	// Generate a fixed front matter and order.
-	const markdown = [
-		"---",
-		`name: ${slug}`,
-		"description: Review code that uses the " +
-			packageIdentity.registry +
-			" package " +
-			packageIdentity.name +
-			" against verified changes in its installed version.",
-		"---",
-		"",
-		`# ${packageIdentity.name}`,
-		"",
-		`Covers ${entries.length} of ${entries.length + missingChangeCount} listed changes. See the [official guide](${guide}) for details.`,
-	]
+	// Validate the entry and check files before generating any prose.
 	for (const raw of [...entries].sort((a, b) => (a.id < b.id ? -1 : 1))) {
 		const { check, ...entry } = verifiedSkillEntry(raw)
 		const path = `${root}entries/${entry.id}.json`
@@ -258,20 +233,7 @@ export function renderSkillFiles(packageKey: string, entries: SkillEntry[], miss
 		// Write the full advice with an independent check file.
 		files[path] = canonicalSkillJson(entry)
 		files[`${root}checks/${entry.id}.json`] = canonicalSkillJson(check)
-		markdown.push(
-			"",
-			`## ${entry.api}`,
-			"",
-			`Applies to \`${entry.range}\`. Checked through \`${entry.checkedThrough}\`.`,
-			"",
-			`- Look for ${entry.lookFor}`,
-			`- ${entry.why}`,
-			`- ${entry.fix}`,
-			"",
-			`[Source](${entry.source})`,
-		)
 	}
-	files[`${root}SKILL.md`] = `${markdown.join("\n")}\n`
 	return files
 }
 

@@ -1,4 +1,5 @@
 import ts from "typescript"
+import { Console } from "node:console"
 import { createRequire } from "node:module"
 
 // Only the parent receives the expected observation.
@@ -9,6 +10,20 @@ const writeObservation = process.stdout.write.bind(process.stdout)
 const serializeObservation = JSON.stringify
 function sendObservation(value: unknown) {
 	writeObservation(serializeObservation(value) + "\n")
+}
+
+// Keep package logging off the single-observation channel. A second direct write still makes the check unavailable.
+globalThis.console = new Console(process.stderr)
+
+// Recognize only absence of the requested path. A failed module evaluation is still unavailable.
+function resolvePackageImport(path: string) {
+	try {
+		return resolvePackage.resolve(path)
+	} catch (error) {
+		if (!(error instanceof Error) || !("code" in error)) throw error
+		if (error.code !== "ERR_PACKAGE_PATH_NOT_EXPORTED" && error.code !== "MODULE_NOT_FOUND") throw error
+		return null
+	}
 }
 
 // Resolve the same package file that a CommonJS consumer selects. A require call may load ESM.
@@ -54,6 +69,36 @@ async function compilerDiagnostics() {
 	return errors.map((e) => e.code)
 }
 
+// Require the exact missing-property diagnostic if an exported class needs constructor arguments.
+async function checkInstanceDeclaration(className: string, propertyName: string) {
+	if (![className, propertyName].every((part) => /^[A-Za-z_$][\w$]*$/.test(part))) throw Error("Invalid class member")
+	const file = "/test/examples/instance.ts"
+	const source = [
+		"import * as dependency from " + JSON.stringify(path) + ";",
+		"declare const instance: InstanceType<typeof dependency." + className + ">;",
+		"instance." + propertyName,
+	].join("\n")
+	await Bun.write(file, source)
+	const program = ts.createProgram([file], {
+		noEmit: true,
+		strict: true,
+		skipLibCheck: true,
+		target: ts.ScriptTarget.ES2022,
+		module: ts.ModuleKind.Preserve,
+		moduleResolution: ts.ModuleResolutionKind.Bundler,
+		types: [],
+	})
+	const errors = ts.getPreEmitDiagnostics(program)
+	const error = errors[0]
+	if (
+		errors.length === 1 && error?.code === 2339 && error.file?.fileName === file &&
+		error.start === source.length - propertyName.length && error.length === propertyName.length
+	) return false
+	// A declared instance field can survive a move off the prototype. Never prove a removal from that.
+	if (!errors.length) return "instance member still declared"
+	throw Error("Could not establish the instance member")
+}
+
 // Establish that the exact package was installed.
 const packageMetadata = await Bun.file(packageRoot + "/package.json").json()
 if (packageMetadata.name !== name) throw Error("Unexpected install")
@@ -61,23 +106,37 @@ if (mode === "commonjs") sendObservation(await resolvedModuleFormat())
 else if (mode === "compiler") sendObservation(await compilerDiagnostics())
 else if (mode === "engines") sendObservation(packageMetadata.engines?.node ?? "absent")
 else if (mode === "import") {
-	let exists = true
-	try {
-		resolvePackage.resolve(path)
-	} catch (error) {
-		if (!(error instanceof Error) || !("code" in error)) throw error
-		if (error.code !== "ERR_PACKAGE_PATH_NOT_EXPORTED" && error.code !== "MODULE_NOT_FOUND") throw error
-		exists = false
-	}
-	sendObservation(exists)
+	sendObservation(resolvePackageImport(path) !== null)
 } else if (mode === "export") {
 	// Check for a public member without evaluating its getter on an uninitialized request.
 	const hasMember = Reflect.has
 	const parts = member.split(".")
 	const last = parts.pop()
-	let target = await import(resolvePackage.resolve(path))
-	for (const part of parts) target = part === "prototype" ? new target() : target?.[part]
-	sendObservation(target != null && hasMember(Object(target), last))
+	const resolved = resolvePackageImport(path)
+	if (resolved === null) {
+		// Reject the export claim. A missing import path needs a separate, independently checked entry.
+		sendObservation("unresolved import path")
+	} else {
+		const namespace = await import(resolved)
+		if (!parts.length) {
+			sendObservation(hasMember(namespace, last))
+		} else {
+			const exportedClass = namespace[parts[0]]
+			if (!exportedClass?.prototype) throw Error("Unavailable class prototype")
+			if (hasMember(exportedClass.prototype, last)) {
+				sendObservation(true)
+			} else {
+				// Preserve instance fields. Constructor failure alone is never a removal.
+				let observation: boolean | string
+				try {
+					observation = hasMember(new exportedClass(), last)
+				} catch {
+					observation = await checkInstanceDeclaration(parts[0], last)
+				}
+				sendObservation(observation)
+			}
+		}
+	}
 } else {
 	const file = "/test/examples/case.ts"
 	await Bun.write(file, code)

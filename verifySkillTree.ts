@@ -1,13 +1,14 @@
 import { verifySkillBatch } from "./verifySkillBatch"
 import { publishedVersions } from "./publishedVersions"
-import { canonicalSkillJson, skillDigest, renderSkillFiles, verifiedSkillEntry } from "./renderSkillFiles"
+import { canonicalSkillJson, skillDigest, verifiedSkillEntry } from "./renderSkillFiles"
+import { renderSkillPublication } from "./renderSkillPublication"
 import { removeCheckImages } from "./runSkillCheck"
 import { skillPackageKey, toSkillSlug, type SkillEntry } from "./packageSkills"
 
 function readSkillGit(...args: string[]) {
 	const command = Bun.spawnSync(["git", ...args], { maxBuffer: 8 * 1024 * 1024 })
 	if (command.exitCode !== 0) throw Error("Git read failed")
-	return new TextDecoder("utf-8", { fatal: true }).decode(command.stdout)
+	return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(command.stdout)
 }
 function checkCommitSha(sha: string) {
 	if (!/^[a-f0-9]{40}$/.test(sha)) throw Error("Bad ref")
@@ -15,7 +16,7 @@ function checkCommitSha(sha: string) {
 }
 export function skillFolder(path: string) {
 	const match =
-		/^skills\/([a-z0-9][a-z0-9-]{0,63})\/(?:SKILL\.md|coverage\.json|(?:entries|checks)\/[a-z0-9-]{1,64}\.json)$/.exec(
+		/^skills\/([a-z0-9][a-z0-9-]{0,63})\/(?:SKILL\.md|coverage\.json|references\/changes-[1-7]\.md|(?:entries|checks)\/[a-z0-9-]{1,64}\.json)$/.exec(
 			path,
 		)
 	if (!match) throw Error("Outside package")
@@ -36,12 +37,15 @@ export function parseSkillFiles(files: Record<string, string>) {
 	const countFile = entries.length
 		? files["skills/" + toSkillSlug(skillPackageKey(entries[0]!)) + "/coverage.json"]
 		: undefined
-	const missing = countFile ? JSON.parse(countFile).missing : 0
+	const coverage = countFile ? JSON.parse(countFile) : null
 	if (
 		Object.keys(files).length &&
 		(!entries.length ||
-			canonicalSkillJson(renderSkillFiles(skillPackageKey(entries[0]!), entries, missing)) !==
-				canonicalSkillJson(files))
+			!coverage ||
+			typeof coverage.topicId !== "string" ||
+			canonicalSkillJson(
+				renderSkillPublication(skillPackageKey(entries[0]!), entries, coverage.topicId, coverage.missing),
+			) !== canonicalSkillJson(files))
 	)
 		throw Error("Unmatched proposal")
 	return entries
@@ -51,7 +55,7 @@ function readSkillFolder(sha: string, slug: string) {
 	const rows = readSkillGit("ls-tree", "-rlz", sha, "--", "skills/" + slug + "/")
 		.split("\0")
 		.filter(Boolean)
-	if (rows.length > 402) throw Error("Too many files")
+	if (rows.length > 409) throw Error("Too many files")
 	let bytes = 0
 	for (const line of rows) {
 		const match = /^100644 blob ([a-f0-9]{40}) +([0-9]+)\t(.+)$/.exec(line)
@@ -109,7 +113,6 @@ async function verifySkillTree() {
 			entries.map((entry) => ({ entry, versions })),
 			deadline,
 		)
-		await removeCheckImages()
 		for (const result of results) {
 			summary.push(
 				"| " +
