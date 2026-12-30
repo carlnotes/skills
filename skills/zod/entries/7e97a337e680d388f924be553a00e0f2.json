@@ -1,0 +1,16 @@
+{
+  "api": "ZodType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass the expected output type as the first generic of z.ZodType",
+  "id": "7e97a337e680d388f924be553a00e0f2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.ZodType annotations without generics whose parsed output is assigned to a specific type",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Parsed output from a z.ZodType annotation without generics has type unknown"
+}

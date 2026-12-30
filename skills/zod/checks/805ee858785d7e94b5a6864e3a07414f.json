@@ -1,0 +1,8 @@
+{
+  "after": "error:Error",
+  "bad": "import { z } from \"zod\";\nexport default async () => { return z.intersection(z.number(), z.number().transform((n) => n + 1)).safeParse(1).success; }",
+  "before": "value:false",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => { return z.intersection(z.number(), z.number()).transform((n) => n + 1).safeParse(1).success; }",
+  "mode": "runtime"
+}

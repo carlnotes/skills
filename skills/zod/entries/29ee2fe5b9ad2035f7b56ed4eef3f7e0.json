@@ -1,0 +1,16 @@
+{
+  "api": "ZodString.prototype.ip",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Separate .ipv4() and .ipv6() methods",
+  "id": "29ee2fe5b9ad2035f7b56ed4eef3f7e0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of ZodString.prototype.ip.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "ZodString.prototype.ip was removed."
+}

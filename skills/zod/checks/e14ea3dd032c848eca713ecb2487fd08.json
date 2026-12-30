@@ -1,0 +1,8 @@
+{
+  "after": "error:ZodError",
+  "bad": "import { z } from \"zod\"; export default async () => { return z.string().uuid().parse(\"11111111-1111-4111-1111-111111111111\") === \"11111111-1111-4111-1111-111111111111\"; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { return z.guid().parse(\"11111111-1111-4111-1111-111111111111\") === \"11111111-1111-4111-1111-111111111111\"; }",
+  "mode": "runtime"
+}

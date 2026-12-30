@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.record(z.enum([\"a\", \"b\"]), z.number());\nconst counts: z.infer<typeof schema> = { a: 1 };\nschema.safeParse(counts);",
+  "diagnostic": 2741,
+  "good": "import { z } from \"zod\";\nconst schema = z.partialRecord(z.enum([\"a\", \"b\"]), z.number());\nconst counts: z.infer<typeof schema> = { a: 1 };\nschema.safeParse(counts);",
+  "identifier": "counts",
+  "line": 3,
+  "mode": "types"
+}

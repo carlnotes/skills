@@ -1,0 +1,16 @@
+{
+  "api": "intersection",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Change the schemas passed to z.intersection so both sides produce compatible outputs",
+  "id": "2c6a19c147da7ddf2f9a064d8f9b5cb6",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "safeParse calls on a z.intersection schema whose two sides produce conflicting outputs",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "safeParse on the intersection throws an Error when the two outputs cannot merge"
+}

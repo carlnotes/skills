@@ -1,0 +1,16 @@
+{
+  "api": "ZodString.prototype.cidr",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Separate cidrv4 and cidrv6 methods",
+  "id": "efcc0a14e26bb9c31db9ee774feaa973",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of ZodString.prototype.cidr.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "ZodString.prototype.cidr was removed."
+}

@@ -1,0 +1,16 @@
+{
+  "api": "ZodType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass the Input type explicitly as the second generic of ZodType",
+  "id": "1adb4cc0243e46cc15abda3f33d632ef",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ZodType annotations with only an Output generic whose input type is read with z.input",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The input type of a ZodType annotated with only Output is now unknown"
+}

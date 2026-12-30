@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\ntype Wire = number;\ndeclare const schema: z.ZodType<string, any, Wire>;\nconst result: unknown = schema.parse(1);",
+  "diagnostic": 2344,
+  "good": "import { z } from \"zod\";\ntype Wire = number;\ndeclare const schema: z.ZodType<string, Wire>;\nconst result: unknown = schema.parse(1);",
+  "identifier": "Wire",
+  "line": 3,
+  "mode": "types"
+}

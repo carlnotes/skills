@@ -1,0 +1,16 @@
+{
+  "api": "safe",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replace safe() with min and max bounds set to Number.MIN_SAFE_INTEGER and Number.MAX_SAFE_INTEGER.",
+  "id": "c0f26138a6bd1c0238e7708b4f493338",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.number().safe() schemas that receive floats",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.number().safe() throws a ZodError when it parses a float."
+}

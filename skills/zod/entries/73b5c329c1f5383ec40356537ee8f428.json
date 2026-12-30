@@ -1,0 +1,16 @@
+{
+  "api": "z.coerce",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Parse the input with the schema and use the typed output.",
+  "id": "73b5c329c1f5383ec40356537ee8f428",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that uses the z.input type of a z.coerce schema as a specific type",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The input type of a z.coerce.string() schema is unknown and cannot be assigned to string."
+}

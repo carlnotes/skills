@@ -1,0 +1,16 @@
+{
+  "api": "ZodTypeDef",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Remove the ZodTypeDef import and drop the Def generic from ZodType annotations",
+  "id": "fa87230c3d485cea71a8178cbf639d76",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodTypeDef used as the second generic of ZodType",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodTypeDef type import no longer compiles"
+}

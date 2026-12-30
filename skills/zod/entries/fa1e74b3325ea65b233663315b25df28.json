@@ -1,0 +1,16 @@
+{
+  "api": "default",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replacing .default() with .prefault() passes the fallback through the transform.",
+  "id": "fa1e74b3325ea65b233663315b25df28",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A schema that calls .default() after .transform() with a fallback of the input type",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The .default() method returns its fallback for undefined input without applying the transform."
+}

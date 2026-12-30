@@ -1,0 +1,8 @@
+{
+  "bad": "import { z, type ZodTypeDef } from \"zod\";\nconst schema: z.ZodType<string, ZodTypeDef> = z.string();\nschema.parse(\"a\");",
+  "diagnostic": 2724,
+  "good": "import { z } from \"zod\";\nconst schema: z.ZodType<string> = z.string();\nschema.parse(\"a\");",
+  "identifier": "ZodTypeDef",
+  "line": 1,
+  "mode": "types"
+}
