@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/2c93183d-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 37 of 98 listed changes. See the [official guide](https://zod.dev/v4/changelog) (Guide 1) for details.
+Covers 36 of 97 listed changes. See the [official guide](https://zod.dev/v4/changelog) (Guide 1) for details.
 
 ## Changes
 
@@ -48,10 +48,9 @@ Covers 37 of 98 listed changes. See the [official guide](https://zod.dev/v4/chan
 - [`transform`](#change-31) · `>=4.0.0 <5.0.0`
 - [`uuid`](#change-32) · `>=4.0.0 <5.0.0`
 - [`z.coerce`](#change-33) · `>=4.0.0 <5.0.0`
-- [`z.coerce`](#change-34) · `>=4.0.0 <5.0.0`
+- [`z.number`](#change-34) · `>=4.0.0 <5.0.0`
 - [`z.number`](#change-35) · `>=4.0.0 <5.0.0`
-- [`z.number`](#change-36) · `>=4.0.0 <5.0.0`
-- [`z.object`](#change-37) · `>=4.0.0 <5.0.0`
+- [`z.object`](#change-36) · `>=4.0.0 <5.0.0`
 
 ### Change 1
 
@@ -137,9 +136,9 @@ Covers 37 of 98 listed changes. See the [official guide](https://zod.dev/v4/chan
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
-- Look for z.ZodType annotations that pass Output, Def and Input as three generics
+- Look for z.ZodType annotations that list Output, Def and Input as three generics
 - **Why** The z.ZodType annotation fails to compile when the input type is the third generic
-- **Fix** Remove the Def generic and pass the input type as the second generic of z.ZodType
+- **Fix** Remove the Def generic and give the input type as the second generic of z.ZodType
 
 ### Change 12
 
@@ -313,19 +312,11 @@ Covers 37 of 98 listed changes. See the [official guide](https://zod.dev/v4/chan
 
 `z.coerce` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
-- Look for z.object() schemas with z.coerce fields whose keys can be missing
-- **Why** Parsing an object without the key for a z.coerce.boolean() field throws a ZodError.
-- **Fix** Declare the missing-key value explicitly with default() on the z.coerce field.
-
-### Change 34
-
-`z.coerce` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
 - Look for Code that uses the z.input type of a z.coerce schema as a specific type
 - **Why** The input type of a z.coerce.string() schema is unknown and cannot be assigned to string.
 - **Fix** Parse the input with the schema and use the typed output.
 
-### Change 35
+### Change 34
 
 `z.number` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -333,7 +324,7 @@ Covers 37 of 98 listed changes. See the [official guide](https://zod.dev/v4/chan
 - **Why** z.number() throws a ZodError when it parses negative infinity.
 - **Fix** Accept negative infinity explicitly with z.union of z.number() and z.literal.
 
-### Change 36
+### Change 35
 
 `z.number` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -341,7 +332,7 @@ Covers 37 of 98 listed changes. See the [official guide](https://zod.dev/v4/chan
 - **Why** z.number() throws a ZodError when it parses positive infinity.
 - **Fix** Accept positive infinity explicitly with z.union of z.number() and z.literal.
 
-### Change 37
+### Change 36
 
 `z.object` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
