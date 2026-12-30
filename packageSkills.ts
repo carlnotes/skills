@@ -1,3 +1,4 @@
+import { swiftRepository } from "./swiftPackage"
 import { z } from "zod"
 const inspectionKinds = ["performance", "quality", "upgrades", "security"] as const
 
@@ -10,7 +11,7 @@ export const npmPackageName = z
 		/^(?:@[a-z0-9][a-z0-9._-]*\/[a-z0-9_-]|[a-z0-9])[a-z0-9._-]*$/,
 		"Enter the npm package name without a version.",
 	)
-const skillRegistryIds = ["npm", "go", "pypi", "cargo", "maven", "composer", "nuget", "rubygems"] as const
+const skillRegistryIds = ["npm", "go", "pypi", "cargo", "maven", "composer", "nuget", "rubygems", "swift"] as const
 export const skillLanguages = {
 	npm: "JavaScript / TypeScript",
 	pypi: "Python",
@@ -20,10 +21,11 @@ export const skillLanguages = {
 	nuget: "C#",
 	composer: "PHP",
 	rubygems: "Ruby",
+	swift: "Swift",
 } as const
 export type SkillRegistry = keyof typeof skillLanguages
 const skillRegistry = z.enum(skillRegistryIds)
-const packageNamePatterns: Record<Exclude<SkillRegistry, "npm">, RegExp> = {
+const packageNamePatterns: Record<Exclude<SkillRegistry, "npm" | "swift">, RegExp> = {
 	pypi: /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/,
 	go: /^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[a-zA-Z0-9][\w.-]*)+$/,
 	cargo: /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/,
@@ -37,17 +39,26 @@ export const packageSkill = z
 	.strictObject({ registry: skillRegistry, name: registryPackageName })
 	.refine(
 		({ registry, name }) =>
-			registry === "npm"
-				? npmPackageName.safeParse(name).success
-				: packageNamePatterns[registry].test(name) &&
-					!name.includes("..") &&
-					!/(?:^|\/)v(?:0|1|0\d+)$/.test(registry === "go" ? name : ""),
+			registry === "swift"
+				? !!swiftRepository(name)
+				: registry === "npm"
+					? npmPackageName.safeParse(name).success
+					: packageNamePatterns[registry].test(name) &&
+						!name.includes("..") &&
+						!/(?:^|\/)v(?:0|1|0\d+)$/.test(registry === "go" ? name : ""),
 		"Enter the package name for this registry, without a version.",
 	)
 export type PackageSkill = z.infer<typeof packageSkill>
 
 // Normalize only identities whose registries ignore these spelling differences.
 export function canonicalSkillPackage({ registry, name }: PackageSkill): PackageSkill {
+	if (registry === "swift") {
+		const coordinate = swiftRepository(name)
+		if (!coordinate) {
+			throw Error("Enter owner/repository or its public GitHub HTTPS address.")
+		}
+		return { registry, name: coordinate }
+	}
 	const canonicalName =
 		registry === "pypi"
 			? name.toLowerCase().replace(/[._-]+/g, "-")
@@ -79,10 +90,27 @@ const languagePrefix = {
 	nuget: "csharp",
 	composer: "php",
 	rubygems: "ruby",
+	swift: "swift",
 } as const
 export function toSkillSlug(key: string): string {
 	const { registry, name } = skillPackageFromKey(key)
 	if (registry === "npm") return npmSkillSlug(name)
+	if (registry === "swift") {
+		if (name === "github.com/hummingbird-project/hummingbird") {
+			return "swift-hummingbird"
+		}
+		const readable =
+			"swift-" +
+			name
+				.slice("github.com/".length)
+				.replace(/[^a-z0-9]+/g, "-")
+				.replace(/^-|-$/g, "")
+		if (readable.length <= 64) {
+			return readable
+		}
+		const suffix = skillNameHash(key)
+		return readable.slice(0, 63 - suffix.length).replace(/-+$/, "") + "-" + suffix
+	}
 	const prefix = languagePrefix[registry]
 	const stem = name
 		.toLowerCase()

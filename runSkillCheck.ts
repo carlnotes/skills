@@ -51,7 +51,7 @@ async function buildCheckImage(name: string, pin: string, registry: SkillRegistr
 			...(file ? { stdin: new TextEncoder().encode(file) } : {}),
 			stdout: "ignore",
 			stderr: "ignore",
-			timeout: 180000,
+			timeout: registry === "swift" ? 300000 : 180000,
 		},
 	)
 	if ((await build.exited) !== 0) throw Error("Install unavailable")
@@ -66,21 +66,24 @@ export function getCheckImage(name: string, pin: string, registry: SkillRegistry
 	return checkImages.get(key)!
 }
 
-export function offlineOptions(native: boolean) {
+export function offlineOptions(native: boolean, swift = false) {
 	return [
 		"--rm",
 		"-i",
 		"--network=none",
 		"--read-only",
 		"--tmpfs",
-		native
-			? "/work:rw,exec,nosuid,nodev,size=384m,uid=65534,gid=65534"
-			: "/test/examples:rw,noexec,nosuid,nodev,size=1m,uid=65534,gid=65534",
+		swift
+			? "/work:rw,exec,nosuid,nodev,size=2048m,uid=65534,gid=65534"
+			: native
+				? "/work:rw,exec,nosuid,nodev,size=384m,uid=65534,gid=65534"
+				: "/test/examples:rw,noexec,nosuid,nodev,size=1m,uid=65534,gid=65534",
 		"--user=65534:65534",
-		native ? "--pids-limit=96" : "--pids-limit=64",
-		"--cpus=1",
-		native ? "--memory=768m" : "--memory=512m",
-		native ? "--memory-swap=768m" : "--memory-swap=512m",
+		swift ? "--pids-limit=384" : native ? "--pids-limit=96" : "--pids-limit=64",
+		swift ? "--cpus=2" : "--cpus=1",
+		...(swift ? ["--ulimit", "fsize=536870912:536870912"] : []),
+		swift ? "--memory=4g" : native ? "--memory=768m" : "--memory=512m",
+		swift ? "--memory-swap=4g" : native ? "--memory-swap=768m" : "--memory-swap=512m",
 		"--cap-drop=ALL",
 		"--security-opt=no-new-privileges",
 		"--ulimit",
@@ -89,15 +92,15 @@ export function offlineOptions(native: boolean) {
 	]
 }
 // Use an empty read-only container for every observation.
-async function observeSkillExample(image: string, payload: object, native = false) {
+async function observeSkillExample(image: string, payload: object, native = false, swift = false) {
 	if (Date.now() > verificationDeadline) throw Error("Proof deadline reached")
 	const id = checkImagePrefix + "-" + randomUUID()
-	const args = ["docker", "run", "--name", id, ...offlineOptions(native), image]
+	const args = ["docker", "run", "--name", id, ...offlineOptions(native, swift), image]
 	const job = Bun.spawn(args, {
 		stdin: new TextEncoder().encode(JSON.stringify(payload)),
 		stdout: "pipe",
 		stderr: "ignore",
-		timeout: native ? 50000 : 18000,
+		timeout: swift ? Math.min(300000, verificationDeadline - Date.now()) : native ? 50000 : 18000,
 	})
 	let result = ""
 	try {
@@ -114,6 +117,13 @@ async function observeSkillExample(image: string, payload: object, native = fals
 	}
 }
 
+// Share only compile-time checks for one package, release and module.
+export async function observeSwiftMembers(image: string, members: string[]) {
+	const results: unknown = await observeSkillExample(image, { mode: "members", members }, true, true)
+	if (!Array.isArray(results) || results.length !== members.length) throw Error("Missing Swift observations")
+	return results.map((result) => (result === "value:true" || result === "value:false" ? result : null))
+}
+
 // Preserve only the measured value or a bounded diagnostic sequence, never process output.
 function boundedObservation(value: unknown): string {
 	const text = typeof value === "string" ? value : JSON.stringify(value)
@@ -123,11 +133,18 @@ function boundedObservation(value: unknown): string {
 }
 
 // Observe both examples without giving the sandbox the expected answer.
-async function observePackageVersion(image: string, name: string, check: SkillCheck, before: boolean) {
+export async function observePackageVersion(
+	image: string,
+	name: string,
+	check: SkillCheck,
+	before: boolean,
+	swift = false,
+	observeMember?: (image: string, member: string) => Promise<string>,
+) {
 	if (check.mode === "example") {
 		const sample = async (expression: string) =>
 			boundedObservation(
-				await observeSkillExample(image, { mode: "example", expression, language: check.language }, true),
+				await observeSkillExample(image, { mode: "example", expression, language: check.language }, true, swift),
 			)
 		const bad = await sample(check.bad)
 		const good = before ? null : await sample(check.good)
@@ -139,7 +156,9 @@ async function observePackageVersion(image: string, name: string, check: SkillCh
 	}
 	if (check.mode === "removed" || check.mode === "minimum") {
 		const bad = boundedObservation(
-			await observeSkillExample(image, check.mode === "removed" ? check : { mode: "minimum" }, true),
+			check.mode === "removed" && swift && observeMember
+				? await observeMember(image, check.member)
+				: await observeSkillExample(image, check.mode === "removed" ? check : { mode: "minimum" }, true, swift),
 		)
 		if (check.mode === "removed")
 			return { bad, good: null, passed: bad === (before ? "value:true" : "value:false") }
@@ -267,7 +286,11 @@ async function storedValueObservations(entry: SkillEntry, versions: string[]) {
 }
 
 // Report genuine discrepancies separately from setup errors.
-export async function verifySkillEntry(input: SkillEntry, versions: string[]) {
+export async function verifySkillEntry(
+	input: SkillEntry,
+	versions: string[],
+	observeMember?: (image: string, member: string) => Promise<string>,
+) {
 	const entry = verifiedSkillEntry(input)
 	const { check, name, id } = entry
 	if (check.mode === "storedValue") {
@@ -298,7 +321,14 @@ export async function verifySkillEntry(input: SkillEntry, versions: string[]) {
 				check.mode === "example" && check.language === "kotlin",
 			)
 			const before = !skillContainsVersion(entry, version)
-			const observed = await observePackageVersion(image, name, check, before)
+			const observed = await observePackageVersion(
+				image,
+				name,
+				check,
+				before,
+				entry.registry === "swift",
+				observeMember,
+			)
 			observations.push({ version, ...observed })
 		}
 		const mismatch = observations.find((row) => !row.passed)

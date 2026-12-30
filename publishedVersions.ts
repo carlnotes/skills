@@ -1,3 +1,4 @@
+import { swiftTagCommits } from "./swiftGit"
 import { download as document } from "./boundedDownload"
 import type { PackageSkill } from "./packageSkills"
 // Ask each registry independently. A contribution cannot select its own predecessor.
@@ -13,6 +14,8 @@ async function goReleases(name: string) {
 }
 async function listRegistryVersions({ registry, name }: PackageSkill): Promise<string[]> {
 	switch (registry) {
+		case "swift":
+			return [...swiftTagCommits(name).keys()]
 		case "npm": {
 			const data = await (await document("https://registry.npmjs.org/" + encodeURIComponent(name))).json()
 			if (data.name !== name) throw Error("Package mismatch")

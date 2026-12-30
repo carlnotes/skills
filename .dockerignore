@@ -12,3 +12,9 @@
 !compilerDiagnostics.ts
 !composerArchives.php
 !wheelRequirements.ts
+
+!swiftGit.ts
+!swiftGraph.ts
+!swiftPackage.ts
+!fetchSwiftSources.ts
+!observeSwift.ts

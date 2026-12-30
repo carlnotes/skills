@@ -3,6 +3,7 @@ import type { SkillRegistry } from "./packageSkills"
 // Compare the stable forms accepted by this verifier. Refuse unknown qualifiers.
 export function toVersionRules(registry: SkillRegistry) {
 	const patterns = {
+		swift: /^(?:0|[1-9]\d{0,8})\.(?:0|[1-9]\d{0,8})\.(?:0|[1-9]\d{0,8})$/,
 		npm: /^\d+\.\d+\.\d+$/,
 		cargo: /^\d+\.\d+\.\d+$/,
 		go: /^v\d+\.\d+\.\d+(?:\+incompatible)?$/,

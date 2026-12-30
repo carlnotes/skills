@@ -27,3 +27,27 @@ export function expressionDiagnostic(language: "go" | "kotlin" | "java" | "cshar
 		throw Error("Unconfirmed compiler error")
 	return "diagnostic:" + code
 }
+
+// Require one source-located error on the measured expression after the import control passes.
+export function swiftDiagnostic(message: string, removed?: string) {
+	const errors = [
+		...new Set(message.split("\n").filter((line) => /^(?!\s*(?:\||\x60))[^|]*:\d+:\d+: error: /.test(line))),
+	]
+	const detail =
+		errors.length === 1 && errors[0]!.match(/(?:^|\/)Sources\/Proof\/main\.swift:3:\d+: error: (.*)$/)?.[1]
+	if (!detail || /no such module|failed to build|failed to load|missing required module/i.test(message))
+		throw Error("Unconfirmed Swift error")
+	// Match the obsolete spelling, including Swift's unavailable rename aliases.
+	const missing = detail.match(
+		/(?:has no member(?: named)?|no (?:type|member) named) '(\w+)'|^'(\w+)(?:\((?:\w+:)*\))?' has been renamed to '/,
+	)
+	if (!removed && /has no member '\w+\((?:\w+:)+\)'/.test(detail)) return "diagnostic:missingMember"
+	if (missing && (!removed || removed.split(".").at(-1) === (missing[1] ?? missing[2])))
+		return "diagnostic:missingMember"
+	if (!removed) {
+		if (/(?:incorrect|extraneous|missing) argument labels?/.test(detail)) return "diagnostic:argumentLabel"
+		if (/cannot convert value of type/.test(detail)) return "diagnostic:argumentType"
+		if (/missing argument for parameter/.test(detail)) return "diagnostic:missingArgument"
+	}
+	throw Error("Unrecognized Swift error")
+}

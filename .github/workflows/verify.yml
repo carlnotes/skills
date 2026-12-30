@@ -21,7 +21,7 @@ jobs:
         with:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile --ignore-scripts --no-cache
-      - run: bun test ./verifySkillTree.test.ts
+      - run: bun test ./verifySkillTree.test.ts ./swiftSkill.test.ts ./swiftVerifier.test.ts
       - name: Check out a maintainer's verifier update only when no package changed
         id: maintenance
         if: github.event_name == 'pull_request'
@@ -66,7 +66,7 @@ jobs:
         if: steps.maintenance.outputs.verifier == 'true'
         run: |
           bun install --frozen-lockfile --ignore-scripts --no-cache
-          bun test ./verifySkillTree.test.ts
+          bun test ./verifySkillTree.test.ts ./swiftSkill.test.ts ./swiftVerifier.test.ts
       - name: Limit the acquisition builder
         run: |
           docker buildx create --name package-skills --driver docker-container \
