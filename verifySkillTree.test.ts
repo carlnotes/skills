@@ -602,10 +602,20 @@ test("only a maintainer's own verifier update can run outside the package folder
 	}
 	const event = { repository: { id: 91, full_name: "carlnotes/skills" }, sender: member, pull_request: pr }
 	const maintenance = ["README.md", ".github/workflows/verify.yml", "verifySkillTree.ts"]
-	expect(() => checkVerifierUpdate(event, maintenance)).not.toThrow()
+	for (const role of ["admin", "maintain"]) {
+		expect(() => checkVerifierUpdate(event, maintenance, "17", role)).not.toThrow()
+	}
+	// A membership label alone never grants write access to the verifier.
+	for (const role of ["write", "triage", "read", undefined]) {
+		expect(() => checkVerifierUpdate(event, maintenance, "17", role)).toThrow()
+	}
+	const contributor = { ...event, pull_request: { ...pr, author_association: "CONTRIBUTOR" } }
+	expect(() => checkVerifierUpdate(contributor, maintenance, "17", "write")).toThrow()
+	expect(() => checkVerifierUpdate(event, maintenance, "99", "admin")).toThrow()
+	expect(() => checkVerifierUpdate(event, maintenance, undefined, "maintain")).toThrow()
 	// Reject a package alone, mixed changes, a removed package tree and empty updates.
 	for (const paths of [[], ["skills"], ["skills/kit/entries/a.json"], [...maintenance, "skills/kit/SKILL.md"]]) {
-		expect(() => checkVerifierUpdate(event, paths)).toThrow()
+		expect(() => checkVerifierUpdate(event, paths, "17", "maintain")).toThrow()
 	}
 	// Keep inherited branches, forks and App-authored updates on the standard path.
 	const bot = { id: 18, type: "Bot" }
@@ -613,12 +623,12 @@ test("only a maintainer's own verifier update can run outside the package folder
 		{ ...event, sender: bot },
 		{ ...event, sender: { ...member, id: 42 } },
 		{ ...event, sender: bot, pull_request: { ...pr, user: bot } },
-		{ ...event, pull_request: { ...pr, author_association: "CONTRIBUTOR" } },
+		{ ...event, pull_request: { ...pr, author_association: "CONTRIBUTOR", user: { ...member, id: 42 } } },
 		{ ...event, pull_request: { ...pr, head: { repo: { id: 99 } } } },
 		{ ...event, pull_request: { ...pr, base: { ref: "staging" } } },
 		{ ...event, repository: { ...event.repository, full_name: "other/skills" } },
 	]) {
-		expect(() => checkVerifierUpdate(untrusted, maintenance)).toThrow()
+		expect(() => checkVerifierUpdate(untrusted, maintenance, "17", "admin")).toThrow()
 	}
 })
 
@@ -635,7 +645,7 @@ test("the App, other bots and forks can only submit data for one Skill on main",
 	]) {
 		expect(packagePullRequestFolder(repository, pr, packageFiles)).toBe("kit")
 		const event = { repository, pull_request: pr, sender: pr.user }
-		expect(() => checkVerifierUpdate(event, ["verifySkillTree.ts"])).toThrow()
+		expect(() => checkVerifierUpdate(event, ["verifySkillTree.ts"], String(pr.user.id), "admin")).toThrow()
 		for (const extra of ["skills/second/SKILL.md", ".github/workflows/verify.yml", "README.md", "verifySkillTree.ts"]) {
 			expect(() => packagePullRequestFolder(repository, pr, [...packageFiles, extra])).toThrow()
 		}

@@ -26,17 +26,27 @@ jobs:
         id: maintenance
         if: github.event_name == 'pull_request'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # Keep every bot, fork and non-member on the trusted default-branch verifier.
-          if ! jq -e '
-            .repository.full_name == "carlnotes/skills" and
-            .pull_request.base.ref == "main" and
-            .pull_request.head.repo.id == .repository.id and
-            .pull_request.user.type == "User" and
-            .sender.type == "User" and .sender.id == .pull_request.user.id and
-            (.pull_request.author_association == "OWNER" or .pull_request.author_association == "MEMBER")
+          # Verify the human author and the account that triggered this run before inspecting any proposed files.
+          if ! jq -e --arg actor "$GITHUB_ACTOR_ID" '
+            .repository.full_name == "carlnotes/skills" and .pull_request.base.ref == "main" and
+            .pull_request.head.repo.id == .repository.id and .pull_request.user.type == "User" and
+            (.pull_request.user.id | tostring) == $actor and
+            (.sender == null or (.sender.type == "User" and .sender.id == .pull_request.user.id))
           ' "$GITHUB_EVENT_PATH" >/dev/null; then
+            echo "Checking a package with the base verifier."
+            exit 0
+          fi
+          # Query the repository role directly. Event association alone cannot establish maintainer access.
+          [[ "$GITHUB_ACTOR" =~ ^[a-zA-Z0-9-]+$ ]]
+          role=$(gh api "repos/carlnotes/skills/collaborators/$GITHUB_ACTOR/permission" |
+            jq -er --arg actor "$GITHUB_ACTOR_ID" 'select(.user.type == "User" and (.user.id | tostring) == $actor) | .role_name')
+          unset GH_TOKEN
+          if [[ "$role" != admin && "$role" != maintain ]]; then
+            echo "Only a maintainer can propose a verifier update."
             exit 0
           fi
           number=$(jq -er '.pull_request.number' "$GITHUB_EVENT_PATH")
@@ -49,6 +59,7 @@ jobs:
           if git diff --quiet --no-renames "$start" "$head" -- skills; then
             git diff --quiet --no-renames HEAD "$head" -- skills
             git switch --detach "$head"
+            echo "role=$role" >> "$GITHUB_OUTPUT"
             echo 'verifier=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Test the proposed verifier
@@ -71,6 +82,7 @@ jobs:
           SKILL_CI_BUILDER: package-skills
       - run: bun verifySkillTree.ts
         env:
+          SKILL_VERIFIER_ROLE: ${{ steps.maintenance.outputs.role }}
           SKILL_VERIFIER_UPDATE: ${{ steps.maintenance.outputs.verifier }}
           SKILL_CI_BUILDER: package-skills
       - if: always()

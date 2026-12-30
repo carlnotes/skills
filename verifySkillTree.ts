@@ -70,7 +70,6 @@ type VerifierPullRequest = {
 	base: { ref: string }
 	head: { repo?: { id: number; fork?: boolean } }
 	user: { id: number; type: string }
-	author_association: string
 }
 
 // Read exactly one package as data from a same-repository branch or a fork.
@@ -96,10 +95,12 @@ export function packagePullRequestFolder(
 export function checkVerifierUpdate(
 	event: {
 		repository: { id: number; full_name: string }
-		sender: { id: number; type: string }
+		sender?: { id: number; type: string }
 		pull_request: VerifierPullRequest
 	},
 	changedPaths: string[],
+	actorId: string | undefined,
+	repositoryRole: string | undefined,
 ) {
 	const { repository, sender, pull_request: pr } = event
 	if (
@@ -107,9 +108,10 @@ export function checkVerifierUpdate(
 		pr.base.ref !== "main" ||
 		pr.head.repo?.id !== repository.id ||
 		pr.user.type !== "User" ||
-		sender.type !== "User" ||
-		sender.id !== pr.user.id ||
-		!["MEMBER", "OWNER"].includes(pr.author_association)
+		!Number.isSafeInteger(pr.user.id) ||
+		String(pr.user.id) !== actorId ||
+		(sender && (sender.type !== "User" || sender.id !== pr.user.id)) ||
+		(repositoryRole !== "admin" && repositoryRole !== "maintain")
 	) throw Error("Verifier updates require a maintainer")
 	// Treat renames and deletions under skills as package changes too.
 	if (!changedPaths.length || changedPaths.some((path) => path === "skills" || path.startsWith("skills/"))) {
@@ -158,7 +160,7 @@ async function verifySkillTree() {
 	const reports = []
 	const summary = ["## Verify package skills", ""]
 	if (verifierUpdate) {
-		checkVerifierUpdate(event, paths)
+		checkVerifierUpdate(event, paths, Bun.env.GITHUB_ACTOR_ID, Bun.env.SKILL_VERIFIER_ROLE)
 		const checkedFolders = checkPublishedFolders(base, head)
 		summary.push(`Verified maintenance by a maintainer. Rebuilt ${checkedFolders} unchanged Skill folders.`)
 	} else {
