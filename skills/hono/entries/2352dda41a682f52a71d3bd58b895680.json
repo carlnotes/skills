@@ -1,0 +1,16 @@
+{
+  "api": "noAuthenticationHeaderMessage",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Move the custom text into the message property of the noAuthenticationHeader option",
+  "id": "2352dda41a682f52a71d3bd58b895680",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Bearer Auth Middleware options that include noAuthenticationHeaderMessage",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "The noAuthenticationHeaderMessage option no longer changes the response text when the request has no authentication header"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "timingSafeEqual",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Serialize each object to a string before calling timingSafeEqual",
+  "id": "513f578bd233ec7b8a91ce24f2d55635",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "timingSafeEqual calls that pass object values",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "The timingSafeEqual parameter type rejects an object argument"
+}

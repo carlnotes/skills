@@ -1,7 +1,7 @@
 {
   "api": "afterResponseHook",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Pass afterResponseHook in an object inside plugins",
   "id": "4b4543d5f5c10da1a1aa07d6e6fc6633",
   "kinds": [

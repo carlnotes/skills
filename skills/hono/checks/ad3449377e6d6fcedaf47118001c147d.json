@@ -1,0 +1,7 @@
+{
+  "diagnostic": 1479,
+  "mode": "compiler",
+  "path": "hono",
+  "replacement": "nodenext",
+  "setting": "node16"
+}

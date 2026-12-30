@@ -1,0 +1,16 @@
+{
+  "api": "CommonJS",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Use the ES module build of hono.",
+  "id": "571977bf73aa59ddad9ec0eb033a4e73",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that depends on a CommonJS build of hono.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "The package entry point for hono now resolves to an ES module."
+}

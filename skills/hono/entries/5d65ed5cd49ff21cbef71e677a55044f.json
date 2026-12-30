@@ -1,0 +1,16 @@
+{
+  "api": "hashFunction",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Return a string from the hashFunction option of basicAuth",
+  "id": "5d65ed5cd49ff21cbef71e677a55044f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "basicAuth calls whose hashFunction option returns a number",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "The basicAuth options type rejects a hashFunction that returns a number"
+}

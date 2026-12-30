@@ -1,7 +1,7 @@
 {
   "api": "UnOfficalStatusCode",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Import UnofficialStatusCode in place of UnOfficalStatusCode",
   "id": "d80295e2808eba8eff7b169c2fee5bf4",
   "kinds": [

@@ -1,0 +1,8 @@
+{
+  "after": "value:200",
+  "bad": "import { Hono } from 'hono'\nimport { TrieRouter } from 'hono/router/trie-router'\nexport default async () => {\n  const app = new Hono({ router: new TrieRouter() })\n  app.get('/x*/y', (c) => c.text('ok'))\n  return (await app.request('/xz/y')).status\n}",
+  "before": "value:404",
+  "corrected": "value:404",
+  "good": "import { Hono } from 'hono'\nimport { TrieRouter } from 'hono/router/trie-router'\nexport default async () => {\n  const app = new Hono({ router: new TrieRouter() })\n  app.get('/x/y', (c) => c.text('ok'))\n  return (await app.request('/xz/y')).status\n}",
+  "mode": "runtime"
+}

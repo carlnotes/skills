@@ -1,0 +1,16 @@
+{
+  "api": "JSX.IntrinsicElements",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Narrow the attribute to a string with typeof before calling a string method",
+  "id": "ebf577ea3d340fd7b6ef653f32942427",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "String methods called on attributes from props typed with JSX.IntrinsicElements",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "The attribute type in JSX.IntrinsicElements includes a signal that lacks the string method"
+}

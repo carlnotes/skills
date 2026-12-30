@@ -1,7 +1,7 @@
 {
   "api": "c.json",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Pass null to c.json as a JSON serializable value",
   "id": "1268abcf9094860bd7fe11c0ecc8d359",
   "kinds": [

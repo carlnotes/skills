@@ -1,7 +1,7 @@
 {
   "api": "hono/deno",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "@hono/deno",
   "id": "43c6726c0dc1f507e9639aec3545cbf1",
   "kinds": [

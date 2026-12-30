@@ -1,0 +1,16 @@
+{
+  "api": "getSignedCookie",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Reissue existing signed cookies with setSignedCookie in v5",
+  "id": "66ea8e86300d114d161a498110e8dc8b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Signed cookies issued by v4 and read with getSignedCookie",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "getSignedCookie does not verify a signed cookie issued by v4"
+}

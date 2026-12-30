@@ -1,0 +1,8 @@
+{
+  "bad": "import type { Context } from 'hono'\ndeclare const c: Context\nconst { name } = c.req.query()\nname.toUpperCase()",
+  "diagnostic": 18048,
+  "good": "import type { Context } from 'hono'\ndeclare const c: Context\nconst { name } = c.req.query()\nname?.toUpperCase()",
+  "identifier": "name",
+  "line": 4,
+  "mode": "types"
+}

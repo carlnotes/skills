@@ -1,7 +1,7 @@
 {
   "api": "hashFunction",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Declare the hash input parameter as string",
   "id": "2d57e5cae4c10c638fb5176159c62cb8",
   "kinds": [

@@ -1,7 +1,7 @@
 {
   "api": "timingSafeEqual",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Convert left to a string before calling timingSafeEqual",
   "id": "e0789d178b3117d8ff252d5737ec75c9",
   "kinds": [

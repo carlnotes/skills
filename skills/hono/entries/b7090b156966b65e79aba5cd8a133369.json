@@ -1,7 +1,7 @@
 {
   "api": "pathResolve",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Remove pathResolve from the Serve Static Middleware options",
   "id": "b7090b156966b65e79aba5cd8a133369",
   "kinds": [

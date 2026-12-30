@@ -1,7 +1,7 @@
 {
   "api": "hono/service-worker",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "@hono/service-worker",
   "id": "e37b1d5c65ed8960f07a2618e89212d8",
   "kinds": [

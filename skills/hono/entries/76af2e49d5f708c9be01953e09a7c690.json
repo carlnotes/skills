@@ -1,7 +1,7 @@
 {
   "api": "c.req.queries",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Provide an empty array fallback for tags before assigning it to list",
   "id": "76af2e49d5f708c9be01953e09a7c690",
   "kinds": [

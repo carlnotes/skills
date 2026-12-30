@@ -1,7 +1,7 @@
 {
   "api": "beforeRequestHook",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Pass beforeRequestHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses",
   "id": "a0e8f9fd1e81331aedf05a955a3f9bd2",
   "kinds": [
