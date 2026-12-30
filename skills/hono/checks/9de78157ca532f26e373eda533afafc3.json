@@ -1,0 +1,8 @@
+{
+  "bad": "import type { Context } from 'hono'\ndeclare const c: Context\nconst text: string = c.req.query().name\n",
+  "diagnostic": 2322,
+  "good": "import type { Context } from 'hono'\ndeclare const c: Context\nconst text: string = c.req.query().name ?? ''\n",
+  "identifier": "text",
+  "line": 3,
+  "mode": "types"
+}

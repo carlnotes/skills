@@ -1,0 +1,17 @@
+{
+  "api": "PropsWithChildren",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.13.28",
+  "fix": "Wrap the props type of Layout in PropsWithChildren.",
+  "id": "12d84de19c475d003c64b2716af910e7",
+  "kinds": [
+    "upgrades",
+    "quality"
+  ],
+  "lookFor": "FC components that read children without PropsWithChildren in their props type",
+  "name": "hono",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The props type of Layout declared with FC has no children property."
+}

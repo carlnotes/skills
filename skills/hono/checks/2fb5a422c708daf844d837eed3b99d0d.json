@@ -1,0 +1,5 @@
+{
+  "member": "HonoRequest.prototype.routePath",
+  "mode": "export",
+  "path": "hono/request"
+}

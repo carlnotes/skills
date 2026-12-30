@@ -1,0 +1,17 @@
+{
+  "api": "c.req.queries",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Provide an empty array fallback for tags before assigning it to list",
+  "id": "76af2e49d5f708c9be01953e09a7c690",
+  "kinds": [
+    "quality",
+    "upgrades"
+  ],
+  "lookFor": "Values read from c.req.queries called without a key and assigned to a string array",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The tags value from c.req.queries may be undefined and cannot be assigned to the string array list"
+}

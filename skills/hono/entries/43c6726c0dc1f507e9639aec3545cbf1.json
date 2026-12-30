@@ -1,0 +1,16 @@
+{
+  "api": "hono/deno",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "@hono/deno",
+  "id": "43c6726c0dc1f507e9639aec3545cbf1",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of hono/deno.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The hono/deno subpath no longer resolves."
+}

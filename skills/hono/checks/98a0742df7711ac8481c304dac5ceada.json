@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { Hono } from 'hono';\nimport { toSSG } from 'hono/ssg';\nexport default async () => { let called = false; const app = new Hono(); app.get('/', (c) => c.text('ok')); await toSSG(app, { writeFile: async () => {}, mkdir: async () => {} }, { afterResponseHook: (res) => { called = true; return res; } }); return called; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { Hono } from 'hono';\nimport { toSSG, defaultPlugin } from 'hono/ssg';\nexport default async () => { let called = false; const app = new Hono(); app.get('/', (c) => c.text('ok')); await toSSG(app, { writeFile: async () => {}, mkdir: async () => {} }, { plugins: [{ afterResponseHook: (res) => { called = true; return res; } }, defaultPlugin()] }); return called; }",
+  "mode": "runtime"
+}

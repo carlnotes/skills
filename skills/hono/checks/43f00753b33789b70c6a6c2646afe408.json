@@ -1,0 +1,8 @@
+{
+  "bad": "import { Hono } from \"hono\"\ninterface Bindings { TOKEN: string }\ntype Env = { Bindings: Bindings }\nconst app = new Hono<Env>()\n",
+  "diagnostic": 2344,
+  "good": "import { Hono } from \"hono\"\ntype Bindings = { TOKEN: string }\ntype Env = { Bindings: Bindings }\nconst app = new Hono<Env>()\n",
+  "identifier": "Env",
+  "line": 4,
+  "mode": "types"
+}

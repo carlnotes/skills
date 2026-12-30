@@ -1,0 +1,16 @@
+{
+  "api": "beforeRequestHook",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Pass beforeRequestHook in an object inside plugins",
+  "id": "aeda474c6f6281a46b9138a78a836549",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "The beforeRequestHook option passed directly to toSSG",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "toSSG does not call the top level beforeRequestHook"
+}

@@ -1,0 +1,8 @@
+{
+  "bad": "import type { FC } from 'hono/jsx';\nimport { raw } from 'hono/html';\nconst Layout: FC<{ title: string }> = (props) => raw(props.children ? 'yes' : 'no');",
+  "diagnostic": 2339,
+  "good": "import type { FC, PropsWithChildren } from 'hono/jsx';\nimport { raw } from 'hono/html';\nconst Layout: FC<PropsWithChildren<{ title: string }>> = (props) => raw(props.children ? 'yes' : 'no');",
+  "identifier": "children",
+  "line": 3,
+  "mode": "types"
+}

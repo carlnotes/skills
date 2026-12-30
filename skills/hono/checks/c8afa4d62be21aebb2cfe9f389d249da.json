@@ -1,0 +1,8 @@
+{
+  "bad": "import type { JSX } from 'hono/jsx/jsx-runtime'\ndeclare const props: JSX.IntrinsicElements['a']\nconst isExternal = props.href?.startsWith('http')\n",
+  "diagnostic": 2339,
+  "good": "import type { JSX } from 'hono/jsx/jsx-runtime'\ndeclare const props: JSX.IntrinsicElements['a']\nconst isExternal = typeof props.href === 'string' && props.href.startsWith('http')\n",
+  "identifier": "startsWith",
+  "line": 3,
+  "mode": "types"
+}

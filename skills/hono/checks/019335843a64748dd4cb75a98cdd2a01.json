@@ -1,0 +1,8 @@
+{
+  "bad": "import { basicAuth } from 'hono/basic-auth';\nconst hashFunction = (input: string) => input.length;\nbasicAuth({ username: 'user', password: 'pass', hashFunction });",
+  "diagnostic": 2322,
+  "good": "import { basicAuth } from 'hono/basic-auth';\nconst hashFunction = (input: string) => String(input.length);\nbasicAuth({ username: 'user', password: 'pass', hashFunction });",
+  "identifier": "hashFunction",
+  "line": 3,
+  "mode": "types"
+}

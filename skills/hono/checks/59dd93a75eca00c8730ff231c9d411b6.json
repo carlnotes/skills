@@ -1,0 +1,8 @@
+{
+  "bad": "import { serveStatic } from 'hono/cloudflare-workers'\nconst options = { root: './assets' }\nconst middleware = serveStatic(options)\n",
+  "diagnostic": 2345,
+  "good": "import { serveStatic } from 'hono/cloudflare-workers'\nconst options = { root: './assets', manifest: {} }\nconst middleware = serveStatic(options)\n",
+  "identifier": "options",
+  "line": 3,
+  "mode": "types"
+}

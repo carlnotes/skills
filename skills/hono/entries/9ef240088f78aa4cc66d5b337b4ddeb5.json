@@ -1,0 +1,17 @@
+{
+  "api": "c.req.json",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Pass the expected body type explicitly to c.req.json",
+  "id": "9ef240088f78aa4cc66d5b337b4ddeb5",
+  "kinds": [
+    "quality",
+    "upgrades"
+  ],
+  "lookFor": "c.req.json called without an explicit type before body.name is read",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "Reading body.name from the untyped c.req.json result fails strict type checking"
+}

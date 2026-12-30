@@ -1,0 +1,8 @@
+{
+  "after": "value:true",
+  "bad": "import { Hono } from 'hono';\nimport { jsxRenderer } from 'hono/jsx-renderer';\nimport { raw } from 'hono/html';\nexport default async () => {\nconst app = new Hono();\napp.use('*', jsxRenderer(() => raw('<html></html>')));\napp.get('/', (c) => c.render('hi'));\nconst res = await app.request('/');\nconst text = await res.text();\nreturn text.startsWith('<!DOCTYPE');\n};",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { Hono } from 'hono';\nimport { jsxRenderer } from 'hono/jsx-renderer';\nimport { raw } from 'hono/html';\nexport default async () => {\nconst app = new Hono();\napp.use('*', jsxRenderer(() => raw('<html></html>'), { docType: false }));\napp.get('/', (c) => c.render('hi'));\nconst res = await app.request('/');\nconst text = await res.text();\nreturn text.startsWith('<!DOCTYPE');\n};",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "hashFunction",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Return a string from the hashFunction given to Basic Auth Middleware",
+  "id": "019335843a64748dd4cb75a98cdd2a01",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Basic Auth Middleware options with a hashFunction that returns a number",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "A Basic Auth Middleware hashFunction that returns a number fails type checking"
+}

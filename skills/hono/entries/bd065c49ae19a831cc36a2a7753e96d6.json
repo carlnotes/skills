@@ -1,0 +1,16 @@
+{
+  "api": "invalidTokenMessage",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Replace invalidTokenMessage with the invalidToken option and put the custom text in its message property",
+  "id": "bd065c49ae19a831cc36a2a7753e96d6",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Bearer Auth Middleware options that set invalidTokenMessage",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The invalidTokenMessage option no longer sets the response text of a rejected request"
+}

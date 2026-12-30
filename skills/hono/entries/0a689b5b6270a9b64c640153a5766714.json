@@ -1,0 +1,16 @@
+{
+  "api": "hono/aws-lambda",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "@hono/aws-lambda",
+  "id": "0a689b5b6270a9b64c640153a5766714",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of hono/aws-lambda.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The hono/aws-lambda subpath no longer resolves."
+}

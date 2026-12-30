@@ -1,0 +1,8 @@
+{
+  "after": "value:\"TypeError\"",
+  "bad": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  let outcome = ''\n  app.get('/', (c) => {\n    try {\n      outcome = String(c.json(undefined).status)\n    } catch (e) {\n      outcome = e instanceof TypeError ? 'TypeError' : 'other'\n    }\n    return c.text('done')\n  })\n  await app.request('/')\n  return outcome\n}\n",
+  "before": "value:\"200\"",
+  "corrected": "value:\"200\"",
+  "good": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  let outcome = ''\n  app.get('/', (c) => {\n    try {\n      outcome = String(c.json(null).status)\n    } catch (e) {\n      outcome = e instanceof TypeError ? 'TypeError' : 'other'\n    }\n    return c.text('done')\n  })\n  await app.request('/')\n  return outcome\n}\n",
+  "mode": "runtime"
+}

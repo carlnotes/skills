@@ -1,0 +1,16 @@
+{
+  "api": "noAuthenticationHeaderMessage",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Set message inside the noAuthenticationHeader option",
+  "id": "9a24b673d00f14963d482bde9ce9bb00",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "The noAuthenticationHeaderMessage option passed to bearerAuth",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The response body does not equal the noAuthenticationHeaderMessage text"
+}

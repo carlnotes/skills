@@ -1,0 +1,16 @@
+{
+  "api": "hono/service-worker",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "@hono/service-worker",
+  "id": "e37b1d5c65ed8960f07a2618e89212d8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of hono/service-worker.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The hono/service-worker subpath no longer resolves."
+}

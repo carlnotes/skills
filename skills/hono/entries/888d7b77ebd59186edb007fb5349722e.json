@@ -1,0 +1,16 @@
+{
+  "api": "validator",
+  "changedAt": "3.0.0",
+  "checkedThrough": "3.12.12",
+  "fix": "Pass the target name query as the first argument of validator and the validation callback as the second",
+  "id": "888d7b77ebd59186edb007fb5349722e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "validator called with a callback as its first argument",
+  "name": "hono",
+  "range": ">=3.0.0 <4.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The route handler is not reached when validator receives only a callback"
+}

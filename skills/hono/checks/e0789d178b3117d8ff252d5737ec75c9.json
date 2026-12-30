@@ -1,0 +1,8 @@
+{
+  "bad": "import { timingSafeEqual } from 'hono/utils/buffer'\nconst left = true\nconst result = timingSafeEqual(left, 'true')",
+  "diagnostic": 2345,
+  "good": "import { timingSafeEqual } from 'hono/utils/buffer'\nconst left = true\nconst result = timingSafeEqual(String(left), 'true')",
+  "identifier": "left",
+  "line": 3,
+  "mode": "types"
+}

@@ -1,0 +1,8 @@
+{
+  "bad": "import type { Context } from 'hono'\ndeclare const c: Context\nconst list: string[] = c.req.queries().tags\n",
+  "diagnostic": 2322,
+  "good": "import type { Context } from 'hono'\ndeclare const c: Context\nconst list: string[] = c.req.queries().tags ?? []\n",
+  "identifier": "list",
+  "line": 3,
+  "mode": "types"
+}

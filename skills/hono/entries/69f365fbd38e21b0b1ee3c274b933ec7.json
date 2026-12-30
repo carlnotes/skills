@@ -1,0 +1,16 @@
+{
+  "api": "hono/cloudflare-workers",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "@hono/cloudflare-workers",
+  "id": "69f365fbd38e21b0b1ee3c274b933ec7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of hono/cloudflare-workers.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The hono/cloudflare-workers subpath no longer resolves."
+}

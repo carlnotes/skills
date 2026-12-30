@@ -1,0 +1,17 @@
+{
+  "api": "docType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.13.28",
+  "fix": "Set docType to false in the jsxRenderer options to keep the output without a doctype.",
+  "id": "d1b7236a1358f01692f2486d3013a982",
+  "kinds": [
+    "upgrades",
+    "quality"
+  ],
+  "lookFor": "jsxRenderer called without a docType option",
+  "name": "hono",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The rendered response text starts with a doctype when docType is omitted."
+}

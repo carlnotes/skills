@@ -1,0 +1,16 @@
+{
+  "api": "hashFunction",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Declare the hash input parameter as string",
+  "id": "2d57e5cae4c10c638fb5176159c62cb8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A hashFunction with an object parameter passed to bearerAuth",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The bearerAuth hashFunction option rejects a function with an object parameter at type check"
+}

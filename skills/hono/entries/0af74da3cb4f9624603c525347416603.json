@@ -1,0 +1,16 @@
+{
+  "api": "hono/netlify",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "@hono/netlify",
+  "id": "0af74da3cb4f9624603c525347416603",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of hono/netlify.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The hono/netlify subpath no longer resolves."
+}

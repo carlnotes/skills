@@ -1,0 +1,16 @@
+{
+  "api": "hono/router/static-router",
+  "changedAt": "3.0.0",
+  "checkedThrough": "3.12.12",
+  "fix": "Remove StaticRouter usage, no replacement is named in the source",
+  "id": "65c11ae32ba53bef068bd309144ffd5b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of hono/router/static-router.",
+  "name": "hono",
+  "range": ">=3.0.0 <4.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The hono/router/static-router subpath no longer resolves."
+}

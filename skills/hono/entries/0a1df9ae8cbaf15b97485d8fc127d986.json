@@ -1,0 +1,16 @@
+{
+  "api": "checkOptionalParameter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "No replacement offered by the source, internal router helper",
+  "id": "0a1df9ae8cbaf15b97485d8fc127d986",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of checkOptionalParameter.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "checkOptionalParameter was removed."
+}

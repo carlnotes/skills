@@ -1,0 +1,16 @@
+{
+  "api": "hono/cloudflare-pages",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "hono on Cloudflare Workers with static assets",
+  "id": "afdb44ae76ada9a425fc214f1c9d120f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of hono/cloudflare-pages.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The hono/cloudflare-pages subpath no longer resolves."
+}

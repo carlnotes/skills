@@ -1,0 +1,16 @@
+{
+  "api": "matchedRoutes",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Call matchedRoutes from hono/route with the context",
+  "id": "d26f5299083e205d7efe528310cdb30f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of c.req.matchedRoutes in a handler",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "c.req.matchedRoutes is not an array in the handler"
+}

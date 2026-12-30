@@ -1,0 +1,4 @@
+{
+  "mode": "import",
+  "path": "hono/cloudflare-workers"
+}
