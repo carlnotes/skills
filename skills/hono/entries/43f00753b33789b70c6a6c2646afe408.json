@@ -1,0 +1,16 @@
+{
+  "api": "Hono",
+  "changedAt": "3.0.0",
+  "checkedThrough": "3.12.12",
+  "fix": "Declare Bindings with type",
+  "id": "43f00753b33789b70c6a6c2646afe408",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Bindings declared as an interface and passed through Env to new Hono",
+  "name": "hono",
+  "range": ">=3.0.0 <4.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "Hono rejects Env when Bindings is declared as an interface"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:\"none\"",
+  "bad": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  let caught = 'none'\n  app.get('/', () => { throw 'boom' })\n  try {\n    await app.request('/')\n  } catch (e) {\n    caught = String(e)\n  }\n  return caught\n}",
+  "before": "value:\"boom\"",
+  "corrected": "value:\"boom\"",
+  "good": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  let caught = 'none'\n  app.onError((err, c) => {\n    caught = String(err.cause)\n    return c.text('handled', 500)\n  })\n  app.get('/', () => { throw 'boom' })\n  await app.request('/')\n  return caught\n}",
+  "mode": "runtime"
+}

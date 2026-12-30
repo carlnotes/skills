@@ -1,0 +1,16 @@
+{
+  "api": "hashFunction",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Return a string from the hashFunction given to Bearer Auth Middleware",
+  "id": "7ceab5b24247215e68862ee4c6b69a70",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Bearer Auth Middleware options with a hashFunction that returns a number",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "A Bearer Auth Middleware hashFunction that returns a number fails type checking"
+}

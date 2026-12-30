@@ -1,0 +1,16 @@
+{
+  "api": "JSX.IntrinsicElements",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Check that typeof props.href is string before calling startsWith",
+  "id": "c8afa4d62be21aebb2cfe9f389d249da",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "startsWith called on props.href typed with JSX.IntrinsicElements",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The type of props.href includes a signal that has no startsWith property"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "HonoRequest.prototype.routePath",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "routePath() in hono/route",
+  "id": "2fb5a422c708daf844d837eed3b99d0d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of HonoRequest.prototype.routePath.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "HonoRequest.prototype.routePath was removed."
+}

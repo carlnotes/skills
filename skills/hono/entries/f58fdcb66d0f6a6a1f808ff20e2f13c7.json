@@ -1,0 +1,17 @@
+{
+  "api": "onError",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Register an onError handler and read the original string from err.cause",
+  "id": "f58fdcb66d0f6a6a1f808ff20e2f13c7",
+  "kinds": [
+    "quality",
+    "upgrades"
+  ],
+  "lookFor": "A catch block around app.request that expects a string thrown by a handler",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The string thrown by the handler no longer reaches the catch block around app.request"
+}

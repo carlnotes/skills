@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { parseSigned, serializeSigned } from 'hono/utils/cookie'\nexport default async () => {\n  const signed = await serializeSigned('first', 'value', 'secret')\n  const cookie = signed.replace('first=', 'second=')\n  const parsed = await parseSigned(cookie, 'secret', 'second')\n  return parsed.second === 'value'\n}",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { parseSigned, serializeSigned } from 'hono/utils/cookie'\nexport default async () => {\n  const cookie = await serializeSigned('second', 'value', 'secret')\n  const parsed = await parseSigned(cookie, 'secret', 'second')\n  return parsed.second === 'value'\n}",
+  "mode": "runtime"
+}

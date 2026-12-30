@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { Hono } from 'hono'\nexport default async () => { const app = new Hono(); let result: boolean | null = null; app.get('/', (c) => { result = c.req instanceof Request; return c.text('ok') }); await app.request(new Request('http://localhost/')); return result }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { Hono } from 'hono'\nexport default async () => { const app = new Hono(); let result: boolean | null = null; app.get('/', (c) => { result = c.req.raw instanceof Request; return c.text('ok') }); await app.request(new Request('http://localhost/')); return result }",
+  "mode": "runtime"
+}

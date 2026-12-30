@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\nexport default async () => { const app = new Hono(); app.use('*', bearerAuth({ token: 'abc', invalidTokenMessage: 'custom' })); const res = await app.request('/', { headers: { Authorization: 'Bearer wrong' } }); return (await res.text()) === 'custom' }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\nexport default async () => { const app = new Hono(); app.use('*', bearerAuth({ token: 'abc', invalidToken: { message: 'custom' } })); const res = await app.request('/', { headers: { Authorization: 'Bearer wrong' } }); return (await res.text()) === 'custom' }",
+  "mode": "runtime"
+}

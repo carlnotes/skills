@@ -1,0 +1,8 @@
+{
+  "bad": "import { bearerAuth } from 'hono/bearer-auth';\nconst hashFunction = (input: string) => input.length;\nbearerAuth({ token: 'abc', hashFunction });",
+  "diagnostic": 2322,
+  "good": "import { bearerAuth } from 'hono/bearer-auth';\nconst hashFunction = (input: string) => String(input.length);\nbearerAuth({ token: 'abc', hashFunction });",
+  "identifier": "hashFunction",
+  "line": 3,
+  "mode": "types"
+}

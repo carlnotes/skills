@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { Hono } from 'hono'\nimport { validator } from 'hono/validator'\nexport default async () => {\n  let reached = false\n  const app = new Hono()\n  app.get('/', validator((v: any) => ({ q: v.query('q').isRequired() })), (c: any) => {\n    reached = true\n    return c.text('ok')\n  })\n  await app.request('http://localhost/?q=hi')\n  return reached\n}",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { Hono } from 'hono'\nimport { validator } from 'hono/validator'\nexport default async () => {\n  let reached = false\n  const app = new Hono()\n  app.get('/', validator('query', (value: any) => ({ q: value.q })), (c: any) => {\n    reached = true\n    return c.text('ok')\n  })\n  await app.request('http://localhost/?q=hi')\n  return reached\n}",
+  "mode": "runtime"
+}

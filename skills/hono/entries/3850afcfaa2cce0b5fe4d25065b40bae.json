@@ -1,0 +1,17 @@
+{
+  "api": "Hono",
+  "changedAt": "2.1.0",
+  "checkedThrough": "2.7.8",
+  "fix": "Place KV under Bindings in the WorkerEnv type passed to Hono",
+  "id": "3850afcfaa2cce0b5fe4d25065b40bae",
+  "kinds": [
+    "upgrades",
+    "quality"
+  ],
+  "lookFor": "new Hono with a type argument that lists environment variables at the top level",
+  "name": "hono",
+  "range": ">=2.1.0 <3.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The WorkerEnv type argument with a top-level KV property is rejected by the Hono constructor"
+}

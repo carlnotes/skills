@@ -1,0 +1,17 @@
+{
+  "api": "RegExpRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Use the named parameter p with a pattern for x followed by one or more characters",
+  "id": "82d291212644fa04962c94914dae7785",
+  "kinds": [
+    "upgrades",
+    "quality"
+  ],
+  "lookFor": "RegExpRouter routes with a wildcard at the end of a segment that starts with x",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "RegExpRouter returns one handler for a path with nothing after x in the wildcard segment"
+}

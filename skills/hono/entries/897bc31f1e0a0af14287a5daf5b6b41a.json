@@ -1,0 +1,17 @@
+{
+  "api": "basicAuth",
+  "changedAt": "2.3.0",
+  "checkedThrough": "2.7.8",
+  "fix": "Return the result of the nested basicAuth middleware from the handler",
+  "id": "897bc31f1e0a0af14287a5daf5b6b41a",
+  "kinds": [
+    "upgrades",
+    "security"
+  ],
+  "lookFor": "A nested basicAuth middleware that is awaited inside a handler without returning its result",
+  "name": "hono",
+  "range": ">=2.3.0 <3.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The response status check for 401 returns false with the awaited basicAuth call"
+}

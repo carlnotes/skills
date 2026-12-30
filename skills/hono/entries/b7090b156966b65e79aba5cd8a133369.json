@@ -1,0 +1,16 @@
+{
+  "api": "pathResolve",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Remove pathResolve from the Serve Static Middleware options",
+  "id": "b7090b156966b65e79aba5cd8a133369",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Serve Static Middleware options that include pathResolve",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The pathResolve option fails type checking as an unknown property"
+}

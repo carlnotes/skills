@@ -1,0 +1,5 @@
+{
+  "member": "checkOptionalParameter",
+  "mode": "export",
+  "path": "hono/utils/url"
+}

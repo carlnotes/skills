@@ -1,0 +1,5 @@
+{
+  "member": "getColorEnabledAsync",
+  "mode": "export",
+  "path": "hono/utils/color"
+}

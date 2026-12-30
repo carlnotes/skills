@@ -1,0 +1,17 @@
+{
+  "api": "c.json",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Pass null to c.json as a JSON serializable value",
+  "id": "1268abcf9094860bd7fe11c0ecc8d359",
+  "kinds": [
+    "upgrades",
+    "quality"
+  ],
+  "lookFor": "c.json called with undefined",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "c.json throws a TypeError when passed undefined"
+}

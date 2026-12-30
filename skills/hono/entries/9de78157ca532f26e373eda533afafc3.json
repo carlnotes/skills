@@ -1,0 +1,17 @@
+{
+  "api": "c.req.query",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Provide an empty string fallback for name before assigning it to text",
+  "id": "9de78157ca532f26e373eda533afafc3",
+  "kinds": [
+    "quality",
+    "upgrades"
+  ],
+  "lookFor": "Values read from c.req.query called without a key and assigned to a string",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The name value from c.req.query may be undefined and cannot be assigned to the string text"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "c.req",
+  "changedAt": "3.0.0",
+  "checkedThrough": "3.12.12",
+  "fix": "Use c.req.raw where the native Request is needed",
+  "id": "0eba2d1304b9371d8876bd49ef87d661",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Handlers that treat c.req as a native Request object",
+  "name": "hono",
+  "range": ">=3.0.0 <4.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "c.req instanceof Request evaluates to false inside the route handler"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "Hono.prototype.mount",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "mount() in hono/mount",
+  "id": "90bf55ee0609d764ca06f227c9ae1882",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of Hono.prototype.mount.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "Hono.prototype.mount was removed."
+}

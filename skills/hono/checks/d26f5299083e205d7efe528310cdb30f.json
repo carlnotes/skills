@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { Hono } from 'hono'\nexport default async () => { const app = new Hono(); let seen = false; app.get('/a', (c) => { seen = Array.isArray(c.req.matchedRoutes); return c.text('ok') }); await app.request('/a'); return seen }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { Hono } from 'hono'\nimport { matchedRoutes } from 'hono/route'\nexport default async () => { const app = new Hono(); let seen = false; app.get('/a', (c) => { seen = Array.isArray(matchedRoutes(c)); return c.text('ok') }); await app.request('/a'); return seen }",
+  "mode": "runtime"
+}

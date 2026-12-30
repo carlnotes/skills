@@ -1,0 +1,8 @@
+{
+  "bad": "import { timingSafeEqual } from 'hono/utils/buffer';\nconst flag: boolean = Boolean(1);\nvoid timingSafeEqual(flag, 'true');",
+  "diagnostic": 2345,
+  "good": "import { timingSafeEqual } from 'hono/utils/buffer';\nconst flag: string = String(Boolean(1));\nvoid timingSafeEqual(flag, 'true');",
+  "identifier": "flag",
+  "line": 3,
+  "mode": "types"
+}

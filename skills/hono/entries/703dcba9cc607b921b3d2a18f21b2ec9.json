@@ -1,0 +1,16 @@
+{
+  "api": "UnOfficalStatusCode",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Import UnofficialStatusCode from hono/utils/http-status",
+  "id": "703dcba9cc607b921b3d2a18f21b2ec9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of UnOfficalStatusCode from hono/utils/http-status",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The module hono/utils/http-status has no exported member UnOfficalStatusCode"
+}

@@ -1,0 +1,8 @@
+{
+  "bad": "import { Hono } from 'hono'\ntype WorkerEnv = { KV: string }\nconst app = new Hono<WorkerEnv>()\nvoid app\n",
+  "diagnostic": 2559,
+  "good": "import { Hono } from 'hono'\ntype WorkerEnv = { Bindings: { KV: string } }\nconst app = new Hono<WorkerEnv>()\nvoid app\n",
+  "identifier": "WorkerEnv",
+  "line": 3,
+  "mode": "types"
+}

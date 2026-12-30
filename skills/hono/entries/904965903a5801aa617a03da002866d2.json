@@ -1,0 +1,16 @@
+{
+  "api": "engines",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Node.js 22.12.0 or later",
+  "id": "904965903a5801aa617a03da002866d2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Node.js below 22.12.0.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "Node.js 22.12.0 is required."
+}

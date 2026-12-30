@@ -1,0 +1,16 @@
+{
+  "api": "afterResponseHook",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Pass afterResponseHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses",
+  "id": "98a0742df7711ac8481c304dac5ceada",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "toSSG options that set afterResponseHook directly",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "toSSG does not call an afterResponseHook set directly in its options"
+}

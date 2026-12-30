@@ -1,0 +1,16 @@
+{
+  "api": "timingSafeEqual",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Convert left to a string before calling timingSafeEqual",
+  "id": "e0789d178b3117d8ff252d5737ec75c9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Boolean arguments passed to timingSafeEqual",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "timingSafeEqual rejects the boolean argument left at type check"
+}

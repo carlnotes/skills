@@ -1,0 +1,8 @@
+{
+  "bad": "import { serveStatic } from 'hono/serve-static';\nserveStatic({ getContent: async () => null, pathResolve: (path: string) => path });",
+  "diagnostic": 2353,
+  "good": "import { serveStatic } from 'hono/serve-static';\nserveStatic({ getContent: async () => null });",
+  "identifier": "pathResolve",
+  "line": 2,
+  "mode": "types"
+}

@@ -1,0 +1,17 @@
+{
+  "api": "parseSigned",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.6",
+  "fix": "Use the same cookie name in serializeSigned and parseSigned",
+  "id": "a9b1779be853288a382909615025fa72",
+  "kinds": [
+    "security",
+    "upgrades"
+  ],
+  "lookFor": "A cookie signed by serializeSigned under one cookie name and read by parseSigned under a different cookie name",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "parseSigned does not verify a cookie that serializeSigned signed under a different cookie name"
+}
