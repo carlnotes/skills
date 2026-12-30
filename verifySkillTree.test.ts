@@ -5,7 +5,7 @@ import { validateSkillProgram } from "./validateSkillProgram"
 import { expressionDiagnostic } from "./compilerDiagnostics"
 import { groupSkillChecksByRelease, verifySkillBatch } from "./verifySkillBatch"
 import { test, expect } from "bun:test"
-import { skillFolder, parseSkillFiles } from "./verifySkillTree"
+import { checkVerifierUpdate, packagePullRequestFolder, skillFolder, parseSkillFiles } from "./verifySkillTree"
 import { renderSkillPublication } from "./renderSkillPublication"
 import { assertSkillExample } from "./renderSkillFiles"
 import {
@@ -590,4 +590,58 @@ test("bind local interface names only at type references", () => {
 	expect(() =>
 		validateSkillProgram(imports + "interface process { id: string }\nconst app = new Hono<process>()"),
 	).toThrow()
+})
+
+test("only a maintainer's own verifier update can run outside the package folder", () => {
+	const member = { id: 17, type: "User" }
+	const pr = {
+		base: { ref: "main" },
+		head: { repo: { id: 91 } },
+		user: member,
+		author_association: "MEMBER",
+	}
+	const event = { repository: { id: 91, full_name: "carlnotes/skills" }, sender: member, pull_request: pr }
+	const maintenance = ["README.md", ".github/workflows/verify.yml", "verifySkillTree.ts"]
+	expect(() => checkVerifierUpdate(event, maintenance)).not.toThrow()
+	// Reject a package alone, mixed changes, a removed package tree and empty updates.
+	for (const paths of [[], ["skills"], ["skills/kit/entries/a.json"], [...maintenance, "skills/kit/SKILL.md"]]) {
+		expect(() => checkVerifierUpdate(event, paths)).toThrow()
+	}
+	// Keep inherited branches, forks and App-authored updates on the standard path.
+	const bot = { id: 18, type: "Bot" }
+	for (const untrusted of [
+		{ ...event, sender: bot },
+		{ ...event, sender: { ...member, id: 42 } },
+		{ ...event, sender: bot, pull_request: { ...pr, user: bot } },
+		{ ...event, pull_request: { ...pr, author_association: "CONTRIBUTOR" } },
+		{ ...event, pull_request: { ...pr, head: { repo: { id: 99 } } } },
+		{ ...event, pull_request: { ...pr, base: { ref: "staging" } } },
+		{ ...event, repository: { ...event.repository, full_name: "other/skills" } },
+	]) {
+		expect(() => checkVerifierUpdate(untrusted, maintenance)).toThrow()
+	}
+})
+
+test("the App, other bots and forks can only submit data for one Skill on main", () => {
+	const repository = { id: 91, full_name: "carlnotes/skills" }
+	const member = { id: 17, type: "User" }
+	const publishingApp = { id: 18, type: "Bot" }
+	const branch = { base: { ref: "main" }, head: { repo: repository }, author_association: "MEMBER" }
+	const packageFiles = ["skills/kit/entries/a.json", "skills/kit/checks/a.json", "skills/kit/SKILL.md"]
+	for (const pr of [
+		{ ...branch, user: publishingApp },
+		{ ...branch, user: { id: 19, type: "Bot" } },
+		{ ...branch, user: member, head: { repo: { id: 24, fork: true } } },
+	]) {
+		expect(packagePullRequestFolder(repository, pr, packageFiles)).toBe("kit")
+		const event = { repository, pull_request: pr, sender: pr.user }
+		expect(() => checkVerifierUpdate(event, ["verifySkillTree.ts"])).toThrow()
+		for (const extra of ["skills/second/SKILL.md", ".github/workflows/verify.yml", "README.md", "verifySkillTree.ts"]) {
+			expect(() => packagePullRequestFolder(repository, pr, [...packageFiles, extra])).toThrow()
+		}
+		expect(() => packagePullRequestFolder(repository, pr, [])).toThrow()
+	}
+	const proposal = { ...branch, user: member }
+	expect(() => packagePullRequestFolder(repository, { ...proposal, head: {} }, packageFiles)).toThrow()
+	expect(() => packagePullRequestFolder(repository, { ...proposal, base: { ref: "test" } }, packageFiles)).toThrow()
 })

@@ -22,14 +22,56 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile --ignore-scripts --no-cache
       - run: bun test ./verifySkillTree.test.ts
+      - name: Check out a maintainer's verifier update only when no package changed
+        id: maintenance
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Keep every bot, fork and non-member on the trusted default-branch verifier.
+          if ! jq -e '
+            .repository.full_name == "carlnotes/skills" and
+            .pull_request.base.ref == "main" and
+            .pull_request.head.repo.id == .repository.id and
+            .pull_request.user.type == "User" and
+            .sender.type == "User" and .sender.id == .pull_request.user.id and
+            (.pull_request.author_association == "OWNER" or .pull_request.author_association == "MEMBER")
+          ' "$GITHUB_EVENT_PATH" >/dev/null; then
+            exit 0
+          fi
+          number=$(jq -er '.pull_request.number' "$GITHUB_EVENT_PATH")
+          head=$(jq -er '.pull_request.head.sha' "$GITHUB_EVENT_PATH")
+          [[ "$number" =~ ^[1-9][0-9]*$ && "$head" =~ ^[a-f0-9]{40}$ ]]
+          git fetch --no-tags origin "refs/pull/$number/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$head"
+          start=$(git merge-base HEAD "$head")
+          # Never check out a proposed package or combine a package edit with verifier maintenance.
+          if git diff --quiet --no-renames "$start" "$head" -- skills; then
+            git diff --quiet --no-renames HEAD "$head" -- skills
+            git switch --detach "$head"
+            echo 'verifier=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test the proposed verifier
+        if: steps.maintenance.outputs.verifier == 'true'
+        run: |
+          bun install --frozen-lockfile --ignore-scripts --no-cache
+          bun test ./verifySkillTree.test.ts
       - name: Limit the acquisition builder
         run: |
           docker buildx create --name package-skills --driver docker-container \
             --driver-opt image=moby/buildkit:buildx-stable-1@sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c \
             --driver-opt memory=2g,memory-swap=2g,cpu-quota=150000 \
             --buildkitd-config skillBuilder.toml
+      - name: Check real removals, retained methods and false claims
+        if: steps.maintenance.outputs.verifier == 'true'
+        run: |
+          bun honoProofControls.ts
+          bun zodProofControls.ts
+        env:
+          SKILL_CI_BUILDER: package-skills
       - run: bun verifySkillTree.ts
         env:
+          SKILL_VERIFIER_UPDATE: ${{ steps.maintenance.outputs.verifier }}
           SKILL_CI_BUILDER: package-skills
       - if: always()
         run: docker buildx rm package-skills
