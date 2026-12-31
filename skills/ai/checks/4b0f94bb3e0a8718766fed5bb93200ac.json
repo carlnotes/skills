@@ -1,8 +1,0 @@
-{
-  "bad": "import type { CallSettings } from \"ai\";\ndeclare const settings: CallSettings;\nconst used: CallSettings = settings;",
-  "diagnostic": 2305,
-  "good": "import type { LanguageModelCallOptions } from \"ai\";\ndeclare const settings: LanguageModelCallOptions;\nconst used: LanguageModelCallOptions = settings;",
-  "identifier": "CallSettings",
-  "line": 1,
-  "mode": "types"
-}

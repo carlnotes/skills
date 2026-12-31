@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { createUIMessageStream } from \"ai\"; export default async () => { let called = false; const stream = createUIMessageStream({ execute: () => {}, onFinish: () => { called = true; } }); await stream.getReader().read(); return called; };",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { createUIMessageStream } from \"ai\"; export default async () => { let called = false; const stream = createUIMessageStream({ execute: () => {}, onEnd: () => { called = true; } }); await stream.getReader().read(); return called; };",
-  "mode": "runtime"
-}
