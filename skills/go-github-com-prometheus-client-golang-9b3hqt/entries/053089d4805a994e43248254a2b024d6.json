@@ -1,7 +1,7 @@
 {
   "api": "minimum",
   "changedAt": "v1.10.0",
-  "checkedThrough": "v1.23.0",
+  "checkedThrough": "v1.22.0",
   "fix": "Use a runtime that meets the version requirement.",
   "id": "053089d4805a994e43248254a2b024d6",
   "kinds": [
@@ -9,7 +9,7 @@
   ],
   "lookFor": "Projects using an earlier runtime.",
   "name": "github.com/prometheus/client_golang",
-  "range": ">=v1.10.0 <v1.23.1",
+  "range": ">=v1.10.0 <v1.23.0",
   "registry": "go",
   "source": "https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md",
   "why": "The minimum runtime version is 1.13."
