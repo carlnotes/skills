@@ -1,0 +1,16 @@
+{
+  "api": "z.map",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The key schema's own code is available from the nested issues list on the wrapping key issue",
+  "id": "9c4a33b4e58098837ff710bfbcfd7353",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the top-level issue code after z.map rejects an object used as a key",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.map reports a rejected object key under a wrapping key issue with a different top-level code"
+}

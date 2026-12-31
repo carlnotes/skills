@@ -1,0 +1,16 @@
+{
+  "api": "create",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Build the string schema with the standalone z.string() factory function",
+  "id": "97c3e15d4412aa6aaf0de689ea2b13a0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "String schemas built with the static z.ZodString.create() method",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling the static create method on ZodString throws a TypeError"
+}

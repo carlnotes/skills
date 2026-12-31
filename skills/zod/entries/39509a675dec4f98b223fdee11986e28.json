@@ -1,0 +1,16 @@
+{
+  "api": "int",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "A z.number() schema with a refine check based on Number.isInteger accepts the large negative integer",
+  "id": "39509a675dec4f98b223fdee11986e28",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.number().int() schemas that receive integers below MIN_SAFE_INTEGER",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.number().int() throws ZodError when parsing an integer below MIN_SAFE_INTEGER"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "ipv6",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass ipv6 the bare address without its zone identifier",
+  "id": "a1ff3959fc0a087b6e4b3944f1b43188",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "String schemas that validate IPv6 addresses carrying a zone identifier",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "ipv6 rejects an address with a zone identifier that the earlier IPv6 validator accepted"
+}

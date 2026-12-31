@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidEnumValueIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Change the annotation to z.core.$ZodIssueInvalidValue",
+  "id": "afa48e7a4c7b011d4f90d0c9fa821915",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodInvalidEnumValueIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodInvalidEnumValueIssue type import no longer compiles"
+}

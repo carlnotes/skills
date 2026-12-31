@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodCustomIssue } from \"zod\";\ndeclare const issue: ZodCustomIssue;\nconst code: string = issue.code;",
+  "diagnostic": 2614,
+  "good": "import type { z } from \"zod\";\ndeclare const issue: z.core.$ZodIssueCustom;\nconst code: string = issue.code;",
+  "identifier": "ZodCustomIssue",
+  "line": 1,
+  "mode": "types"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "nonempty",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Define the schema with z.tuple and a rest argument where the required first element matters in the type.",
+  "id": "29b6a156fefe00265626ad1ca6388060",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Types inferred from nonempty that are assigned to a tuple with a required first element",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The type inferred from nonempty is a plain array and is not assignable to a tuple with a required first element."
+}

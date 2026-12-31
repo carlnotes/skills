@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidReturnTypeIssue } from \"zod\";\ndeclare const issue: ZodInvalidReturnTypeIssue;\nconst depth: number = issue.path.length;\nvoid depth;",
+  "diagnostic": 2614,
+  "good": "import type { ZodError } from \"zod\";\ndeclare const issue: ZodError[\"issues\"][number];\nconst depth: number = issue.path.length;\nvoid depth;",
+  "identifier": "ZodInvalidReturnTypeIssue",
+  "line": 1,
+  "mode": "types"
+}

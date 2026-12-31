@@ -1,0 +1,16 @@
+{
+  "api": "z.any",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Include the z.any() key in each object typed from the schema",
+  "id": "d177b484ba9efb153caee4abe9970019",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Objects typed from a z.object schema that leave out a z.any() field",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The inferred type now requires the key of a z.any() field"
+}

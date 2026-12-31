@@ -1,0 +1,16 @@
+{
+  "api": "refine",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Give refine an options object whose error function builds the message from the issue input",
+  "id": "2efcfdd2df32415e05229f8bd70ef1bd",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "refine calls that pass a function as the second argument to build the message",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The refine call reports a default message when its second argument is a function"
+}

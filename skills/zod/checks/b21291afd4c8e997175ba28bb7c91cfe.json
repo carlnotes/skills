@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidUnionDiscriminatorIssue } from \"zod\";\ndeclare const issue: ZodInvalidUnionDiscriminatorIssue;\nconst code: string = issue.code;",
+  "diagnostic": 2614,
+  "good": "import { z } from \"zod\";\nconst build = (): string => {\n  try {\n    z.discriminatedUnion(\"type\", [z.object({ type: z.literal(\"a\") })]);\n    return \"\";\n  } catch (error) {\n    return error instanceof Error ? error.message : \"\";\n  }\n};\nconst message: string = build();",
+  "identifier": "ZodInvalidUnionDiscriminatorIssue",
+  "line": 1,
+  "mode": "types"
+}

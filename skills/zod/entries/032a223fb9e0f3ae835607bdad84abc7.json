@@ -1,0 +1,16 @@
+{
+  "api": "ZodType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replace the definition type in the second ZodType position with the schema input type",
+  "id": "032a223fb9e0f3ae835607bdad84abc7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ZodType annotations that pass a definition type as the second type argument",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The definition type in the second ZodType position becomes the schema input type and cannot be assigned to a string"
+}

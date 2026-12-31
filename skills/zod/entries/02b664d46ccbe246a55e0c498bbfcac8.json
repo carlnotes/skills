@@ -1,0 +1,16 @@
+{
+  "api": "ctx.path",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Report the problem with ctx.addIssue and read the field path from the issues on the safeParse error",
+  "id": "02b664d46ccbe246a55e0c498bbfcac8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "superRefine callbacks that read ctx.path",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "ctx.path is undefined inside a superRefine callback on a nested object field"
+}

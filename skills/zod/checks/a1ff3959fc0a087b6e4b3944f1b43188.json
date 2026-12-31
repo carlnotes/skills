@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\"; export default async () => { const s: any = z.string(); const v = typeof s.ipv6 === \"function\" ? s.ipv6() : s.ip({ version: \"v6\" }); return v.safeParse(\"fe80::1%eth0\").success; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { const s: any = z.string(); const v = typeof s.ipv6 === \"function\" ? s.ipv6() : s.ip({ version: \"v6\" }); return v.safeParse(\"fe80::1\").success; }",
+  "mode": "runtime"
+}

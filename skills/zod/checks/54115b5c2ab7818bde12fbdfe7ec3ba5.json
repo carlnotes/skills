@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { z } from \"zod\";\nexport default async () => { return z.object({ foo: z.coerce.boolean() }).safeParse({}).success; };",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { z } from \"zod\";\nexport default async () => { return z.object({ foo: z.coerce.boolean().default(false) }).safeParse({}).success; };",
-  "mode": "runtime"
-}

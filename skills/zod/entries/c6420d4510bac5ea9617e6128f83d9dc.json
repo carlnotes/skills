@@ -1,0 +1,16 @@
+{
+  "api": "errorMap",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The option is now named error and its function can return the message as a plain string",
+  "id": "c6420d4510bac5ea9617e6128f83d9dc",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas created with an errorMap option that returns an object with a message",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "A schema created with the errorMap option no longer reports the custom message on a failed parse"
+}

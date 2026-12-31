@@ -1,0 +1,16 @@
+{
+  "api": "preprocess",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the out property of the ZodPipe returned by z.preprocess to reach the wrapped schema.",
+  "id": "ef6b7091f225072f6ad4c5e0942b37f0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "sourceType called on a schema returned by z.preprocess",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError."
+}

@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidEnumValueIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Match the code declared by z.core.$ZodIssueInvalidValue in enum error handling",
+  "id": "b4e83919cff7699b341813779a2503cd",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Enum error handling that matches the ZodInvalidEnumValueIssue code",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "A failed enum parse no longer reports the ZodInvalidEnumValueIssue code"
+}

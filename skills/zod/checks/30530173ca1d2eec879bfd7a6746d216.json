@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidTypeIssue } from \"zod\";\nconst depth = (issue: ZodInvalidTypeIssue) => issue.path.length;",
+  "diagnostic": 2614,
+  "good": "import type { z } from \"zod\";\nconst depth = (issue: z.core.$ZodIssueInvalidType) => issue.path.length;",
+  "identifier": "ZodInvalidTypeIssue",
+  "line": 1,
+  "mode": "types"
+}

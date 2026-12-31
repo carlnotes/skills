@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidLiteralIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Match the code declared by z.core.$ZodIssueInvalidValue in literal error handling",
+  "id": "4545e861a8d38f5115de603a41a7cfcb",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Literal error handling that matches the ZodInvalidLiteralIssue code",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "A failed literal parse no longer reports the ZodInvalidLiteralIssue code"
+}

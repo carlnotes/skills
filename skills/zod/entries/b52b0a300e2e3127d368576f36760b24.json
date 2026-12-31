@@ -1,0 +1,16 @@
+{
+  "api": "invalid_type",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Add z.literal(Infinity) to the number schema with or where infinite values are expected",
+  "id": "b52b0a300e2e3127d368576f36760b24",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.number() schemas that receive Infinity",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.number() now reports an invalid_type issue for Infinity"
+}

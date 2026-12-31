@@ -1,0 +1,16 @@
+{
+  "api": "literal",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Use z.symbol with a refine check for the expected symbol.",
+  "id": "3061e51c206bc7e15336de593bf9dc70",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.literal called with a symbol value",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The z.literal call with a symbol argument fails type checking."
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:\"invalid_key\"",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const r = z.map(z.object({ id: z.string() }), z.number()).safeParse(new Map([[{ id: 1 }, 1]]));\n  return r.error?.issues[0].code ?? \"none\";\n};",
+  "before": "value:\"invalid_type\"",
+  "corrected": "value:\"invalid_type\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const r = z.map(z.object({ id: z.string() }), z.number()).safeParse(new Map([[{ id: 1 }, 1]]));\n  const issue = r.error?.issues[0];\n  return issue?.code === \"invalid_key\" ? issue.issues[0].code ?? \"none\" : \"none\";\n};",
+  "mode": "runtime"
+}

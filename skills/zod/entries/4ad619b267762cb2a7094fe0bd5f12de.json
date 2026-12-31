@@ -1,0 +1,16 @@
+{
+  "api": "parse",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The caller can leave out the schema-level error on schemas where the error map passed into parse needs to supply the message",
+  "id": "4ad619b267762cb2a7094fe0bd5f12de",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to parse that pass an error map on a schema that already has its own schema-level error",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The issue message from parse now comes from the schema-level error instead of the error map passed to parse"
+}

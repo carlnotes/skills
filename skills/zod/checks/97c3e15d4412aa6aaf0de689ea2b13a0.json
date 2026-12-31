@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\"; export default async () => z.ZodString.create().parse(\"a\");",
+  "before": "value:\"a\"",
+  "corrected": "value:\"a\"",
+  "good": "import { z } from \"zod\"; export default async () => z.string().parse(\"a\");",
+  "mode": "runtime"
+}

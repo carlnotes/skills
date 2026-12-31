@@ -1,8 +1,0 @@
-{
-  "after": "value:\"undefined\"",
-  "bad": "import { z } from \"zod\";\nexport default async () => { return typeof new z.ZodError([]).formErrors; };",
-  "before": "value:\"object\"",
-  "corrected": "value:\"object\"",
-  "good": "import { z } from \"zod\";\nexport default async () => { return typeof new z.ZodError([]).flatten(); };",
-  "mode": "runtime"
-}

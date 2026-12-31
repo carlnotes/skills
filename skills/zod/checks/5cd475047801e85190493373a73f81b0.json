@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.object({ b: z.unknown() });\nconst item: z.infer<typeof schema> = {};",
+  "diagnostic": 2741,
+  "good": "import { z } from \"zod\";\nconst schema = z.object({ b: z.unknown() });\nconst item: z.infer<typeof schema> = { b: 1 };",
+  "identifier": "item",
+  "line": 3,
+  "mode": "types"
+}

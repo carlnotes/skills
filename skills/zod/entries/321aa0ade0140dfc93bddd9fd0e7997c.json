@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass one object to z.function with the argument schemas under input and the return schema under output.",
+  "id": "321aa0ade0140dfc93bddd9fd0e7997c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to z.function that pass a tuple of argument schemas and a return schema as positional arguments",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The positional argument schema given to z.function is not applied, so the callback receives the untrimmed argument."
+}

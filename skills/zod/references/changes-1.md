@@ -2,21 +2,37 @@
 
 ### Change 1
 
-`ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+`Enum` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
-- Look for instanceof checks against ZodEffects that unwrap a refined schema with innerType
-- **Why** An instanceof check against ZodEffects on a refined string schema throws a TypeError
-- **Fix** Remove the ZodEffects check and the innerType call, and check the refined schema directly against ZodString
+- Look for Member reads through the Enum property of a schema created with z.enum
+- **Why** Reading a member through Enum on a ZodEnum schema throws a TypeError
+- **Fix** The member read moves to the lowercase enum property of the schema
 
 ### Change 2
 
-`ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+`Values` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
-- Look for Uses of ZodEffects.
-- **Why** ZodEffects was removed.
-- **Fix** ZodPipe and ZodTransform for transforms, checks inside the schema for refinements
+- Look for Member reads through the Values property of a schema created with z.enum
+- **Why** Reading a member through Values on a ZodEnum schema throws a TypeError
+- **Fix** The member read moves to the lowercase enum property of the schema
 
 ### Change 3
+
+`ZodBranded` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Uses of ZodBranded.
+- **Why** ZodBranded was removed.
+- **Fix** Branding applied directly to the inferred type through the unchanged user-facing API
+
+### Change 4
+
+`ZodCustomIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodCustomIssue from zod
+- **Why** The ZodCustomIssue type import no longer compiles
+- **Fix** Change the annotation to z.core.$ZodIssueCustom
+
+### Change 5
 
 `ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -24,23 +40,127 @@
 - **Why** Checking a refined string schema with instanceof z.ZodEffects throws a TypeError
 - **Fix** Check the refined string schema against z.ZodString
 
-### Change 4
-
-`ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for instanceof ZodEffects checks on schemas that have refinements
-- **Why** An instanceof ZodEffects check on a refined string schema throws TypeError
-- **Fix** Check a refined schema against its own class, such as ZodString
-
-### Change 5
-
-`ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Refined string schemas tested with instanceof against ZodEffects
-- **Why** The instanceof test of a refined string schema against ZodEffects throws a TypeError
-- **Fix** Test the refined string schema with instanceof against ZodString
-
 ### Change 6
+
+`ZodInvalidArgumentsIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidArgumentsIssue from zod
+- **Why** The ZodInvalidArgumentsIssue type is no longer exported by zod
+- **Fix** Type annotations that used ZodInvalidArgumentsIssue can change to the public z.core.$ZodIssue type
+
+### Change 7
+
+`ZodInvalidDateIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Named type imports of ZodInvalidDateIssue from zod
+- **Why** The named type import of ZodInvalidDateIssue from zod no longer compiles
+- **Fix** The issue annotation can use core.$ZodIssueInvalidType through the core export of zod
+
+### Change 8
+
+`ZodInvalidEnumValueIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidEnumValueIssue from zod
+- **Why** The ZodInvalidEnumValueIssue type import no longer compiles
+- **Fix** Change the annotation to z.core.$ZodIssueInvalidValue
+
+### Change 9
+
+`ZodInvalidEnumValueIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Enum error handling that matches the ZodInvalidEnumValueIssue code
+- **Why** A failed enum parse no longer reports the ZodInvalidEnumValueIssue code
+- **Fix** Match the code declared by z.core.$ZodIssueInvalidValue in enum error handling
+
+### Change 10
+
+`ZodInvalidIntersectionTypesIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidIntersectionTypesIssue from zod
+- **Why** The ZodInvalidIntersectionTypesIssue type import no longer compiles
+- **Fix** Remove ZodInvalidIntersectionTypesIssue and type shared issue fields with z.core.$ZodIssueBase
+
+### Change 11
+
+`ZodInvalidLiteralIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidLiteralIssue from zod
+- **Why** The ZodInvalidLiteralIssue type import no longer compiles
+- **Fix** Change the annotation to z.core.$ZodIssueInvalidValue
+
+### Change 12
+
+`ZodInvalidLiteralIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Literal error handling that matches the ZodInvalidLiteralIssue code
+- **Why** A failed literal parse no longer reports the ZodInvalidLiteralIssue code
+- **Fix** Match the code declared by z.core.$ZodIssueInvalidValue in literal error handling
+
+### Change 13
+
+`ZodInvalidReturnTypeIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Named type imports of ZodInvalidReturnTypeIssue
+- **Why** The named type import of ZodInvalidReturnTypeIssue no longer compiles
+- **Fix** The annotation can use the element type of the public issues property in place of ZodInvalidReturnTypeIssue
+
+### Change 14
+
+`ZodInvalidStringIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidStringIssue from zod
+- **Why** The ZodInvalidStringIssue type import fails to compile because zod has no named export with that name
+- **Fix** The issue annotation can use z.core.$ZodIssueInvalidStringFormat
+
+### Change 15
+
+`ZodInvalidTypeIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidTypeIssue from zod
+- **Why** The ZodInvalidTypeIssue type import no longer compiles
+- **Fix** The issue annotation can use z.core.$ZodIssueInvalidType
+
+### Change 16
+
+`ZodInvalidUnionDiscriminatorIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidUnionDiscriminatorIssue from zod
+- **Why** The ZodInvalidUnionDiscriminatorIssue type import no longer compiles
+- **Fix** Remove the type import and handle an Error where the discriminated union schema is created
+
+### Change 17
+
+`ZodInvalidUnionIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidUnionIssue from zod
+- **Why** The ZodInvalidUnionIssue type import fails to compile because zod no longer exports that name
+- **Fix** The issue annotation can use z.core.$ZodIssueInvalidUnion
+
+### Change 18
+
+`ZodNotFiniteIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodNotFiniteIssue from zod
+- **Why** The ZodNotFiniteIssue type import no longer compiles
+- **Fix** Replace ZodNotFiniteIssue with the z.core.$ZodIssueBase type for shared issue fields
+
+### Change 19
+
+`ZodNotMultipleOfIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodNotMultipleOfIssue from zod
+- **Why** The ZodNotMultipleOfIssue type import fails to compile because zod no longer exports that name
+- **Fix** The issue annotation can use z.core.$ZodIssueNotMultipleOf
+
+### Change 20
+
+`ZodObject.prototype.deepPartial` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Uses of ZodObject.prototype.deepPartial.
+- **Why** ZodObject.prototype.deepPartial was removed.
+- **Fix** No direct alternative in Zod 4
+
+### Change 21
 
 `ZodString.prototype.cidr` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -48,7 +168,7 @@
 - **Why** ZodString.prototype.cidr was removed.
 - **Fix** Separate cidrv4 and cidrv6 methods
 
-### Change 7
+### Change 22
 
 `ZodString.prototype.ip` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -56,23 +176,31 @@
 - **Why** ZodString.prototype.ip was removed.
 - **Fix** Separate .ipv4() and .ipv6() methods
 
-### Change 8
+### Change 23
+
+`ZodTooBigIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodTooBigIssue from zod
+- **Why** The ZodTooBigIssue type import fails to compile because zod no longer exports that name
+- **Fix** The issue annotation can use z.core.$ZodIssueTooBig
+
+### Change 24
+
+`ZodTooSmallIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodTooSmallIssue from zod
+- **Why** The ZodTooSmallIssue type import fails to compile because zod no longer exports that name
+- **Fix** The issue annotation can use z.core.$ZodIssueTooSmall
+
+### Change 25
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
-- Look for ZodType annotations with only an Output generic whose input type is read with z.input
-- **Why** The input type of a ZodType annotated with only Output is now unknown
-- **Fix** Pass the Input type explicitly as the second generic of ZodType
+- Look for ZodType annotations that pass a definition type as the second type argument
+- **Why** The definition type in the second ZodType position becomes the schema input type and cannot be assigned to a string
+- **Fix** Replace the definition type in the second ZodType position with the schema input type
 
-### Change 9
-
-`ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for ZodType annotations without generics whose parsed result is assigned to a specific type
-- **Why** The parsed result of a ZodType annotated without generics is unknown.
-- **Fix** Pass the expected Output type as the first generic of ZodType.
-
-### Change 10
+### Change 26
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -80,7 +208,7 @@
 - **Why** Parsed output from a z.ZodType annotation without generics has type unknown
 - **Fix** Pass the expected output type as the first generic of z.ZodType
 
-### Change 11
+### Change 27
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -88,31 +216,7 @@
 - **Why** The Input generic of ZodType defaults to unknown when only Output is given
 - **Fix** Give ZodType an explicit Input generic as its second argument
 
-### Change 12
-
-`ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for ZodType annotations that pass ZodTypeDef as the second type argument
-- **Why** A ZodType annotation that names ZodTypeDef fails to compile
-- **Fix** Remove the ZodTypeDef argument and pass the input type as the second ZodType argument
-
-### Change 13
-
-`ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for z.ZodType annotations with only the Output generic whose input type is then used
-- **Why** The input type of z.ZodType is unknown when only the Output generic is given
-- **Fix** Pass the input type explicitly as the second generic of z.ZodType
-
-### Change 14
-
-`ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for ZodType annotations with only an output type whose input type is read
-- **Why** The input type of a ZodType annotation with only an output type is unknown
-- **Fix** Pass the input type explicitly as the second ZodType argument
-
-### Change 15
+### Change 28
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -120,23 +224,7 @@
 - **Why** The z.ZodType annotation fails to compile when the input type is the third generic
 - **Fix** Remove the Def generic and give the input type as the second generic of z.ZodType
 
-### Change 16
-
-`ZodTypeAny` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Schemas annotated as ZodTypeAny whose parse result is assigned to a specific type
-- **Why** The parse result of a schema annotated as ZodTypeAny has type unknown
-- **Fix** Annotate the schema as ZodType with an explicit Output type
-
-### Change 17
-
-`ZodTypeDef` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Type annotations that reference z.ZodTypeDef
-- **Why** The z namespace has no exported ZodTypeDef type
-- **Fix** Remove ZodTypeDef from annotations and give ZodType only its Output and Input types
-
-### Change 18
+### Change 29
 
 `ZodTypeDef` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -144,7 +232,15 @@
 - **Why** The ZodTypeDef type import no longer compiles
 - **Fix** Remove the ZodTypeDef import and drop the Def generic from ZodType annotations
 
-### Change 19
+### Change 30
+
+`ZodUnrecognizedKeysIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodUnrecognizedKeysIssue from zod
+- **Why** The ZodUnrecognizedKeysIssue type import fails to compile because zod no longer exports that name
+- **Fix** The issue annotation can use z.core.$ZodIssueUnrecognizedKeys
+
+### Change 31
 
 `_def` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -152,106 +248,10 @@
 - **Why** The typeName field under _def no longer identifies a string schema
 - **Fix** Read the schema kind from _zod.def.type and update the expected value
 
-### Change 20
-
-`_def` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Code that identifies a schema by reading typeName from _def
-- **Why** The typeName read from _def no longer identifies a string schema
-- **Fix** Read the type field from _zod.def and match its new value
-
-### Change 21
+### Change 32
 
 `base64url` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for base64url() schemas that receive padded strings
 - **Why** base64url() throws a ZodError for a padded string.
 - **Fix** Supply unpadded strings to z.base64url().
-
-### Change 22
-
-`base64url` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for A z.string().base64url() schema that receives padded strings.
-- **Why** The base64url() check rejects a string with padding.
-- **Fix** Supply the base64url() schema with strings that have no padding characters.
-
-### Change 23
-
-`default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for default() after a transform with a value typed as the schema input
-- **Why** default() rejects an input-typed value when the transform has a different output type
-- **Fix** Use prefault() for a fallback value that matches the schema input type
-
-### Change 24
-
-`default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for A default call after transform that supplies a value of the schema input type
-- **Why** The default method rejects an input type value at compile time when transform changes the output type
-- **Fix** Replace default with prefault where the fallback value has the schema input type
-
-### Change 25
-
-`default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Schemas where default follows transform and the fallback is written as the schema input type.
-- **Why** The default method returns its fallback untransformed when the parsed input is undefined.
-- **Fix** The prefault method takes a fallback of the schema input type and applies the transform to it.
-
-### Change 26
-
-`default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for A schema that calls .default() after .transform() with a fallback of the input type
-- **Why** The .default() method returns its fallback for undefined input without applying the transform.
-- **Fix** Replacing .default() with .prefault() passes the fallback through the transform.
-
-### Change 27
-
-`default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for default() calls whose argument has the input type of a transformed schema
-- **Why** The compiler rejects a default() argument that does not match the output type of the schema.
-- **Fix** Pass the input-typed value to prefault().
-
-### Change 28
-
-`errors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Code that reads the errors property on a Zod validation failure object.
-- **Why** The errors property on a validation failure object no longer holds an array.
-- **Fix** Replace the errors read with the issues property on the same object.
-
-### Change 29
-
-`errors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Reads of the errors property on a Zod validation failure object
-- **Why** The errors property no longer holds the issue array.
-- **Fix** Read the issues property on the same object.
-
-### Change 30
-
-`formErrors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Code that reads the formErrors property on a validation result object.
-- **Why** The formErrors property is undefined on the validation result object.
-- **Fix** Replace the formErrors read with a call to flatten() on the same object.
-
-### Change 31
-
-`formErrors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Reads of the formErrors property on a validation failure object
-- **Why** The formErrors property is absent from the validation failure object.
-- **Fix** Replace the formErrors read with a call to z.treeifyError and use the errors property of its result.
-
-### Change 32
-
-`int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for A z.number().int() schema that receives integers outside the safe integer range.
-- **Why** A z.number().int() schema rejects an integer above Number.MAX_SAFE_INTEGER.
-- **Fix** Where unsafe integers are valid input, replace int() with a refine() check that uses Number.isInteger.

@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\ndeclare const value: z.input<z.ZodType<string, { description?: string }>>;\nconst text: string = value;",
+  "diagnostic": 2322,
+  "good": "import { z } from \"zod\";\ndeclare const value: z.input<z.ZodType<string, string>>;\nconst text: string = value;",
+  "identifier": "text",
+  "line": 3,
+  "mode": "types"
+}

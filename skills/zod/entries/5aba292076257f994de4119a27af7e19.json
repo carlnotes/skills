@@ -1,0 +1,16 @@
+{
+  "api": "ostring",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "An explicit optional string schema",
+  "id": "5aba292076257f994de4119a27af7e19",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of ostring.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "ostring was removed."
+}

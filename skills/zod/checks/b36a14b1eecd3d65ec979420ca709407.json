@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { z } from \"zod\";\nexport default async () => { return Array.isArray(new z.ZodError([]).errors); };",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { z } from \"zod\";\nexport default async () => { return Array.isArray(new z.ZodError([]).issues); };",
-  "mode": "runtime"
-}

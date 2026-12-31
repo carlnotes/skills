@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidUnionIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The issue annotation can use z.core.$ZodIssueInvalidUnion",
+  "id": "822db73c5fe4c31531e2536fff5ee98d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodInvalidUnionIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodInvalidUnionIssue type import fails to compile because zod no longer exports that name"
+}

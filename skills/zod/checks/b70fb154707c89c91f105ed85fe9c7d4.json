@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidDateIssue } from \"zod\";\ndeclare const issue: ZodInvalidDateIssue;\nconst code: \"invalid_date\" = issue.code;",
+  "diagnostic": 2614,
+  "good": "import type { core } from \"zod\";\ndeclare const issue: core.$ZodIssueInvalidType;\nconst code: \"invalid_type\" = issue.code;",
+  "identifier": "ZodInvalidDateIssue",
+  "line": 1,
+  "mode": "types"
+}

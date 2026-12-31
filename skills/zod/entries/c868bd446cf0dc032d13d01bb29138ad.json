@@ -1,0 +1,16 @@
+{
+  "api": "refine",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.2.1",
+  "fix": "Declare the schema with z.string so the parsed value has the string type",
+  "id": "c868bd446cf0dc032d13d01bb29138ad",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A type predicate passed to refine on a z.unknown schema to narrow its output type",
+  "name": "zod",
+  "range": ">=4.0.0 <4.3.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "refine no longer narrows the schema output type from a type predicate, so the parsed value stays unknown"
+}

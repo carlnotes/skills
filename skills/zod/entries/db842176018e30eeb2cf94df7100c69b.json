@@ -1,0 +1,16 @@
+{
+  "api": "ZodNotFiniteIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replace ZodNotFiniteIssue with the z.core.$ZodIssueBase type for shared issue fields",
+  "id": "db842176018e30eeb2cf94df7100c69b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodNotFiniteIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodNotFiniteIssue type import no longer compiles"
+}

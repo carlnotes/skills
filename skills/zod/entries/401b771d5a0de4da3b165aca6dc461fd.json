@@ -1,0 +1,16 @@
+{
+  "api": "ZodObject.prototype.deepPartial",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "No direct alternative in Zod 4",
+  "id": "401b771d5a0de4da3b165aca6dc461fd",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of ZodObject.prototype.deepPartial.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "ZodObject.prototype.deepPartial was removed."
+}

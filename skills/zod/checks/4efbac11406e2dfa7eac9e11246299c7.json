@@ -1,8 +1,0 @@
-{
-  "after": "error:TypeError",
-  "bad": "import { z } from \"zod\";\nexport default async () => {\n  return z.preprocess((val) => val, z.string()) instanceof z.ZodEffects;\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { z } from \"zod\";\nexport default async () => {\n  return z.preprocess((val) => val, z.string()) instanceof z.ZodPipe;\n};",
-  "mode": "runtime"
-}

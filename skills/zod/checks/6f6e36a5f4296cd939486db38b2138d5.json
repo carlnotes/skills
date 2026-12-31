@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { z } from \"zod\";\nexport default async () => { return z.number().safeParse(Infinity).success; };",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { z } from \"zod\";\nexport default async () => { return z.union([z.number(), z.literal(Infinity)]).safeParse(Infinity).success; };",
-  "mode": "runtime"
-}

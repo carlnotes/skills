@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.0.17",
+  "fix": "Define input and output in z.function and wrap the callback with implement.",
+  "id": "fdb540b990b37cef1efe48046b26d36d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to parse on the result of z.function",
+  "name": "zod",
+  "range": ">=4.0.0 <4.1.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The result of z.function has no parse method, so the call throws a TypeError."
+}
