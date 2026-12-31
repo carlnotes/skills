@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/98ac307a-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 61 of 80 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
+Covers 63 of 82 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
 
 ## Changes
 
@@ -69,13 +69,15 @@ Covers 61 of 80 listed changes. See the [official guide](https://github.com/hono
 - [`noAuthenticationHeaderMessage`](references/changes-2.md#change-52) · The response body does not equal the noAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
 - [`node10`](references/changes-2.md#change-53) · The node10 configuration reports TS2307 for this import. · `>=5.0.0 <6.0.0`
 - [`node16`](references/changes-2.md#change-54) · The node16 configuration reports TS1479 for this import. · `>=5.0.0 <6.0.0`
-- [`onError`](references/changes-2.md#change-55) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-2.md#change-56) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-2.md#change-57) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`pathResolve`](references/changes-2.md#change-58) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
-- [`serveStatic`](references/changes-2.md#change-59) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
-- [`timingSafeEqual`](references/changes-2.md#change-60) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
-- [`validator`](references/changes-2.md#change-61) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
+- [`onError`](references/changes-2.md#change-55) · The string thrown by the handler goes to onError and the middleware catch block around next does not receive it · `>=5.0.0 <6.0.0`
+- [`onError`](references/changes-2.md#change-56) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-2.md#change-57) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-2.md#change-58) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`pathResolve`](references/changes-2.md#change-59) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
+- [`serveStatic`](references/changes-2.md#change-60) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
+- [`timingSafeEqual`](references/changes-2.md#change-61) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
+- [`timingSafeEqual`](references/changes-2.md#change-62) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
+- [`validator`](references/changes-2.md#change-63) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
 
 ## Other guides
 

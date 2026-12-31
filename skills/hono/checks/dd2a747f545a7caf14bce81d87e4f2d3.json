@@ -1,0 +1,8 @@
+{
+  "after": "value:\"none\"",
+  "bad": "import { Hono } from 'hono'; export default async () => { const app = new Hono(); let seen = 'none'; app.use(async (c, next) => { try { await next(); } catch (e) { seen = String(e); return c.text('stopped', 403); } }); app.get('/', () => { throw 'denied'; }); await app.request('/'); return seen; }",
+  "before": "value:\"denied\"",
+  "corrected": "value:\"denied\"",
+  "good": "import { Hono } from 'hono'; export default async () => { const app = new Hono(); let seen = 'none'; app.use(async (c, next) => { await next(); }); app.onError((err, c) => { seen = String(err.cause); return c.text('stopped', 403); }); app.get('/', () => { throw 'denied'; }); await app.request('/'); return seen; }",
+  "mode": "runtime"
+}
