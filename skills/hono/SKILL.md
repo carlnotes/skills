@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/98ac307a-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 64 of 83 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
+Covers 65 of 84 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
 
 ## Changes
 
@@ -74,11 +74,12 @@ Covers 64 of 83 listed changes. See the [official guide](https://github.com/hono
 - [`onError`](references/changes-2.md#change-57) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
 - [`parseSigned`](references/changes-2.md#change-58) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
 - [`parseSigned`](references/changes-2.md#change-59) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`pathResolve`](references/changes-2.md#change-60) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
-- [`serveStatic`](references/changes-2.md#change-61) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
-- [`timingSafeEqual`](references/changes-2.md#change-62) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
-- [`timingSafeEqual`](references/changes-2.md#change-63) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
-- [`validator`](references/changes-2.md#change-64) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
+- [`parseSigned`](references/changes-2.md#change-60) · in v5 does not return the value of a signed cookie string issued by v4 · `>=5.0.0 <6.0.0`
+- [`pathResolve`](references/changes-2.md#change-61) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
+- [`serveStatic`](references/changes-2.md#change-62) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
+- [`timingSafeEqual`](references/changes-2.md#change-63) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
+- [`timingSafeEqual`](references/changes-2.md#change-64) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
+- [`validator`](references/changes-3.md#change-65) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
 
 ## Other guides
 
