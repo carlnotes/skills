@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ColumnBuilderBaseConfig } from \"drizzle-orm\";\nimport type { PgArrayBuilder } from \"drizzle-orm/pg-core\";\ntype Base = ColumnBuilderBaseConfig<\"string\", \"PgText\">;\ntype Config = ColumnBuilderBaseConfig<\"array\", \"PgArray\">;\ndeclare const builder: PgArrayBuilder<Config, Base>;\nvoid builder;",
+  "diagnostic": 2344,
+  "good": "import type { ColumnBuilderBaseConfig } from \"drizzle-orm\";\nimport type { PgArrayBuilder } from \"drizzle-orm/pg-core\";\ntype Base = ColumnBuilderBaseConfig<\"string\", \"PgText\">;\ntype Config = ColumnBuilderBaseConfig<\"array\", \"PgArray\"> & { size: number | undefined; baseBuilder: Base };\ndeclare const builder: PgArrayBuilder<Config, Base>;\nvoid builder;",
+  "identifier": "Config",
+  "line": 5,
+  "mode": "types"
+}

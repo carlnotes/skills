@@ -1,0 +1,16 @@
+{
+  "api": "IndexBuilder.prototype.using",
+  "changedAt": "0.31.0",
+  "checkedThrough": "0.45.4",
+  "fix": "index().using() with the method name and columns, in place of on()",
+  "id": "b9e74d6fe107b6e8a64636fdaad2f59c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of IndexBuilder.prototype.using.",
+  "name": "drizzle-orm",
+  "range": ">=0.31.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.31.0",
+  "why": "IndexBuilder.prototype.using was removed."
+}

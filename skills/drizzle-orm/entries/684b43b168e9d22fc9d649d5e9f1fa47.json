@@ -1,0 +1,16 @@
+{
+  "api": "IndexBuilder.prototype.asc",
+  "changedAt": "0.31.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Column-level asc() inside index().on()",
+  "id": "684b43b168e9d22fc9d649d5e9f1fa47",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of IndexBuilder.prototype.asc.",
+  "name": "drizzle-orm",
+  "range": ">=0.31.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.31.0",
+  "why": "IndexBuilder.prototype.asc was removed."
+}

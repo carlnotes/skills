@@ -1,0 +1,16 @@
+{
+  "api": "onConflictDoUpdate",
+  "changedAt": "0.30.9",
+  "checkedThrough": "0.45.4",
+  "fix": "Rename the where field to setWhere for a condition on the update",
+  "id": "111020fa8cc35b27d4f0cc94ec021bbc",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Typed SQLite onConflictDoUpdate calls whose config literal contains the where field",
+  "name": "drizzle-orm",
+  "range": ">=0.30.9 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.9",
+  "why": "The compiler rejects the where field in the onConflictDoUpdate config"
+}

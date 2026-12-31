@@ -1,0 +1,16 @@
+{
+  "api": "offset",
+  "changedAt": "0.29.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Call $dynamic on the query builder before calling offset repeatedly",
+  "id": "09421cac4dc70052dc595ef4c53d9fc3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A select query builder that calls offset more than once",
+  "name": "drizzle-orm",
+  "range": ">=0.29.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0",
+  "why": "The second offset call on a select query builder is a type error"
+}

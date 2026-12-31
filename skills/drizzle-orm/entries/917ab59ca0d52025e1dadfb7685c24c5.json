@@ -1,0 +1,16 @@
+{
+  "api": "where",
+  "changedAt": "0.29.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The query builder accepts repeated where calls after $dynamic is called on it",
+  "id": "917ab59ca0d52025e1dadfb7685c24c5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A select query builder that calls where a second time",
+  "name": "drizzle-orm",
+  "range": ">=0.29.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0",
+  "why": "The second where call on a select query builder no longer compiles"
+}

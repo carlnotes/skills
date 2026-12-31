@@ -1,0 +1,16 @@
+{
+  "api": "timestamp",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Code that reads the mapped driver value of a timestamp column with withTimezone needs to expect the toISOString format",
+  "id": "f8d1e604c7035e455c920e4ac623154b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "timestamp columns with withTimezone whose mapped driver value is checked for a UTC date string suffix",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "The mapped driver value of a timestamp column with withTimezone no longer has the UTC date string suffix"
+}

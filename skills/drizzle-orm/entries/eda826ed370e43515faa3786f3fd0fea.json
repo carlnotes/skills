@@ -1,0 +1,16 @@
+{
+  "api": "PgArray",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The config type supplied to PgArray needs both the size and baseBuilder members",
+  "id": "eda826ed370e43515faa3786f3fd0fea",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom wrapper types that supply their own config type to PgArray",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgArray rejects a config type that omits the size and baseBuilder members"
+}

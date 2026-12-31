@@ -1,0 +1,16 @@
+{
+  "api": "limit",
+  "changedAt": "0.29.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Call $dynamic on the query builder before calling limit repeatedly",
+  "id": "0abd07d317b206425364fb9f53b3532a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A select query builder that calls limit more than once",
+  "name": "drizzle-orm",
+  "range": ">=0.29.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0",
+  "why": "The second limit call on a select query builder is a type error"
+}

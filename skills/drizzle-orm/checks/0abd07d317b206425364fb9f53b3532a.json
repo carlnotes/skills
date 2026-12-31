@@ -1,0 +1,8 @@
+{
+  "bad": "import { QueryBuilder, integer, pgTable } from 'drizzle-orm/pg-core';\nconst users = pgTable('users', { id: integer('id') });\nconst query = new QueryBuilder().select().from(users).limit(1);\nquery.limit(2);",
+  "diagnostic": 2339,
+  "good": "import { QueryBuilder, integer, pgTable } from 'drizzle-orm/pg-core';\nconst users = pgTable('users', { id: integer('id') });\nconst query = new QueryBuilder().select().from(users).$dynamic().limit(1);\nquery.limit(2);",
+  "identifier": "limit",
+  "line": 4,
+  "mode": "types"
+}

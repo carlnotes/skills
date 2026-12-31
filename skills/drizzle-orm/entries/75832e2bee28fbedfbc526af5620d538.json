@@ -1,0 +1,16 @@
+{
+  "api": "IndexBuilder.prototype.desc",
+  "changedAt": "0.31.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Column-level desc() inside index().on()",
+  "id": "75832e2bee28fbedfbc526af5620d538",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of IndexBuilder.prototype.desc.",
+  "name": "drizzle-orm",
+  "range": ">=0.31.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.31.0",
+  "why": "IndexBuilder.prototype.desc was removed."
+}
