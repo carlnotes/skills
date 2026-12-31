@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueTooSmall",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The issue annotation can use z.core.$ZodIssueTooSmall",
+  "id": "d5af768825ed0f779e8271f22809e008",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodTooSmallIssue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodTooSmallIssue type import no longer compiles"
+}

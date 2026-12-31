@@ -1,0 +1,16 @@
+{
+  "api": "error",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The custom message for input of the wrong type belongs in the error option of the schema",
+  "id": "4a6a4658ef7164b6407e1c9d795f68a0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas created with the invalid_type_error option",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The custom message in invalid_type_error is absent from the issue reported for input of the wrong type"
+}

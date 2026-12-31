@@ -1,0 +1,16 @@
+{
+  "api": "message",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Create a copy of the issue with the new message value",
+  "id": "295c48a672f4e49b2abcb3196c32e14d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "issue.message used as an assignment target",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The message property of a ZodIssue is readonly and rejects assignment at compile time"
+}

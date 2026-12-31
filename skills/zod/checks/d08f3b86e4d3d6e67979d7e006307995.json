@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\"; export default async () => { const s: any = z.string().transform((v) => v.length); return s._def.effect.type; }",
+  "before": "value:\"transform\"",
+  "corrected": "value:\"pipe\"",
+  "good": "import { z } from \"zod\"; export default async () => { const s: any = z.string().transform((v) => v.length); return s._def.type; }",
+  "mode": "runtime"
+}

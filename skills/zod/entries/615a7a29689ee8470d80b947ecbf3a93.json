@@ -1,0 +1,16 @@
+{
+  "api": "invalid_type_error",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replace invalid_type_error with an error function that returns the wrong type message when issue.input is defined",
+  "id": "615a7a29689ee8470d80b947ecbf3a93",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Number schemas created with an invalid_type_error option",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The invalid_type_error option no longer exists in the type of the number schema options"
+}

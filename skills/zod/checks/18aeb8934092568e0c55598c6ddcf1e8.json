@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.record(z.string());",
+  "diagnostic": 2554,
+  "good": "import { z } from \"zod\";\nconst schema = z.record(z.string(), z.string());",
+  "identifier": "record",
+  "line": 2,
+  "mode": "types"
+}

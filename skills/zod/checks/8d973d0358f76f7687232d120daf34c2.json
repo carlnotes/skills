@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const r: any = z.literal(\"a\").safeParse(\"b\");\n  const issue: z.ZodInvalidLiteralIssue = r.error.issues[0];\n  return issue.expected === \"a\";\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const r: any = z.literal(\"a\").safeParse(\"b\");\n  const issue: z.core.$ZodIssueInvalidValue = r.error.issues[0];\n  return issue.values[0] === \"a\";\n};",
+  "mode": "runtime"
+}

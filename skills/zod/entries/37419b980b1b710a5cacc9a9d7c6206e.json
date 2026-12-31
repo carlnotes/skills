@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueUnrecognizedKeys",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The issue annotation can use z.core.$ZodIssueUnrecognizedKeys",
+  "id": "37419b980b1b710a5cacc9a9d7c6206e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodUnrecognizedKeysIssue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodUnrecognizedKeysIssue type import no longer compiles"
+}

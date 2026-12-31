@@ -1,0 +1,16 @@
+{
+  "api": "ZodEffects",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The refined string schema can be annotated as ZodString, since the refinement now lives inside the schema",
+  "id": "ef26df20935917d84f5e9a9d7bbef8f4",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodEffects used to annotate refined schemas",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodEffects type import fails to compile because zod no longer exports that name"
+}

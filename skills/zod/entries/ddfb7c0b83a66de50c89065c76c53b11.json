@@ -1,0 +1,16 @@
+{
+  "api": "implement",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Define the async function with implementAsync and declare the input and output schemas in the z.function options object",
+  "id": "ddfb7c0b83a66de50c89065c76c53b11",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "implement called with an async callback on a z.function schema that has a promise output schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The function built by implement resolves to untrimmed text because the promise output schema is not applied to the async callback result"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const s = z.string().transform((v) => v.length);\n  return s._def.schema instanceof z.ZodString;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const s = z.string().transform((v) => v.length);\n  return s.in instanceof z.ZodString;\n};",
+  "mode": "runtime"
+}

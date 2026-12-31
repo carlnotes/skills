@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.number({ required_error: \"Age is required\" });\nschema.safeParse(undefined);",
+  "diagnostic": 2353,
+  "good": "import { z } from \"zod\";\nconst schema = z.number({ error: (issue) => issue.input === undefined ? \"Age is required\" : \"Not a number\" });\nschema.safeParse(undefined);",
+  "identifier": "required_error",
+  "line": 2,
+  "mode": "types"
+}

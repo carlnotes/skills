@@ -1,0 +1,16 @@
+{
+  "api": "Error",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Catch the regular Error around safeParse where the results of z.intersection may not merge",
+  "id": "823077be9e133402c614e76ba9f2ee7c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.intersection schemas whose two results cannot be merged, parsed with safeParse",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "safeParse on a z.intersection with unmergeable results throws a regular Error"
+}

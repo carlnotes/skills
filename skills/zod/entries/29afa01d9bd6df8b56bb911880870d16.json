@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueInvalidValue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The literal is available in the values array of the $ZodIssueInvalidValue issue",
+  "id": "29afa01d9bd6df8b56bb911880870d16",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the expected property from the issue of a failed z.literal parse",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The expected property on a failed z.literal issue no longer holds the schema literal"
+}

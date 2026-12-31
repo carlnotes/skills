@@ -1,0 +1,8 @@
+{
+  "after": "error:Error",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.intersection(z.string().transform(() => \"left\"), z.string().transform(() => \"right\"));\n  return schema.safeParse(\"input\").success;\n};",
+  "before": "value:false",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.intersection(z.string().transform(() => \"left\"), z.string().transform(() => \"right\"));\n  try {\n    return schema.safeParse(\"input\").success;\n  } catch (error) {\n    return error instanceof Error;\n  }\n};",
+  "mode": "runtime"
+}

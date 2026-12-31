@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const result = z.string().safeParse(5, { errorMap: () => ({ message: \"Text needed\" }) });\n  return result.error?.issues[0].message === \"Text needed\";\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const result = z.string().safeParse(5, { error: () => \"Text needed\" });\n  return result.error?.issues[0].message === \"Text needed\";\n};",
+  "mode": "runtime"
+}

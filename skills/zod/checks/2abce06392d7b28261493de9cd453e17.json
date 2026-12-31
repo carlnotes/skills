@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nz.string().superRefine((val, ctx) => {\nctx.addIssue({ code: \"custom\", message: ctx.path.join(\".\") });\n});",
+  "diagnostic": 2339,
+  "good": "import { z } from \"zod\";\nz.string().superRefine((val, ctx) => {\nctx.addIssue({ code: \"custom\", message: \"Invalid\" });\n});",
+  "identifier": "path",
+  "line": 3,
+  "mode": "types"
+}

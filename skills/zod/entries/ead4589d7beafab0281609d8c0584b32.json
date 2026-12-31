@@ -1,0 +1,16 @@
+{
+  "api": "ZodEffects",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Check the refined string schema with instanceof z.ZodString",
+  "id": "ead4589d7beafab0281609d8c0584b32",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Checks that compare _def.typeName with ZodEffects on a refined string schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The _def.typeName comparison with ZodEffects is false for a refined string schema"
+}

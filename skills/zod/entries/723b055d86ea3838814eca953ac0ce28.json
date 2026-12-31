@@ -1,0 +1,16 @@
+{
+  "api": "transform",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Keep the source schema in its own variable before calling transform and use that variable in place of sourceType",
+  "id": "723b055d86ea3838814eca953ac0ce28",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to sourceType on a schema returned by transform",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling sourceType on a transformed string schema throws a TypeError"
+}

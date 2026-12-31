@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidTypeIssue } from \"zod\"; declare const issue: ZodInvalidTypeIssue; const code: string = issue.code;",
+  "diagnostic": 2614,
+  "good": "import type { z } from \"zod\"; declare const issue: z.core.$ZodIssueInvalidType; const code: string = issue.code;",
+  "identifier": "ZodInvalidTypeIssue",
+  "line": 1,
+  "mode": "types"
+}

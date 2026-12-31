@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\ndeclare const issue: z.ZodIssue;\nissue.message = \"Invalid value\";",
+  "diagnostic": 2540,
+  "good": "import { z } from \"zod\";\ndeclare const issue: z.ZodIssue;\nconst updated = { ...issue, message: \"Invalid value\" };",
+  "identifier": "message",
+  "line": 3,
+  "mode": "types"
+}

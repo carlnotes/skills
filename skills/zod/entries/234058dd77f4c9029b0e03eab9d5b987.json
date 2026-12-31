@@ -1,0 +1,16 @@
+{
+  "api": "issues",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The handler can match z.discriminatedUnion issues on the general invalid union code in the code property",
+  "id": "234058dd77f4c9029b0e03eab9d5b987",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Handlers that compare the code property of z.discriminatedUnion issues with the dedicated discriminator code",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The issues from z.discriminatedUnion no longer carry the dedicated discriminator code when the discriminator value matches no option"
+}

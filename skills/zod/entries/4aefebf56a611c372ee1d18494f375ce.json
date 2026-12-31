@@ -1,0 +1,16 @@
+{
+  "api": "preprocess",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The schema returned by z.preprocess is now a ZodPipe, so the instanceof check needs z.ZodPipe",
+  "id": "4aefebf56a611c372ee1d18494f375ce",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An instanceof check against z.ZodEffects on a schema returned by z.preprocess",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The instanceof check against z.ZodEffects on the z.preprocess result throws a TypeError"
+}
