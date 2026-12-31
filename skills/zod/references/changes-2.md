@@ -186,13 +186,21 @@
 
 ### Change 56
 
+`issues` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Reads of the unionErrors property on entries of issues from a failed z.union parse
+- **Why** The unionErrors property on a z.union entry in issues is no longer an array
+- **Fix** Code that reads z.union failures from issues needs the errors property of $ZodIssueInvalidUnion
+
+### Change 57
+
 `literal` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for z.literal called with a symbol value
 - **Why** The z.literal call with a symbol argument fails type checking.
 - **Fix** Use z.symbol with a refine check for the expected symbol.
 
-### Change 57
+### Change 58
 
 `nonempty` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,7 +208,7 @@
 - **Why** The type inferred from nonempty is a plain array and is not assignable to a tuple with a required first element.
 - **Fix** Define the schema with z.tuple and a rest argument where the required first element matters in the type.
 
-### Change 58
+### Change 59
 
 `nonstrict` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -208,7 +216,7 @@
 - **Why** Calling nonstrict on an object schema throws a TypeError because the method was removed
 - **Fix** The object schema can call strip in place of nonstrict
 
-### Change 59
+### Change 60
 
 `onumber` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -216,7 +224,7 @@
 - **Why** onumber was removed.
 - **Fix** An explicitly defined optional number schema
 
-### Change 60
+### Change 61
 
 `ostring` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -224,7 +232,7 @@
 - **Why** ostring was removed.
 - **Fix** An explicit optional string schema
 
-### Change 61
+### Change 62
 
 `parse` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -232,7 +240,7 @@
 - **Why** The issue message from parse now comes from the schema-level error instead of the error map passed to parse
 - **Fix** The caller can leave out the schema-level error on schemas where the error map passed into parse needs to supply the message
 
-### Change 62
+### Change 63
 
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -240,18 +248,10 @@
 - **Why** Calling innerType on the schema returned by z.preprocess throws a TypeError
 - **Fix** Read the target schema from the out property of the ZodPipe returned by z.preprocess
 
-### Change 63
+### Change 64
 
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for sourceType called on a schema returned by z.preprocess
 - **Why** The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError.
 - **Fix** Read the out property of the ZodPipe returned by z.preprocess to reach the wrapped schema.
-
-### Change 64
-
-`record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Objects typed from a z.record schema with enum keys that leave out some keys
-- **Why** The type inferred from z.record with an enum key schema rejects an object with a missing key
-- **Fix** Use z.partialRecord when the enum keys are optional

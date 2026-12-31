@@ -1,0 +1,16 @@
+{
+  "api": "issues",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Code that reads z.union failures from issues needs the errors property of $ZodIssueInvalidUnion",
+  "id": "f3f1f80ab4261f6e2312c40ca0afff40",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of the unionErrors property on entries of issues from a failed z.union parse",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The unionErrors property on a z.union entry in issues is no longer an array"
+}
