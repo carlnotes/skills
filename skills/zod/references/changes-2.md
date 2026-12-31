@@ -4,11 +4,19 @@
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
+- Look for ZodType annotations that give only the Output generic while the code reads the schema input type
+- **Why** The Input generic of ZodType defaults to unknown when only Output is given
+- **Fix** Give ZodType an explicit Input generic as its second argument
+
+### Change 34
+
+`ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
 - Look for z.ZodType annotations that list Output, Def and Input as three generics
 - **Why** The z.ZodType annotation fails to compile when the input type is the third generic
 - **Fix** Remove the Def generic and give the input type as the second generic of z.ZodType
 
-### Change 34
+### Change 35
 
 `ZodTypeDef` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -16,7 +24,7 @@
 - **Why** The ZodTypeDef type import no longer compiles
 - **Fix** Remove the ZodTypeDef import and drop the Def generic from ZodType annotations
 
-### Change 35
+### Change 36
 
 `ZodUnrecognizedKeysIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -24,7 +32,7 @@
 - **Why** The ZodUnrecognizedKeysIssue type import fails to compile because zod no longer exports that name
 - **Fix** The issue annotation can use z.core.$ZodIssueUnrecognizedKeys
 
-### Change 36
+### Change 37
 
 `_def` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -32,7 +40,7 @@
 - **Why** The typeName field under _def no longer identifies a string schema
 - **Fix** Read the schema kind from _zod.def.type and update the expected value
 
-### Change 37
+### Change 38
 
 `base64url` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -40,7 +48,7 @@
 - **Why** base64url() throws a ZodError for a padded string.
 - **Fix** Supply unpadded strings to z.base64url().
 
-### Change 38
+### Change 39
 
 `code` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -48,7 +56,7 @@
 - **Why** The issue code for Infinity no longer matches the separate finite value
 - **Fix** Match code against invalid_type for infinite number input
 
-### Change 39
+### Change 40
 
 `code` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -56,7 +64,7 @@
 - **Why** The issue code for an invalid date no longer matches the date-specific value
 - **Fix** Match the issue code against invalid_type for an invalid date
 
-### Change 40
+### Change 41
 
 `create` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -64,7 +72,7 @@
 - **Why** Calling the static create method on ZodString throws a TypeError
 - **Fix** Build the string schema with the standalone z.string() factory function
 
-### Change 41
+### Change 42
 
 `ctx.path` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -72,7 +80,7 @@
 - **Why** ctx.path is undefined inside a superRefine callback on a nested object field
 - **Fix** Report the problem with ctx.addIssue and read the field path from the issues on the safeParse error
 
-### Change 42
+### Change 43
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -80,7 +88,7 @@
 - **Why** The .default() method returns its fallback for undefined input without applying the transform.
 - **Fix** Replacing .default() with .prefault() passes the fallback through the transform.
 
-### Change 43
+### Change 44
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -88,7 +96,7 @@
 - **Why** The compiler rejects a default() argument that does not match the output type of the schema.
 - **Fix** Pass the input-typed value to prefault().
 
-### Change 44
+### Change 45
 
 `errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -96,7 +104,7 @@
 - **Why** The compiler rejects errorMap as an unknown property in the number schema options
 - **Fix** The schema option is now named error and its function can return the message as a plain string
 
-### Change 45
+### Change 46
 
 `errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -104,7 +112,7 @@
 - **Why** The issue message no longer comes from the errorMap function passed to safeParse
 - **Fix** The parse option is now named error and its function can return the message as a plain string
 
-### Change 46
+### Change 47
 
 `errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -112,7 +120,7 @@
 - **Why** A schema created with the errorMap option no longer reports the custom message on a failed parse
 - **Fix** The option is now named error and its function can return the message as a plain string
 
-### Change 47
+### Change 48
 
 `errors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -120,7 +128,7 @@
 - **Why** The errors property no longer holds the issue array.
 - **Fix** Read the issues property on the same object.
 
-### Change 48
+### Change 49
 
 `formErrors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -128,7 +136,7 @@
 - **Why** The formErrors property is absent from the validation failure object.
 - **Fix** Replace the formErrors read with a call to z.treeifyError and use the errors property of its result.
 
-### Change 49
+### Change 50
 
 `int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -136,7 +144,7 @@
 - **Why** z.number().int() throws ZodError when parsing an integer below MIN_SAFE_INTEGER
 - **Fix** A z.number() schema with a refine check based on Number.isInteger accepts the large negative integer
 
-### Change 50
+### Change 51
 
 `int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -144,7 +152,7 @@
 - **Why** z.number().int() rejects an integer above the safe integer range
 - **Fix** Use z.bigint() and supply bigint values for integers outside the safe range
 
-### Change 51
+### Change 52
 
 `intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -152,7 +160,7 @@
 - **Why** safeParse on the intersection throws an Error when the two outputs cannot merge
 - **Fix** Change the schemas passed to z.intersection so both sides produce compatible outputs
 
-### Change 52
+### Change 53
 
 `intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -160,7 +168,7 @@
 - **Why** Parsing with z.intersection throws a regular Error when the two results cannot be merged
 - **Fix** Give both sides of z.intersection compatible outputs and apply the transform to the merged result
 
-### Change 53
+### Change 54
 
 `invalid_type` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -168,7 +176,7 @@
 - **Why** z.number() now reports an invalid_type issue for Infinity
 - **Fix** Add z.literal(Infinity) to the number schema with or where infinite values are expected
 
-### Change 54
+### Change 55
 
 `invalid_type_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -176,7 +184,7 @@
 - **Why** The custom message in invalid_type_error is absent from the issue reported for input of the wrong type
 - **Fix** Move the wrong type message into the error param
 
-### Change 55
+### Change 56
 
 `ipv6` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -184,7 +192,7 @@
 - **Why** ipv6 rejects an address with a zone identifier that the earlier IPv6 validator accepted
 - **Fix** Pass ipv6 the bare address without its zone identifier
 
-### Change 56
+### Change 57
 
 `issues` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -192,7 +200,7 @@
 - **Why** The unionErrors property on a z.union entry in issues is no longer an array
 - **Fix** Code that reads z.union failures from issues needs the errors property of $ZodIssueInvalidUnion
 
-### Change 57
+### Change 58
 
 `literal` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,7 +208,7 @@
 - **Why** The z.literal call with a symbol argument fails type checking.
 - **Fix** Use z.symbol with a refine check for the expected symbol.
 
-### Change 58
+### Change 59
 
 `nonempty` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -208,7 +216,7 @@
 - **Why** The type inferred from nonempty is a plain array and is not assignable to a tuple with a required first element.
 - **Fix** Define the schema with z.tuple and a rest argument where the required first element matters in the type.
 
-### Change 59
+### Change 60
 
 `nonstrict` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -216,7 +224,7 @@
 - **Why** Calling nonstrict on an object schema throws a TypeError because the method was removed
 - **Fix** The object schema can call strip in place of nonstrict
 
-### Change 60
+### Change 61
 
 `onumber` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -224,7 +232,7 @@
 - **Why** onumber was removed.
 - **Fix** An explicitly defined optional number schema
 
-### Change 61
+### Change 62
 
 `ostring` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -232,7 +240,7 @@
 - **Why** ostring was removed.
 - **Fix** An explicit optional string schema
 
-### Change 62
+### Change 63
 
 `parse` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -240,18 +248,10 @@
 - **Why** The issue message from parse now comes from the schema-level error instead of the error map passed to parse
 - **Fix** The caller can leave out the schema-level error on schemas where the error map passed into parse needs to supply the message
 
-### Change 63
+### Change 64
 
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Schemas returned by z.preprocess that are unwrapped with innerType
 - **Why** Calling innerType on the schema returned by z.preprocess throws a TypeError
 - **Fix** Read the target schema from the out property of the ZodPipe returned by z.preprocess
-
-### Change 64
-
-`preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for sourceType called on a schema returned by z.preprocess
-- **Why** The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError.
-- **Fix** Read the out property of the ZodPipe returned by z.preprocess to reach the wrapped schema.

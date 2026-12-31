@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidUnionIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Type the issue as z.core.$ZodIssueInvalidUnion and read its errors property, which holds an array in the new version",
+  "id": "904094761216631ab17f9762fdeea730",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads unionErrors from a ZodInvalidUnionIssue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The unionErrors property of a ZodInvalidUnionIssue is no longer an array"
+}

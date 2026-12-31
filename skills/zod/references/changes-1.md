@@ -178,13 +178,21 @@
 
 ### Change 23
 
+`ZodInvalidUnionIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Code that reads unionErrors from a ZodInvalidUnionIssue
+- **Why** The unionErrors property of a ZodInvalidUnionIssue is no longer an array
+- **Fix** Type the issue as z.core.$ZodIssueInvalidUnion and read its errors property, which holds an array in the new version
+
+### Change 24
+
 `ZodNotFiniteIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Type imports of ZodNotFiniteIssue from zod
 - **Why** The ZodNotFiniteIssue type import no longer compiles
 - **Fix** Replace ZodNotFiniteIssue with the z.core.$ZodIssueBase type for shared issue fields
 
-### Change 24
+### Change 25
 
 `ZodNotMultipleOfIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -192,7 +200,7 @@
 - **Why** The ZodNotMultipleOfIssue type import fails to compile because zod no longer exports that name
 - **Fix** The issue annotation can use z.core.$ZodIssueNotMultipleOf
 
-### Change 25
+### Change 26
 
 `ZodObject.prototype.deepPartial` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,7 +208,7 @@
 - **Why** ZodObject.prototype.deepPartial was removed.
 - **Fix** No direct alternative in Zod 4
 
-### Change 26
+### Change 27
 
 `ZodString.prototype.cidr` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -208,7 +216,7 @@
 - **Why** ZodString.prototype.cidr was removed.
 - **Fix** Separate cidrv4 and cidrv6 methods
 
-### Change 27
+### Change 28
 
 `ZodString.prototype.ip` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -216,7 +224,7 @@
 - **Why** ZodString.prototype.ip was removed.
 - **Fix** Separate .ipv4() and .ipv6() methods
 
-### Change 28
+### Change 29
 
 `ZodTooBigIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -224,7 +232,7 @@
 - **Why** The ZodTooBigIssue type import fails to compile because zod no longer exports that name
 - **Fix** The issue annotation can use z.core.$ZodIssueTooBig
 
-### Change 29
+### Change 30
 
 `ZodTooSmallIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -232,7 +240,7 @@
 - **Why** The ZodTooSmallIssue type import fails to compile because zod no longer exports that name
 - **Fix** The issue annotation can use z.core.$ZodIssueTooSmall
 
-### Change 30
+### Change 31
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -240,18 +248,10 @@
 - **Why** The definition type in the second ZodType position becomes the schema input type and cannot be assigned to a string
 - **Fix** Replace the definition type in the second ZodType position with the schema input type
 
-### Change 31
+### Change 32
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for z.ZodType annotations without generics whose parsed output is assigned to a specific type
 - **Why** Parsed output from a z.ZodType annotation without generics has type unknown
 - **Fix** Pass the expected output type as the first generic of z.ZodType
-
-### Change 32
-
-`ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for ZodType annotations that give only the Output generic while the code reads the schema input type
-- **Why** The Input generic of ZodType defaults to unknown when only Output is given
-- **Fix** Give ZodType an explicit Input generic as its second argument
