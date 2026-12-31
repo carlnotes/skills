@@ -1,0 +1,8 @@
+{
+  "after": "value:true",
+  "bad": "import { drizzle } from 'drizzle-orm/mysql2';\nexport default async () => {\n  const db = drizzle('mysql://root@localhost:3306/app');\n  return (db.$client as any).config.connectionConfig.supportBigNumbers;\n};",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { drizzle } from 'drizzle-orm/mysql2';\nexport default async () => {\n  const db = drizzle({ connection: { uri: 'mysql://root@localhost:3306/app', supportBigNumbers: false } });\n  return (db.$client as any).config.connectionConfig.supportBigNumbers;\n};",
+  "mode": "runtime"
+}

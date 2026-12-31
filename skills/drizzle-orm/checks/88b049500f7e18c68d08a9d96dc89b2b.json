@@ -1,0 +1,8 @@
+{
+  "after": "value:\"object\"",
+  "bad": "import { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const client: any = { options: { parsers: {}, serializers: { 114: (v: any) => JSON.stringify(v) } } };\n  drizzle(client);\n  const { 114: serialize } = client.options.serializers;\n  return typeof serialize({ a: 1 });\n};",
+  "before": "value:\"string\"",
+  "corrected": "value:\"string\"",
+  "good": "import { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const client: any = { options: { parsers: {}, serializers: { 114: (v: any) => JSON.stringify(v) } } };\n  drizzle(client);\n  const { 114: serialize } = client.options.serializers;\n  return typeof serialize(JSON.stringify({ a: 1 }));\n};",
+  "mode": "runtime"
+}

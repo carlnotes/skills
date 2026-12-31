@@ -1,0 +1,16 @@
+{
+  "api": "serializers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Direct queries that rely on date serializers need their own client that is not passed to drizzle",
+  "id": "7b737febb933a883b1a5a78ee7d2193e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom or default date serializers on a Postgres client that is also passed to drizzle",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "The timestamp entry in serializers returns its input object unchanged after the client is passed to drizzle"
+}
