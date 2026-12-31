@@ -1,7 +1,7 @@
 {
   "api": "OutputInterface",
   "changedAt": "7.0.0",
-  "checkedThrough": "7.0.83",
+  "checkedThrough": "7.0.66",
   "fix": "Remove the OutputInterface import and infer the type from the value that Output.text returns",
   "id": "cb052b7ef91edc94a4316915dd0f5497",
   "kinds": [
@@ -9,7 +9,7 @@
   ],
   "lookFor": "Type imports of OutputInterface from the ai package",
   "name": "ai",
-  "range": ">=7.0.0 <7.0.84",
+  "range": ">=7.0.0 <7.0.67",
   "registry": "npm",
   "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
   "why": "The ai package no longer exports the OutputInterface type, so the import fails to compile"
