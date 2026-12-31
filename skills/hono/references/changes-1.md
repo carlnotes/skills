@@ -98,21 +98,13 @@
 
 ### Change 13
 
-`SSG_DISABLED_RESPONSE` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
-
-- Look for Uses of SSG_DISABLED_RESPONSE.
-- **Why** SSG_DISABLED_RESPONSE was removed.
-- **Fix** X_HONO_DISABLE_SSG_HEADER_KEY in hono/ssg
-
-### Change 14
-
 `TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
 - Look for TrieRouter route patterns with a * at the end of a middle segment
 - **Why** A TrieRouter route with a * at the end of a middle segment now matches a request segment that has extra trailing characters
 - **Fix** A TrieRouter route pattern written without the * in that segment excludes request segments that have extra trailing characters
 
-### Change 15
+### Change 14
 
 `UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
@@ -120,7 +112,7 @@
 - **Why** The UnOfficalStatusCode type is no longer exported from hono/utils/http-status
 - **Fix** Import the UnofficialStatusCode type instead
 
-### Change 16
+### Change 15
 
 `UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -128,7 +120,7 @@
 - **Why** The module hono/utils/http-status has no exported member UnOfficalStatusCode
 - **Fix** Import UnofficialStatusCode from hono/utils/http-status
 
-### Change 17
+### Change 16
 
 `UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -136,7 +128,7 @@
 - **Why** The UnOfficalStatusCode type import fails type checking
 - **Fix** Import UnofficialStatusCode in place of UnOfficalStatusCode
 
-### Change 18
+### Change 17
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -144,7 +136,7 @@
 - **Why** toSSG does not call an afterGenerateHook set directly in its options
 - **Fix** Pass afterGenerateHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 19
+### Change 18
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -152,7 +144,7 @@
 - **Why** toSSG does not call the top level afterGenerateHook
 - **Fix** Pass afterGenerateHook in an object inside plugins
 
-### Change 20
+### Change 19
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -160,7 +152,7 @@
 - **Why** toSSG does not call the top level afterResponseHook
 - **Fix** Pass afterResponseHook in an object inside plugins
 
-### Change 21
+### Change 20
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -168,7 +160,7 @@
 - **Why** toSSG does not call an afterResponseHook set directly in its options
 - **Fix** Pass afterResponseHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 22
+### Change 21
 
 `basicAuth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 2.
 
@@ -176,7 +168,7 @@
 - **Why** The response status check for 401 returns false with the awaited basicAuth call
 - **Fix** Return the result of the nested basicAuth middleware from the handler
 
-### Change 23
+### Change 22
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -184,7 +176,7 @@
 - **Why** toSSG does not call a beforeRequestHook set directly in its options
 - **Fix** Pass beforeRequestHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 24
+### Change 23
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -192,7 +184,7 @@
 - **Why** toSSG does not call the top level beforeRequestHook
 - **Fix** Pass beforeRequestHook in an object inside plugins
 
-### Change 25
+### Change 24
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
@@ -200,7 +192,7 @@
 - **Why** c.json throws a TypeError when the value is undefined
 - **Fix** Pass a JSON serializable value such as null to c.json
 
-### Change 26
+### Change 25
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -208,7 +200,7 @@
 - **Why** c.json throws a TypeError when passed undefined
 - **Fix** Pass null to c.json as a JSON serializable value
 
-### Change 27
+### Change 26
 
 `c.req` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 2.
 
@@ -216,7 +208,7 @@
 - **Why** c.req instanceof Request evaluates to false inside the route handler
 - **Fix** Use c.req.raw where the native Request is needed
 
-### Change 28
+### Change 27
 
 `c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
@@ -224,7 +216,7 @@
 - **Why** The body returned by c.req.json has the type unknown
 - **Fix** Pass the expected body type explicitly to c.req.json
 
-### Change 29
+### Change 28
 
 `c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -232,7 +224,7 @@
 - **Why** Reading body.name from the untyped c.req.json result fails strict type checking
 - **Fix** Pass the expected body type explicitly to c.req.json
 
-### Change 30
+### Change 29
 
 `c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
@@ -240,7 +232,7 @@
 - **Why** The value read from c.req.queries has a type that includes undefined
 - **Fix** Handle an undefined value before using the result of c.req.queries as an array
 
-### Change 31
+### Change 30
 
 `c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -248,10 +240,18 @@
 - **Why** The tags value from c.req.queries may be undefined and cannot be assigned to the string array list
 - **Fix** Provide an empty array fallback for tags before assigning it to list
 
-### Change 32
+### Change 31
 
 `c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Values read from c.req.query called without a key and assigned to a string
 - **Why** The name value from c.req.query may be undefined and cannot be assigned to the string text
 - **Fix** Provide an empty string fallback for name before assigning it to text
+
+### Change 32
+
+`c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+
+- Look for Values read from c.req.query without a key and used directly as strings
+- **Why** The value read from c.req.query has a type that includes undefined
+- **Fix** Handle an undefined value before using the result of c.req.query as a string
