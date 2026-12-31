@@ -21,7 +21,7 @@ Covers 45 of 183 listed changes. See the [official guide](https://github.com/ver
 - [`FinishReason`](references/changes-1.md#change-4) · A Record keyed by FinishReason without an interrupted property fails type checking · `>=7.0.149 <8.0.0`
 - [`FinishReason`](references/changes-1.md#change-5) · The assertNever call in the default branch fails type checking on the interrupted member of FinishReason · `>=7.0.149 <8.0.0`
 - [`ModelCallStreamPart`](references/changes-1.md#change-6) · The ModelCallStreamPart type import fails to compile because ai no longer exports that name · `>=7.0.0 <8.0.0`
-- [`OutputInterface`](references/changes-1.md#change-7) · The ai package no longer exports the OutputInterface type, so the import fails to compile · `>=7.0.0 <7.0.67`
+- [`OutputInterface`](references/changes-1.md#change-7) · The ai package no longer exports the OutputInterface type, so the import fails to compile · `>=7.0.0 <7.0.61`
 - [`TelemetryIntegration`](references/changes-1.md#change-8) · The TelemetryIntegration type import no longer compiles because ai does not export that name · `>=7.0.0 <8.0.0`
 - [`TelemetryIntegration`](references/changes-1.md#change-9) · The TelemetryIntegration type import no longer compiles · `>=7.0.0 <8.0.0`
 - [`TelemetrySettings`](references/changes-1.md#change-10) · The ai package no longer exports a type named TelemetrySettings · `>=7.0.0 <8.0.0`
