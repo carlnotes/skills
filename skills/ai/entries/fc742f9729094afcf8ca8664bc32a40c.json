@@ -1,0 +1,16 @@
+{
+  "api": "FinishReason",
+  "changedAt": "7.0.149",
+  "checkedThrough": "7.1.23",
+  "fix": "The switch over FinishReason needs an interrupted case ahead of its default branch",
+  "id": "fc742f9729094afcf8ca8664bc32a40c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A switch over FinishReason whose default branch passes the remaining value to an assertNever function",
+  "name": "ai",
+  "range": ">=7.0.149 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The assertNever call in the default branch fails type checking on the interrupted member of FinishReason"
+}

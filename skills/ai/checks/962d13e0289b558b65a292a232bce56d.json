@@ -1,0 +1,8 @@
+{
+  "after": "value:\"undefined\"",
+  "bad": "import { generateText } from 'ai';\nexport default async () => {\n  const model: any = { specificationVersion: 'v3', provider: 'local', modelId: 'local', supportedUrls: {}, doGenerate: async () => ({ content: [{ type: 'text', text: 'hello' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) };\n  const result: any = await generateText({ model, prompt: 'hi' });\n  return typeof result.experimental_output;\n};",
+  "before": "value:\"string\"",
+  "corrected": "value:\"string\"",
+  "good": "import { generateText } from 'ai';\nexport default async () => {\n  const model: any = { specificationVersion: 'v3', provider: 'local', modelId: 'local', supportedUrls: {}, doGenerate: async () => ({ content: [{ type: 'text', text: 'hello' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) };\n  const result: any = await generateText({ model, prompt: 'hi' });\n  return typeof result.output;\n};",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "isToolOrDynamicToolUIPart",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "No replacement named in the release notes",
+  "id": "1d0e9f9535c736e87eedf8ae9cdba156",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of isToolOrDynamicToolUIPart.",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "isToolOrDynamicToolUIPart was removed."
+}

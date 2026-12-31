@@ -1,0 +1,8 @@
+{
+  "bad": "import { dynamicTool, jsonSchema } from 'ai';\ndynamicTool({ inputSchema: jsonSchema({ type: 'object' }), execute: async (_input, options) => options.experimental_context });",
+  "diagnostic": 2339,
+  "good": "import { dynamicTool, jsonSchema } from 'ai';\ndynamicTool({ inputSchema: jsonSchema({ type: 'object' }), execute: async (_input, options) => options.context });",
+  "identifier": "experimental_context",
+  "line": 2,
+  "mode": "types"
+}

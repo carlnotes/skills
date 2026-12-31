@@ -1,0 +1,16 @@
+{
+  "api": "CallSettings",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Declare timeout in the application's own type alongside CallSettings where the code still reads it",
+  "id": "460355c90fa6fc14cc1436f9c9ed7ba7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads timeout from a value typed as CallSettings",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The CallSettings type no longer declares the timeout property"
+}

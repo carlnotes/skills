@@ -1,0 +1,8 @@
+{
+  "after": "value:1",
+  "bad": "import { generateObject } from 'ai';import { MockLanguageModelV4 } from 'ai/test';export default async () => { const messages: any = [{ role: 'user', content: [{ type: 'text', text: 1 }] }]; const model = new MockLanguageModelV4({ doGenerate: async () => ({ content: [{ type: 'text', text: '{}' }], finishReason: { unified: 'stop', raw: undefined }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: undefined, cacheWrite: undefined }, outputTokens: { total: 1, text: 1, reasoning: undefined } }, warnings: [] }) }); try { await generateObject({ model, output: 'no-schema', messages, maxRetries: 0 }); } catch (e) {} return model.doGenerateCalls.length; }",
+  "before": "value:0",
+  "corrected": "value:0",
+  "good": "import { generateObject, modelMessageSchema } from 'ai';import { MockLanguageModelV4 } from 'ai/test';export default async () => { const messages: any = [{ role: 'user', content: [{ type: 'text', text: 1 }] }]; const model = new MockLanguageModelV4({ doGenerate: async () => ({ content: [{ type: 'text', text: '{}' }], finishReason: { unified: 'stop', raw: undefined }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: undefined, cacheWrite: undefined }, outputTokens: { total: 1, text: 1, reasoning: undefined } }, warnings: [] }) }); if (messages.every((m: any) => modelMessageSchema.safeParse(m).success)) { await generateObject({ model, output: 'no-schema', messages, maxRetries: 0 }); } return model.doGenerateCalls.length; }",
+  "mode": "runtime"
+}

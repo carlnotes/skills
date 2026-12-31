@@ -1,0 +1,16 @@
+{
+  "api": "experimental_activeTools",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Rename the experimental_activeTools option to activeTools in the generateText call",
+  "id": "be87e21995f6681f13103a9f4216c99b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "experimental_activeTools passed to generateText to limit the tools offered to the model",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "generateText ignores experimental_activeTools and passes the full tool set to the model"
+}

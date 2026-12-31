@@ -1,0 +1,8 @@
+{
+  "after": "value:true",
+  "bad": "import { toUIMessageChunk } from 'ai'; export default async () => { const part: any = { type: 'tool-error', toolCallId: 'c1', toolName: 'lookup', input: {}, dynamic: true, error: 'database offline' }; const chunk: any = toUIMessageChunk(part, {} as any); return chunk.errorText.includes('database offline'); }",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { toUIMessageChunk } from 'ai'; export default async () => { const part: any = { type: 'tool-error', toolCallId: 'c1', toolName: 'lookup', input: {}, dynamic: true, error: 'database offline' }; const chunk: any = toUIMessageChunk(part, { redactToolErrors: true } as any); return chunk.errorText.includes('database offline'); }",
+  "mode": "runtime"
+}

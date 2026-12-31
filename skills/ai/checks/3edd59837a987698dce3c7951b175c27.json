@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TelemetryIntegration } from \"ai\";\nconst integration: TelemetryIntegration = {};\nvoid integration;",
+  "diagnostic": 2305,
+  "good": "import type { Telemetry } from \"ai\";\nconst integration: Telemetry = {};\nvoid integration;",
+  "identifier": "TelemetryIntegration",
+  "line": 1,
+  "mode": "types"
+}

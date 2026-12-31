@@ -1,0 +1,16 @@
+{
+  "api": "experimental_output",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Read the output property on the generateText result",
+  "id": "962d13e0289b558b65a292a232bce56d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of experimental_output on a generateText result",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "Reading experimental_output on a generateText result gives undefined"
+}

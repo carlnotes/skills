@@ -1,0 +1,8 @@
+{
+  "after": "value:\"string\"",
+  "bad": "import { generateText, Output, jsonSchema } from 'ai';\nexport default async () => {\nconst model: any = { specificationVersion: 'v3', provider: 'p', modelId: 'm', supportedUrls: {}, doGenerate: async () => ({ content: [{ type: 'text', text: JSON.stringify({ ok: true }) }], finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) };\nconst options: any = { model, prompt: 'hi', experimental_output: Output.object({ schema: jsonSchema({ type: 'object', properties: { ok: { type: 'boolean' } } }) }) };\nconst result: any = await generateText(options);\nreturn typeof result.output;\n};",
+  "before": "value:\"object\"",
+  "corrected": "value:\"object\"",
+  "good": "import { generateText, Output, jsonSchema } from 'ai';\nexport default async () => {\nconst model: any = { specificationVersion: 'v3', provider: 'p', modelId: 'm', supportedUrls: {}, doGenerate: async () => ({ content: [{ type: 'text', text: JSON.stringify({ ok: true }) }], finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) };\nconst options: any = { model, prompt: 'hi', output: Output.object({ schema: jsonSchema({ type: 'object', properties: { ok: { type: 'boolean' } } }) }) };\nconst result: any = await generateText(options);\nreturn typeof result.output;\n};",
+  "mode": "runtime"
+}

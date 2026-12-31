@@ -1,0 +1,17 @@
+{
+  "api": "toUIMessageChunk",
+  "changedAt": "7.0.171",
+  "checkedThrough": "7.1.23",
+  "fix": "The redactToolErrors option set to true keeps invalid tool call error text out of the chunk from toUIMessageChunk",
+  "id": "c47c761c908a26b7f9b0d14cdf9b4cfe",
+  "kinds": [
+    "security",
+    "upgrades"
+  ],
+  "lookFor": "toUIMessageChunk converting invalid tool calls without redactToolErrors",
+  "name": "ai",
+  "range": ">=7.0.171 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "toUIMessageChunk includes the original invalid tool call error text in errorText by default"
+}

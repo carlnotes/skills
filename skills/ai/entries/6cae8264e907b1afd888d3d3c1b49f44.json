@@ -1,0 +1,17 @@
+{
+  "api": "toUIMessageChunk",
+  "changedAt": "7.0.171",
+  "checkedThrough": "7.1.23",
+  "fix": "The redactToolErrors option set to true keeps tool execution error text out of the chunk from toUIMessageChunk",
+  "id": "6cae8264e907b1afd888d3d3c1b49f44",
+  "kinds": [
+    "security",
+    "upgrades"
+  ],
+  "lookFor": "toUIMessageChunk converting failed tool executions without redactToolErrors",
+  "name": "ai",
+  "range": ">=7.0.171 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "toUIMessageChunk includes the original tool execution error text in errorText by default"
+}

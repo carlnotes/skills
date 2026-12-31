@@ -1,0 +1,16 @@
+{
+  "api": "smoothStream",
+  "changedAt": "7.0.155",
+  "checkedThrough": "7.1.23",
+  "fix": "Check that an untyped chunking string is a supported value before it reaches smoothStream",
+  "id": "4f30917d97870348918b5aa9780713b8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "smoothStream calls whose chunking option comes from untyped input",
+  "name": "ai",
+  "range": ">=7.0.155 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "smoothStream accepts an unsupported chunking string at creation"
+}

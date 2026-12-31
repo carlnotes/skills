@@ -1,0 +1,17 @@
+{
+  "api": "toUIMessageStream",
+  "changedAt": "7.0.171",
+  "checkedThrough": "7.1.23",
+  "fix": "The redactToolErrors: true option on toUIMessageStream keeps invalid tool call error text masked",
+  "id": "404c40cccf1302741656adb9cb42ff43",
+  "kinds": [
+    "security",
+    "upgrades"
+  ],
+  "lookFor": "toUIMessageStream calls without onError on streams where the model can produce an invalid tool call",
+  "name": "ai",
+  "range": ">=7.0.171 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "toUIMessageStream now puts the original invalid tool call error text in the UI message chunk"
+}

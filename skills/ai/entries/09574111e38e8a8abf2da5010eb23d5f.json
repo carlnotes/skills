@@ -1,0 +1,16 @@
+{
+  "api": "experimental_generateImage",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "generateImage in ai",
+  "id": "09574111e38e8a8abf2da5010eb23d5f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of experimental_generateImage.",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "experimental_generateImage was removed."
+}

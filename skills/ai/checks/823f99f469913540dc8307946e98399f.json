@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TelemetryIntegration } from \"ai\";\nlet integration: TelemetryIntegration | undefined;",
+  "diagnostic": 2305,
+  "good": "import type { Telemetry } from \"ai\";\nlet integration: Telemetry | undefined;",
+  "identifier": "TelemetryIntegration",
+  "line": 1,
+  "mode": "types"
+}

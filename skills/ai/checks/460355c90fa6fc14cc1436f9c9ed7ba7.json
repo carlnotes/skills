@@ -1,0 +1,8 @@
+{
+  "bad": "import type { CallSettings } from \"ai\";\ndeclare const settings: CallSettings;\nconst limit = settings.timeout;",
+  "diagnostic": 2339,
+  "good": "import type { CallSettings } from \"ai\";\ndeclare const settings: CallSettings & { timeout?: number };\nconst limit = settings.timeout;",
+  "identifier": "timeout",
+  "line": 3,
+  "mode": "types"
+}
