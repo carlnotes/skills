@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueInvalidStringFormat",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The failed format name is in the format property of $ZodIssueInvalidStringFormat",
+  "id": "f44fb03b4625b7b88feaa0ef1d7537b7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the validation property on a string format issue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The validation property of a string format issue no longer names the failed format"
+}

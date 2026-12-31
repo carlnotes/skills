@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\"; export default async () => { const i: any = z.string().email().safeParse(\"x\").error?.issues[0]; return i.validation === \"email\"; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { const i = z.string().email().safeParse(\"x\").error?.issues[0] as z.core.$ZodIssueInvalidStringFormat; return i.format === \"email\"; }",
+  "mode": "runtime"
+}
