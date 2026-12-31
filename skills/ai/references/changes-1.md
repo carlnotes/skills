@@ -50,7 +50,7 @@
 
 ### Change 7
 
-`OutputInterface` applies to `>=7.0.0 <7.0.61`. Checked through `7.0.60`. Guide 1.
+`OutputInterface` applies to `>=7.0.0 <7.0.64`. Checked through `7.0.63`. Guide 1.
 
 - Look for Type imports of OutputInterface from the ai package
 - **Why** The ai package no longer exports the OutputInterface type, so the import fails to compile
