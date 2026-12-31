@@ -218,13 +218,21 @@
 
 ### Change 60
 
+`parseSigned` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+
+- Look for parseSigned reading signed cookie strings that serializeSigned produced in v4
+- **Why** parseSigned in v5 does not return the value of a signed cookie string issued by v4
+- **Fix** Signed cookie strings issued by v4 need to be reissued with serializeSigned in v5 before parseSigned can read them
+
+### Change 61
+
 `pathResolve` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Serve Static Middleware options that include pathResolve
 - **Why** The pathResolve option fails type checking as an unknown property
 - **Fix** Remove pathResolve from the Serve Static Middleware options
 
-### Change 61
+### Change 62
 
 `serveStatic` applies to `>=4.0.0 <4.12.19`. Checked through `4.12.18`. Guide 2.
 
@@ -232,7 +240,7 @@
 - **Why** The options object passed to serveStatic lacks the required manifest property
 - **Fix** Add the manifest property to the options passed to serveStatic
 
-### Change 62
+### Change 63
 
 `timingSafeEqual` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -240,18 +248,10 @@
 - **Why** A boolean argument to timingSafeEqual fails type checking
 - **Fix** Convert the value to a string before the timingSafeEqual call
 
-### Change 63
+### Change 64
 
 `timingSafeEqual` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
 - Look for Calls to timingSafeEqual that pass an object
 - **Why** timingSafeEqual rejects an object argument at type check
 - **Fix** Convert each object to a string before it reaches timingSafeEqual
-
-### Change 64
-
-`validator` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 2.
-
-- Look for validator called with a callback as its first argument
-- **Why** The route handler is not reached when validator receives only a callback
-- **Fix** Pass the target name query as the first argument of validator and the validation callback as the second
