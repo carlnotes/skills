@@ -1,0 +1,16 @@
+{
+  "api": "onStreamEnd",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Loaded history is observable through the onMessagesChange callback, which fires when the snapshot changes the messages",
+  "id": "e1695afe58a76aec66603554c1f3f9f9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "onStreamEnd callbacks that detect history loaded by a standalone MESSAGES_SNAPSHOT",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md",
+  "why": "onStreamEnd is not called when StreamProcessor receives a standalone MESSAGES_SNAPSHOT"
+}

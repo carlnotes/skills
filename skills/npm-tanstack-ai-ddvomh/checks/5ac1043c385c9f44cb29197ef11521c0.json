@@ -1,0 +1,8 @@
+{
+  "bad": "import { summarize, type AnySummarizeAdapter } from \"@tanstack/ai\";\ndeclare const adapter: AnySummarizeAdapter;\nconst options = { adapter, text: \"article\" };\nsummarize(options);",
+  "diagnostic": 2345,
+  "good": "import { summarize, type AnySummarizeAdapter } from \"@tanstack/ai\";\ndeclare const adapter: AnySummarizeAdapter;\nconst options = { adapter, text: \"article\", threadId: \"conversation\" };\nsummarize(options);",
+  "identifier": "options",
+  "line": 4,
+  "mode": "types"
+}
