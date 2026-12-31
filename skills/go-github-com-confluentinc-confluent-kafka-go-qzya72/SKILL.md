@@ -16,9 +16,9 @@ Covers 4 of 18 listed changes. See the [official guide](https://github.com/confl
 ## Changes
 
 - [`minimum`](#change-1) · The minimum runtime version is 1.26.0. · `>=v2.16.0 <v2.16.1`
-- [`minimum`](#change-2) · The minimum runtime version is 1.14. · `>=v2.0.2 <v2.3.0`
+- [`minimum`](#change-2) · The minimum runtime version is 1.14. · `>=v2.0.2 <v2.2.0`
 - [`minimum`](#change-3) · The minimum runtime version is 1.25.0. · `>=v2.14.2 <v2.16.0`
-- [`minimum`](#change-4) · The minimum runtime version is 1.16. · `>=v2.1.0 <v2.14.0`
+- [`minimum`](#change-4) · The minimum runtime version is 1.16. · `>=v2.1.0 <v2.8.0`
 
 ## Other guides
 
@@ -34,7 +34,7 @@ Covers 4 of 18 listed changes. See the [official guide](https://github.com/confl
 
 ### Change 2
 
-`minimum` applies to `>=v2.0.2 <v2.3.0`. Checked through `v2.2.0`. Guide 1.
+`minimum` applies to `>=v2.0.2 <v2.2.0`. Checked through `v2.1.1`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.14.
@@ -50,7 +50,7 @@ Covers 4 of 18 listed changes. See the [official guide](https://github.com/confl
 
 ### Change 4
 
-`minimum` applies to `>=v2.1.0 <v2.14.0`. Checked through `v2.13.3`. Guide 1.
+`minimum` applies to `>=v2.1.0 <v2.8.0`. Checked through `v2.6.1`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.16.
