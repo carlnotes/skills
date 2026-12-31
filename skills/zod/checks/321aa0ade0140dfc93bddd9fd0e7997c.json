@@ -1,0 +1,8 @@
+{
+  "after": "value:\" a \"",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const factory = z.function(z.tuple([z.string().trim()]), z.string());\n  const fn = factory.implement((a) => a);\n  return fn(\" a \");\n};",
+  "before": "value:\"a\"",
+  "corrected": "value:\"a\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const factory = z.function({ input: [z.string().trim()], output: z.string() });\n  const fn = factory.implement((a) => a);\n  return fn(\" a \");\n};",
+  "mode": "runtime"
+}

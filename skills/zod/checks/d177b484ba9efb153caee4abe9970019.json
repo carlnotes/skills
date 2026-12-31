@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.object({ a: z.any() });\nconst item: z.infer<typeof schema> = {};",
+  "diagnostic": 2741,
+  "good": "import { z } from \"zod\";\nconst schema = z.object({ a: z.any() });\nconst item: z.infer<typeof schema> = { a: 1 };",
+  "identifier": "item",
+  "line": 3,
+  "mode": "types"
+}

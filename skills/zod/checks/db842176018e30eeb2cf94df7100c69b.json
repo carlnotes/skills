@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodNotFiniteIssue } from \"zod\";\ndeclare const issue: ZodNotFiniteIssue;\nconst depth: number = issue.path.length;",
+  "diagnostic": 2614,
+  "good": "import type { z } from \"zod\";\ndeclare const issue: z.core.$ZodIssueBase;\nconst depth: number = issue.path.length;",
+  "identifier": "ZodNotFiniteIssue",
+  "line": 1,
+  "mode": "types"
+}

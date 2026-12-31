@@ -1,0 +1,8 @@
+{
+  "after": "value:\"Invalid input\"",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.string().refine((val) => val.length > 10, (val) => ({ message: val + \" is not more than 10 characters\" }));\n  const result = schema.safeParse(\"abc\");\n  return result.error?.issues[0].message ?? \"\";\n};",
+  "before": "value:\"abc is not more than 10 characters\"",
+  "corrected": "value:\"abc is not more than 10 characters\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.string().refine((val) => val.length > 10, { error: (issue) => String(issue.input) + \" is not more than 10 characters\" });\n  const result = schema.safeParse(\"abc\");\n  return result.error?.issues[0].message ?? \"\";\n};",
+  "mode": "runtime"
+}

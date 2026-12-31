@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidLiteralIssue } from \"zod\";\ndeclare const issue: ZodInvalidLiteralIssue;\nconst message: string | undefined = issue.message;",
+  "diagnostic": 2614,
+  "good": "import type { z } from \"zod\";\ndeclare const issue: z.core.$ZodIssueInvalidValue;\nconst message: string | undefined = issue.message;",
+  "identifier": "ZodInvalidLiteralIssue",
+  "line": 1,
+  "mode": "types"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "Enum",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The member read moves to the lowercase enum property of the schema",
+  "id": "86a9591f46817918cfb2ab5124f1162c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Member reads through the Enum property of a schema created with z.enum",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Reading a member through Enum on a ZodEnum schema throws a TypeError"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass the return schema as the output option of z.function.",
+  "id": "6e443d17476b1a644c42f52d91c57faa",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to z.function with a return schema as the second positional argument",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The second positional schema given to z.function is ignored, so the wrapped function returns untrimmed text."
+}

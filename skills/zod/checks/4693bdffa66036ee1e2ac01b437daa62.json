@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => { return String(z.number().finite().safeParse(Infinity).error!.issues[0].code) === \"not_finite\"; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => { return String(z.number().finite().safeParse(Infinity).error!.issues[0].code) === \"invalid_type\"; }",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidLiteralIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Change the annotation to z.core.$ZodIssueInvalidValue",
+  "id": "37d9875a95585a8a4cb7d0555b18b9ab",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodInvalidLiteralIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodInvalidLiteralIssue type import no longer compiles"
+}

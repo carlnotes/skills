@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\"; export default async () => { return z.enum([\"red\", \"green\"]).Enum.red; }",
+  "before": "value:\"red\"",
+  "corrected": "value:\"red\"",
+  "good": "import { z } from \"zod\"; export default async () => { return z.enum([\"red\", \"green\"]).enum.red; }",
+  "mode": "runtime"
+}

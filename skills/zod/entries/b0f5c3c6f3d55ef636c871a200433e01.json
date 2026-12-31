@@ -1,0 +1,16 @@
+{
+  "api": "ZodCustomIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Change the annotation to z.core.$ZodIssueCustom",
+  "id": "b0f5c3c6f3d55ef636c871a200433e01",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodCustomIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodCustomIssue type import no longer compiles"
+}

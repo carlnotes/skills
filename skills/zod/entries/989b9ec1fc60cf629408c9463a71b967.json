@@ -1,0 +1,16 @@
+{
+  "api": "ZodBranded",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Branding applied directly to the inferred type through the unchanged user-facing API",
+  "id": "989b9ec1fc60cf629408c9463a71b967",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of ZodBranded.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "ZodBranded was removed."
+}

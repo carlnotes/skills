@@ -1,0 +1,16 @@
+{
+  "api": "invalid_type_error",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Move the wrong type message into the error param",
+  "id": "b367f7db81b5cac027bbc46368706242",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas created with an invalid_type_error param",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The custom message in invalid_type_error is absent from the issue reported for input of the wrong type"
+}

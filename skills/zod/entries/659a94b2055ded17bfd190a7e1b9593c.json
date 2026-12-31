@@ -1,0 +1,16 @@
+{
+  "api": "z.record",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.3.6",
+  "fix": "Give z.record a key schema as the first argument and the value schema as the second argument",
+  "id": "659a94b2055ded17bfd190a7e1b9593c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.record calls that pass only a value schema",
+  "name": "zod",
+  "range": ">=4.0.0 <4.4.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Parsing an object with a z.record schema built from a single argument throws a TypeError"
+}

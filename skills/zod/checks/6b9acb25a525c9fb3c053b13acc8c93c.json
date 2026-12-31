@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\nconst r = z.string({ required_error: \"This field is required\" }).safeParse(undefined);\nreturn r.error?.issues[0]?.message === \"This field is required\";\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\nconst r = z.string({ error: (issue) => issue.input === undefined ? \"This field is required\" : \"Not a string\" }).safeParse(undefined);\nreturn r.error?.issues[0]?.message === \"This field is required\";\n};",
+  "mode": "runtime"
+}

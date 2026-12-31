@@ -1,0 +1,16 @@
+{
+  "api": "z.map",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Error handling can read the value schema's code from the nested issues of the top-level z.map issue",
+  "id": "cab8074ddb8d3b6798225351d22f7578",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the top-level issue code after z.map rejects an entry value stored under an object key",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The top-level issue code for an entry value rejected by z.map under an object key now identifies the map element"
+}

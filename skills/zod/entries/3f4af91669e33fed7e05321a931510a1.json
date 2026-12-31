@@ -1,0 +1,16 @@
+{
+  "api": "z.record",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Error handling for z.record can take the key schema code from the nested issues of the key issue",
+  "id": "3f4af91669e33fed7e05321a931510a1",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the top-level issue code after z.record rejects a key",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.record reports a rejected key under a dedicated key issue code in place of the code from the key schema"
+}

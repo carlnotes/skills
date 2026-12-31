@@ -1,0 +1,16 @@
+{
+  "api": "onumber",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "An explicitly defined optional number schema",
+  "id": "0421e6815242a476e64c8da4a7401181",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of onumber.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "onumber was removed."
+}

@@ -1,0 +1,16 @@
+{
+  "api": "code",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Match the issue code against invalid_type for an invalid date",
+  "id": "71c8d99314e8c86ffb38f725de699a86",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling that matches issue code against the date-specific value for an invalid date",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The issue code for an invalid date no longer matches the date-specific value"
+}

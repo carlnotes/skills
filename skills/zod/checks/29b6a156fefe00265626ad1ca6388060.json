@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst NonEmpty = z.array(z.string()).nonempty();\ndeclare const value: z.infer<typeof NonEmpty>;\nconst first: [string, ...string[]] = value;",
+  "diagnostic": 2322,
+  "good": "import { z } from \"zod\";\nconst NonEmpty = z.tuple([z.string()], z.string());\ndeclare const value: z.infer<typeof NonEmpty>;\nconst first: [string, ...string[]] = value;",
+  "identifier": "first",
+  "line": 4,
+  "mode": "types"
+}

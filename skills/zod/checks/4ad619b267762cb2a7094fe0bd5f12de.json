@@ -1,0 +1,8 @@
+{
+  "after": "value:\"Schema-level error\"",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const params = { errorMap: () => ({ message: \"Contextual error\" }), error: () => \"Contextual error\" };\n  try {\n    z.string({ message: \"Schema-level error\" }).parse(12, params);\n    return \"parsed\";\n  } catch (e) {\n    return (e as z.ZodError).issues[0].message;\n  }\n};",
+  "before": "value:\"Contextual error\"",
+  "corrected": "value:\"Contextual error\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const params = { error: () => \"Contextual error\" };\n  try {\n    z.string().parse(12, params);\n    return \"parsed\";\n  } catch (e) {\n    return (e as z.ZodError).issues[0].message;\n  }\n};",
+  "mode": "runtime"
+}

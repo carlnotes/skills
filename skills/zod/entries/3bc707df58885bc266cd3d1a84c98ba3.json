@@ -1,0 +1,16 @@
+{
+  "api": "transform",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Check schemas returned by .transform() against ZodPipe",
+  "id": "3bc707df58885bc266cd3d1a84c98ba3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "instanceof checks against ZodEffects on schemas returned by .transform()",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The instanceof check against ZodEffects on a schema returned by .transform() throws a TypeError"
+}

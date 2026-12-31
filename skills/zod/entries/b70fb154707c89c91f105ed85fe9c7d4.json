@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidDateIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The issue annotation can use core.$ZodIssueInvalidType through the core export of zod",
+  "id": "b70fb154707c89c91f105ed85fe9c7d4",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Named type imports of ZodInvalidDateIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The named type import of ZodInvalidDateIssue from zod no longer compiles"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "z.unknown",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Include the z.unknown() key in each object typed from the schema",
+  "id": "5cd475047801e85190493373a73f81b0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Objects typed from a z.object schema that leave out a z.unknown() field",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The inferred type now requires the key of a z.unknown() field"
+}

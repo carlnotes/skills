@@ -1,0 +1,16 @@
+{
+  "api": "required_error",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Move the missing input message into the error param and check for undefined issue.input",
+  "id": "6b9acb25a525c9fb3c053b13acc8c93c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas created with a required_error param",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The custom message in required_error is absent from the issue reported for missing input"
+}

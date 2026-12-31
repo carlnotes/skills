@@ -1,0 +1,8 @@
+{
+  "after": "error:ZodError",
+  "bad": "import { z } from 'zod'; export default async () => { const n = Number.MIN_SAFE_INTEGER - 1; return z.number().int().parse(n) === n; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from 'zod'; export default async () => { const n = Number.MIN_SAFE_INTEGER - 1; return z.number().refine((v) => Number.isInteger(v)).parse(n) === n; }",
+  "mode": "runtime"
+}

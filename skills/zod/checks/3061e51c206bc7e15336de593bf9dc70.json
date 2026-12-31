@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst marker: symbol = Symbol(\"ready\");\nz.literal(marker);",
+  "diagnostic": 2769,
+  "good": "import { z } from \"zod\";\nconst marker: symbol = Symbol(\"ready\");\nz.symbol().refine((value) => value === marker);",
+  "identifier": "marker",
+  "line": 3,
+  "mode": "types"
+}

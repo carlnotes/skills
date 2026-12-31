@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidArgumentsIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Type annotations that used ZodInvalidArgumentsIssue can change to the public z.core.$ZodIssue type",
+  "id": "a41b3dd1667494779b965331c98ea4f4",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodInvalidArgumentsIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodInvalidArgumentsIssue type is no longer exported by zod"
+}

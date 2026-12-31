@@ -1,0 +1,8 @@
+{
+  "after": "value:\"undefined\"",
+  "bad": "import { z } from \"zod\";\nexport default async () => { let seen = \"\"; z.object({ name: z.string().superRefine((val, ctx) => { seen = String(ctx.path); }) }).safeParse({ name: \"a\" }); return seen; };",
+  "before": "value:\"name\"",
+  "corrected": "value:\"name\"",
+  "good": "import { z } from \"zod\";\nexport default async () => { const result = z.object({ name: z.string().superRefine((val, ctx) => { ctx.addIssue({ code: \"custom\", message: \"Invalid\" }); }) }).safeParse({ name: \"a\" }); return String(result.error?.issues[0]?.path.join(\".\")); };",
+  "mode": "runtime"
+}

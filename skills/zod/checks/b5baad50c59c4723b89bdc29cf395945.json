@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidStringIssue } from 'zod';\nconst read = (issue: ZodInvalidStringIssue) => issue.path;",
+  "diagnostic": 2614,
+  "good": "import { z } from 'zod';\nconst read = (issue: z.core.$ZodIssueInvalidStringFormat) => issue.path;",
+  "identifier": "ZodInvalidStringIssue",
+  "line": 1,
+  "mode": "types"
+}

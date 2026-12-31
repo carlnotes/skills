@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidReturnTypeIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The annotation can use the element type of the public issues property in place of ZodInvalidReturnTypeIssue",
+  "id": "6567df2e0db08da845776b19f844296e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Named type imports of ZodInvalidReturnTypeIssue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The named type import of ZodInvalidReturnTypeIssue no longer compiles"
+}
