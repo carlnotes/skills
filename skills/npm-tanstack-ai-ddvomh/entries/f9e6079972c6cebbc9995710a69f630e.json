@@ -1,0 +1,16 @@
+{
+  "api": "chunkIndex",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "A counter in onChunk that skips STEP_STARTED and STEP_FINISHED gives the text chunk its earlier position",
+  "id": "f9e6079972c6cebbc9995710a69f630e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ctx.chunkIndex read in middleware onChunk to get the position of a text chunk",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md",
+  "why": "ctx.chunkIndex in onChunk is one higher for the text chunk of a single model call"
+}

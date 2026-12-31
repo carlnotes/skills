@@ -1,0 +1,16 @@
+{
+  "api": "outputSchema",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The structured result for outputSchema is available to a reader that continues past RUN_FINISHED until the stream is done",
+  "id": "866ad23a5affac6b89c199da244b450b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A streamed chat call with outputSchema and tools whose reader stops at the earliest RUN_FINISHED event",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md",
+  "why": "With outputSchema and tools, RUN_FINISHED arrives after a tool turn and ahead of the structured result"
+}

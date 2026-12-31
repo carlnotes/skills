@@ -1,0 +1,8 @@
+{
+  "bad": "import { generateAudio } from \"@tanstack/ai\";\ntype Options = Parameters<typeof generateAudio>[0];\nconst runOptions: Pick<Options, \"threadId\"> = {};",
+  "diagnostic": 2741,
+  "good": "import { generateAudio } from \"@tanstack/ai\";\ntype Options = Parameters<typeof generateAudio>[0];\nconst runOptions: Pick<Options, \"threadId\"> = { threadId: \"conversation\" };",
+  "identifier": "runOptions",
+  "line": 3,
+  "mode": "types"
+}
