@@ -1,0 +1,16 @@
+{
+  "api": "transform",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read _def.type on the schema returned by transform, which reports pipe",
+  "id": "d08f3b86e4d3d6e67979d7e006307995",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of _def.effect.type on the schema returned by transform",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Reading _def.effect.type on a transformed string schema throws a TypeError"
+}

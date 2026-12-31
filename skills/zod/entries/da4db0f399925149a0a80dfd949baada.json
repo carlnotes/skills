@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueInvalidType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The issue annotation can use z.core.$ZodIssueInvalidType",
+  "id": "da4db0f399925149a0a80dfd949baada",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodInvalidTypeIssue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodInvalidTypeIssue type import no longer compiles"
+}

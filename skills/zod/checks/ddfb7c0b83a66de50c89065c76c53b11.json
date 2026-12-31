@@ -1,0 +1,8 @@
+{
+  "after": "value:\" a \"",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const run = z.function(z.tuple([]), z.promise(z.string().trim())).implement(async () => \" a \");\n  return await run();\n};",
+  "before": "value:\"a\"",
+  "corrected": "value:\"a\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const run = z.function({ input: [], output: z.string().trim() }).implementAsync(async () => \" a \");\n  return await run();\n};",
+  "mode": "runtime"
+}

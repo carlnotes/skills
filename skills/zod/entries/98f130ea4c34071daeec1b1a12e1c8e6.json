@@ -1,0 +1,16 @@
+{
+  "api": "transform",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Annotate the schema returned by transform with ZodPipe and ZodTransform.",
+  "id": "98f130ea4c34071daeec1b1a12e1c8e6",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ZodEffects imported as a type to annotate a schema returned by transform",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodEffects type import fails to compile because the package no longer exports that name."
+}

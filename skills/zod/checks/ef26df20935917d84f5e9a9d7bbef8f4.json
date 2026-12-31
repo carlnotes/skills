@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nimport type { ZodEffects } from \"zod\";\nconst schema: ZodEffects<z.ZodString> = z.string().refine((v) => v.length > 0);\n",
+  "diagnostic": 2305,
+  "good": "import { z } from \"zod\";\nimport type { ZodString } from \"zod\";\nconst schema: ZodString = z.string().refine((v) => v.length > 0);\n",
+  "identifier": "ZodEffects",
+  "line": 2,
+  "mode": "types"
+}

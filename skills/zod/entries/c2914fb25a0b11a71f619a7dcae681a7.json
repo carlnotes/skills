@@ -1,0 +1,16 @@
+{
+  "api": "transform",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the in property of the schema returned by transform to reach the input schema",
+  "id": "c2914fb25a0b11a71f619a7dcae681a7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads _def.schema on the schema returned by transform to reach the input schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The _def.schema property on a transformed string schema no longer holds a ZodString"
+}

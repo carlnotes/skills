@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.discriminatedUnion(\"kind\", [z.object({ kind: z.literal(\"red\") }), z.object({ kind: z.literal(\"blue\") })]);\n  const result = schema.safeParse({ kind: \"green\" });\n  return Boolean(result.error?.issues.some((issue) => String(issue.code) === \"invalid_union_discriminator\"));\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.discriminatedUnion(\"kind\", [z.object({ kind: z.literal(\"red\") }), z.object({ kind: z.literal(\"blue\") })]);\n  const result = schema.safeParse({ kind: \"green\" });\n  return Boolean(result.error?.issues.some((issue) => String(issue.code) === \"invalid_union\"));\n};",
+  "mode": "runtime"
+}

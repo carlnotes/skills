@@ -1,0 +1,16 @@
+{
+  "api": "refine",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Use the refined schema directly, since refinements now live inside the schema itself",
+  "id": "3eaf891a2fcdc6425d59c25399c963c2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads _def.schema on the schema returned by refine to reach the original schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The _def.schema property on a refined string schema no longer holds a ZodString"
+}

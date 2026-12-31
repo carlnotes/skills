@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueInvalidStringFormat",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The issue annotation can use z.core.$ZodIssueInvalidStringFormat",
+  "id": "f9f7c6a39696d8f0ec3b968da6ebe418",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodInvalidStringIssue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodInvalidStringIssue type import no longer compiles"
+}

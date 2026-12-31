@@ -1,0 +1,16 @@
+{
+  "api": "error",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The second argument of safeParse takes a function in the error option that returns the message as a string",
+  "id": "cfae7994de4562fe82d8f1d844e6199b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to safeParse with errorMap in the second argument",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The message returned by an errorMap passed to safeParse is absent from the reported issue"
+}

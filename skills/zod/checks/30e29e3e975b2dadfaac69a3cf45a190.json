@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.string().refine((v) => v.length > 0);\n  return schema.innerType().safeParse(\"ab\").success;\n};\n",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.string().refine((v) => v.length > 0);\n  return schema.safeParse(\"ab\").success;\n};\n",
+  "mode": "runtime"
+}

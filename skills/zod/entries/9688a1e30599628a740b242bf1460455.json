@@ -1,0 +1,16 @@
+{
+  "api": "error",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The schema takes a function in the error option that returns the message as a string",
+  "id": "9688a1e30599628a740b242bf1460455",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas created with the errorMap option",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The message returned by the errorMap option of a schema is absent from the reported issue"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The return schema belongs in the output option of z.function, and error handling can read the code of the underlying schema issue",
+  "id": "878df12faaab1cf90d99752108c53076",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling around a z.function wrapper that checks for the dedicated return type issue code",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "An invalid return value from the z.function callback no longer yields an issue with the dedicated return type code"
+}

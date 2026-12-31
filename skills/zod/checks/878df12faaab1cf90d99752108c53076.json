@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => { const f = z.function(z.tuple([]), z.string()).implement(() => 1 as never); try { f(); return false; } catch (e) { return (e as z.ZodError).issues[0].code === \"invalid_return_type\"; } };",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => { const f = z.function({ input: [], output: z.string() }).implement(() => 1 as never); try { f(); return false; } catch (e) { return (e as z.ZodError).issues[0].code === \"invalid_type\"; } };",
+  "mode": "runtime"
+}

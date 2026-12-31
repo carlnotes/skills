@@ -1,0 +1,16 @@
+{
+  "api": "ctx.path",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Remove the ctx.path read from the superRefine callback and build the issue message without it",
+  "id": "2abce06392d7b28261493de9cd453e17",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "superRefine callbacks that read ctx.path in TypeScript code",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Reading ctx.path in a superRefine callback is a compile error because the property is no longer available on ctx"
+}

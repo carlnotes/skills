@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const make: any = z.function;\n  const f = make(z.tuple([z.string()]), z.string()).implement(() => \"ok\");\n  try {\n    f(1);\n    return false;\n  } catch (e: any) {\n    return e.issues[0].code === \"invalid_arguments\";\n  }\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const make: any = z.function;\n  const f = make({ input: [z.string()], output: z.string() }).implement(() => \"ok\");\n  try {\n    f(1);\n    return false;\n  } catch (e: any) {\n    return e.issues[0].code === \"invalid_type\";\n  }\n};",
+  "mode": "runtime"
+}

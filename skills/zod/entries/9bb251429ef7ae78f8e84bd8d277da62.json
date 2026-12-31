@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueNotMultipleOf",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The issue annotation can use z.core.$ZodIssueNotMultipleOf",
+  "id": "9bb251429ef7ae78f8e84bd8d277da62",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodNotMultipleOfIssue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodNotMultipleOfIssue type import no longer compiles"
+}

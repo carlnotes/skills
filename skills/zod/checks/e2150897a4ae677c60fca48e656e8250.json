@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema: z.ZodEffects<z.ZodString, string, unknown> = z.preprocess((val) => val, z.string());",
+  "diagnostic": 2694,
+  "good": "import { z } from \"zod\";\nconst schema: z.ZodPipe<z.ZodTransform, z.ZodString> = z.preprocess((val) => val, z.string());",
+  "identifier": "ZodEffects",
+  "line": 2,
+  "mode": "types"
+}

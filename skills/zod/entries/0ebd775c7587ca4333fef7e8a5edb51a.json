@@ -1,0 +1,16 @@
+{
+  "api": "_def",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Object schema fields are read from the shape property under _zod.def without a function call",
+  "id": "0ebd775c7587ca4333fef7e8a5edb51a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Object schema code that calls _def.shape as a function",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling shape on the _def of an object schema throws TypeError"
+}

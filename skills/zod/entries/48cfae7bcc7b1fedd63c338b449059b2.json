@@ -1,0 +1,16 @@
+{
+  "api": "path",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Build a new object from the issue with the changed path instead of assigning to the existing issue",
+  "id": "48cfae7bcc7b1fedd63c338b449059b2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that assigns a new array to the path property of a ZodIssue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Assigning to path on a ZodIssue fails to compile because the property is readonly"
+}

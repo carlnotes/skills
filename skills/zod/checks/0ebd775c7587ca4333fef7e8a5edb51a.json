@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\"; export default async () => { const schema = z.object({ name: z.string() }); return Object.keys(schema._def.shape()).length; }",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { z } from \"zod\"; export default async () => { const schema = z.object({ name: z.string() }); return Object.keys(schema._zod.def.shape).length; }",
+  "mode": "runtime"
+}

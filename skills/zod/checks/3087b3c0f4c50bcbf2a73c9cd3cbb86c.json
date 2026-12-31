@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\ndeclare const issue: z.ZodIssue;\nconst path: (string | number)[] = issue.path;",
+  "diagnostic": 2322,
+  "good": "import { z } from \"zod\";\ndeclare const issue: z.ZodIssue;\nconst path: PropertyKey[] = issue.path;",
+  "identifier": "path",
+  "line": 3,
+  "mode": "types"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "z.record",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass a key schema as the first argument of z.record and the value schema as the second",
+  "id": "18aeb8934092568e0c55598c6ddcf1e8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.record called with only a value schema in TypeScript code",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The z.record call with a single schema argument fails type checking"
+}
