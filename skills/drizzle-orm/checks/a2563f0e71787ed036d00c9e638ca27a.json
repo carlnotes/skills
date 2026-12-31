@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ColumnBaseConfig } from \"drizzle-orm\";\nimport type { PgVector } from \"drizzle-orm/pg-core\";\ntype Config = ColumnBaseConfig<\"array\", \"PgVector\">;\ndeclare const column: PgVector<Config>;",
+  "diagnostic": 2344,
+  "good": "import type { ColumnBaseConfig } from \"drizzle-orm\";\nimport type { PgVector } from \"drizzle-orm/pg-core\";\ntype Config = ColumnBaseConfig<\"array\", \"PgVector\"> & { dimensions: 3 };\ndeclare const column: PgVector<Config>;",
+  "identifier": "Config",
+  "line": 4,
+  "mode": "types"
+}

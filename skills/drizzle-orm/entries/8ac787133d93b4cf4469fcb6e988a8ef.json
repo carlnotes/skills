@@ -1,0 +1,16 @@
+{
+  "api": "supportBigNumbers",
+  "changedAt": "0.41.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Pass a connection object with supportBigNumbers set to false to keep the option disabled",
+  "id": "8ac787133d93b4cf4469fcb6e988a8ef",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "mysql2 drizzle instances created from a connection string without choosing supportBigNumbers",
+  "name": "drizzle-orm",
+  "range": ">=0.41.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.41.0",
+  "why": "A mysql2 driver created from a connection string now has supportBigNumbers enabled"
+}

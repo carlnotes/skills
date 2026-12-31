@@ -1,0 +1,16 @@
+{
+  "api": "PgVector",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Add a dimensions property to the column config type passed to PgVector",
+  "id": "a2563f0e71787ed036d00c9e638ca27a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "PgVector given a column config type that has no dimensions property",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgVector rejects a column config type that lacks dimensions"
+}

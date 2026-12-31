@@ -1,0 +1,16 @@
+{
+  "api": "PgBinaryVectorBuilderInitial",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The PgBinaryVectorBuilderInitial reference needs a dimensions type after the column name type",
+  "id": "becf1c73f623d2900b1303b9b4f8ee36",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom wrappers that reference PgBinaryVectorBuilderInitial with only a column name type",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgBinaryVectorBuilderInitial with only a column name type no longer compiles"
+}

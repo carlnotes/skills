@@ -1,0 +1,5 @@
+{
+  "member": "PreparedQuery.prototype.free",
+  "mode": "export",
+  "path": "drizzle-orm/sql-js"
+}

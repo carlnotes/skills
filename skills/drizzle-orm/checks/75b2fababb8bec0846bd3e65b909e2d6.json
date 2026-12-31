@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ColumnBuilderBaseConfig } from \"drizzle-orm\";\nimport type { PgBinaryVectorBuilder } from \"drizzle-orm/pg-core\";\ntype Config = ColumnBuilderBaseConfig<\"string\", \"PgBinaryVector\">;\ndeclare const builder: PgBinaryVectorBuilder<Config>;",
+  "diagnostic": 2344,
+  "good": "import type { ColumnBuilderBaseConfig } from \"drizzle-orm\";\nimport type { PgBinaryVectorBuilder } from \"drizzle-orm/pg-core\";\ntype Config = ColumnBuilderBaseConfig<\"string\", \"PgBinaryVector\"> & { dimensions: number };\ndeclare const builder: PgBinaryVectorBuilder<Config>;",
+  "identifier": "Config",
+  "line": 4,
+  "mode": "types"
+}

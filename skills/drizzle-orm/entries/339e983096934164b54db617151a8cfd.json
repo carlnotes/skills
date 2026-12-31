@@ -1,0 +1,16 @@
+{
+  "api": "PgVectorBuilder",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Add a numeric dimensions property to the config type passed to PgVectorBuilder",
+  "id": "339e983096934164b54db617151a8cfd",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "PgVectorBuilder given a config type that has no dimensions property",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgVectorBuilder rejects a config type that lacks dimensions"
+}

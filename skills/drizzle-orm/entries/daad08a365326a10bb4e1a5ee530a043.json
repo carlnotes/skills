@@ -1,0 +1,16 @@
+{
+  "api": "PgHalfVectorBuilder",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The config type given to PgHalfVectorBuilder needs a numeric dimensions property",
+  "id": "daad08a365326a10bb4e1a5ee530a043",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom wrappers that reference PgHalfVectorBuilder with a config type lacking dimensions",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgHalfVectorBuilder rejects a config type that has no dimensions property"
+}
