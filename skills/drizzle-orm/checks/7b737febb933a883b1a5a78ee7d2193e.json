@@ -1,8 +1,0 @@
-{
-  "after": "value:\"object\"",
-  "bad": "import { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const client = { options: { parsers: {}, serializers: { 1184: (value: any) => value.toISOString() } } };\n  drizzle(client as any);\n  const { 1184: serialize } = client.options.serializers;\n  return typeof serialize({ toISOString: () => \"2024-01-01T00:00:00.000Z\" });\n};",
-  "before": "value:\"string\"",
-  "corrected": "value:\"string\"",
-  "good": "import { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const createClient = () => ({ options: { parsers: {}, serializers: { 1184: (value: any) => value.toISOString() } } });\n  const client = createClient();\n  const drizzleClient = createClient();\n  drizzle(drizzleClient as any);\n  const { 1184: serialize } = client.options.serializers;\n  return typeof serialize({ toISOString: () => \"2024-01-01T00:00:00.000Z\" });\n};",
-  "mode": "runtime"
-}

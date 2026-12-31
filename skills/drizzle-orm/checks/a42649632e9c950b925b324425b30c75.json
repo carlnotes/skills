@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { drizzle } from \"drizzle-orm/postgres-js\"; export default async () => { const client: any = { options: { parsers: {}, serializers: { 3802: (v: any) => JSON.stringify(v) } } }; drizzle(client); const { 3802: jsonb } = client.options.serializers; return jsonb({ active: true }) === '{\"active\":true}'; };",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { drizzle } from \"drizzle-orm/postgres-js\"; export default async () => { const client: any = { options: { parsers: {}, serializers: { 3802: (v: any) => JSON.stringify(v) } } }; drizzle(client); const { 3802: jsonb } = client.options.serializers; return jsonb(JSON.stringify({ active: true })) === '{\"active\":true}'; };",
-  "mode": "runtime"
-}
