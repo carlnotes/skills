@@ -15,9 +15,9 @@ Covers 7 of 110 listed changes. See the [official guide](https://github.com/prom
 
 ## Changes
 
-- [`minimum`](#change-1) · The minimum runtime version is 1.13. · `>=v1.10.0 <v1.21.1`
+- [`minimum`](#change-1) · The minimum runtime version is 1.13. · `>=v1.10.0 <v1.21.0`
 - [`minimum`](#change-2) · The minimum runtime version is 1.22. · `>=v1.22.0 <v1.23.0`
-- [`minimum`](#change-3) · The minimum runtime version is 1.17. · `>=v1.13.0 <v1.21.1`
+- [`minimum`](#change-3) · The minimum runtime version is 1.17. · `>=v1.13.0 <v1.21.0`
 - [`minimum`](#change-4) · The minimum runtime version is 1.23. · `>=v1.23.0 <v1.24.0`
 - [`minimum`](#change-5) · The minimum runtime version is 1.20. · `>=v1.19.0 <v1.21.0`
 - [`minimum`](#change-6) · The minimum runtime version is 1.25. · `>=v1.24.0 <v1.25.0`
@@ -29,7 +29,7 @@ Covers 7 of 110 listed changes. See the [official guide](https://github.com/prom
 
 ### Change 1
 
-`minimum` applies to `>=v1.10.0 <v1.21.1`. Checked through `v1.21.0`. Guide 1.
+`minimum` applies to `>=v1.10.0 <v1.21.0`. Checked through `v1.20.5`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.13.
@@ -45,7 +45,7 @@ Covers 7 of 110 listed changes. See the [official guide](https://github.com/prom
 
 ### Change 3
 
-`minimum` applies to `>=v1.13.0 <v1.21.1`. Checked through `v1.21.0`. Guide 1.
+`minimum` applies to `>=v1.13.0 <v1.21.0`. Checked through `v1.20.5`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.17.
