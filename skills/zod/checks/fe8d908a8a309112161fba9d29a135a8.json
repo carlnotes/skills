@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\"; export default async () => { const i: any = z.string().safeParse(1).error?.issues[0]; return i.received === \"number\"; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { const i = z.string().safeParse(1, { reportInput: true }).error?.issues[0] as z.core.$ZodIssueInvalidType; return typeof i.input === \"number\"; }",
+  "mode": "runtime"
+}

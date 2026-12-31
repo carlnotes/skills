@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueInvalidType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "With the reportInput parse option enabled, the input property of $ZodIssueInvalidType holds the rejected value and its type can be read there",
+  "id": "fe8d908a8a309112161fba9d29a135a8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads received on an invalid type issue from safeParse",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The received property of an invalid type issue no longer names the type of the rejected input"
+}
