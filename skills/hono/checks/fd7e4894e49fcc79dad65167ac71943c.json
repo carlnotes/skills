@@ -1,0 +1,5 @@
+{
+  "mode": "storedValue",
+  "read": "import { parseSigned } from 'hono/utils/cookie'\nexport default async (stored) => {\n  const parsed = await parseSigned(stored, 'example signing text', 'session')\n  return parsed.session === 'blue'\n}",
+  "write": "import { serializeSigned } from 'hono/utils/cookie'\nexport default async () => {\n  return await serializeSigned('session', 'blue', 'example signing text')\n}"
+}

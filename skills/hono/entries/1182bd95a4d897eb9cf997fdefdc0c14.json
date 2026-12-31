@@ -1,0 +1,16 @@
+{
+  "api": "cloneRawRequest",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Measure the body bytes of the request returned by cloneRawRequest instead of reading its Content-Length header.",
+  "id": "1182bd95a4d897eb9cf997fdefdc0c14",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the Content-Length header from the result of cloneRawRequest after the body was read as text",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "The request returned by cloneRawRequest has no Content-Length header when the text body had a BOM."
+}

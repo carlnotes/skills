@@ -1,0 +1,8 @@
+{
+  "after": "value:404",
+  "bad": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  app.get('/x*y', (c) => c.text('ok'))\n  const res = await app.request('/xay')\n  return res.status\n}",
+  "before": "value:200",
+  "corrected": "value:200",
+  "good": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  app.get('/:name{x.+y}', (c) => c.text('ok'))\n  const res = await app.request('/xay')\n  return res.status\n}",
+  "mode": "runtime"
+}

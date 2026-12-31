@@ -1,0 +1,8 @@
+{
+  "bad": "import type { Context } from 'hono'\ndeclare const c: Context\nasync function read() {\n  const body = await c.req.json()\n  return body.name\n}",
+  "diagnostic": 18046,
+  "good": "import type { Context } from 'hono'\ndeclare const c: Context\nasync function read() {\n  const body = await c.req.json<{ name: string }>()\n  return body.name\n}",
+  "identifier": "body",
+  "line": 5,
+  "mode": "types"
+}

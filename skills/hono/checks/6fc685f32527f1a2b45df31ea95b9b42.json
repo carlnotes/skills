@@ -1,0 +1,8 @@
+{
+  "after": "error:UnsupportedPathError",
+  "bad": "import { RegExpRouter } from 'hono/router/reg-exp-router'\nexport default async () => {\n  const router = new RegExpRouter<string>()\n  router.add('GET', '/x/*', 'a')\n  router.add('GET', '/x*/y', 'b')\n  return router.match('GET', '/xz/y')[0].length\n}",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { TrieRouter } from 'hono/router/trie-router'\nexport default async () => {\n  const router = new TrieRouter<string>()\n  router.add('GET', '/x/*', 'a')\n  router.add('GET', '/x*/y', 'b')\n  return router.match('GET', '/xz/y')[0].length\n}",
+  "mode": "runtime"
+}

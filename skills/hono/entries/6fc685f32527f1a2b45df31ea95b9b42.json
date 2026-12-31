@@ -1,0 +1,16 @@
+{
+  "api": "RegExpRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Use TrieRouter for a route set that combines /x*/y and /x/*.",
+  "id": "6fc685f32527f1a2b45df31ea95b9b42",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A RegExpRouter instance that registers both /x*/y and /x/*",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "RegExpRouter throws UnsupportedPathError when it matches a path with /x*/y and /x/* registered together."
+}

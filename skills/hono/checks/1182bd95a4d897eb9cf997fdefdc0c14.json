@@ -1,0 +1,8 @@
+{
+  "after": "value:null",
+  "bad": "import { HonoRequest, cloneRawRequest } from 'hono/request'\nexport default async () => {\n  const raw = new Request('http://localhost/', { method: 'POST', headers: { 'Content-Length': '5' }, body: new Uint8Array([239, 187, 191, 104, 105]) })\n  const req = new HonoRequest(raw)\n  await req.text()\n  const clone = await cloneRawRequest(req)\n  return clone.headers.get('Content-Length')\n}",
+  "before": "value:\"5\"",
+  "corrected": "value:2",
+  "good": "import { HonoRequest, cloneRawRequest } from 'hono/request'\nexport default async () => {\n  const raw = new Request('http://localhost/', { method: 'POST', headers: { 'Content-Length': '5' }, body: new Uint8Array([239, 187, 191, 104, 105]) })\n  const req = new HonoRequest(raw)\n  await req.text()\n  const clone = await cloneRawRequest(req)\n  const bytes = await clone.arrayBuffer()\n  return bytes.byteLength\n}",
+  "mode": "runtime"
+}
