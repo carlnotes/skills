@@ -1,7 +1,7 @@
 {
   "api": "preprocess",
   "changedAt": "4.0.0",
-  "checkedThrough": "4.5.4",
+  "checkedThrough": "4.5.3",
   "fix": "Annotate the z.preprocess result as a ZodPipe of ZodTransform and the target schema type",
   "id": "e2150897a4ae677c60fca48e656e8250",
   "kinds": [
@@ -9,7 +9,7 @@
   ],
   "lookFor": "z.preprocess results annotated with the ZodEffects type",
   "name": "zod",
-  "range": ">=4.0.0 <4.6.0",
+  "range": ">=4.0.0 <4.5.4",
   "registry": "npm",
   "source": "https://zod.dev/v4/changelog",
   "why": "The ZodEffects type annotation on a z.preprocess result fails to compile"
