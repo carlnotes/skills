@@ -1,0 +1,16 @@
+{
+  "api": "minimum",
+  "changedAt": "v2.14.2",
+  "checkedThrough": "v2.15.1",
+  "fix": "Use a runtime that meets the version requirement.",
+  "id": "570542ddbde2119e110406d401944902",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Projects using an earlier runtime.",
+  "name": "github.com/confluentinc/confluent-kafka-go/v2",
+  "range": ">=v2.14.2 <v2.16.0",
+  "registry": "go",
+  "source": "https://github.com/confluentinc/confluent-kafka-go/releases/tag/v2.14.2",
+  "why": "The minimum runtime version is 1.25.0."
+}
