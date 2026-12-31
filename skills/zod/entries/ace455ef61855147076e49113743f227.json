@@ -1,0 +1,16 @@
+{
+  "api": "_def",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the type field from _zod.def and match its new value",
+  "id": "ace455ef61855147076e49113743f227",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that identifies a schema by reading typeName from _def",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The typeName read from _def no longer identifies a string schema"
+}

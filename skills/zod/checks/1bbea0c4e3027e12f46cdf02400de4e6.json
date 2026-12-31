@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  return z.record(z.enum([\"a\", \"b\"]), z.number()).safeParse({ a: 1 }).success;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  return z.partialRecord(z.enum([\"a\", \"b\"]), z.number()).safeParse({ a: 1 }).success;\n};",
+  "mode": "runtime"
+}

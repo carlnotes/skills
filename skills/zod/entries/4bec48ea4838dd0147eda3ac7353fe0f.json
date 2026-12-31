@@ -1,0 +1,16 @@
+{
+  "api": "record",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Change z.record to z.partialRecord where the inferred type needs optional keys",
+  "id": "4bec48ea4838dd0147eda3ac7353fe0f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Types inferred from z.record with a z.enum key schema and assigned objects with absent keys",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The type inferred from z.record with enum keys requires every enum key"
+}

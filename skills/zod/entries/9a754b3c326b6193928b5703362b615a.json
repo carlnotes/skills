@@ -1,0 +1,16 @@
+{
+  "api": "ZodType",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Remove the ZodTypeDef argument and pass the input type as the second ZodType argument",
+  "id": "9a754b3c326b6193928b5703362b615a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ZodType annotations that pass ZodTypeDef as the second type argument",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "A ZodType annotation that names ZodTypeDef fails to compile"
+}

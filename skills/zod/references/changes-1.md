@@ -28,11 +28,19 @@
 
 `ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
+- Look for instanceof ZodEffects checks on schemas that have refinements
+- **Why** An instanceof ZodEffects check on a refined string schema throws TypeError
+- **Fix** Check a refined schema against its own class, such as ZodString
+
+### Change 5
+
+`ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
 - Look for Refined string schemas tested with instanceof against ZodEffects
 - **Why** The instanceof test of a refined string schema against ZodEffects throws a TypeError
 - **Fix** Test the refined string schema with instanceof against ZodString
 
-### Change 5
+### Change 6
 
 `ZodString.prototype.cidr` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -40,7 +48,7 @@
 - **Why** ZodString.prototype.cidr was removed.
 - **Fix** Separate cidrv4 and cidrv6 methods
 
-### Change 6
+### Change 7
 
 `ZodString.prototype.ip` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -48,7 +56,7 @@
 - **Why** ZodString.prototype.ip was removed.
 - **Fix** Separate .ipv4() and .ipv6() methods
 
-### Change 7
+### Change 8
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -56,7 +64,7 @@
 - **Why** The input type of a ZodType annotated with only Output is now unknown
 - **Fix** Pass the Input type explicitly as the second generic of ZodType
 
-### Change 8
+### Change 9
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -64,7 +72,7 @@
 - **Why** Parsed output from a z.ZodType annotation without generics has type unknown
 - **Fix** Pass the expected output type as the first generic of z.ZodType
 
-### Change 9
+### Change 10
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -72,7 +80,15 @@
 - **Why** The Input generic of ZodType defaults to unknown when only Output is given
 - **Fix** Give ZodType an explicit Input generic as its second argument
 
-### Change 10
+### Change 11
+
+`ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for ZodType annotations that pass ZodTypeDef as the second type argument
+- **Why** A ZodType annotation that names ZodTypeDef fails to compile
+- **Fix** Remove the ZodTypeDef argument and pass the input type as the second ZodType argument
+
+### Change 12
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -80,7 +96,15 @@
 - **Why** The input type of z.ZodType is unknown when only the Output generic is given
 - **Fix** Pass the input type explicitly as the second generic of z.ZodType
 
-### Change 11
+### Change 13
+
+`ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for ZodType annotations with only an output type whose input type is read
+- **Why** The input type of a ZodType annotation with only an output type is unknown
+- **Fix** Pass the input type explicitly as the second ZodType argument
+
+### Change 14
 
 `ZodType` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -88,7 +112,7 @@
 - **Why** The z.ZodType annotation fails to compile when the input type is the third generic
 - **Fix** Remove the Def generic and give the input type as the second generic of z.ZodType
 
-### Change 12
+### Change 15
 
 `ZodTypeDef` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -96,7 +120,7 @@
 - **Why** The ZodTypeDef type import no longer compiles
 - **Fix** Remove the ZodTypeDef import and drop the Def generic from ZodType annotations
 
-### Change 13
+### Change 16
 
 `_def` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -104,7 +128,15 @@
 - **Why** The typeName field under _def no longer identifies a string schema
 - **Fix** Read the schema kind from _zod.def.type and update the expected value
 
-### Change 14
+### Change 17
+
+`_def` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Code that identifies a schema by reading typeName from _def
+- **Why** The typeName read from _def no longer identifies a string schema
+- **Fix** Read the type field from _zod.def and match its new value
+
+### Change 18
 
 `base64url` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -112,7 +144,7 @@
 - **Why** base64url() throws a ZodError for a padded string.
 - **Fix** Supply unpadded strings to z.base64url().
 
-### Change 15
+### Change 19
 
 `base64url` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -120,7 +152,7 @@
 - **Why** The base64url() check rejects a string with padding.
 - **Fix** Supply the base64url() schema with strings that have no padding characters.
 
-### Change 16
+### Change 20
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -128,7 +160,7 @@
 - **Why** default() rejects an input-typed value when the transform has a different output type
 - **Fix** Use prefault() for a fallback value that matches the schema input type
 
-### Change 17
+### Change 21
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -136,7 +168,7 @@
 - **Why** The default method rejects an input type value at compile time when transform changes the output type
 - **Fix** Replace default with prefault where the fallback value has the schema input type
 
-### Change 18
+### Change 22
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -144,7 +176,7 @@
 - **Why** The default method returns its fallback untransformed when the parsed input is undefined.
 - **Fix** The prefault method takes a fallback of the schema input type and applies the transform to it.
 
-### Change 19
+### Change 23
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -152,7 +184,7 @@
 - **Why** The .default() method returns its fallback for undefined input without applying the transform.
 - **Fix** Replacing .default() with .prefault() passes the fallback through the transform.
 
-### Change 20
+### Change 24
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -160,7 +192,7 @@
 - **Why** The compiler rejects a default() argument that does not match the output type of the schema.
 - **Fix** Pass the input-typed value to prefault().
 
-### Change 21
+### Change 25
 
 `errors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -168,7 +200,7 @@
 - **Why** The errors property on a validation failure object no longer holds an array.
 - **Fix** Replace the errors read with the issues property on the same object.
 
-### Change 22
+### Change 26
 
 `errors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -176,7 +208,7 @@
 - **Why** The errors property no longer holds the issue array.
 - **Fix** Read the issues property on the same object.
 
-### Change 23
+### Change 27
 
 `formErrors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -184,7 +216,7 @@
 - **Why** The formErrors property is undefined on the validation result object.
 - **Fix** Replace the formErrors read with a call to flatten() on the same object.
 
-### Change 24
+### Change 28
 
 `formErrors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -192,7 +224,7 @@
 - **Why** The formErrors property is absent from the validation failure object.
 - **Fix** Replace the formErrors read with a call to z.treeifyError and use the errors property of its result.
 
-### Change 25
+### Change 29
 
 `int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,7 +232,7 @@
 - **Why** A z.number().int() schema rejects an integer above Number.MAX_SAFE_INTEGER.
 - **Fix** Where unsafe integers are valid input, replace int() with a refine() check that uses Number.isInteger.
 
-### Change 26
+### Change 30
 
 `int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -208,50 +240,18 @@
 - **Why** z.number().int() rejects an integer above the safe integer range
 - **Fix** Use z.bigint() and supply bigint values for integers outside the safe range
 
-### Change 27
+### Change 31
+
+`intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for z.intersection schemas whose two sides produce results that cannot be merged
+- **Why** Parsing through z.intersection throws Error when the two results cannot be merged
+- **Fix** Give z.intersection two sides with mergeable results and apply the transform after the intersection
+
+### Change 32
 
 `intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for safeParse calls on a z.intersection schema whose two sides produce conflicting outputs
 - **Why** safeParse on the intersection throws an Error when the two outputs cannot merge
 - **Fix** Change the schemas passed to z.intersection so both sides produce compatible outputs
-
-### Change 28
-
-`intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for z.intersection schemas whose two sides produce different output for the same input
-- **Why** Parsing with z.intersection throws a regular Error when the two results cannot be merged
-- **Fix** Give both sides of z.intersection compatible outputs and apply the transform to the merged result
-
-### Change 29
-
-`preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Schemas returned by z.preprocess that are unwrapped with innerType
-- **Why** Calling innerType on the schema returned by z.preprocess throws a TypeError
-- **Fix** Read the target schema from the out property of the ZodPipe returned by z.preprocess
-
-### Change 30
-
-`preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for innerType calls on a schema returned by z.preprocess
-- **Why** Calling innerType on the result of z.preprocess throws a TypeError
-- **Fix** Read the wrapped schema from the out property of the schema returned by z.preprocess
-
-### Change 31
-
-`record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Objects typed from a z.record schema with enum keys that leave out some keys
-- **Why** The type inferred from z.record with an enum key schema rejects an object with a missing key
-- **Fix** Use z.partialRecord when the enum keys are optional
-
-### Change 32
-
-`record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for z.record calls with a z.enum key schema that parse input with missing enum keys
-- **Why** z.record rejects input that omits a key listed in its z.enum key schema
-- **Fix** Use z.partialRecord for the schema when enum keys are optional

@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  return z.string().refine(() => true) instanceof z.ZodEffects;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  return z.string().refine(() => true) instanceof z.ZodString;\n};",
+  "mode": "runtime"
+}
