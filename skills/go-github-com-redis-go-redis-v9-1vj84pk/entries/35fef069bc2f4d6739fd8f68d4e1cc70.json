@@ -1,0 +1,16 @@
+{
+  "api": "WriteTimeout",
+  "changedAt": "v9.22.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "An explicit 3s value through WithTimeout keeps the earlier WriteTimeout and applies the same limit to ReadTimeout",
+  "id": "35fef069bc2f4d6739fd8f68d4e1cc70",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Clients created with NewClient where WriteTimeout is not set in Options",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.22.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.22.0",
+  "why": "An unset WriteTimeout now resolves to 5s instead of 3s"
+}
