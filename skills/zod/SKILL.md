@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/2c93183d-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 88 of 104 listed changes. See the [official guide](https://zod.dev/v4/changelog) (Guide 1) for details.
+Covers 88 of 107 listed changes. See the [official guide](https://zod.dev/v4/changelog) (Guide 1) for details.
 
 ## Changes
 
