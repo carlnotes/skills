@@ -1,0 +1,16 @@
+{
+  "api": "minimum",
+  "changedAt": "v9.19.0",
+  "checkedThrough": "v9.22.0",
+  "fix": "Use a runtime that meets the version requirement.",
+  "id": "d21b70faf9afb96d660ccd945e1f9f3e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Projects using an earlier runtime.",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.19.0 <v9.23.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.19.0",
+  "why": "The minimum runtime version is 1.24."
+}

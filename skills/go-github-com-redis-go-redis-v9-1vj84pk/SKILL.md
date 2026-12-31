@@ -1,6 +1,6 @@
 ---
 name: go-github-com-redis-go-redis-v9-1vj84pk
-description: Lists tested changes in the go package github.com/redis/go-redis/v9, versions v9.23.0 to v9.24.1, with fixes. Use when writing, reviewing or upgrading code that imports github.com/redis/go-redis/v9.
+description: Lists tested changes in the go package github.com/redis/go-redis/v9, versions v9.18.0 to v9.24.1, with fixes. Use when writing, reviewing or upgrading code that imports github.com/redis/go-redis/v9.
 ---
 
 # github.com/redis/go-redis/v9
@@ -11,16 +11,38 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/54a590ea-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 1 of 14 listed changes. See the [official guide](https://github.com/redis/go-redis/releases/tag/v9.23.0) (Guide 1) for details.
+Covers 3 of 105 listed changes. See the [official guide](https://github.com/redis/go-redis/releases/tag/v9.18.0) (Guide 1) for details.
 
 ## Changes
 
 - [`minimum`](#change-1) · The minimum runtime version is 1.26. · `>=v9.23.0 <v10.0.0`
+- [`minimum`](#change-2) · The minimum runtime version is 1.21. · `>=v9.18.0 <v9.19.0`
+- [`minimum`](#change-3) · The minimum runtime version is 1.24. · `>=v9.19.0 <v9.23.0`
+
+## Other guides
+
+[Guide 2](https://github.com/redis/go-redis/releases/tag/v9.19.0) · [Guide 3](https://github.com/redis/go-redis/releases/tag/v9.23.0)
 
 ### Change 1
 
-`minimum` applies to `>=v9.23.0 <v10.0.0`. Checked through `v9.24.1`. Guide 1.
+`minimum` applies to `>=v9.23.0 <v10.0.0`. Checked through `v9.24.1`. Guide 3.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.26.
+- **Fix** Use a runtime that meets the version requirement.
+
+### Change 2
+
+`minimum` applies to `>=v9.18.0 <v9.19.0`. Checked through `v9.18.0`. Guide 1.
+
+- Look for Projects using an earlier runtime.
+- **Why** The minimum runtime version is 1.21.
+- **Fix** Use a runtime that meets the version requirement.
+
+### Change 3
+
+`minimum` applies to `>=v9.19.0 <v9.23.0`. Checked through `v9.22.0`. Guide 2.
+
+- Look for Projects using an earlier runtime.
+- **Why** The minimum runtime version is 1.24.
 - **Fix** Use a runtime that meets the version requirement.
