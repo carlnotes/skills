@@ -1,6 +1,6 @@
 ---
 name: go-github-com-prometheus-client-golang-9b3hqt
-description: Lists tested changes in the go package github.com/prometheus/client_golang, versions v1.10.0 to v1.25.0, with fixes. Use when writing, reviewing or upgrading code that imports github.com/prometheus/client_golang.
+description: Lists tested changes in the go package github.com/prometheus/client_golang, versions v1.10.0 to v1.24.1, with fixes. Use when writing, reviewing or upgrading code that imports github.com/prometheus/client_golang.
 ---
 
 # github.com/prometheus/client_golang
@@ -15,13 +15,13 @@ Covers 7 of 110 listed changes. See the [official guide](https://github.com/prom
 
 ## Changes
 
-- [`minimum`](#change-1) · The minimum runtime version is 1.13. · `>=v1.10.0 <v2.0.0`
+- [`minimum`](#change-1) · The minimum runtime version is 1.13. · `>=v1.10.0 <v1.25.0`
 - [`minimum`](#change-2) · The minimum runtime version is 1.22. · `>=v1.22.0 <v1.23.0`
-- [`minimum`](#change-3) · The minimum runtime version is 1.17. · `>=v1.13.0 <v2.0.0`
+- [`minimum`](#change-3) · The minimum runtime version is 1.17. · `>=v1.13.0 <v1.25.0`
 - [`minimum`](#change-4) · The minimum runtime version is 1.23. · `>=v1.23.0 <v1.24.0`
 - [`minimum`](#change-5) · The minimum runtime version is 1.20. · `>=v1.19.0 <v1.21.0`
 - [`minimum`](#change-6) · The minimum runtime version is 1.25. · `>=v1.24.0 <v1.25.0`
-- [`minimum`](#change-7) · The minimum runtime version is 1.19. · `>=v1.17.0 <v1.20.5`
+- [`minimum`](#change-7) · The minimum runtime version is 1.19. · `>=v1.17.0 <v1.20.4`
 
 ## Other guides
 
@@ -29,7 +29,7 @@ Covers 7 of 110 listed changes. See the [official guide](https://github.com/prom
 
 ### Change 1
 
-`minimum` applies to `>=v1.10.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
+`minimum` applies to `>=v1.10.0 <v1.25.0`. Checked through `v1.24.1`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.13.
@@ -45,7 +45,7 @@ Covers 7 of 110 listed changes. See the [official guide](https://github.com/prom
 
 ### Change 3
 
-`minimum` applies to `>=v1.13.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
+`minimum` applies to `>=v1.13.0 <v1.25.0`. Checked through `v1.24.1`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.17.
@@ -77,7 +77,7 @@ Covers 7 of 110 listed changes. See the [official guide](https://github.com/prom
 
 ### Change 7
 
-`minimum` applies to `>=v1.17.0 <v1.20.5`. Checked through `v1.20.4`. Guide 1.
+`minimum` applies to `>=v1.17.0 <v1.20.4`. Checked through `v1.20.3`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.19.
