@@ -17,9 +17,9 @@ Covers 5 of 23 listed changes. See the [official guide](https://github.com/prome
 
 - [`minimum`](#change-1) · The minimum runtime version is 1.22. · `>=v1.22.0 <v1.23.0`
 - [`minimum`](#change-2) · The minimum runtime version is 1.23. · `>=v1.23.0 <v1.24.0`
-- [`minimum`](#change-3) · The minimum runtime version is 1.20. · `>=v1.19.0 <v1.24.1`
+- [`minimum`](#change-3) · The minimum runtime version is 1.20. · `>=v1.19.0 <v1.24.0`
 - [`minimum`](#change-4) · The minimum runtime version is 1.25. · `>=v1.24.0 <v1.25.0`
-- [`minimum`](#change-5) · The minimum runtime version is 1.19. · `>=v1.17.0 <v1.24.1`
+- [`minimum`](#change-5) · The minimum runtime version is 1.19. · `>=v1.17.0 <v1.24.0`
 
 ## Other guides
 
@@ -43,7 +43,7 @@ Covers 5 of 23 listed changes. See the [official guide](https://github.com/prome
 
 ### Change 3
 
-`minimum` applies to `>=v1.19.0 <v1.24.1`. Checked through `v1.24.0`. Guide 1.
+`minimum` applies to `>=v1.19.0 <v1.24.0`. Checked through `v1.23.2`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.20.
@@ -59,7 +59,7 @@ Covers 5 of 23 listed changes. See the [official guide](https://github.com/prome
 
 ### Change 5
 
-`minimum` applies to `>=v1.17.0 <v1.24.1`. Checked through `v1.24.0`. Guide 1.
+`minimum` applies to `>=v1.17.0 <v1.24.0`. Checked through `v1.23.2`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.19.
