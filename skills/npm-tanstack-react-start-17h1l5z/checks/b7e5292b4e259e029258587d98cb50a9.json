@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { createServerFn } from \"@tanstack/react-start\"; export default async () => { const b = createServerFn({ method: \"POST\" }).inputValidator((d: string) => d); return typeof b.handler === \"function\" }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { createServerFn } from \"@tanstack/react-start\"; export default async () => { const b = createServerFn({ method: \"POST\" }).validator((d: string) => d); return typeof b.handler === \"function\" }",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "appendResponseHeader",
+  "changedAt": "1.169.0",
+  "checkedThrough": "1.170.3",
+  "fix": "appendResponseHeader with set-cookie adds the serialized cookie and keeps the one on the returned Response",
+  "id": "42efdc16e4364d304736664c0f9f4131",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "setCookie in a handler whose returned Response already carries a cookie of the same identity",
+  "name": "@tanstack/react-start",
+  "range": ">=1.169.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/router/blob/fba76830906cc0eaf9c4bd965736143513d4f7a1/packages/react-start/CHANGELOG.md",
+  "why": "setCookie replaces the matching cookie on the returned Response"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "createStartHandler",
+  "changedAt": "1.169.0",
+  "checkedThrough": "1.170.3",
+  "fix": "Code that calls the createStartHandler handler can catch the error and return an explicit Response",
+  "id": "aa209f13884c4fccc9ef2d2de5f3e246",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Direct calls to a createStartHandler handler with no error handling around the call",
+  "name": "@tanstack/react-start",
+  "range": ">=1.169.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/router/blob/fba76830906cc0eaf9c4bd965736143513d4f7a1/packages/react-start/CHANGELOG.md",
+  "why": "A createStartHandler handler now rejects when its callback throws"
+}
