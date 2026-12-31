@@ -1,7 +1,7 @@
 {
   "api": "beforeRequestHook",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Pass beforeRequestHook in an object inside plugins",
   "id": "aeda474c6f6281a46b9138a78a836549",
   "kinds": [

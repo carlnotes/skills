@@ -1,7 +1,7 @@
 {
   "api": "HonoRequest.prototype.matchedRoutes",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "matchedRoutes() in hono/route",
   "id": "498bdb8a5ca53f6dd4f26bc7c5bd11ca",
   "kinds": [

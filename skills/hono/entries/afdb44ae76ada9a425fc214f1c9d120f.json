@@ -1,7 +1,7 @@
 {
   "api": "hono/cloudflare-pages",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "hono on Cloudflare Workers with static assets",
   "id": "afdb44ae76ada9a425fc214f1c9d120f",
   "kinds": [

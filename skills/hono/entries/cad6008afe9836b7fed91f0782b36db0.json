@@ -1,7 +1,7 @@
 {
   "api": "hono/vercel",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "@hono/vercel",
   "id": "cad6008afe9836b7fed91f0782b36db0",
   "kinds": [

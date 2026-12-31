@@ -1,7 +1,7 @@
 {
   "api": "afterGenerateHook",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Pass afterGenerateHook in an object inside plugins",
   "id": "996ee78593b2ce88996847c70f3b3522",
   "kinds": [

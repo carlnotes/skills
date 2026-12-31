@@ -1,0 +1,7 @@
+{
+  "diagnostic": 2307,
+  "mode": "compiler",
+  "path": "hono/cookie",
+  "replacement": "bundler",
+  "setting": "node10"
+}

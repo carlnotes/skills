@@ -1,0 +1,5 @@
+{
+  "mode": "storedValue",
+  "read": "import { Hono } from 'hono'\nimport { getSignedCookie } from 'hono/cookie'\nexport default async (stored) => {\n  const app = new Hono()\n  let accepted = false\n  app.get('/', async (c) => {\n    const value = await getSignedCookie(c, 'secret', 'session')\n    accepted = value === 'user'\n    return c.text('ok')\n  })\n  await app.request('/', { headers: { Cookie: stored } })\n  return accepted\n}",
+  "write": "import { Hono } from 'hono'\nimport { setSignedCookie } from 'hono/cookie'\nexport default async () => {\n  const app = new Hono()\n  app.get('/', async (c) => {\n    await setSignedCookie(c, 'session', 'user', 'secret')\n    return c.text('ok')\n  })\n  const res = await app.request('/')\n  return res.headers.get('set-cookie') ?? ''\n}"
+}

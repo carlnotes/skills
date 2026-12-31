@@ -1,7 +1,7 @@
 {
   "api": "pathResolve",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "A serveStatic options object with getContent only",
   "id": "9bb676002c42ab8a070680b9c3084a88",
   "kinds": [

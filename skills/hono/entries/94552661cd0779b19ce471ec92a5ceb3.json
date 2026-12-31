@@ -1,7 +1,7 @@
 {
   "api": "getQueryStrings",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "URL API",
   "id": "94552661cd0779b19ce471ec92a5ceb3",
   "kinds": [

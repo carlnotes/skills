@@ -1,7 +1,7 @@
 {
   "api": "noAuthenticationHeaderMessage",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Set message inside the noAuthenticationHeader option",
   "id": "9a24b673d00f14963d482bde9ce9bb00",
   "kinds": [

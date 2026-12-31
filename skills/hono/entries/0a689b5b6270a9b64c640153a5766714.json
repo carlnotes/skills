@@ -1,7 +1,7 @@
 {
   "api": "hono/aws-lambda",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "@hono/aws-lambda",
   "id": "0a689b5b6270a9b64c640153a5766714",
   "kinds": [

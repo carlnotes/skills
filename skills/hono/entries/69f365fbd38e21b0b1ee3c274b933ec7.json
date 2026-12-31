@@ -1,7 +1,7 @@
 {
   "api": "hono/cloudflare-workers",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "@hono/cloudflare-workers",
   "id": "69f365fbd38e21b0b1ee3c274b933ec7",
   "kinds": [

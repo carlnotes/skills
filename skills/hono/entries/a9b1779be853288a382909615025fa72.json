@@ -1,7 +1,7 @@
 {
   "api": "parseSigned",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.6",
+  "checkedThrough": "5.0.7",
   "fix": "Use the same cookie name in serializeSigned and parseSigned",
   "id": "a9b1779be853288a382909615025fa72",
   "kinds": [
