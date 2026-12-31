@@ -1,0 +1,16 @@
+{
+  "api": "PgArrayBuilder",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Declare the size and element builder fields on the column settings type supplied to PgArrayBuilder",
+  "id": "ccd2befbe67322b022ec7951520e6568",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom wrapper types that supply their own column settings type to PgArrayBuilder",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgArrayBuilder rejects a column settings type that lacks the size and element builder fields"
+}

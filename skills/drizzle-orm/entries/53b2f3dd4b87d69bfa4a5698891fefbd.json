@@ -1,0 +1,16 @@
+{
+  "api": "IndexBuilder.prototype.nullsFirst",
+  "changedAt": "0.31.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Column-level nullsFirst() inside index().on()",
+  "id": "53b2f3dd4b87d69bfa4a5698891fefbd",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of IndexBuilder.prototype.nullsFirst.",
+  "name": "drizzle-orm",
+  "range": ">=0.31.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.31.0",
+  "why": "IndexBuilder.prototype.nullsFirst was removed."
+}

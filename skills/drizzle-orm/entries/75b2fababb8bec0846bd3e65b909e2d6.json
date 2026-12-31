@@ -1,0 +1,16 @@
+{
+  "api": "PgBinaryVectorBuilder",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The config type given to PgBinaryVectorBuilder needs a numeric dimensions property",
+  "id": "75b2fababb8bec0846bd3e65b909e2d6",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom wrappers that reference PgBinaryVectorBuilder with a config type lacking dimensions",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgBinaryVectorBuilder rejects a config type that has no dimensions property"
+}

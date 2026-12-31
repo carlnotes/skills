@@ -1,0 +1,8 @@
+{
+  "bad": "import { eq } from 'drizzle-orm';\nimport { integer, pgTable, type PgDatabase, type PgSelect } from 'drizzle-orm/pg-core';\ndeclare const db: PgDatabase<any, any, any>;\nconst users = pgTable('users', { id: integer('id') });\nfunction withLimit(qb: PgSelect<any, any, any, any>) { return qb.limit(10); }\nconst query = db.select().from(users).where(eq(users.id, 1));\nwithLimit(query);",
+  "diagnostic": 2345,
+  "good": "import { eq } from 'drizzle-orm';\nimport { integer, pgTable, type PgDatabase, type PgSelect } from 'drizzle-orm/pg-core';\ndeclare const db: PgDatabase<any, any, any>;\nconst users = pgTable('users', { id: integer('id') });\nfunction withLimit(qb: PgSelect<any, any, any, any>) { return qb.limit(10); }\nconst query = db.select().from(users).where(eq(users.id, 1)).$dynamic();\nwithLimit(query);",
+  "identifier": "query",
+  "line": 7,
+  "mode": "types"
+}

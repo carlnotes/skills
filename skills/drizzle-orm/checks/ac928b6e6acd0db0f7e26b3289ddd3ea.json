@@ -1,0 +1,8 @@
+{
+  "after": "value:0",
+  "bad": "import { drizzle } from 'drizzle-orm/sql-js';\nimport { sqliteTable, integer } from 'drizzle-orm/sqlite-core';\nexport default async () => {\n  let count = 0;\n  const client = { prepare: () => { count += 1; return { run: () => undefined, free: () => true }; } };\n  const users = sqliteTable('users', { id: integer('id') });\n  const db = drizzle(client as any);\n  db.delete(users).prepare();\n  return count;\n};",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { drizzle } from 'drizzle-orm/sql-js';\nimport { sqliteTable, integer } from 'drizzle-orm/sqlite-core';\nexport default async () => {\n  let count = 0;\n  const client = { prepare: () => { count += 1; return { run: () => undefined, free: () => true }; } };\n  const users = sqliteTable('users', { id: integer('id') });\n  const db = drizzle(client as any);\n  db.delete(users).prepare().run();\n  return count;\n};",
+  "mode": "runtime"
+}

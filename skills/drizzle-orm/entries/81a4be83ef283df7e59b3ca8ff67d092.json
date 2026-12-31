@@ -1,0 +1,16 @@
+{
+  "api": "PgBinaryVector",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The column config type given to PgBinaryVector needs a numeric dimensions property",
+  "id": "81a4be83ef283df7e59b3ca8ff67d092",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom logic that references PgBinaryVector with a column config type lacking dimensions",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgBinaryVector rejects a column config type that has no dimensions property"
+}

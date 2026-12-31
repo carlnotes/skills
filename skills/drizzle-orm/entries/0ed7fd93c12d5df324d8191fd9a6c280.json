@@ -1,0 +1,16 @@
+{
+  "api": "PreparedQuery.prototype.free",
+  "changedAt": "0.41.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Remove the free call, prepared queries no longer need manual freeing",
+  "id": "0ed7fd93c12d5df324d8191fd9a6c280",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of PreparedQuery.prototype.free.",
+  "name": "drizzle-orm",
+  "range": ">=0.41.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.41.0",
+  "why": "PreparedQuery.prototype.free was removed."
+}

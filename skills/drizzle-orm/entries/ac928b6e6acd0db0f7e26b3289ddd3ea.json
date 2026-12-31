@@ -1,0 +1,16 @@
+{
+  "api": "prepare",
+  "changedAt": "0.41.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Code that depends on the database statement can wait for execution of the query returned by prepare",
+  "id": "ac928b6e6acd0db0f7e26b3289ddd3ea",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "sql-js code that relies on prepare creating the database statement immediately",
+  "name": "drizzle-orm",
+  "range": ">=0.41.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.41.0",
+  "why": "The prepare call on a sql-js query no longer creates a database statement"
+}

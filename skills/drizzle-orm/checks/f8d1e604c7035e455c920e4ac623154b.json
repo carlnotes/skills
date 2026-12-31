@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { pgTable, timestamp } from \"drizzle-orm/pg-core\";\nexport default async () => {\n  const events = pgTable(\"events\", { at: timestamp(\"at\", { withTimezone: true }) });\n  const date = events.at.mapFromDriverValue(\"2024-01-01T00:00:00.000Z\");\n  return String(events.at.mapToDriverValue(date)).endsWith(\"GMT\");\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { pgTable, timestamp } from \"drizzle-orm/pg-core\";\nexport default async () => {\n  const events = pgTable(\"events\", { at: timestamp(\"at\", { withTimezone: true }) });\n  const date = events.at.mapFromDriverValue(\"2024-01-01T00:00:00.000Z\");\n  return String(events.at.mapToDriverValue(date)).endsWith(\"Z\");\n};",
+  "mode": "runtime"
+}

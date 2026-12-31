@@ -1,0 +1,5 @@
+{
+  "member": "IndexBuilder.prototype.nullsLast",
+  "mode": "export",
+  "path": "drizzle-orm/pg-core"
+}

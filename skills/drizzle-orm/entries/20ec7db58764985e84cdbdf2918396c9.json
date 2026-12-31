@@ -1,0 +1,16 @@
+{
+  "api": "PgSelect",
+  "changedAt": "0.29.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Call $dynamic on the query before passing it to the shared function",
+  "id": "20ec7db58764985e84cdbdf2918396c9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A shared function with a PgSelect parameter that receives a query after where",
+  "name": "drizzle-orm",
+  "range": ">=0.29.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0",
+  "why": "A filtered query outside dynamic mode is not assignable to a PgSelect parameter"
+}
