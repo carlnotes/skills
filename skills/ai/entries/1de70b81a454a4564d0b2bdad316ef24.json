@@ -1,0 +1,16 @@
+{
+  "api": "CommonJS",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Use the ES module build of ai.",
+  "id": "1de70b81a454a4564d0b2bdad316ef24",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that depends on a CommonJS build of ai.",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The package entry point for ai now resolves to an ES module."
+}

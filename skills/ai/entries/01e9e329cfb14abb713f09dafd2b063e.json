@@ -1,0 +1,16 @@
+{
+  "api": "reasoning",
+  "changedAt": "7.0.129",
+  "checkedThrough": "7.1.23",
+  "fix": "Add a max entry to the mapping keyed by the reasoning option type",
+  "id": "01e9e329cfb14abb713f09dafd2b063e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Record mappings keyed by every level of the reasoning option type",
+  "name": "ai",
+  "range": ">=7.0.129 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "A Record keyed by the reasoning option type fails to compile when it has no max entry"
+}

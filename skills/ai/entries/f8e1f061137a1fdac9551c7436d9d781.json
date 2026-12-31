@@ -1,0 +1,16 @@
+{
+  "api": "contextSchema",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The toolsContext entry for the tool needs to match its contextSchema before the approval callback is reached",
+  "id": "f8e1f061137a1fdac9551c7436d9d781",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Tools with a needsApproval callback whose toolsContext entry does not match their contextSchema",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The needsApproval callback is no longer reached when the toolsContext entry fails contextSchema validation"
+}

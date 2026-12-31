@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { generateText } from \"ai\";\nexport default async () => {\n  let called = false;\n  await generateText({\n    model: {\n      specificationVersion: \"v3\",\n      provider: \"local\",\n      modelId: \"local\",\n      supportedUrls: {},\n      doGenerate: async () => ({\n        content: [{ type: \"text\", text: \"ok\" }],\n        finishReason: { unified: \"stop\", raw: \"stop\" },\n        usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } },\n        warnings: []\n      })\n    },\n    prompt: \"hi\",\n    experimental_prepareStep: async () => { called = true; return {}; }\n  });\n  return called;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { generateText } from \"ai\";\nexport default async () => {\n  let called = false;\n  await generateText({\n    model: {\n      specificationVersion: \"v3\",\n      provider: \"local\",\n      modelId: \"local\",\n      supportedUrls: {},\n      doGenerate: async () => ({\n        content: [{ type: \"text\", text: \"ok\" }],\n        finishReason: { unified: \"stop\", raw: \"stop\" },\n        usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } },\n        warnings: []\n      })\n    },\n    prompt: \"hi\",\n    prepareStep: async () => { called = true; return {}; }\n  });\n  return called;\n};",
+  "mode": "runtime"
+}

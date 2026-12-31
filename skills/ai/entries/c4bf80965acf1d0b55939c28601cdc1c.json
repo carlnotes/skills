@@ -1,0 +1,16 @@
+{
+  "api": "onStepFinish",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Rename the onStepFinish option to onStepEnd in the generateText call",
+  "id": "c4bf80965acf1d0b55939c28601cdc1c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateText calls that pass an onStepFinish callback",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "generateText does not call the callback supplied as onStepFinish"
+}

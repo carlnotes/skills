@@ -1,0 +1,16 @@
+{
+  "api": "prepareToolsAndToolChoice",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "prepareTools and prepareToolChoice",
+  "id": "445a37f67c2481f450ef822ae7fe7fc7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of prepareToolsAndToolChoice.",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "prepareToolsAndToolChoice was removed."
+}

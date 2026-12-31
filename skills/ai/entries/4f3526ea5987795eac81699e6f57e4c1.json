@@ -1,0 +1,16 @@
+{
+  "api": "experimental_prepareStep",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Rename the experimental_prepareStep option to prepareStep in generateText calls",
+  "id": "4f3526ea5987795eac81699e6f57e4c1",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateText calls that pass the experimental_prepareStep option",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "generateText no longer calls the callback passed as experimental_prepareStep"
+}

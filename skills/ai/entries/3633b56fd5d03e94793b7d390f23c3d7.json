@@ -1,0 +1,16 @@
+{
+  "api": "toolsContext",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The toolsContext entry for the tool needs to match the contextSchema declared on that tool",
+  "id": "3633b56fd5d03e94793b7d390f23c3d7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Tools with a contextSchema whose toolsContext entry has a field of the wrong type",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The tool callback is no longer reached when its toolsContext entry fails contextSchema validation"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:\"accepted\"",
+  "bad": "import { smoothStream } from \"ai\";\nexport default async () => {\n  const chunking: any = \"sentence\";\n  let state = \"rejected\";\n  try { smoothStream({ chunking }); state = \"accepted\"; } catch (e) {}\n  return state;\n};",
+  "before": "value:\"rejected\"",
+  "corrected": "value:\"rejected\"",
+  "good": "import { smoothStream } from \"ai\";\nexport default async () => {\n  const chunking: any = \"sentence\";\n  let state = \"rejected\";\n  if (chunking === \"word\" || chunking === \"line\") { smoothStream({ chunking }); state = \"accepted\"; }\n  return state;\n};",
+  "mode": "runtime"
+}

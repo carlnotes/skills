@@ -1,0 +1,16 @@
+{
+  "api": "generateText",
+  "changedAt": "7.0.155",
+  "checkedThrough": "7.1.23",
+  "fix": "Convert the temperature call setting to a number before it reaches generateText",
+  "id": "246ff4211d2bdf220836441cede4f388",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateText calls whose temperature call setting comes from untyped input as a string",
+  "name": "ai",
+  "range": ">=7.0.155 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "generateText passes a string temperature call setting through to the model"
+}

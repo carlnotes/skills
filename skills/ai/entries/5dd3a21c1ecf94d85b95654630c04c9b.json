@@ -1,0 +1,16 @@
+{
+  "api": "experimental_output",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Rename the experimental_output option to output in the generateText call",
+  "id": "5dd3a21c1ecf94d85b95654630c04c9b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateText calls that pass the experimental_output option",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "generateText ignores the experimental_output option and returns output as a plain string"
+}

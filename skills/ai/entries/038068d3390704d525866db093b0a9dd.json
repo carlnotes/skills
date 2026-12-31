@@ -1,0 +1,16 @@
+{
+  "api": "streamText",
+  "changedAt": "7.0.155",
+  "checkedThrough": "7.1.23",
+  "fix": "Messages from untyped sources need a check with modelMessageSchema before they reach streamText",
+  "id": "038068d3390704d525866db093b0a9dd",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "streamText calls that rely on a rejection for malformed messages from untyped sources",
+  "name": "ai",
+  "range": ">=7.0.155 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "streamText now calls the model with a message whose text part is not a string"
+}

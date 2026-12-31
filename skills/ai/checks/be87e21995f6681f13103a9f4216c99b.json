@@ -1,0 +1,8 @@
+{
+  "after": "value:2",
+  "bad": "import { generateText, jsonSchema } from \"ai\";\nexport default async () => {\n  let count = -1;\n  const model: any = { specificationVersion: \"v3\", provider: \"local\", modelId: \"local\", supportedUrls: {}, doGenerate: async (options: any) => { count = (options.tools ?? []).length; return { content: [{ type: \"text\", text: \"ok\" }], finishReason: { unified: \"stop\", raw: \"stop\" }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }; } };\n  const inputSchema = jsonSchema({ type: \"object\", properties: {} });\n  await generateText({ model, prompt: \"hi\", tools: { alpha: { inputSchema }, beta: { inputSchema } }, experimental_activeTools: [\"alpha\"] } as any);\n  return count;\n};",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { generateText, jsonSchema } from \"ai\";\nexport default async () => {\n  let count = -1;\n  const model: any = { specificationVersion: \"v3\", provider: \"local\", modelId: \"local\", supportedUrls: {}, doGenerate: async (options: any) => { count = (options.tools ?? []).length; return { content: [{ type: \"text\", text: \"ok\" }], finishReason: { unified: \"stop\", raw: \"stop\" }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }; } };\n  const inputSchema = jsonSchema({ type: \"object\", properties: {} });\n  await generateText({ model, prompt: \"hi\", tools: { alpha: { inputSchema }, beta: { inputSchema } }, activeTools: [\"alpha\"] } as any);\n  return count;\n};",
+  "mode": "runtime"
+}

@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ToolResultPart } from 'ai';\ntype ToolResultOutput = ToolResultPart['output'];\nconst output: ToolResultOutput = { type: 'content', value: [{ type: 'media', data: 'AA==', mediaType: 'image/png' }] };",
+  "diagnostic": 2322,
+  "good": "import type { ToolResultPart } from 'ai';\ntype ToolResultOutput = ToolResultPart['output'];\nconst output: ToolResultOutput = { type: 'content', value: [{ type: 'file-data', data: 'AA==', mediaType: 'image/png' }] };",
+  "identifier": "type",
+  "line": 3,
+  "mode": "types"
+}

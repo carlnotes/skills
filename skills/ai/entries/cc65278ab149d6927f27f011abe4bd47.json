@@ -1,0 +1,16 @@
+{
+  "api": "data",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Middleware reads the type tag on the data property of the file part",
+  "id": "cc65278ab149d6927f27f011abe4bd47",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Middleware that reads the data property of a file part as a plain string",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The data property of a file part reaching middleware is no longer a plain string"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:\"name missing\"",
+  "bad": "import { simulateReadableStream, toUIMessageStream } from 'ai';\nexport default async () => { const stream: any = simulateReadableStream({ initialDelayInMs: null, chunkDelayInMs: null, chunks: [{ type: 'tool-call', toolCallId: 'c1', toolName: 'save', input: {}, dynamic: true, invalid: true, error: 'name missing' }] as any }); const out: any = toUIMessageStream({ stream }); const first: any = await out.getReader().read(); return first.value.errorText; };",
+  "before": "value:\"An error occurred.\"",
+  "corrected": "value:\"An error occurred.\"",
+  "good": "import { simulateReadableStream, toUIMessageStream } from 'ai';\nexport default async () => { const stream: any = simulateReadableStream({ initialDelayInMs: null, chunkDelayInMs: null, chunks: [{ type: 'tool-call', toolCallId: 'c1', toolName: 'save', input: {}, dynamic: true, invalid: true, error: 'name missing' }] as any }); const out: any = toUIMessageStream({ stream, redactToolErrors: true }); const first: any = await out.getReader().read(); return first.value.errorText; };",
+  "mode": "runtime"
+}

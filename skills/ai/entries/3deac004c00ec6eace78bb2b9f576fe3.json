@@ -1,0 +1,16 @@
+{
+  "api": "TelemetrySettings",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The type import and its annotations need the new name TelemetryOptions",
+  "id": "3deac004c00ec6eace78bb2b9f576fe3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of TelemetrySettings from the ai package",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The ai package no longer exports a type named TelemetrySettings"
+}

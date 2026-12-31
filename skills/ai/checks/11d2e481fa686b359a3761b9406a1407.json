@@ -1,0 +1,8 @@
+{
+  "bad": "import { generateText } from \"ai\";\nconst ask = async () => generateText({ model: \"openai/gpt-4o\", prompt: \"Hi\", experimental_telemetry: { isEnabled: true, metadata: { area: \"docs\" } } });",
+  "diagnostic": 2353,
+  "good": "import { generateText } from \"ai\";\nconst ask = async () => generateText({ model: \"openai/gpt-4o\", prompt: \"Hi\", experimental_telemetry: { isEnabled: true } });",
+  "identifier": "metadata",
+  "line": 2,
+  "mode": "types"
+}

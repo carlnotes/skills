@@ -1,0 +1,8 @@
+{
+  "bad": "import { embed } from \"ai\";\nconst search = async () => embed({\n  model: \"openai/text-embedding-3-small\",\n  value: \"hello\",\n  experimental_telemetry: {\n    isEnabled: true,\n    metadata: { feature: \"search\" }\n  }\n});",
+  "diagnostic": 2353,
+  "good": "import { embed } from \"ai\";\nconst search = async () => embed({\n  model: \"openai/text-embedding-3-small\",\n  value: \"hello\",\n  experimental_telemetry: {\n    isEnabled: true\n  }\n});",
+  "identifier": "metadata",
+  "line": 7,
+  "mode": "types"
+}

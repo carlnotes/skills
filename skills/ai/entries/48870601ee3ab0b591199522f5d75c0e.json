@@ -1,0 +1,16 @@
+{
+  "api": "experimental_context",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The property on the tool callback options parameter is now named context",
+  "id": "48870601ee3ab0b591199522f5d75c0e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Tool callbacks that access experimental_context on their options parameter",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The options parameter of a tool callback no longer has an experimental_context property"
+}

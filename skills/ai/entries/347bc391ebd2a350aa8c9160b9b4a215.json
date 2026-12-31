@@ -1,0 +1,16 @@
+{
+  "api": "metadata",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Remove the metadata field from the telemetry settings object",
+  "id": "347bc391ebd2a350aa8c9160b9b4a215",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Telemetry settings objects that include a metadata field",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The metadata field in telemetry settings no longer compiles"
+}

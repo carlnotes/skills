@@ -1,0 +1,8 @@
+{
+  "after": "value:true",
+  "bad": "import { toUIMessageChunk } from 'ai'; export default async () => { const part: any = { type: 'tool-call', toolCallId: 'c1', toolName: 'lookup', input: {}, dynamic: true, invalid: true, error: 'city field missing' }; const chunk: any = toUIMessageChunk(part, {} as any); return chunk.errorText.includes('city field missing'); }",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { toUIMessageChunk } from 'ai'; export default async () => { const part: any = { type: 'tool-call', toolCallId: 'c1', toolName: 'lookup', input: {}, dynamic: true, invalid: true, error: 'city field missing' }; const chunk: any = toUIMessageChunk(part, { redactToolErrors: true } as any); return chunk.errorText.includes('city field missing'); }",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "metadata",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Remove the metadata field from the telemetry settings",
+  "id": "11d2e481fa686b359a3761b9406a1407",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "metadata field in the telemetry settings of a generateText call",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The telemetry settings type rejects the metadata field during type checking"
+}

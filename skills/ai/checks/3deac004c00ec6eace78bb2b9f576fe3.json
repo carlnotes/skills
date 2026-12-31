@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TelemetrySettings } from 'ai';\nconst settings: TelemetrySettings = { isEnabled: true };\nvoid settings;",
+  "diagnostic": 2305,
+  "good": "import type { TelemetryOptions } from 'ai';\nconst settings: TelemetryOptions = { isEnabled: true };\nvoid settings;",
+  "identifier": "TelemetrySettings",
+  "line": 1,
+  "mode": "types"
+}

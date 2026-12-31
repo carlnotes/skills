@@ -1,0 +1,16 @@
+{
+  "api": "ToolResultOutput",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The caller can replace the deprecated media type part in ToolResultOutput with a file data part",
+  "id": "07ded3d0284ab1381d00ca437ee4a0a8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Tool results typed as ToolResultOutput that still include the deprecated media type part",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "A ToolResultOutput value holding the deprecated media type part fails type checking"
+}

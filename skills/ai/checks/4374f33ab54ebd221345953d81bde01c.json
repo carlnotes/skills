@@ -1,0 +1,8 @@
+{
+  "after": "value:\"database offline\"",
+  "bad": "import { simulateReadableStream, toUIMessageStream } from 'ai';\nexport default async () => {\n  const stream = simulateReadableStream({ initialDelayInMs: null, chunkDelayInMs: null, chunks: [{ type: 'tool-error' as const, toolCallId: 'c1', toolName: 'lookup', input: {}, dynamic: true as const, error: new Error('database offline') }] });\n  const { value } = await toUIMessageStream({ stream }).getReader().read();\n  return value?.type === 'tool-output-error' ? value.errorText : null;\n};",
+  "before": "value:\"An error occurred.\"",
+  "corrected": "value:\"An error occurred.\"",
+  "good": "import { simulateReadableStream, toUIMessageStream } from 'ai';\nexport default async () => {\n  const stream = simulateReadableStream({ initialDelayInMs: null, chunkDelayInMs: null, chunks: [{ type: 'tool-error' as const, toolCallId: 'c1', toolName: 'lookup', input: {}, dynamic: true as const, error: new Error('An error occurred.') }] });\n  const { value } = await toUIMessageStream({ stream }).getReader().read();\n  return value?.type === 'tool-output-error' ? value.errorText : null;\n};",
+  "mode": "runtime"
+}

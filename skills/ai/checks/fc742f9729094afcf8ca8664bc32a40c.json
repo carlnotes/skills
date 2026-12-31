@@ -1,0 +1,8 @@
+{
+  "bad": "import type { FinishReason } from \"ai\";\nconst assertNever = (value: never): string => value;\nconst label = (reason: FinishReason): string => {\nswitch (reason) { case \"stop\": case \"length\": case \"content-filter\": case \"tool-calls\": case \"error\": case \"other\": return \"ended\";\ndefault: return assertNever(reason); }\n};",
+  "diagnostic": 2345,
+  "good": "import type { FinishReason } from \"ai\";\nconst assertNever = (value: never): string => value;\nconst label = (reason: FinishReason): string => {\nswitch (reason) { case \"stop\": case \"length\": case \"content-filter\": case \"tool-calls\": case \"error\": case \"other\": return \"ended\"; case \"interrupted\": return \"incomplete\";\ndefault: return assertNever(reason); }\n};",
+  "identifier": "reason",
+  "line": 5,
+  "mode": "types"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "generateObject",
+  "changedAt": "7.0.155",
+  "checkedThrough": "7.1.23",
+  "fix": "Messages from untyped sources need a check with modelMessageSchema before they reach generateObject",
+  "id": "2cb415f8f53749eb4502a2d812a26e88",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateObject calls that rely on a rejection for malformed messages from untyped sources",
+  "name": "ai",
+  "range": ">=7.0.155 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "generateObject now calls the model with a message whose text part is not a string"
+}

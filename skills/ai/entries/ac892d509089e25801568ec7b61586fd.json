@@ -1,0 +1,16 @@
+{
+  "api": "generateText",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Check the type tag on the file part data property and read the content from its nested data property",
+  "id": "ac892d509089e25801568ec7b61586fd",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Model middleware used with generateText that reads file part data directly as a string",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The file part data property seen by middleware is no longer the bare string passed to generateText"
+}

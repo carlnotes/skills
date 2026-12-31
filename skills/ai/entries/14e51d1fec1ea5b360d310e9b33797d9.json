@@ -1,0 +1,16 @@
+{
+  "api": "experimental_activeTools",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The activeTools option limits which tools streamText passes to the model",
+  "id": "14e51d1fec1ea5b360d310e9b33797d9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "streamText calls that set experimental_activeTools",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "streamText passes a tool left out of experimental_activeTools to the model"
+}

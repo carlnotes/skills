@@ -1,0 +1,16 @@
+{
+  "api": "stepCountIs",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "isStepCount in ai",
+  "id": "006e71a26979db95fe3fdb9af49169c3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of stepCountIs.",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "stepCountIs was removed."
+}
