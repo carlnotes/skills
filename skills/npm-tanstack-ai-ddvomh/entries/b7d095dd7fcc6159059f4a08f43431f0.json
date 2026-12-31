@@ -1,0 +1,16 @@
+{
+  "api": "onMessagesChange",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Code that needs the messages after an unchanged MESSAGES_SNAPSHOT can read them from getMessages on the StreamProcessor",
+  "id": "b7d095dd7fcc6159059f4a08f43431f0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "onMessagesChange callbacks used to detect each MESSAGES_SNAPSHOT",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md",
+  "why": "onMessagesChange stays silent when a MESSAGES_SNAPSHOT repeats the messages already held"
+}

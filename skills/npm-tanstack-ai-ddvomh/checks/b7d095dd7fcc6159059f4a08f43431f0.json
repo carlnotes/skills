@@ -1,0 +1,8 @@
+{
+  "after": "value:0",
+  "bad": "import { StreamProcessor } from '@tanstack/ai'; export default async () => { let seen = 0; const p = new StreamProcessor({ events: { onMessagesChange: (m: any) => { seen = m.length } } }); const s: any = { type: 'MESSAGES_SNAPSHOT', timestamp: 1, messages: [{ id: 'm1', role: 'user', parts: [{ type: 'text', content: 'hi' }] }] }; p.processChunk(s); seen = 0; p.processChunk(s); return seen; }",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { StreamProcessor } from '@tanstack/ai'; export default async () => { const p = new StreamProcessor({ events: {} }); const s: any = { type: 'MESSAGES_SNAPSHOT', timestamp: 1, messages: [{ id: 'm1', role: 'user', parts: [{ type: 'text', content: 'hi' }] }] }; p.processChunk(s); p.processChunk(s); return p.getMessages().length; }",
+  "mode": "runtime"
+}
