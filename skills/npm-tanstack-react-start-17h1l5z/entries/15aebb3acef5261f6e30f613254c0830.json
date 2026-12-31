@@ -1,0 +1,16 @@
+{
+  "api": "Response",
+  "changedAt": "1.169.0",
+  "checkedThrough": "1.170.3",
+  "fix": "Read the headers from the Response that Start returns",
+  "id": "15aebb3acef5261f6e30f613254c0830",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads helper cookies from the original Response object after the handler finishes",
+  "name": "@tanstack/react-start",
+  "range": ">=1.169.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/router/blob/fba76830906cc0eaf9c4bd965736143513d4f7a1/packages/react-start/CHANGELOG.md",
+  "why": "The original Response no longer receives the cookie set through setCookie"
+}

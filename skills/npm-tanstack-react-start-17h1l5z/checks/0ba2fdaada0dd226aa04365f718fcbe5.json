@@ -1,0 +1,8 @@
+{
+  "after": "value:\"no-store\"",
+  "bad": "import { requestHandler, setResponseHeader } from '@tanstack/react-start/server'\nexport default async () => {\n  const handle = requestHandler(async () => {\n    setResponseHeader('cache-control', 'no-store')\n    return new Response('no', { status: 400, headers: { 'cache-control': 'private' } })\n  })\n  const res = await handle(new Request('http://localhost/'), {})\n  return res.headers.get('cache-control')\n}",
+  "before": "value:\"private\"",
+  "corrected": "value:\"private\"",
+  "good": "import { requestHandler } from '@tanstack/react-start/server'\nexport default async () => {\n  const handle = requestHandler(async () => {\n    return new Response('no', { status: 400, headers: { 'cache-control': 'private' } })\n  })\n  const res = await handle(new Request('http://localhost/'), {})\n  return res.headers.get('cache-control')\n}",
+  "mode": "runtime"
+}
