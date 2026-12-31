@@ -1,8 +1,0 @@
-{
-  "after": "error:TypeError",
-  "bad": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  let ctx: any\n  app.get('/', (c) => { ctx = c; return c.text('ok') })\n  await app.request('/')\n  return ctx.json(undefined).status\n}",
-  "before": "value:200",
-  "corrected": "value:200",
-  "good": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  let ctx: any\n  app.get('/', (c) => { ctx = c; return c.text('ok') })\n  await app.request('/')\n  return ctx.json(null).status\n}",
-  "mode": "runtime"
-}

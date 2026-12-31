@@ -2,15 +2,15 @@
   "api": "getSignedCookie",
   "changedAt": "5.0.0",
   "checkedThrough": "5.0.7",
-  "fix": "Reissue existing signed cookies with setSignedCookie in v5",
+  "fix": "Treat the v4 cookie as missing and issue it again with setSignedCookie under v5",
   "id": "66ea8e86300d114d161a498110e8dc8b",
   "kinds": [
     "upgrades"
   ],
-  "lookFor": "Signed cookies issued by v4 and read with getSignedCookie",
+  "lookFor": "getSignedCookie reading browser cookies that setSignedCookie issued under v4",
   "name": "hono",
   "range": ">=5.0.0 <6.0.0",
   "registry": "npm",
-  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
-  "why": "getSignedCookie does not verify a signed cookie issued by v4"
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "getSignedCookie in v5 does not verify a signed cookie issued by v4"
 }

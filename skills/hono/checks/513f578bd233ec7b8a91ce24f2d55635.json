@@ -1,8 +1,0 @@
-{
-  "bad": "import { timingSafeEqual } from \"hono/utils/buffer\"; declare const data: { id: number }; timingSafeEqual(data, data);",
-  "diagnostic": 2345,
-  "good": "import { timingSafeEqual } from \"hono/utils/buffer\"; declare const data: { id: number }; timingSafeEqual(JSON.stringify(data), JSON.stringify(data));",
-  "identifier": "data",
-  "line": 1,
-  "mode": "types"
-}

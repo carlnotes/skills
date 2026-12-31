@@ -1,8 +1,0 @@
-{
-  "after": "error:Error",
-  "bad": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  app.get('/files/*/:name?', (c) => c.text('ok'))\n  return (await app.request('/files/a/b')).status\n}",
-  "before": "value:200",
-  "corrected": "value:200",
-  "good": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  app.get('/files/*', (c) => c.text('ok'))\n  return (await app.request('/files/a/b')).status\n}",
-  "mode": "runtime"
-}

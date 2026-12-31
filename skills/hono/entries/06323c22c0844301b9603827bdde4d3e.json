@@ -1,0 +1,16 @@
+{
+  "api": "TrieRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "The TrieRouter route can use a named parameter whose regular expression accepts only a literal star",
+  "id": "06323c22c0844301b9603827bdde4d3e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "TrieRouter routes with a literal * at the end of a segment, such as /x*/y",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "TrieRouter returns a handler for a path with other text in place of the * at the end of a segment"
+}

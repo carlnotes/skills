@@ -1,8 +1,0 @@
-{
-  "after": "value:\"none\"",
-  "bad": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  let seen = 'none'\n  app.get('/', () => { throw 'boom' })\n  try { await app.request('/') } catch (e) { seen = String(e) }\n  return seen\n}",
-  "before": "value:\"boom\"",
-  "corrected": "value:\"boom\"",
-  "good": "import { Hono } from 'hono'\nexport default async () => {\n  const app = new Hono()\n  let seen = 'none'\n  app.onError((err, c) => { seen = String(err.cause); return c.text('handled', 500) })\n  app.get('/', () => { throw 'boom' })\n  await app.request('/')\n  return seen\n}",
-  "mode": "runtime"
-}

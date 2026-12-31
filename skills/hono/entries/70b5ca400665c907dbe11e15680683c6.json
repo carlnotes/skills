@@ -11,6 +11,6 @@
   "name": "hono",
   "range": ">=5.0.0 <6.0.0",
   "registry": "npm",
-  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
   "why": "The node10 configuration reports TS2307 for this import."
 }
