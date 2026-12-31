@@ -11,45 +11,27 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/54a590ea-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 5 of 105 listed changes. See the [official guide](https://github.com/redis/go-redis/releases/tag/v9.18.0) (Guide 1) for details.
+Covers 3 of 105 listed changes. See the [official guide](https://github.com/redis/go-redis/releases/tag/v9.18.0) (Guide 1) for details.
 
 ## Changes
 
-- [`ReadTimeout`](#change-1) · An unset ReadTimeout resolves to 5s instead of 3s · `>=v9.22.0 <v10.0.0`
-- [`WriteTimeout`](#change-2) · An unset WriteTimeout now resolves to 5s instead of 3s · `>=v9.22.0 <v10.0.0`
-- [`minimum`](#change-3) · The minimum runtime version is 1.26. · `>=v9.23.0 <v10.0.0`
-- [`minimum`](#change-4) · The minimum runtime version is 1.21. · `>=v9.18.0 <v9.19.0`
-- [`minimum`](#change-5) · The minimum runtime version is 1.24. · `>=v9.19.0 <v9.23.0`
+- [`minimum`](#change-1) · The minimum runtime version is 1.26. · `>=v9.23.0 <v10.0.0`
+- [`minimum`](#change-2) · The minimum runtime version is 1.21. · `>=v9.18.0 <v9.19.0`
+- [`minimum`](#change-3) · The minimum runtime version is 1.24. · `>=v9.19.0 <v9.23.0`
 
 ## Other guides
 
-[Guide 2](https://github.com/redis/go-redis/releases/tag/v9.19.0) · [Guide 3](https://github.com/redis/go-redis/releases/tag/v9.22.0) · [Guide 4](https://github.com/redis/go-redis/releases/tag/v9.23.0)
+[Guide 2](https://github.com/redis/go-redis/releases/tag/v9.19.0) · [Guide 3](https://github.com/redis/go-redis/releases/tag/v9.23.0)
 
 ### Change 1
 
-`ReadTimeout` applies to `>=v9.22.0 <v10.0.0`. Checked through `v9.24.1`. Guide 3.
-
-- Look for NewClient calls whose Options leave ReadTimeout unset
-- **Why** An unset ReadTimeout resolves to 5s instead of 3s
-- **Fix** An explicit 3s duration passed to WithTimeout on the client gives a ReadTimeout of 3s
-
-### Change 2
-
-`WriteTimeout` applies to `>=v9.22.0 <v10.0.0`. Checked through `v9.24.1`. Guide 3.
-
-- Look for Clients created with NewClient where WriteTimeout is not set in Options
-- **Why** An unset WriteTimeout now resolves to 5s instead of 3s
-- **Fix** An explicit 3s value through WithTimeout keeps the earlier WriteTimeout and applies the same limit to ReadTimeout
-
-### Change 3
-
-`minimum` applies to `>=v9.23.0 <v10.0.0`. Checked through `v9.24.1`. Guide 4.
+`minimum` applies to `>=v9.23.0 <v10.0.0`. Checked through `v9.24.1`. Guide 3.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.26.
 - **Fix** Use a runtime that meets the version requirement.
 
-### Change 4
+### Change 2
 
 `minimum` applies to `>=v9.18.0 <v9.19.0`. Checked through `v9.18.0`. Guide 1.
 
@@ -57,7 +39,7 @@ Covers 5 of 105 listed changes. See the [official guide](https://github.com/redi
 - **Why** The minimum runtime version is 1.21.
 - **Fix** Use a runtime that meets the version requirement.
 
-### Change 5
+### Change 3
 
 `minimum` applies to `>=v9.19.0 <v9.23.0`. Checked through `v9.22.0`. Guide 2.
 

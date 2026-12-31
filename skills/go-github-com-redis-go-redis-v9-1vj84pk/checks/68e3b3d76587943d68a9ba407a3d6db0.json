@@ -1,8 +1,0 @@
-{
-  "after": "value:\"5s\"",
-  "bad": "pkg.NewClient(new(pkg.Options)).Options().ReadTimeout.String()",
-  "before": "value:\"3s\"",
-  "corrected": "value:\"3s\"",
-  "good": "pkg.NewClient(new(pkg.Options)).WithTimeout(3000000000).Options().ReadTimeout.String()",
-  "mode": "example"
-}
