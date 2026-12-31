@@ -1,0 +1,16 @@
+{
+  "api": "target",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Set build.target explicitly to the browser versions the app supports",
+  "id": "0e2f1ca5ed5af9ca9f430acf259fcfff",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Vite configuration that leaves build.target unset",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/packages/vite/CHANGELOG.md",
+  "why": "The resolved default for build.target no longer lists an older Chrome version"
+}
