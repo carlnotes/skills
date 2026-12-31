@@ -18,7 +18,7 @@ Covers 5 of 105 listed changes. See the [official guide](https://github.com/redi
 - [`ReadTimeout`](#change-1) · An unset ReadTimeout resolves to 5s instead of 3s · `>=v9.22.0 <v10.0.0`
 - [`WriteTimeout`](#change-2) · An unset WriteTimeout now resolves to 5s instead of 3s · `>=v9.22.0 <v10.0.0`
 - [`minimum`](#change-3) · The minimum runtime version is 1.26. · `>=v9.23.0 <v10.0.0`
-- [`minimum`](#change-4) · The minimum runtime version is 1.21. · `>=v9.18.0 <v9.21.0`
+- [`minimum`](#change-4) · The minimum runtime version is 1.21. · `>=v9.18.0 <v9.20.1`
 - [`minimum`](#change-5) · The minimum runtime version is 1.24. · `>=v9.19.0 <v9.23.0`
 
 ## Other guides
@@ -51,7 +51,7 @@ Covers 5 of 105 listed changes. See the [official guide](https://github.com/redi
 
 ### Change 4
 
-`minimum` applies to `>=v9.18.0 <v9.21.0`. Checked through `v9.20.1`. Guide 1.
+`minimum` applies to `>=v9.18.0 <v9.20.1`. Checked through `v9.20.0`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.21.
