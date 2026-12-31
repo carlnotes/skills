@@ -1,0 +1,8 @@
+{
+  "bad": "import type { DepOptimizationOptions } from 'vite';\ndeclare const optimizeDeps: DepOptimizationOptions;\nconst selected = optimizeDeps.rollupOptions;\n",
+  "diagnostic": 2339,
+  "good": "import type { DepOptimizationOptions } from 'vite';\ndeclare const optimizeDeps: DepOptimizationOptions;\nconst selected = optimizeDeps.rolldownOptions;\n",
+  "identifier": "rollupOptions",
+  "line": 3,
+  "mode": "types"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "optimizeDeps.rollupOptions",
+  "changedAt": "8.4.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Move the dependency optimizer bundler settings to optimizeDeps.rolldownOptions",
+  "id": "6671978971ce19c74610bdf6721214fb",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "optimizeDeps.rollupOptions",
+  "name": "vite",
+  "range": ">=8.4.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/packages/vite/CHANGELOG.md",
+  "why": "The optimizeDeps.rollupOptions property no longer exists on the dependency optimizer options type"
+}
