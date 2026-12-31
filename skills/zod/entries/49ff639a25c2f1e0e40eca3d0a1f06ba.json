@@ -1,0 +1,16 @@
+{
+  "api": "type",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The kind of data is available in the origin property of $ZodIssueTooSmall",
+  "id": "49ff639a25c2f1e0e40eca3d0a1f06ba",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the type property on a too small issue from safeParse",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The type property of a too small issue no longer names the kind of data that failed"
+}

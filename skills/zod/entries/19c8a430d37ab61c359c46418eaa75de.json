@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueNotMultipleOf",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The $ZodIssueNotMultipleOf type exposes the required divisor in its divisor property",
+  "id": "19c8a430d37ab61c359c46418eaa75de",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads multipleOf on a not multiple of issue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The multipleOf property of the issue no longer holds the required divisor"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\"; export default async () => { const i: any = z.string().min(5).safeParse(\"abc\").error?.issues[0]; return i.type === \"string\"; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { const i = z.string().min(5).safeParse(\"abc\").error?.issues[0] as z.core.$ZodIssueTooSmall; return i.origin === \"string\"; }",
+  "mode": "runtime"
+}
