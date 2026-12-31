@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { Hono } from 'hono'; export default async () => { const total = () => 1; const app = new Hono(); app.onError((e) => Promise.reject(e)); app.get('/', (c) => c.json(total)); const res = await app.request('/'); return await res.text(); }",
+  "before": "value:\"\"",
+  "corrected": "value:\"1\"",
+  "good": "import { Hono } from 'hono'; export default async () => { const total = () => 1; const app = new Hono(); app.onError((e) => Promise.reject(e)); app.get('/', (c) => c.json(total())); const res = await app.request('/'); return await res.text(); }",
+  "mode": "runtime"
+}

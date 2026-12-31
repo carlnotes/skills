@@ -1,0 +1,16 @@
+{
+  "api": "hashFunction",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "The hashFunction parameter needs the string type",
+  "id": "21a32b214e79fd34bf6e68b91a74123f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "hashFunction with an object parameter in Basic Auth Middleware options",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "A Basic Auth Middleware hashFunction with an object parameter fails to compile"
+}

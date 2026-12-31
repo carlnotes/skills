@@ -1,0 +1,16 @@
+{
+  "api": "RegExpRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Both routes can be registered on SmartRouter with RegExpRouter and TrieRouter as its routers",
+  "id": "6fc685f32527f1a2b45df31ea95b9b42",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "RegExpRouter used directly with both /x*/y and /x/* registered",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "RegExpRouter throws an Error when /x*/y and /x/* are registered together on one instance"
+}

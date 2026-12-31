@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\nexport default async () => {\n  const app = new Hono()\n  app.use('/auth/*', async (c, next) => {\n    const auth = bearerAuth({ token: 'abc' })\n    await auth(c, next)\n  })\n  app.get('/auth/page', (c) => c.text('ok'))\n  const res = await app.request('http://localhost/auth/page')\n  return res.status === 401\n}",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\nexport default async () => {\n  const app = new Hono()\n  app.use('/auth/*', async (c, next) => {\n    const auth = bearerAuth({ token: 'abc' })\n    return auth(c, next)\n  })\n  app.get('/auth/page', (c) => c.text('ok'))\n  const res = await app.request('http://localhost/auth/page')\n  return res.status === 401\n}",
+  "mode": "runtime"
+}

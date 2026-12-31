@@ -1,0 +1,8 @@
+{
+  "after": "value:1",
+  "bad": "import { TrieRouter } from 'hono/router/trie-router';\nexport default async () => {\n  const router = new TrieRouter<string>();\n  router.add('GET', '/x*/y', 'h');\n  return router.match('GET', '/xz/y')[0].length;\n};",
+  "before": "value:0",
+  "corrected": "value:0",
+  "good": "import { TrieRouter } from 'hono/router/trie-router';\nexport default async () => {\n  const router = new TrieRouter<string>();\n  router.add('GET', '/:name{x[*]}/y', 'h');\n  return router.match('GET', '/xz/y')[0].length;\n};",
+  "mode": "runtime"
+}

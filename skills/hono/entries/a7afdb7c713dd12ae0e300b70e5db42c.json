@@ -1,0 +1,16 @@
+{
+  "api": "SmartRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "The route in the SmartRouter app can be registered as /files/* without the optional parameter",
+  "id": "a7afdb7c713dd12ae0e300b70e5db42c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "SmartRouter apps with an optional parameter right after a wildcard, such as /files/*/:name?",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "A SmartRouter app with the route /files/*/:name? throws when it handles a request"
+}

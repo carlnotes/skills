@@ -1,0 +1,16 @@
+{
+  "api": "PatternRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "The PatternRouter route can use a named parameter whose regular expression accepts only a literal star",
+  "id": "000a25d0c9ab7183051958276e457c47",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "PatternRouter routes with a literal * at the end of a segment, such as /x*/y",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "PatternRouter returns a handler for a path with other text in place of the * at the end of a segment"
+}

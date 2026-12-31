@@ -1,5 +1,0 @@
-{
-  "member": "HonoRequest.prototype.matchedRoutes",
-  "mode": "export",
-  "path": "hono/request"
-}

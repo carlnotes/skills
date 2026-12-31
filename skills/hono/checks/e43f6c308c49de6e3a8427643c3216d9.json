@@ -1,8 +1,0 @@
-{
-  "bad": "import { bearerAuth } from \"hono/bearer-auth\"; declare const hash: (input: string) => number; bearerAuth({ token: \"abc\", hashFunction: hash });",
-  "diagnostic": 2322,
-  "good": "import { bearerAuth } from \"hono/bearer-auth\"; declare const hash: (input: string) => number; bearerAuth({ token: \"abc\", hashFunction: (input: string) => String(hash(input)) });",
-  "identifier": "hashFunction",
-  "line": 1,
-  "mode": "types"
-}

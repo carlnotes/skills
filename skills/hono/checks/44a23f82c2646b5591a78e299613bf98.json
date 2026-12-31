@@ -1,8 +1,0 @@
-{
-  "bad": "import { timingSafeEqual } from \"hono/utils/buffer\"; declare const flag: boolean; timingSafeEqual(flag, flag);",
-  "diagnostic": 2345,
-  "good": "import { timingSafeEqual } from \"hono/utils/buffer\"; declare const flag: boolean; timingSafeEqual(String(flag), String(flag));",
-  "identifier": "flag",
-  "line": 1,
-  "mode": "types"
-}

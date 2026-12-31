@@ -1,8 +1,0 @@
-{
-  "after": "value:\"Unauthorized\"",
-  "bad": "import { Hono } from \"hono\"; import { bearerAuth } from \"hono/bearer-auth\"; export default async () => { const app = new Hono(); app.use(\"*\", bearerAuth({ token: \"abc\", noAuthenticationHeaderMessage: \"Custom\" })); const res = await app.request(\"/\"); return await res.text(); };",
-  "before": "value:\"Custom\"",
-  "corrected": "value:\"Custom\"",
-  "good": "import { Hono } from \"hono\"; import { bearerAuth } from \"hono/bearer-auth\"; export default async () => { const app = new Hono(); app.use(\"*\", bearerAuth({ token: \"abc\", noAuthenticationHeader: { message: \"Custom\" } })); const res = await app.request(\"/\"); return await res.text(); };",
-  "mode": "runtime"
-}

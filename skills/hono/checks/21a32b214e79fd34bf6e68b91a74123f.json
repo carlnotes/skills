@@ -1,0 +1,8 @@
+{
+  "bad": "import { basicAuth } from 'hono/basic-auth'; declare const digest: (input: object) => string; void basicAuth({ username: 'user', password: 'pass', hashFunction: digest });",
+  "diagnostic": 2322,
+  "good": "import { basicAuth } from 'hono/basic-auth'; declare const digest: (input: string) => string; void basicAuth({ username: 'user', password: 'pass', hashFunction: digest });",
+  "identifier": "hashFunction",
+  "line": 1,
+  "mode": "types"
+}

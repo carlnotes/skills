@@ -1,8 +1,0 @@
-{
-  "bad": "import { basicAuth } from \"hono/basic-auth\"; declare const hash: (input: string) => number; basicAuth({ username: \"u\", password: \"p\", hashFunction: hash });",
-  "diagnostic": 2322,
-  "good": "import { basicAuth } from \"hono/basic-auth\"; declare const hash: (input: string) => number; basicAuth({ username: \"u\", password: \"p\", hashFunction: (input: string) => String(hash(input)) });",
-  "identifier": "hashFunction",
-  "line": 1,
-  "mode": "types"
-}

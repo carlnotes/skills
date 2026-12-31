@@ -1,0 +1,8 @@
+{
+  "after": "value:0",
+  "bad": "import { RegExpRouter } from 'hono/router/reg-exp-router';\nexport default async () => {\n  const router = new RegExpRouter<string>();\n  router.add('GET', '/x*y', 'h');\n  return router.match('GET', '/xay')[0].length;\n};",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { RegExpRouter } from 'hono/router/reg-exp-router';\nexport default async () => {\n  const router = new RegExpRouter<string>();\n  router.add('GET', '/:name{x[^/]+y}', 'h');\n  return router.match('GET', '/xay')[0].length;\n};",
+  "mode": "runtime"
+}

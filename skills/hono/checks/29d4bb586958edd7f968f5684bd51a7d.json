@@ -1,8 +1,0 @@
-{
-  "bad": "import type { UnOfficalStatusCode } from \"hono/utils/http-status\"; const code: UnOfficalStatusCode = -1; String(code);",
-  "diagnostic": 2724,
-  "good": "import type { UnofficialStatusCode } from \"hono/utils/http-status\"; const code: UnofficialStatusCode = -1; String(code);",
-  "identifier": "UnOfficalStatusCode",
-  "line": 1,
-  "mode": "types"
-}

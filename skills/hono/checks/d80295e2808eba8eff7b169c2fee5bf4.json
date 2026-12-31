@@ -1,8 +1,0 @@
-{
-  "bad": "import type { UnOfficalStatusCode } from 'hono/utils/http-status';\nconst status: UnOfficalStatusCode = -1;\nvoid status;",
-  "diagnostic": 2724,
-  "good": "import type { UnofficialStatusCode } from 'hono/utils/http-status';\nconst status: UnofficialStatusCode = -1;\nvoid status;",
-  "identifier": "UnOfficalStatusCode",
-  "line": 1,
-  "mode": "types"
-}

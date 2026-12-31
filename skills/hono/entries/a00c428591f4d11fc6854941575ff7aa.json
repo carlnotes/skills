@@ -1,0 +1,16 @@
+{
+  "api": "auth",
+  "changedAt": "2.3.0",
+  "checkedThrough": "2.7.8",
+  "fix": "The outer handler needs to return the result of auth(c, next)",
+  "id": "a00c428591f4d11fc6854941575ff7aa",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Bearer Auth Middleware created inside a handler where auth(c, next) is awaited and its result is not returned",
+  "name": "hono",
+  "range": ">=2.3.0 <3.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The rejection response from the nested auth call is lost when the outer handler does not return it"
+}

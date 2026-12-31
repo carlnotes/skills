@@ -1,0 +1,16 @@
+{
+  "api": "hono/serve-static",
+  "changedAt": "3.0.0",
+  "checkedThrough": "3.12.12",
+  "fix": "serveStatic from the platform adapter, such as hono/cloudflare-workers or hono/bun",
+  "id": "57b4acc89f6c91969c744bafa736d177",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of hono/serve-static.",
+  "name": "hono",
+  "range": ">=3.0.0 <4.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "The hono/serve-static subpath no longer resolves."
+}

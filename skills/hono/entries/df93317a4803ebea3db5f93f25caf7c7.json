@@ -1,0 +1,16 @@
+{
+  "api": "RegExpRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "The RegExpRouter route can use a named parameter with a regular expression for the whole segment",
+  "id": "df93317a4803ebea3db5f93f25caf7c7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "RegExpRouter routes with * in the middle of a segment, such as /x*y",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
+  "why": "RegExpRouter finds no handler for a path that relied on * in the middle of a segment"
+}
