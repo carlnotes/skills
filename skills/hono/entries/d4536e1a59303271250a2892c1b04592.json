@@ -1,0 +1,16 @@
+{
+  "api": "TrieRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Register a separate TrieRouter route with the empty segment written out for paths that contain it",
+  "id": "d4536e1a59303271250a2892c1b04592",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "TrieRouter routes with a segment that is only * before another segment, where request paths can contain an empty segment",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "TrieRouter finds no handler when the path has an empty segment in the position of the * segment"
+}
