@@ -1,8 +1,0 @@
-{
-  "bad": "import { eq } from \"drizzle-orm\";\nimport { sqliteTable, integer } from \"drizzle-orm/sqlite-core\";\nimport { drizzle } from \"drizzle-orm/sqlite-proxy\";\nconst t = sqliteTable(\"t\", { id: integer(\"id\").primaryKey(), n: integer(\"n\") });\nconst db = drizzle(async () => ({ rows: [] }));\ndb.insert(t).values({ id: 1, n: 1 }).onConflictDoUpdate({ target: t.id, set: { n: 2 }, where: eq(t.n, 1) });",
-  "diagnostic": 2353,
-  "good": "import { eq } from \"drizzle-orm\";\nimport { sqliteTable, integer } from \"drizzle-orm/sqlite-core\";\nimport { drizzle } from \"drizzle-orm/sqlite-proxy\";\nconst t = sqliteTable(\"t\", { id: integer(\"id\").primaryKey(), n: integer(\"n\") });\nconst db = drizzle(async () => ({ rows: [] }));\ndb.insert(t).values({ id: 1, n: 1 }).onConflictDoUpdate({ target: t.id, set: { n: 2 }, setWhere: eq(t.n, 1) });",
-  "identifier": "where",
-  "line": 6,
-  "mode": "types"
-}

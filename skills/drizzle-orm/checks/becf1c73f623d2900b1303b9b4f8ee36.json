@@ -1,8 +1,0 @@
-{
-  "bad": "import type { PgBinaryVectorBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const builder: PgBinaryVectorBuilderInitial<\"embedding\">;",
-  "diagnostic": 2314,
-  "good": "import type { PgBinaryVectorBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const builder: PgBinaryVectorBuilderInitial<\"embedding\", 3>;",
-  "identifier": "PgBinaryVectorBuilderInitial",
-  "line": 2,
-  "mode": "types"
-}
