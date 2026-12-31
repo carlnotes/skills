@@ -1,0 +1,16 @@
+{
+  "api": "z.number",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Where infinity is valid input, declare it with a z.literal() schema in a z.union() with z.number().",
+  "id": "6f6e36a5f4296cd939486db38b2138d5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A z.number() schema that receives infinite values.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "A z.number() schema rejects positive infinity."
+}

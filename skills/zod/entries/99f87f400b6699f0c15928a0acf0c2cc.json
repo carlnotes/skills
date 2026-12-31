@@ -1,0 +1,16 @@
+{
+  "api": "uuid",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Use z.guid() for fields where the app accepts identifiers with nonstandard variant bits.",
+  "id": "99f87f400b6699f0c15928a0acf0c2cc",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas built with z.string().uuid() that validate identifiers with nonstandard variant bits.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "z.string().uuid() fails validation for an identifier with nonstandard variant bits."
+}

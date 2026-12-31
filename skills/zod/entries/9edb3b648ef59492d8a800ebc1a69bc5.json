@@ -1,0 +1,16 @@
+{
+  "api": "formErrors",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replace the formErrors read with a call to flatten() on the same object.",
+  "id": "9edb3b648ef59492d8a800ebc1a69bc5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the formErrors property on a validation result object.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The formErrors property is undefined on the validation result object."
+}

@@ -1,0 +1,16 @@
+{
+  "api": "base64url",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Supply the base64url() schema with strings that have no padding characters.",
+  "id": "3c42e61b3a459bfed0eafe1f2526ed4c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A z.string().base64url() schema that receives padded strings.",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The base64url() check rejects a string with padding."
+}
