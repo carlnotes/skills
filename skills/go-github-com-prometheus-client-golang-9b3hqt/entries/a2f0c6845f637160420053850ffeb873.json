@@ -1,0 +1,16 @@
+{
+  "api": "minimum",
+  "changedAt": "v1.23.0",
+  "checkedThrough": "v1.25.0",
+  "fix": "Use a runtime that meets the version requirement.",
+  "id": "a2f0c6845f637160420053850ffeb873",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Projects using an earlier runtime.",
+  "name": "github.com/prometheus/client_golang",
+  "range": ">=v1.23.0 <v2.0.0",
+  "registry": "go",
+  "source": "https://github.com/prometheus/client_golang/releases/tag/v1.23.0",
+  "why": "The minimum runtime version is 1.23."
+}

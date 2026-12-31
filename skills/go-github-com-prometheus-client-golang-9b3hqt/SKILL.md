@@ -1,0 +1,39 @@
+---
+name: go-github-com-prometheus-client-golang-9b3hqt
+description: Lists tested changes in the go package github.com/prometheus/client_golang, versions v1.22.0 to v1.25.0, with fixes. Use when writing, reviewing or upgrading code that imports github.com/prometheus/client_golang.
+---
+
+# github.com/prometheus/client_golang
+
+Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/77aa7114-d519-4ce4-9d79-926c5868574b)
+
+1. Find the installed version in the project’s lockfile.
+2. Use only entries whose range contains that version.
+3. For an upgrade, use the target version instead.
+
+Covers 2 of 7 listed changes. See the [official guide](https://github.com/prometheus/client_golang/releases/tag/v1.22.0) (Guide 1) for details.
+
+## Changes
+
+- [`minimum`](#change-1) · The minimum runtime version is 1.22. · `>=v1.22.0 <v2.0.0`
+- [`minimum`](#change-2) · The minimum runtime version is 1.23. · `>=v1.23.0 <v2.0.0`
+
+## Other guides
+
+[Guide 2](https://github.com/prometheus/client_golang/releases/tag/v1.23.0)
+
+### Change 1
+
+`minimum` applies to `>=v1.22.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
+
+- Look for Projects using an earlier runtime.
+- **Why** The minimum runtime version is 1.22.
+- **Fix** Use a runtime that meets the version requirement.
+
+### Change 2
+
+`minimum` applies to `>=v1.23.0 <v2.0.0`. Checked through `v1.25.0`. Guide 2.
+
+- Look for Projects using an earlier runtime.
+- **Why** The minimum runtime version is 1.23.
+- **Fix** Use a runtime that meets the version requirement.
