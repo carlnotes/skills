@@ -1,0 +1,8 @@
+{
+  "bad": "import { Hono } from 'hono'\nimport { toSSG } from 'hono/ssg'\nconst app = new Hono()\nconst fs = { writeFile: async () => {}, mkdir: async () => {} }\ntoSSG(app, fs, { beforeRequestHook: (req: Request) => req })",
+  "diagnostic": 2353,
+  "good": "import { Hono } from 'hono'\nimport { toSSG } from 'hono/ssg'\nconst app = new Hono()\nconst fs = { writeFile: async () => {}, mkdir: async () => {} }\ntoSSG(app, fs, { plugins: [{ beforeRequestHook: (req: Request) => req }] })",
+  "identifier": "beforeRequestHook",
+  "line": 5,
+  "mode": "types"
+}

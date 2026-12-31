@@ -1,0 +1,16 @@
+{
+  "api": "afterResponseHook",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Move afterResponseHook into a plugin object in the plugins option of toSSG",
+  "id": "93fa616b626b15696b11d47a7d45e1b6",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "toSSG calls with afterResponseHook set directly in the options object",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "The toSSG options type no longer has an afterResponseHook property"
+}
