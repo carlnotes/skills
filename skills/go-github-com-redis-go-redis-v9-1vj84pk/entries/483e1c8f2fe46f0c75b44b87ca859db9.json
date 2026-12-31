@@ -1,7 +1,7 @@
 {
   "api": "minimum",
   "changedAt": "v9.18.0",
-  "checkedThrough": "v9.23.0",
+  "checkedThrough": "v9.22.0",
   "fix": "Use a runtime that meets the version requirement.",
   "id": "483e1c8f2fe46f0c75b44b87ca859db9",
   "kinds": [
@@ -9,7 +9,7 @@
   ],
   "lookFor": "Projects using an earlier runtime.",
   "name": "github.com/redis/go-redis/v9",
-  "range": ">=v9.18.0 <v9.24.0",
+  "range": ">=v9.18.0 <v9.23.0",
   "registry": "go",
   "source": "https://github.com/redis/go-redis/releases/tag/v9.18.0",
   "why": "The minimum runtime version is 1.21."
