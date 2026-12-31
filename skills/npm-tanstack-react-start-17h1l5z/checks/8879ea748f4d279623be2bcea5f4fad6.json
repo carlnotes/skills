@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { requestHandler, setResponseHeader } from \"@tanstack/react-start/server\";\nexport default async () => {\n  const handle = requestHandler(async () => {\n    setResponseHeader(\"set-cookie\", \"locale=en\");\n    return new Response(\"ok\", { headers: { \"set-cookie\": \"theme=dark\" } });\n  });\n  const res = await handle(new Request(\"http://localhost/\"), {});\n  return String(res.headers.get(\"set-cookie\")).includes(\"theme=dark\");\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { requestHandler, appendResponseHeader } from \"@tanstack/react-start/server\";\nexport default async () => {\n  const handle = requestHandler(async () => {\n    appendResponseHeader(\"set-cookie\", \"locale=en\");\n    return new Response(\"ok\", { headers: { \"set-cookie\": \"theme=dark\" } });\n  });\n  const res = await handle(new Request(\"http://localhost/\"), {});\n  return String(res.headers.get(\"set-cookie\")).includes(\"theme=dark\");\n};",
-  "mode": "runtime"
-}

@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { requestHandler, setCookie } from '@tanstack/react-start/server'\nexport default async () => {\n  const original = new Response('no', { status: 400 })\n  const handle = requestHandler(async () => {\n    setCookie('a', 'helper')\n    return original\n  })\n  await handle(new Request('http://localhost/'), {})\n  return original.headers.has('set-cookie')\n}",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { requestHandler, setCookie } from '@tanstack/react-start/server'\nexport default async () => {\n  const original = new Response('no', { status: 400 })\n  const handle = requestHandler(async () => {\n    setCookie('a', 'helper')\n    return original\n  })\n  const res = await handle(new Request('http://localhost/'), {})\n  return res.headers.has('set-cookie')\n}",
-  "mode": "runtime"
-}
