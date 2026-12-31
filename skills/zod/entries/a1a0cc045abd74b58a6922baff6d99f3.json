@@ -1,0 +1,16 @@
+{
+  "api": "$ZodIssueInvalidValue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Code that reads the allowed values from a z.enum issue needs the values property of $ZodIssueInvalidValue",
+  "id": "a1a0cc045abd74b58a6922baff6d99f3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of the options property on issues from z.enum, now typed as $ZodIssueInvalidValue",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The options property on a z.enum issue is no longer an array"
+}
