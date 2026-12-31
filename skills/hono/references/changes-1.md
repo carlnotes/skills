@@ -114,21 +114,13 @@
 
 ### Change 15
 
-`TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
-
-- Look for TrieRouter routes with a middle segment that is only * that receive paths with an empty segment there
-- **Why** TrieRouter finds no handler for a path whose wildcard segment is empty
-- **Fix** Register the path with the empty segment as its own route on TrieRouter
-
-### Change 16
-
 `UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Type imports of UnOfficalStatusCode from hono/utils/http-status
 - **Why** The module hono/utils/http-status has no exported member UnOfficalStatusCode
 - **Fix** Import UnofficialStatusCode from hono/utils/http-status
 
-### Change 17
+### Change 16
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -136,7 +128,7 @@
 - **Why** toSSG does not call an afterGenerateHook set directly in its options
 - **Fix** Pass afterGenerateHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 18
+### Change 17
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -144,7 +136,7 @@
 - **Why** toSSG does not call an afterResponseHook set directly in its options
 - **Fix** Pass afterResponseHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 19
+### Change 18
 
 `auth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 2.
 
@@ -152,7 +144,7 @@
 - **Why** The rejection response from the nested auth call is lost when the outer handler does not return it
 - **Fix** The outer handler needs to return the result of auth(c, next)
 
-### Change 20
+### Change 19
 
 `basicAuth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 2.
 
@@ -160,7 +152,7 @@
 - **Why** The response status check for 401 returns false with the awaited basicAuth call
 - **Fix** Return the result of the nested basicAuth middleware from the handler
 
-### Change 21
+### Change 20
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -168,7 +160,7 @@
 - **Why** toSSG does not call a beforeRequestHook set directly in its options
 - **Fix** Pass beforeRequestHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 22
+### Change 21
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -176,7 +168,7 @@
 - **Why** c.json throws a TypeError when passed undefined
 - **Fix** Pass null to c.json as a JSON serializable value
 
-### Change 23
+### Change 22
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -184,7 +176,7 @@
 - **Why** c.json throws a TypeError when its argument is a symbol
 - **Fix** A string argument in place of the symbol gives c.json a serializable value
 
-### Change 24
+### Change 23
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -192,7 +184,7 @@
 - **Why** c.json throws a TypeError when its argument is a function
 - **Fix** The handler can call the function and give its serializable result to c.json
 
-### Change 25
+### Change 24
 
 `c.req` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 2.
 
@@ -200,7 +192,7 @@
 - **Why** c.req instanceof Request evaluates to false inside the route handler
 - **Fix** Use c.req.raw where the native Request is needed
 
-### Change 26
+### Change 25
 
 `c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -208,7 +200,7 @@
 - **Why** Reading body.name from the untyped c.req.json result fails strict type checking
 - **Fix** Pass the expected body type explicitly to c.req.json
 
-### Change 27
+### Change 26
 
 `c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -216,7 +208,7 @@
 - **Why** The tags value from c.req.queries may be undefined and cannot be assigned to the string array list
 - **Fix** Provide an empty array fallback for tags before assigning it to list
 
-### Change 28
+### Change 27
 
 `c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -224,7 +216,7 @@
 - **Why** The name value from c.req.query may be undefined and cannot be assigned to the string text
 - **Fix** Provide an empty string fallback for name before assigning it to text
 
-### Change 29
+### Change 28
 
 `checkOptionalParameter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -232,7 +224,7 @@
 - **Why** checkOptionalParameter was removed.
 - **Fix** No replacement offered by the source, internal router helper
 
-### Change 30
+### Change 29
 
 `docType` applies to `>=4.0.0 <5.0.0`. Checked through `4.13.28`. Guide 2.
 
@@ -240,7 +232,7 @@
 - **Why** The rendered response text starts with a doctype when docType is omitted.
 - **Fix** Set docType to false in the jsxRenderer options to keep the output without a doctype.
 
-### Change 31
+### Change 30
 
 `engines` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -248,10 +240,18 @@
 - **Why** Node.js 22.12.0 is required.
 - **Fix** Node.js 22.12.0 or later
 
-### Change 32
+### Change 31
 
 `getColorEnabledAsync` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Uses of getColorEnabledAsync.
 - **Why** getColorEnabledAsync was removed.
 - **Fix** getColorEnabled in hono/utils/color, passing the bindings on Cloudflare Workers
+
+### Change 32
+
+`getQueryStrings` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+
+- Look for Uses of getQueryStrings.
+- **Why** getQueryStrings was removed.
+- **Fix** URL API

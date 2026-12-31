@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { TrieRouter } from 'hono/router/trie-router'; export default async () => { const router = new TrieRouter<string>(); router.add('GET', '/wild/*/card', 'card'); return router.match('GET', '/wild//card')[0].length > 0; }",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { TrieRouter } from 'hono/router/trie-router'; export default async () => { const router = new TrieRouter<string>(); router.add('GET', '/wild/*/card', 'card'); router.add('GET', '/wild//card', 'card'); return router.match('GET', '/wild//card')[0].length > 0; }",
-  "mode": "runtime"
-}
