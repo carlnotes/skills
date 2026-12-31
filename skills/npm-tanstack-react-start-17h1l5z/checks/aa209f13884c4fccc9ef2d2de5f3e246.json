@@ -1,0 +1,8 @@
+{
+  "after": "value:true",
+  "bad": "import { createStartHandler } from \"@tanstack/react-start/server\";\nexport default async () => {\n  const handler = createStartHandler(() => { throw \"failed\"; });\n  let rejected = false;\n  try {\n    await handler(new Request(\"http://localhost/\"));\n  } catch (error) {\n    rejected = true;\n  }\n  return rejected;\n};",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { createStartHandler } from \"@tanstack/react-start/server\";\nexport default async () => {\n  const handler = createStartHandler(() => { throw \"failed\"; });\n  const safeHandler = async (request: Request) => {\n    try {\n      return await handler(request);\n    } catch (error) {\n      return new Response(\"Server error\", { status: 500 });\n    }\n  };\n  let rejected = false;\n  try {\n    await safeHandler(new Request(\"http://localhost/\"));\n  } catch (error) {\n    rejected = true;\n  }\n  return rejected;\n};",
+  "mode": "runtime"
+}
