@@ -1,0 +1,8 @@
+{
+  "bad": "import { timingSafeEqual } from \"hono/utils/buffer\";\nconst left: object = { id: 1 };\nconst result: Promise<boolean> = timingSafeEqual(left, left);\nvoid result;",
+  "diagnostic": 2345,
+  "good": "import { timingSafeEqual } from \"hono/utils/buffer\";\nconst left: object = { id: 1 };\nconst result: Promise<boolean> = timingSafeEqual(JSON.stringify(left), JSON.stringify(left));\nvoid result;",
+  "identifier": "left",
+  "line": 3,
+  "mode": "types"
+}
