@@ -52,11 +52,27 @@
 
 `errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
+- Look for Number schemas created with an errorMap option in TypeScript
+- **Why** The compiler rejects errorMap as an unknown property in the number schema options
+- **Fix** The schema option is now named error and its function can return the message as a plain string
+
+### Change 40
+
+`errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for safeParse calls that pass errorMap in the parse options
+- **Why** The issue message no longer comes from the errorMap function passed to safeParse
+- **Fix** The parse option is now named error and its function can return the message as a plain string
+
+### Change 41
+
+`errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
 - Look for Schemas created with an errorMap option that returns an object with a message
 - **Why** A schema created with the errorMap option no longer reports the custom message on a failed parse
 - **Fix** The option is now named error and its function can return the message as a plain string
 
-### Change 40
+### Change 42
 
 `errors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -64,7 +80,7 @@
 - **Why** The errors property no longer holds the issue array.
 - **Fix** Read the issues property on the same object.
 
-### Change 41
+### Change 43
 
 `formErrors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -72,7 +88,7 @@
 - **Why** The formErrors property is absent from the validation failure object.
 - **Fix** Replace the formErrors read with a call to z.treeifyError and use the errors property of its result.
 
-### Change 42
+### Change 44
 
 `int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -80,7 +96,7 @@
 - **Why** z.number().int() throws ZodError when parsing an integer below MIN_SAFE_INTEGER
 - **Fix** A z.number() schema with a refine check based on Number.isInteger accepts the large negative integer
 
-### Change 43
+### Change 45
 
 `int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -88,7 +104,7 @@
 - **Why** z.number().int() rejects an integer above the safe integer range
 - **Fix** Use z.bigint() and supply bigint values for integers outside the safe range
 
-### Change 44
+### Change 46
 
 `intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -96,7 +112,7 @@
 - **Why** safeParse on the intersection throws an Error when the two outputs cannot merge
 - **Fix** Change the schemas passed to z.intersection so both sides produce compatible outputs
 
-### Change 45
+### Change 47
 
 `intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -104,7 +120,7 @@
 - **Why** Parsing with z.intersection throws a regular Error when the two results cannot be merged
 - **Fix** Give both sides of z.intersection compatible outputs and apply the transform to the merged result
 
-### Change 46
+### Change 48
 
 `invalid_type` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -112,7 +128,7 @@
 - **Why** z.number() now reports an invalid_type issue for Infinity
 - **Fix** Add z.literal(Infinity) to the number schema with or where infinite values are expected
 
-### Change 47
+### Change 49
 
 `invalid_type_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -120,7 +136,7 @@
 - **Why** The custom message in invalid_type_error is absent from the issue reported for input of the wrong type
 - **Fix** Move the wrong type message into the error param
 
-### Change 48
+### Change 50
 
 `ipv6` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -128,7 +144,7 @@
 - **Why** ipv6 rejects an address with a zone identifier that the earlier IPv6 validator accepted
 - **Fix** Pass ipv6 the bare address without its zone identifier
 
-### Change 49
+### Change 51
 
 `literal` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -136,7 +152,7 @@
 - **Why** The z.literal call with a symbol argument fails type checking.
 - **Fix** Use z.symbol with a refine check for the expected symbol.
 
-### Change 50
+### Change 52
 
 `nonempty` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -144,7 +160,7 @@
 - **Why** The type inferred from nonempty is a plain array and is not assignable to a tuple with a required first element.
 - **Fix** Define the schema with z.tuple and a rest argument where the required first element matters in the type.
 
-### Change 51
+### Change 53
 
 `nonstrict` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -152,7 +168,7 @@
 - **Why** Calling nonstrict on an object schema throws a TypeError because the method was removed
 - **Fix** The object schema can call strip in place of nonstrict
 
-### Change 52
+### Change 54
 
 `onumber` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -160,7 +176,7 @@
 - **Why** onumber was removed.
 - **Fix** An explicitly defined optional number schema
 
-### Change 53
+### Change 55
 
 `ostring` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -168,7 +184,7 @@
 - **Why** ostring was removed.
 - **Fix** An explicit optional string schema
 
-### Change 54
+### Change 56
 
 `parse` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -176,7 +192,7 @@
 - **Why** The issue message from parse now comes from the schema-level error instead of the error map passed to parse
 - **Fix** The caller can leave out the schema-level error on schemas where the error map passed into parse needs to supply the message
 
-### Change 55
+### Change 57
 
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -184,7 +200,7 @@
 - **Why** Calling innerType on the schema returned by z.preprocess throws a TypeError
 - **Fix** Read the target schema from the out property of the ZodPipe returned by z.preprocess
 
-### Change 56
+### Change 58
 
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -192,7 +208,7 @@
 - **Why** The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError.
 - **Fix** Read the out property of the ZodPipe returned by z.preprocess to reach the wrapped schema.
 
-### Change 57
+### Change 59
 
 `record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,7 +216,7 @@
 - **Why** The type inferred from z.record with an enum key schema rejects an object with a missing key
 - **Fix** Use z.partialRecord when the enum keys are optional
 
-### Change 58
+### Change 60
 
 `record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -208,7 +224,7 @@
 - **Why** z.record rejects input that omits a key listed in its z.enum key schema
 - **Fix** Use z.partialRecord for the schema when enum keys are optional
 
-### Change 59
+### Change 61
 
 `refine` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -216,7 +232,7 @@
 - **Why** The refine call reports a default message when its second argument is a function
 - **Fix** Give refine an options object whose error function builds the message from the issue input
 
-### Change 60
+### Change 62
 
 `refine` applies to `>=4.0.0 <4.3.0`. Checked through `4.2.1`. Guide 1.
 
@@ -224,7 +240,7 @@
 - **Why** refine no longer narrows the schema output type from a type predicate, so the parsed value stays unknown
 - **Fix** Declare the schema with z.string so the parsed value has the string type
 
-### Change 61
+### Change 63
 
 `required_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -232,26 +248,10 @@
 - **Why** The custom message in required_error is absent from the issue reported for missing input
 - **Fix** Move the missing input message into the error param and check for undefined issue.input
 
-### Change 62
+### Change 64
 
 `safe` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for z.number().safe() schemas that receive floats
 - **Why** z.number().safe() throws a ZodError when it parses a float.
 - **Fix** Replace safe() with min and max bounds set to Number.MIN_SAFE_INTEGER and Number.MAX_SAFE_INTEGER.
-
-### Change 63
-
-`transform` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for instanceof checks against ZodEffects on schemas returned by .transform()
-- **Why** The instanceof check against ZodEffects on a schema returned by .transform() throws a TypeError
-- **Fix** Check schemas returned by .transform() against ZodPipe
-
-### Change 64
-
-`transform` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Schemas returned by transform that are unwrapped with innerType
-- **Why** Calling innerType on the schema returned by transform throws a TypeError
-- **Fix** Read the source schema from the in property of the ZodPipe returned by transform

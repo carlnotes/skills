@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.number({ errorMap: () => ({ message: \"Custom\" }) });",
+  "diagnostic": 2353,
+  "good": "import { z } from \"zod\";\nconst schema = z.number({ error: () => \"Custom\" });",
+  "identifier": "errorMap",
+  "line": 2,
+  "mode": "types"
+}
