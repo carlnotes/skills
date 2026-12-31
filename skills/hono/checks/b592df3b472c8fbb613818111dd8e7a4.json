@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { Hono } from \"hono\"; import { getSignedCookie } from \"hono/cookie\"; import { serializeSigned } from \"hono/utils/cookie\"; export default async () => { const signed = await serializeSigned(\"draft\", \"user\", \"secret-key\"); const cookie = signed.replace(\"draft=\", \"session=\"); let accepted = false; const app = new Hono(); app.get(\"/\", async (c) => { const value = await getSignedCookie(c, \"secret-key\", \"session\"); accepted = value === \"user\"; return c.text(\"ok\"); }); await app.request(\"/\", { headers: { Cookie: cookie } }); return accepted; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { Hono } from \"hono\"; import { getSignedCookie } from \"hono/cookie\"; import { serializeSigned } from \"hono/utils/cookie\"; export default async () => { const cookie = await serializeSigned(\"session\", \"user\", \"secret-key\"); let accepted = false; const app = new Hono(); app.get(\"/\", async (c) => { const value = await getSignedCookie(c, \"secret-key\", \"session\"); accepted = value === \"user\"; return c.text(\"ok\"); }); await app.request(\"/\", { headers: { Cookie: cookie } }); return accepted; }",
+  "mode": "runtime"
+}
