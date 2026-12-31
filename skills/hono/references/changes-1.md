@@ -114,13 +114,21 @@
 
 ### Change 15
 
+`TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+
+- Look for TrieRouter routes with a * segment in the middle that receive paths with an empty segment in that position
+- **Why** TrieRouter returns no handler for a path whose segment at the * position is empty
+- **Fix** Register an additional TrieRouter route that has the empty segment in its path
+
+### Change 16
+
 `UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Type imports of UnOfficalStatusCode from hono/utils/http-status
 - **Why** The module hono/utils/http-status has no exported member UnOfficalStatusCode
 - **Fix** Import UnofficialStatusCode from hono/utils/http-status
 
-### Change 16
+### Change 17
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -128,7 +136,7 @@
 - **Why** toSSG does not call an afterGenerateHook set directly in its options
 - **Fix** Pass afterGenerateHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 17
+### Change 18
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
@@ -136,7 +144,7 @@
 - **Why** The toSSG options type no longer has an afterGenerateHook property
 - **Fix** Move afterGenerateHook into a plugin object in the plugins option of toSSG
 
-### Change 18
+### Change 19
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
@@ -144,7 +152,7 @@
 - **Why** The toSSG options type no longer has an afterResponseHook property
 - **Fix** Move afterResponseHook into a plugin object in the plugins option of toSSG
 
-### Change 19
+### Change 20
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -152,7 +160,7 @@
 - **Why** toSSG does not call an afterResponseHook set directly in its options
 - **Fix** Pass afterResponseHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 20
+### Change 21
 
 `auth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 2.
 
@@ -160,7 +168,7 @@
 - **Why** The rejection response from the nested auth call is lost when the outer handler does not return it
 - **Fix** The outer handler needs to return the result of auth(c, next)
 
-### Change 21
+### Change 22
 
 `basicAuth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 2.
 
@@ -168,7 +176,7 @@
 - **Why** The response status check for 401 returns false with the awaited basicAuth call
 - **Fix** Return the result of the nested basicAuth middleware from the handler
 
-### Change 22
+### Change 23
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -176,7 +184,7 @@
 - **Why** toSSG does not call a beforeRequestHook set directly in its options
 - **Fix** Pass beforeRequestHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 23
+### Change 24
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
 
@@ -184,7 +192,7 @@
 - **Why** The toSSG options type no longer has a beforeRequestHook property
 - **Fix** Move beforeRequestHook into a plugin object in the plugins option of toSSG
 
-### Change 24
+### Change 25
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -192,7 +200,7 @@
 - **Why** c.json throws a TypeError when passed undefined
 - **Fix** Pass null to c.json as a JSON serializable value
 
-### Change 25
+### Change 26
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -200,7 +208,7 @@
 - **Why** c.json throws a TypeError when its argument is a symbol
 - **Fix** A string argument in place of the symbol gives c.json a serializable value
 
-### Change 26
+### Change 27
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -208,7 +216,7 @@
 - **Why** c.json throws a TypeError when its argument is a function
 - **Fix** The handler can call the function and give its serializable result to c.json
 
-### Change 27
+### Change 28
 
 `c.req` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 2.
 
@@ -216,7 +224,15 @@
 - **Why** c.req instanceof Request evaluates to false inside the route handler
 - **Fix** Use c.req.raw where the native Request is needed
 
-### Change 28
+### Change 29
+
+`c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+
+- Look for Code that edits the object from c.req.json and later calls c.req.json again for the original body
+- **Why** A later c.req.json call returns the object with the earlier edit still applied
+- **Fix** Copy the object returned by c.req.json before editing it
+
+### Change 30
 
 `c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -224,7 +240,7 @@
 - **Why** Reading body.name from the untyped c.req.json result fails strict type checking
 - **Fix** Pass the expected body type explicitly to c.req.json
 
-### Change 29
+### Change 31
 
 `c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
@@ -232,26 +248,10 @@
 - **Why** The tags value from c.req.queries may be undefined and cannot be assigned to the string array list
 - **Fix** Provide an empty array fallback for tags before assigning it to list
 
-### Change 30
+### Change 32
 
 `c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Values read from c.req.query called without a key and assigned to a string
 - **Why** The name value from c.req.query may be undefined and cannot be assigned to the string text
 - **Fix** Provide an empty string fallback for name before assigning it to text
-
-### Change 31
-
-`checkOptionalParameter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
-
-- Look for Uses of checkOptionalParameter.
-- **Why** checkOptionalParameter was removed.
-- **Fix** No replacement offered by the source, internal router helper
-
-### Change 32
-
-`docType` applies to `>=4.0.0 <5.0.0`. Checked through `4.13.28`. Guide 2.
-
-- Look for jsxRenderer called without a docType option
-- **Why** The rendered response text starts with a doctype when docType is omitted.
-- **Fix** Set docType to false in the jsxRenderer options to keep the output without a doctype.

@@ -1,0 +1,16 @@
+{
+  "api": "c.req.json",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.7",
+  "fix": "Copy the object returned by c.req.json before editing it",
+  "id": "7ac100057692b9bb0ddb16ce3efcc7d9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that edits the object from c.req.json and later calls c.req.json again for the original body",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md",
+  "why": "A later c.req.json call returns the object with the earlier edit still applied"
+}
