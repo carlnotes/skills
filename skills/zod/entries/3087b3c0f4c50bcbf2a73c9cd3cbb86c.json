@@ -1,0 +1,16 @@
+{
+  "api": "path",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The variable that receives issue.path compiles when its declared type is an array of PropertyKey",
+  "id": "3087b3c0f4c50bcbf2a73c9cd3cbb86c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "issue.path assigned to a variable declared as an array of strings and numbers",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The path of a ZodIssue is not assignable to an array of strings and numbers"
+}
