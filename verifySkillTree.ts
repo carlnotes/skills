@@ -22,7 +22,7 @@ export function skillFolder(path: string) {
 	if (!match) throw Error("Outside package")
 	return match[1]!
 }
-export function parseSkillFiles(files: Record<string, string>) {
+export function parseSkillFiles(files: Record<string, string>, fileSource: "published" | "proposal" = "published") {
 	const entries: SkillEntry[] = []
 	for (const [path, text] of Object.entries(files)) {
 		const slug = skillFolder(path)
@@ -38,13 +38,15 @@ export function parseSkillFiles(files: Record<string, string>) {
 		? files["skills/" + toSkillSlug(skillPackageKey(entries[0]!)) + "/coverage.json"]
 		: undefined
 	const coverage = countFile ? JSON.parse(countFile) : null
+	// Only an existing base may use the previous byte-for-byte index format.
+	const indexFormat = fileSource === "published" && coverage?.format === undefined ? 1 : 2
 	if (
 		Object.keys(files).length &&
 		(!entries.length ||
 			!coverage ||
 			typeof coverage.topicId !== "string" ||
 			canonicalSkillJson(
-				renderSkillPublication(skillPackageKey(entries[0]!), entries, coverage.topicId, coverage.missing),
+				renderSkillPublication(skillPackageKey(entries[0]!), entries, coverage.topicId, coverage.missing, indexFormat),
 			) !== canonicalSkillJson(files))
 	)
 		throw Error("Unmatched proposal")
@@ -192,7 +194,7 @@ async function verifySkillTree() {
 	const slugs = changedSkillFolders(event.repository, pr, paths, verifierUpdate)
 	for (const slug of slugs) {
 		const files = readSkillFolder(head, slug)
-		const entries = parseSkillFiles(files)
+		const entries = parseSkillFiles(files, "proposal")
 		const before = start ? readSkillFolder(start, slug) : {}
 		if (pr && canonicalSkillJson(before) !== canonicalSkillJson(readSkillFolder(base, slug)))
 			throw Error("Same package changed on main")

@@ -44,11 +44,18 @@ test("bind the verified Swift tools requirement to a versioned folder and its pu
 		checkedThrough: "5.4.0",
 	} as const
 	const topic = "019253f3-4444-4555-8777-123456789abc"
-	const files = renderSkillPublication(skillPackageKey(entry), [{ ...entry, kinds: [...entry.kinds] }], topic, 0)
+	const entries = [{ ...entry, kinds: [...entry.kinds] }]
+	const files = renderSkillPublication(skillPackageKey(entry), entries, topic, 0)
 	const root = "skills/swift-apple-swift-crypto/"
-	// Pin every path and byte emitted by the CarlNotes publisher.
-	expect(skillDigest(files)).toBe("48bc03fe2419fe2dd4be0878689aaf644cb13ef4e88b7c54387c2825f1daa7a5")
-	expect(JSON.parse(files[root + "coverage.json"]!)).toEqual({ topicId: topic, missing: 0 })
+	// Preserve the old byte contract for the published base alone.
+	const previous = renderSkillPublication(skillPackageKey(entry), entries, topic, 0, 1)
+	expect(skillDigest(previous)).toBe("48bc03fe2419fe2dd4be0878689aaf644cb13ef4e88b7c54387c2825f1daa7a5")
+	expect(parseSkillFiles(previous)).toEqual([entry])
+	expect(() => parseSkillFiles(previous, "proposal")).toThrow()
+	// Pin the new reason in the index and every byte produced by the publisher.
+	expect(skillDigest(files)).toBe("990a04898c70a89081dc783dcaf59228000b29714f9dff302c6d7563b4c51709")
+	expect(JSON.parse(files[root + "coverage.json"]!)).toEqual({ topicId: topic, missing: 0, format: 2 })
+	expect(parseSkillFiles(files, "proposal")).toEqual([entry])
 	expect(files[root + "SKILL.md"]).toContain("https://carlnotes.com/topics/" + topic)
 	expect(files[root + "SKILL.md"]).toContain(">=5.0.0 <6.0.0")
 	expect(parseSkillFiles(files)).toEqual([entry])

@@ -655,3 +655,18 @@ test("the App, other bots and forks can only submit data for one Skill on main",
 	expect(() => packagePullRequestFolder(repository, { ...proposal, head: {} }, packageFiles)).toThrow()
 	expect(() => packagePullRequestFolder(repository, { ...proposal, base: { ref: "test" } }, packageFiles)).toThrow()
 })
+
+test("rebuild old indexes only on the base and require the checked reason in every proposed row", () => {
+	const previous = renderSkillPublication("hono", [entry], topicId, 0, 1)
+	expect(parseSkillFiles(previous)).toEqual([entry])
+	expect(() => parseSkillFiles(previous, "proposal")).toThrow("Unmatched")
+	const path = "skills/hono/SKILL.md"
+	const current = renderSkillFiles("hono", [entry])
+	const row = current[path]!.split("\n").find((line) => line.includes("](#change-1)"))!
+	expect(row).toContain(entry.why)
+	expect(parseSkillFiles(current, "proposal")).toEqual([entry])
+	for (const replacement of ["", "An unsupported claim"]) {
+		expect(() => parseSkillFiles({ ...current, [path]: current[path]!.replace(entry.why, replacement) }, "proposal")).toThrow()
+	}
+	expect(() => parseSkillFiles({ ...previous, [path]: previous[path] + " " })).toThrow()
+})
