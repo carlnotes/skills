@@ -1,6 +1,6 @@
 ---
 name: go-github-com-confluentinc-confluent-kafka-go-qzya72
-description: Lists tested changes in the go package github.com/confluentinc/confluent-kafka-go/v2, versions v2.14.2 to v2.16.1, with fixes. Use when writing, reviewing or upgrading code that imports github.com/confluentinc/confluent-kafka-go/v2.
+description: Lists tested changes in the go package github.com/confluentinc/confluent-kafka-go/v2, versions v2.14.2 to v2.16.0, with fixes. Use when writing, reviewing or upgrading code that imports github.com/confluentinc/confluent-kafka-go/v2.
 ---
 
 # github.com/confluentinc/confluent-kafka-go/v2
@@ -15,8 +15,8 @@ Covers 2 of 2 listed changes. See the [official guide](https://github.com/conflu
 
 ## Changes
 
-- [`minimum`](#change-1) · The minimum runtime version is 1.26.0. · `>=v2.16.0 <v3.0.0`
-- [`minimum`](#change-2) · The minimum runtime version is 1.25.0. · `>=v2.14.2 <v3.0.0`
+- [`minimum`](#change-1) · The minimum runtime version is 1.26.0. · `>=v2.16.0 <v2.16.1`
+- [`minimum`](#change-2) · The minimum runtime version is 1.25.0. · `>=v2.14.2 <v2.16.1`
 
 ## Other guides
 
@@ -24,7 +24,7 @@ Covers 2 of 2 listed changes. See the [official guide](https://github.com/conflu
 
 ### Change 1
 
-`minimum` applies to `>=v2.16.0 <v3.0.0`. Checked through `v2.16.1`. Guide 2.
+`minimum` applies to `>=v2.16.0 <v2.16.1`. Checked through `v2.16.0`. Guide 2.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.26.0.
@@ -32,7 +32,7 @@ Covers 2 of 2 listed changes. See the [official guide](https://github.com/conflu
 
 ### Change 2
 
-`minimum` applies to `>=v2.14.2 <v3.0.0`. Checked through `v2.16.1`. Guide 1.
+`minimum` applies to `>=v2.14.2 <v2.16.1`. Checked through `v2.16.0`. Guide 1.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.25.0.
