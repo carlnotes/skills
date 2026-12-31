@@ -103,7 +103,7 @@ Covers 123 of 172 listed changes. See the [official guide](https://zod.dev/v4/ch
 - [`path`](references/changes-3.md#change-86) · Assigning to path on a ZodIssue fails to compile because the property is readonly · `>=4.0.0 <5.0.0`
 - [`preprocess`](references/changes-3.md#change-87) · Calling innerType on the schema returned by z.preprocess throws a TypeError · `>=4.0.0 <5.0.0`
 - [`preprocess`](references/changes-3.md#change-88) · The instanceof check against z.ZodEffects on the z.preprocess result throws a TypeError · `>=4.0.0 <5.0.0`
-- [`preprocess`](references/changes-3.md#change-89) · The ZodEffects type annotation on a z.preprocess result fails to compile · `>=4.0.0 <4.6.6`
+- [`preprocess`](references/changes-3.md#change-89) · The ZodEffects type annotation on a z.preprocess result fails to compile · `>=4.0.0 <4.6.5`
 - [`preprocess`](references/changes-3.md#change-90) · The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError. · `>=4.0.0 <5.0.0`
 - [`record`](references/changes-3.md#change-91) · The type inferred from z.record with an enum key schema rejects an object with a missing key · `>=4.0.0 <5.0.0`
 - [`record`](references/changes-3.md#change-92) · z.record rejects input that omits a key listed in its z.enum key schema · `>=4.0.0 <5.0.0`
