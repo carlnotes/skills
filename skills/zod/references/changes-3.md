@@ -194,7 +194,7 @@
 
 ### Change 89
 
-`preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+`preprocess` applies to `>=4.0.0 <4.6.7`. Checked through `4.6.6`. Guide 1.
 
 - Look for z.preprocess results annotated with the ZodEffects type
 - **Why** The ZodEffects type annotation on a z.preprocess result fails to compile

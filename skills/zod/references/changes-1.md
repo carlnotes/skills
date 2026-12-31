@@ -158,7 +158,7 @@
 
 - Look for Type imports of ZodEffects used to annotate refined schemas
 - **Why** The ZodEffects type import fails to compile because zod no longer exports that name
-- **Fix** Annotate the refined string schema as ZodString, since the refinement now lives inside the schema
+- **Fix** The refined string schema can be annotated as ZodString, since the refinement now lives inside the schema
 
 ### Change 21
 

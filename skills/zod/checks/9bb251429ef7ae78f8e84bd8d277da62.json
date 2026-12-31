@@ -1,6 +1,6 @@
 {
   "bad": "import type { ZodNotMultipleOfIssue } from \"zod\"; declare const issue: ZodNotMultipleOfIssue; const code: string = issue.code;",
-  "diagnostic": 2305,
+  "diagnostic": 2614,
   "good": "import type { z } from \"zod\"; declare const issue: z.core.$ZodIssueNotMultipleOf; const code: string = issue.code;",
   "identifier": "ZodNotMultipleOfIssue",
   "line": 1,

@@ -2,7 +2,7 @@
   "api": "ZodEffects",
   "changedAt": "4.0.0",
   "checkedThrough": "4.6.7",
-  "fix": "Annotate the refined string schema as ZodString, since the refinement now lives inside the schema",
+  "fix": "The refined string schema can be annotated as ZodString, since the refinement now lives inside the schema",
   "id": "ef26df20935917d84f5e9a9d7bbef8f4",
   "kinds": [
     "upgrades"

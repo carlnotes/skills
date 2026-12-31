@@ -12,5 +12,5 @@
   "range": ">=4.0.0 <5.0.0",
   "registry": "npm",
   "source": "https://zod.dev/v4/changelog",
-  "why": "The ZodEffects type import fails to compile because the package no longer exports that name."
+  "why": "The ZodEffects type import for a schema returned by transform fails to compile."
 }
