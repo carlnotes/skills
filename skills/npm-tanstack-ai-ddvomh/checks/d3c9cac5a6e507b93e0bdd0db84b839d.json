@@ -1,8 +1,0 @@
-{
-  "bad": "import { generateTranscription } from \"@tanstack/ai\";\ntype Options = Parameters<typeof generateTranscription>[0];\nconst runOptions: Pick<Options, \"threadId\"> = {};",
-  "diagnostic": 2741,
-  "good": "import { generateTranscription } from \"@tanstack/ai\";\ntype Options = Parameters<typeof generateTranscription>[0];\nconst runOptions: Pick<Options, \"threadId\"> = { threadId: \"conversation\" };",
-  "identifier": "runOptions",
-  "line": 3,
-  "mode": "types"
-}

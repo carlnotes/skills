@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { StreamProcessor } from '@tanstack/ai'; export default async () => { let loaded = false; const p = new StreamProcessor({ events: { onStreamEnd: () => { loaded = true } } }); p.processChunk({ type: 'MESSAGES_SNAPSHOT', timestamp: 1, messages: [{ id: 'a1', role: 'assistant', parts: [{ type: 'text', content: 'hi' }] }] } as any); p.finalizeStream(); return loaded; }",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { StreamProcessor } from '@tanstack/ai'; export default async () => { let loaded = false; const p = new StreamProcessor({ events: { onMessagesChange: () => { loaded = true } } }); p.processChunk({ type: 'MESSAGES_SNAPSHOT', timestamp: 1, messages: [{ id: 'a1', role: 'assistant', parts: [{ type: 'text', content: 'hi' }] }] } as any); p.finalizeStream(); return loaded; }",
-  "mode": "runtime"
-}

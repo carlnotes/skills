@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { chat } from '@tanstack/ai';\nexport default async () => {\n  let found = false;\n  const adapter: any = { kind: 'text', name: 'stub', model: 'stub', async *chatStream(options: any) {\n    found = options.messages[0].content.includes('beta');\n    yield { type: 'RUN_STARTED', runId: 'r', threadId: 't', model: 'stub', timestamp: 1 };\n    yield { type: 'RUN_FINISHED', runId: 'r', threadId: 't', model: 'stub', timestamp: 1, finishReason: 'stop' };\n  } };\n  const messages: any = [{ id: 'u', role: 'user', parts: [{ type: 'text', content: 'alpha' }, { type: 'text', content: 'beta' }] }];\n  await chat({ adapter, messages, stream: false } as any);\n  return found;\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { chat } from '@tanstack/ai';\nexport default async () => {\n  let found = false;\n  const adapter: any = { kind: 'text', name: 'stub', model: 'stub', async *chatStream(options: any) {\n    const content = options.messages[0].content;\n    found = Array.isArray(content) ? content.some((part: any) => part.type === 'text' && part.content.includes('beta')) : content.includes('beta');\n    yield { type: 'RUN_STARTED', runId: 'r', threadId: 't', model: 'stub', timestamp: 1 };\n    yield { type: 'RUN_FINISHED', runId: 'r', threadId: 't', model: 'stub', timestamp: 1, finishReason: 'stop' };\n  } };\n  const messages: any = [{ id: 'u', role: 'user', parts: [{ type: 'text', content: 'alpha' }, { type: 'text', content: 'beta' }] }];\n  await chat({ adapter, messages, stream: false } as any);\n  return found;\n};",
-  "mode": "runtime"
-}

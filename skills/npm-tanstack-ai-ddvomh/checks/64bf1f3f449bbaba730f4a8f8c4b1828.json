@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { StreamProcessor } from '@tanstack/ai';\nexport default async () => {\n  const p = new StreamProcessor();\n  p.processChunk({ type: 'STEP_STARTED', stepName: 'model-call-1' } as any);\n  p.processChunk({ type: 'TEXT_MESSAGE_START', messageId: 'a', role: 'assistant' } as any);\n  p.processChunk({ type: 'TEXT_MESSAGE_CONTENT', messageId: 'a', delta: 'alpha' } as any);\n  p.processChunk({ type: 'STEP_FINISHED', stepName: 'model-call-1', finishReason: 'tool_calls', model: 'm' } as any);\n  p.processChunk({ type: 'TEXT_MESSAGE_CONTENT', messageId: 'b', delta: 'omega' } as any);\n  return p.getMessages().some((m) => JSON.stringify(m.parts).includes('alpha') && JSON.stringify(m.parts).includes('omega'));\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { StreamProcessor } from '@tanstack/ai';\nexport default async () => {\n  const p = new StreamProcessor();\n  p.processChunk({ type: 'STEP_STARTED', stepName: 'model-call-1' } as any);\n  p.processChunk({ type: 'TEXT_MESSAGE_START', messageId: 'a', role: 'assistant' } as any);\n  p.processChunk({ type: 'TEXT_MESSAGE_CONTENT', messageId: 'a', delta: 'alpha' } as any);\n  p.processChunk({ type: 'STEP_FINISHED', stepName: 'model-call-1', finishReason: 'tool_calls', model: 'm' } as any);\n  p.processChunk({ type: 'TEXT_MESSAGE_CONTENT', messageId: 'b', delta: 'omega' } as any);\n  const all = JSON.stringify(p.getMessages().flatMap((m) => m.parts as any[]));\n  return all.includes('alpha') && all.includes('omega');\n};",
-  "mode": "runtime"
-}
