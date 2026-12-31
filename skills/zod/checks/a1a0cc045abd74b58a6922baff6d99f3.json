@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => { const r = z.enum([\"a\", \"b\"]).safeParse(\"c\"); const issue: any = r.error?.issues[0]; return Array.isArray(issue.options); };",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => { const r = z.enum([\"a\", \"b\"]).safeParse(\"c\"); const issue = r.error?.issues[0] as z.core.$ZodIssueInvalidValue; return Array.isArray(issue.values); };",
+  "mode": "runtime"
+}
