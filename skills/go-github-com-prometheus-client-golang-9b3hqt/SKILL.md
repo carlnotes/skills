@@ -1,6 +1,6 @@
 ---
 name: go-github-com-prometheus-client-golang-9b3hqt
-description: Lists tested changes in the go package github.com/prometheus/client_golang, versions v1.22.0 to v1.23.2, with fixes. Use when writing, reviewing or upgrading code that imports github.com/prometheus/client_golang.
+description: Lists tested changes in the go package github.com/prometheus/client_golang, versions v1.22.0 to v1.25.0, with fixes. Use when writing, reviewing or upgrading code that imports github.com/prometheus/client_golang.
 ---
 
 # github.com/prometheus/client_golang
@@ -11,20 +11,21 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/77aa7114-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 2 of 7 listed changes. See the [official guide](https://github.com/prometheus/client_golang/releases/tag/v1.22.0) (Guide 1) for details.
+Covers 3 of 18 listed changes. See the [official guide](https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
-- [`minimum`](#change-1) · The minimum runtime version is 1.22. · `>=v1.22.0 <v1.24.0`
+- [`minimum`](#change-1) · The minimum runtime version is 1.22. · `>=v1.22.0 <v1.23.2`
 - [`minimum`](#change-2) · The minimum runtime version is 1.23. · `>=v1.23.0 <v1.24.0`
+- [`minimum`](#change-3) · The minimum runtime version is 1.25. · `>=v1.24.0 <v2.0.0`
 
 ## Other guides
 
-[Guide 2](https://github.com/prometheus/client_golang/releases/tag/v1.23.0)
+[Guide 2](https://github.com/prometheus/client_golang/releases/tag/v1.22.0) · [Guide 3](https://github.com/prometheus/client_golang/releases/tag/v1.23.0)
 
 ### Change 1
 
-`minimum` applies to `>=v1.22.0 <v1.24.0`. Checked through `v1.23.2`. Guide 1.
+`minimum` applies to `>=v1.22.0 <v1.23.2`. Checked through `v1.23.1`. Guide 2.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.22.
@@ -32,8 +33,16 @@ Covers 2 of 7 listed changes. See the [official guide](https://github.com/promet
 
 ### Change 2
 
-`minimum` applies to `>=v1.23.0 <v1.24.0`. Checked through `v1.23.2`. Guide 2.
+`minimum` applies to `>=v1.23.0 <v1.24.0`. Checked through `v1.23.2`. Guide 3.
 
 - Look for Projects using an earlier runtime.
 - **Why** The minimum runtime version is 1.23.
+- **Fix** Use a runtime that meets the version requirement.
+
+### Change 3
+
+`minimum` applies to `>=v1.24.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
+
+- Look for Projects using an earlier runtime.
+- **Why** The minimum runtime version is 1.25.
 - **Fix** Use a runtime that meets the version requirement.
