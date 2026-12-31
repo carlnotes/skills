@@ -1,0 +1,16 @@
+{
+  "api": "errorMap",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The parse option is now named error and its function can return the message as a plain string",
+  "id": "8c45def098a381aba8217179cf852e85",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "safeParse calls that pass errorMap in the parse options",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The issue message no longer comes from the errorMap function passed to safeParse"
+}

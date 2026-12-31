@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/2c93183d-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 78 of 89 listed changes. See the [official guide](https://zod.dev/v4/changelog) (Guide 1) for details.
+Covers 80 of 91 listed changes. See the [official guide](https://zod.dev/v4/changelog) (Guide 1) for details.
 
 ## Changes
 
@@ -53,43 +53,45 @@ Covers 78 of 89 listed changes. See the [official guide](https://zod.dev/v4/chan
 - [`ctx.path`](references/changes-2.md#change-36) · is undefined inside a superRefine callback on a nested object field · `>=4.0.0 <5.0.0`
 - [`default`](references/changes-2.md#change-37) · The .default() method returns its fallback for undefined input without applying the transform. · `>=4.0.0 <5.0.0`
 - [`default`](references/changes-2.md#change-38) · The compiler rejects a default() argument that does not match the output type of the schema. · `>=4.0.0 <5.0.0`
-- [`errorMap`](references/changes-2.md#change-39) · A schema created with the errorMap option no longer reports the custom message on a failed parse · `>=4.0.0 <5.0.0`
-- [`errors`](references/changes-2.md#change-40) · The errors property no longer holds the issue array. · `>=4.0.0 <5.0.0`
-- [`formErrors`](references/changes-2.md#change-41) · The formErrors property is absent from the validation failure object. · `>=4.0.0 <5.0.0`
-- [`int`](references/changes-2.md#change-42) · z.number().int() throws ZodError when parsing an integer below MIN_SAFE_INTEGER · `>=4.0.0 <5.0.0`
-- [`int`](references/changes-2.md#change-43) · z.number().int() rejects an integer above the safe integer range · `>=4.0.0 <5.0.0`
-- [`intersection`](references/changes-2.md#change-44) · safeParse on the intersection throws an Error when the two outputs cannot merge · `>=4.0.0 <5.0.0`
-- [`intersection`](references/changes-2.md#change-45) · Parsing with z.intersection throws a regular Error when the two results cannot be merged · `>=4.0.0 <5.0.0`
-- [`invalid_type`](references/changes-2.md#change-46) · z.number() now reports an invalid_type issue for Infinity · `>=4.0.0 <5.0.0`
-- [`invalid_type_error`](references/changes-2.md#change-47) · The custom message in invalid_type_error is absent from the issue reported for input of the wrong type · `>=4.0.0 <5.0.0`
-- [`ipv6`](references/changes-2.md#change-48) · rejects an address with a zone identifier that the earlier IPv6 validator accepted · `>=4.0.0 <5.0.0`
-- [`literal`](references/changes-2.md#change-49) · The z.literal call with a symbol argument fails type checking. · `>=4.0.0 <5.0.0`
-- [`nonempty`](references/changes-2.md#change-50) · The type inferred from nonempty is a plain array and is not assignable to a tuple with a required first element. · `>=4.0.0 <5.0.0`
-- [`nonstrict`](references/changes-2.md#change-51) · Calling nonstrict on an object schema throws a TypeError because the method was removed · `>=4.0.0 <5.0.0`
-- [`onumber`](references/changes-2.md#change-52) · was removed. · `>=4.0.0 <5.0.0`
-- [`ostring`](references/changes-2.md#change-53) · was removed. · `>=4.0.0 <5.0.0`
-- [`parse`](references/changes-2.md#change-54) · The issue message from parse now comes from the schema-level error instead of the error map passed to parse · `>=4.0.0 <5.0.0`
-- [`preprocess`](references/changes-2.md#change-55) · Calling innerType on the schema returned by z.preprocess throws a TypeError · `>=4.0.0 <5.0.0`
-- [`preprocess`](references/changes-2.md#change-56) · The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError. · `>=4.0.0 <5.0.0`
-- [`record`](references/changes-2.md#change-57) · The type inferred from z.record with an enum key schema rejects an object with a missing key · `>=4.0.0 <5.0.0`
-- [`record`](references/changes-2.md#change-58) · z.record rejects input that omits a key listed in its z.enum key schema · `>=4.0.0 <5.0.0`
-- [`refine`](references/changes-2.md#change-59) · The refine call reports a default message when its second argument is a function · `>=4.0.0 <5.0.0`
-- [`refine`](references/changes-2.md#change-60) · no longer narrows the schema output type from a type predicate, so the parsed value stays unknown · `>=4.0.0 <4.3.0`
-- [`required_error`](references/changes-2.md#change-61) · The custom message in required_error is absent from the issue reported for missing input · `>=4.0.0 <5.0.0`
-- [`safe`](references/changes-2.md#change-62) · z.number().safe() throws a ZodError when it parses a float. · `>=4.0.0 <5.0.0`
-- [`transform`](references/changes-2.md#change-63) · The instanceof check against ZodEffects on a schema returned by .transform() throws a TypeError · `>=4.0.0 <5.0.0`
-- [`transform`](references/changes-2.md#change-64) · Calling innerType on the schema returned by transform throws a TypeError · `>=4.0.0 <5.0.0`
-- [`uuid`](references/changes-3.md#change-65) · z.string().uuid() throws a ZodError when parsing an identifier with nonstandard variant bits. · `>=4.0.0 <5.0.0`
-- [`z.any`](references/changes-3.md#change-66) · The inferred type now requires the key of a z.any() field · `>=4.0.0 <5.0.0`
-- [`z.coerce`](references/changes-3.md#change-67) · The input type of a z.coerce.string() schema is unknown and cannot be assigned to string. · `>=4.0.0 <5.0.0`
-- [`z.function`](references/changes-3.md#change-68) · The positional argument schema given to z.function is not applied, so the callback receives the untrimmed argument. · `>=4.0.0 <5.0.0`
-- [`z.function`](references/changes-3.md#change-69) · The second positional schema given to z.function is ignored, so the wrapped function returns untrimmed text. · `>=4.0.0 <5.0.0`
-- [`z.function`](references/changes-3.md#change-70) · The result of z.function has no parse method, so the call throws a TypeError. · `>=4.0.0 <4.1.0`
-- [`z.map`](references/changes-3.md#change-71) · reports a rejected object key under a wrapping key issue with a different top-level code · `>=4.0.0 <5.0.0`
-- [`z.map`](references/changes-3.md#change-72) · The top-level issue code for an entry value rejected by z.map under an object key now identifies the map element · `>=4.0.0 <5.0.0`
-- [`z.number`](references/changes-3.md#change-73) · z.number() throws a ZodError when it parses negative infinity. · `>=4.0.0 <5.0.0`
-- [`z.number`](references/changes-3.md#change-74) · z.number() throws a ZodError when it parses positive infinity. · `>=4.0.0 <5.0.0`
-- [`z.object`](references/changes-3.md#change-75) · z.object() parsing now includes the key for a missing optional field that contains a default · `>=4.0.0 <5.0.0`
-- [`z.record`](references/changes-3.md#change-76) · reports a rejected key under a dedicated key issue code in place of the code from the key schema · `>=4.0.0 <5.0.0`
-- [`z.record`](references/changes-3.md#change-77) · Parsing an object with a z.record schema built from a single argument throws a TypeError · `>=4.0.0 <4.4.0`
-- [`z.unknown`](references/changes-3.md#change-78) · The inferred type now requires the key of a z.unknown() field · `>=4.0.0 <5.0.0`
+- [`errorMap`](references/changes-2.md#change-39) · The compiler rejects errorMap as an unknown property in the number schema options · `>=4.0.0 <5.0.0`
+- [`errorMap`](references/changes-2.md#change-40) · The issue message no longer comes from the errorMap function passed to safeParse · `>=4.0.0 <5.0.0`
+- [`errorMap`](references/changes-2.md#change-41) · A schema created with the errorMap option no longer reports the custom message on a failed parse · `>=4.0.0 <5.0.0`
+- [`errors`](references/changes-2.md#change-42) · The errors property no longer holds the issue array. · `>=4.0.0 <5.0.0`
+- [`formErrors`](references/changes-2.md#change-43) · The formErrors property is absent from the validation failure object. · `>=4.0.0 <5.0.0`
+- [`int`](references/changes-2.md#change-44) · z.number().int() throws ZodError when parsing an integer below MIN_SAFE_INTEGER · `>=4.0.0 <5.0.0`
+- [`int`](references/changes-2.md#change-45) · z.number().int() rejects an integer above the safe integer range · `>=4.0.0 <5.0.0`
+- [`intersection`](references/changes-2.md#change-46) · safeParse on the intersection throws an Error when the two outputs cannot merge · `>=4.0.0 <5.0.0`
+- [`intersection`](references/changes-2.md#change-47) · Parsing with z.intersection throws a regular Error when the two results cannot be merged · `>=4.0.0 <5.0.0`
+- [`invalid_type`](references/changes-2.md#change-48) · z.number() now reports an invalid_type issue for Infinity · `>=4.0.0 <5.0.0`
+- [`invalid_type_error`](references/changes-2.md#change-49) · The custom message in invalid_type_error is absent from the issue reported for input of the wrong type · `>=4.0.0 <5.0.0`
+- [`ipv6`](references/changes-2.md#change-50) · rejects an address with a zone identifier that the earlier IPv6 validator accepted · `>=4.0.0 <5.0.0`
+- [`literal`](references/changes-2.md#change-51) · The z.literal call with a symbol argument fails type checking. · `>=4.0.0 <5.0.0`
+- [`nonempty`](references/changes-2.md#change-52) · The type inferred from nonempty is a plain array and is not assignable to a tuple with a required first element. · `>=4.0.0 <5.0.0`
+- [`nonstrict`](references/changes-2.md#change-53) · Calling nonstrict on an object schema throws a TypeError because the method was removed · `>=4.0.0 <5.0.0`
+- [`onumber`](references/changes-2.md#change-54) · was removed. · `>=4.0.0 <5.0.0`
+- [`ostring`](references/changes-2.md#change-55) · was removed. · `>=4.0.0 <5.0.0`
+- [`parse`](references/changes-2.md#change-56) · The issue message from parse now comes from the schema-level error instead of the error map passed to parse · `>=4.0.0 <5.0.0`
+- [`preprocess`](references/changes-2.md#change-57) · Calling innerType on the schema returned by z.preprocess throws a TypeError · `>=4.0.0 <5.0.0`
+- [`preprocess`](references/changes-2.md#change-58) · The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError. · `>=4.0.0 <5.0.0`
+- [`record`](references/changes-2.md#change-59) · The type inferred from z.record with an enum key schema rejects an object with a missing key · `>=4.0.0 <5.0.0`
+- [`record`](references/changes-2.md#change-60) · z.record rejects input that omits a key listed in its z.enum key schema · `>=4.0.0 <5.0.0`
+- [`refine`](references/changes-2.md#change-61) · The refine call reports a default message when its second argument is a function · `>=4.0.0 <5.0.0`
+- [`refine`](references/changes-2.md#change-62) · no longer narrows the schema output type from a type predicate, so the parsed value stays unknown · `>=4.0.0 <4.3.0`
+- [`required_error`](references/changes-2.md#change-63) · The custom message in required_error is absent from the issue reported for missing input · `>=4.0.0 <5.0.0`
+- [`safe`](references/changes-2.md#change-64) · z.number().safe() throws a ZodError when it parses a float. · `>=4.0.0 <5.0.0`
+- [`transform`](references/changes-3.md#change-65) · The instanceof check against ZodEffects on a schema returned by .transform() throws a TypeError · `>=4.0.0 <5.0.0`
+- [`transform`](references/changes-3.md#change-66) · Calling innerType on the schema returned by transform throws a TypeError · `>=4.0.0 <5.0.0`
+- [`uuid`](references/changes-3.md#change-67) · z.string().uuid() throws a ZodError when parsing an identifier with nonstandard variant bits. · `>=4.0.0 <5.0.0`
+- [`z.any`](references/changes-3.md#change-68) · The inferred type now requires the key of a z.any() field · `>=4.0.0 <5.0.0`
+- [`z.coerce`](references/changes-3.md#change-69) · The input type of a z.coerce.string() schema is unknown and cannot be assigned to string. · `>=4.0.0 <5.0.0`
+- [`z.function`](references/changes-3.md#change-70) · The positional argument schema given to z.function is not applied, so the callback receives the untrimmed argument. · `>=4.0.0 <5.0.0`
+- [`z.function`](references/changes-3.md#change-71) · The second positional schema given to z.function is ignored, so the wrapped function returns untrimmed text. · `>=4.0.0 <5.0.0`
+- [`z.function`](references/changes-3.md#change-72) · The result of z.function has no parse method, so the call throws a TypeError. · `>=4.0.0 <4.1.0`
+- [`z.map`](references/changes-3.md#change-73) · reports a rejected object key under a wrapping key issue with a different top-level code · `>=4.0.0 <5.0.0`
+- [`z.map`](references/changes-3.md#change-74) · The top-level issue code for an entry value rejected by z.map under an object key now identifies the map element · `>=4.0.0 <5.0.0`
+- [`z.number`](references/changes-3.md#change-75) · z.number() throws a ZodError when it parses negative infinity. · `>=4.0.0 <5.0.0`
+- [`z.number`](references/changes-3.md#change-76) · z.number() throws a ZodError when it parses positive infinity. · `>=4.0.0 <5.0.0`
+- [`z.object`](references/changes-3.md#change-77) · z.object() parsing now includes the key for a missing optional field that contains a default · `>=4.0.0 <5.0.0`
+- [`z.record`](references/changes-3.md#change-78) · reports a rejected key under a dedicated key issue code in place of the code from the key schema · `>=4.0.0 <5.0.0`
+- [`z.record`](references/changes-3.md#change-79) · Parsing an object with a z.record schema built from a single argument throws a TypeError · `>=4.0.0 <4.4.0`
+- [`z.unknown`](references/changes-3.md#change-80) · The inferred type now requires the key of a z.unknown() field · `>=4.0.0 <5.0.0`

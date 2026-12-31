@@ -1,0 +1,16 @@
+{
+  "api": "errorMap",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The schema option is now named error and its function can return the message as a plain string",
+  "id": "200d75f2818c9ae26dcedc41cb4016f0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Number schemas created with an errorMap option in TypeScript",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The compiler rejects errorMap as an unknown property in the number schema options"
+}
