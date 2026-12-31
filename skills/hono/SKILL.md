@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/98ac307a-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 63 of 82 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
+Covers 64 of 83 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
 
 ## Changes
 
@@ -48,36 +48,37 @@ Covers 63 of 82 listed changes. See the [official guide](https://github.com/hono
 - [`getColorEnabledAsync`](references/changes-1.md#change-31) · was removed. · `>=5.0.0 <6.0.0`
 - [`getQueryStrings`](references/changes-1.md#change-32) · was removed. · `>=5.0.0 <6.0.0`
 - [`getSignedCookie`](references/changes-2.md#change-33) · in v5 does not verify a signed cookie issued by v4 · `>=5.0.0 <6.0.0`
-- [`hashFunction`](references/changes-2.md#change-34) · A Basic Auth Middleware hashFunction that returns a number fails type checking · `>=5.0.0 <6.0.0`
-- [`hashFunction`](references/changes-2.md#change-35) · A Basic Auth Middleware hashFunction with an object parameter fails to compile · `>=5.0.0 <6.0.0`
-- [`hashFunction`](references/changes-2.md#change-36) · The bearerAuth hashFunction option rejects a function with an object parameter at type check · `>=5.0.0 <6.0.0`
-- [`hashFunction`](references/changes-2.md#change-37) · A Bearer Auth Middleware hashFunction that returns a number fails type checking · `>=5.0.0 <6.0.0`
-- [`hono/aws-lambda`](references/changes-2.md#change-38) · The hono/aws-lambda subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/bun`](references/changes-2.md#change-39) · The hono/bun subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/cloudflare-pages`](references/changes-2.md#change-40) · The hono/cloudflare-pages subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/cloudflare-workers`](references/changes-2.md#change-41) · The hono/cloudflare-workers subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/deno`](references/changes-2.md#change-42) · The hono/deno subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/lambda-edge`](references/changes-2.md#change-43) · The hono/lambda-edge subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/netlify`](references/changes-2.md#change-44) · The hono/netlify subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/router/static-router`](references/changes-2.md#change-45) · The hono/router/static-router subpath no longer resolves. · `>=3.0.0 <4.0.0`
-- [`hono/serve-static`](references/changes-2.md#change-46) · The hono/serve-static subpath no longer resolves. · `>=3.0.0 <4.0.0`
-- [`hono/service-worker`](references/changes-2.md#change-47) · The hono/service-worker subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/vercel`](references/changes-2.md#change-48) · The hono/vercel subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`invalidAuthenticationHeaderMessage`](references/changes-2.md#change-49) · The response body does not equal the invalidAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
-- [`invalidTokenMessage`](references/changes-2.md#change-50) · The invalidTokenMessage option no longer sets the response text of a rejected request · `>=5.0.0 <6.0.0`
-- [`matchedRoutes`](references/changes-2.md#change-51) · c.req.matchedRoutes is not an array in the handler · `>=5.0.0 <6.0.0`
-- [`noAuthenticationHeaderMessage`](references/changes-2.md#change-52) · The response body does not equal the noAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
-- [`node10`](references/changes-2.md#change-53) · The node10 configuration reports TS2307 for this import. · `>=5.0.0 <6.0.0`
-- [`node16`](references/changes-2.md#change-54) · The node16 configuration reports TS1479 for this import. · `>=5.0.0 <6.0.0`
-- [`onError`](references/changes-2.md#change-55) · The string thrown by the handler goes to onError and the middleware catch block around next does not receive it · `>=5.0.0 <6.0.0`
-- [`onError`](references/changes-2.md#change-56) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-2.md#change-57) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-2.md#change-58) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`pathResolve`](references/changes-2.md#change-59) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
-- [`serveStatic`](references/changes-2.md#change-60) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
-- [`timingSafeEqual`](references/changes-2.md#change-61) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
-- [`timingSafeEqual`](references/changes-2.md#change-62) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
-- [`validator`](references/changes-2.md#change-63) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
+- [`getSignedCookie`](references/changes-2.md#change-34) · does not return a value that was signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`hashFunction`](references/changes-2.md#change-35) · A Basic Auth Middleware hashFunction that returns a number fails type checking · `>=5.0.0 <6.0.0`
+- [`hashFunction`](references/changes-2.md#change-36) · A Basic Auth Middleware hashFunction with an object parameter fails to compile · `>=5.0.0 <6.0.0`
+- [`hashFunction`](references/changes-2.md#change-37) · The bearerAuth hashFunction option rejects a function with an object parameter at type check · `>=5.0.0 <6.0.0`
+- [`hashFunction`](references/changes-2.md#change-38) · A Bearer Auth Middleware hashFunction that returns a number fails type checking · `>=5.0.0 <6.0.0`
+- [`hono/aws-lambda`](references/changes-2.md#change-39) · The hono/aws-lambda subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/bun`](references/changes-2.md#change-40) · The hono/bun subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/cloudflare-pages`](references/changes-2.md#change-41) · The hono/cloudflare-pages subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/cloudflare-workers`](references/changes-2.md#change-42) · The hono/cloudflare-workers subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/deno`](references/changes-2.md#change-43) · The hono/deno subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/lambda-edge`](references/changes-2.md#change-44) · The hono/lambda-edge subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/netlify`](references/changes-2.md#change-45) · The hono/netlify subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/router/static-router`](references/changes-2.md#change-46) · The hono/router/static-router subpath no longer resolves. · `>=3.0.0 <4.0.0`
+- [`hono/serve-static`](references/changes-2.md#change-47) · The hono/serve-static subpath no longer resolves. · `>=3.0.0 <4.0.0`
+- [`hono/service-worker`](references/changes-2.md#change-48) · The hono/service-worker subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/vercel`](references/changes-2.md#change-49) · The hono/vercel subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`invalidAuthenticationHeaderMessage`](references/changes-2.md#change-50) · The response body does not equal the invalidAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
+- [`invalidTokenMessage`](references/changes-2.md#change-51) · The invalidTokenMessage option no longer sets the response text of a rejected request · `>=5.0.0 <6.0.0`
+- [`matchedRoutes`](references/changes-2.md#change-52) · c.req.matchedRoutes is not an array in the handler · `>=5.0.0 <6.0.0`
+- [`noAuthenticationHeaderMessage`](references/changes-2.md#change-53) · The response body does not equal the noAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
+- [`node10`](references/changes-2.md#change-54) · The node10 configuration reports TS2307 for this import. · `>=5.0.0 <6.0.0`
+- [`node16`](references/changes-2.md#change-55) · The node16 configuration reports TS1479 for this import. · `>=5.0.0 <6.0.0`
+- [`onError`](references/changes-2.md#change-56) · The string thrown by the handler goes to onError and the middleware catch block around next does not receive it · `>=5.0.0 <6.0.0`
+- [`onError`](references/changes-2.md#change-57) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-2.md#change-58) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-2.md#change-59) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`pathResolve`](references/changes-2.md#change-60) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
+- [`serveStatic`](references/changes-2.md#change-61) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
+- [`timingSafeEqual`](references/changes-2.md#change-62) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
+- [`timingSafeEqual`](references/changes-2.md#change-63) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
+- [`validator`](references/changes-2.md#change-64) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
 
 ## Other guides
 
