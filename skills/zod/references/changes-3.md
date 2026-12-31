@@ -186,13 +186,21 @@
 
 ### Change 88
 
+`preprocess` applies to `>=4.0.0 <4.4.2`. Checked through `4.4.1`. Guide 1.
+
+- Look for z.preprocess results annotated with the ZodEffects type
+- **Why** The ZodEffects type annotation on a z.preprocess result fails to compile
+- **Fix** Annotate the z.preprocess result as a ZodPipe of ZodTransform and the target schema type
+
+### Change 89
+
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for sourceType called on a schema returned by z.preprocess
 - **Why** The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError.
 - **Fix** Read the out property of the ZodPipe returned by z.preprocess to reach the wrapped schema.
 
-### Change 89
+### Change 90
 
 `record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,7 +208,7 @@
 - **Why** The type inferred from z.record with an enum key schema rejects an object with a missing key
 - **Fix** Use z.partialRecord when the enum keys are optional
 
-### Change 90
+### Change 91
 
 `record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -208,7 +216,7 @@
 - **Why** z.record rejects input that omits a key listed in its z.enum key schema
 - **Fix** Use z.partialRecord for the schema when enum keys are optional
 
-### Change 91
+### Change 92
 
 `refine` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -216,7 +224,7 @@
 - **Why** The refine call reports a default message when its second argument is a function
 - **Fix** Give refine an options object whose error function builds the message from the issue input
 
-### Change 92
+### Change 93
 
 `refine` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -224,7 +232,7 @@
 - **Why** Calling innerType on a refined string schema throws a TypeError
 - **Fix** Remove the innerType call and use the schema returned by refine directly, with its refinement still applied
 
-### Change 93
+### Change 94
 
 `refine` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -232,7 +240,7 @@
 - **Why** The _def.schema property on a refined string schema no longer holds a ZodString
 - **Fix** Use the refined schema directly, since refinements now live inside the schema itself
 
-### Change 94
+### Change 95
 
 `refine` applies to `>=4.0.0 <4.3.0`. Checked through `4.2.1`. Guide 1.
 
@@ -240,18 +248,10 @@
 - **Why** refine no longer narrows the schema output type from a type predicate, so the parsed value stays unknown
 - **Fix** Declare the schema with z.string so the parsed value has the string type
 
-### Change 95
+### Change 96
 
 `required_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Schemas created with a required_error param
 - **Why** The custom message in required_error is absent from the issue reported for missing input
 - **Fix** Move the missing input message into the error param and check for undefined issue.input
-
-### Change 96
-
-`required_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Number schemas created with a required_error option
-- **Why** The required_error option no longer exists in the type of the number schema options
-- **Fix** Replace required_error with an error function that returns the missing input message when issue.input is undefined
