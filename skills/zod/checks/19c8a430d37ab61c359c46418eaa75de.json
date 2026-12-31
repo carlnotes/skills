@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\"; export default async () => { const i: any = z.number().multipleOf(5).safeParse(3).error?.issues[0]; return i.multipleOf === 5; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { const i = z.number().multipleOf(5).safeParse(3).error?.issues[0] as z.core.$ZodIssueNotMultipleOf; return i.divisor === 5; }",
+  "mode": "runtime"
+}
