@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { parseSigned, serializeSigned } from 'hono/utils/cookie'; export default async () => { const cookie = await serializeSigned('draft', 'user', 'signing secret'); const parsed = await parseSigned(cookie.replace('draft=', 'final='), 'signing secret', 'final'); return parsed.final === 'user' }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { parseSigned, serializeSigned } from 'hono/utils/cookie'; export default async () => { const cookie = await serializeSigned('final', 'user', 'signing secret'); const parsed = await parseSigned(cookie, 'signing secret', 'final'); return parsed.final === 'user' }",
+  "mode": "runtime"
+}

@@ -2,7 +2,7 @@
 
 ### Change 1
 
-`CommonJS` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`CommonJS` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Code that depends on a CommonJS build of hono.
 - **Why** The package entry point for hono now resolves to an ES module.
@@ -10,7 +10,7 @@
 
 ### Change 2
 
-`Hono` applies to `>=2.1.0 <3.0.0`. Checked through `2.7.8`. Guide 1.
+`Hono` applies to `>=2.1.0 <3.0.0`. Checked through `2.7.8`. Guide 2.
 
 - Look for new Hono with a type argument that lists environment variables at the top level
 - **Why** The WorkerEnv type argument with a top-level KV property is rejected by the Hono constructor
@@ -18,7 +18,7 @@
 
 ### Change 3
 
-`Hono` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 1.
+`Hono` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 2.
 
 - Look for Bindings declared as an interface and passed through Env to new Hono
 - **Why** Hono rejects Env when Bindings is declared as an interface
@@ -26,7 +26,7 @@
 
 ### Change 4
 
-`Hono.prototype.fire` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`Hono.prototype.fire` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Uses of Hono.prototype.fire.
 - **Why** Hono.prototype.fire was removed.
@@ -34,7 +34,7 @@
 
 ### Change 5
 
-`Hono.prototype.mount` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`Hono.prototype.mount` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Uses of Hono.prototype.mount.
 - **Why** Hono.prototype.mount was removed.
@@ -42,7 +42,7 @@
 
 ### Change 6
 
-`HonoRequest.prototype.routePath` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`HonoRequest.prototype.routePath` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Uses of HonoRequest.prototype.routePath.
 - **Why** HonoRequest.prototype.routePath was removed.
@@ -50,7 +50,7 @@
 
 ### Change 7
 
-`JSX.IntrinsicElements` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`JSX.IntrinsicElements` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for startsWith called on props.href typed with JSX.IntrinsicElements
 - **Why** The type of props.href includes a signal that has no startsWith property
@@ -58,7 +58,7 @@
 
 ### Change 8
 
-`PatternRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`PatternRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for PatternRouter routes with a literal * at the end of a segment, such as /x*/y
 - **Why** PatternRouter returns a handler for a path with other text in place of the * at the end of a segment
@@ -66,7 +66,7 @@
 
 ### Change 9
 
-`PropsWithChildren` applies to `>=4.0.0 <5.0.0`. Checked through `4.13.28`. Guide 1.
+`PropsWithChildren` applies to `>=4.0.0 <5.0.0`. Checked through `4.13.28`. Guide 2.
 
 - Look for FC components that read children without PropsWithChildren in their props type
 - **Why** The props type of Layout declared with FC has no children property.
@@ -74,7 +74,7 @@
 
 ### Change 10
 
-`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for RegExpRouter used directly with both /x*/y and /x/* registered
 - **Why** RegExpRouter throws an Error when /x*/y and /x/* are registered together on one instance
@@ -82,7 +82,7 @@
 
 ### Change 11
 
-`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for RegExpRouter routes with a wildcard at the end of a segment that starts with x
 - **Why** RegExpRouter returns one handler for a path with nothing after x in the wildcard segment
@@ -90,7 +90,7 @@
 
 ### Change 12
 
-`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for RegExpRouter routes with * in the middle of a segment, such as /x*y
 - **Why** RegExpRouter finds no handler for a path that relied on * in the middle of a segment
@@ -98,7 +98,7 @@
 
 ### Change 13
 
-`SmartRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`SmartRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for SmartRouter apps with an optional parameter right after a wildcard, such as /files/*/:name?
 - **Why** A SmartRouter app with the route /files/*/:name? throws when it handles a request
@@ -106,7 +106,7 @@
 
 ### Change 14
 
-`TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for TrieRouter routes with a literal * at the end of a segment, such as /x*/y
 - **Why** TrieRouter returns a handler for a path with other text in place of the * at the end of a segment
@@ -114,7 +114,7 @@
 
 ### Change 15
 
-`UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Type imports of UnOfficalStatusCode from hono/utils/http-status
 - **Why** The module hono/utils/http-status has no exported member UnOfficalStatusCode
@@ -122,7 +122,7 @@
 
 ### Change 16
 
-`afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for toSSG options that set afterGenerateHook directly
 - **Why** toSSG does not call an afterGenerateHook set directly in its options
@@ -130,7 +130,7 @@
 
 ### Change 17
 
-`afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for toSSG options that set afterResponseHook directly
 - **Why** toSSG does not call an afterResponseHook set directly in its options
@@ -138,7 +138,7 @@
 
 ### Change 18
 
-`auth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 1.
+`auth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 2.
 
 - Look for Bearer Auth Middleware created inside a handler where auth(c, next) is awaited and its result is not returned
 - **Why** The rejection response from the nested auth call is lost when the outer handler does not return it
@@ -146,7 +146,7 @@
 
 ### Change 19
 
-`basicAuth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 1.
+`basicAuth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 2.
 
 - Look for A nested basicAuth middleware that is awaited inside a handler without returning its result
 - **Why** The response status check for 401 returns false with the awaited basicAuth call
@@ -154,7 +154,7 @@
 
 ### Change 20
 
-`beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for toSSG options that set beforeRequestHook directly
 - **Why** toSSG does not call a beforeRequestHook set directly in its options
@@ -162,7 +162,7 @@
 
 ### Change 21
 
-`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for c.json called with undefined
 - **Why** c.json throws a TypeError when passed undefined
@@ -170,7 +170,7 @@
 
 ### Change 22
 
-`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for c.json called with a symbol as the value
 - **Why** c.json throws a TypeError when its argument is a symbol
@@ -178,7 +178,7 @@
 
 ### Change 23
 
-`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for c.json called with a function as the value
 - **Why** c.json throws a TypeError when its argument is a function
@@ -186,7 +186,7 @@
 
 ### Change 24
 
-`c.req` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 1.
+`c.req` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 2.
 
 - Look for Handlers that treat c.req as a native Request object
 - **Why** c.req instanceof Request evaluates to false inside the route handler
@@ -194,7 +194,7 @@
 
 ### Change 25
 
-`c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for c.req.json called without an explicit type before body.name is read
 - **Why** Reading body.name from the untyped c.req.json result fails strict type checking
@@ -202,7 +202,7 @@
 
 ### Change 26
 
-`c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Values read from c.req.queries called without a key and assigned to a string array
 - **Why** The tags value from c.req.queries may be undefined and cannot be assigned to the string array list
@@ -210,7 +210,7 @@
 
 ### Change 27
 
-`c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Values read from c.req.query called without a key and assigned to a string
 - **Why** The name value from c.req.query may be undefined and cannot be assigned to the string text
@@ -218,7 +218,7 @@
 
 ### Change 28
 
-`checkOptionalParameter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`checkOptionalParameter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Uses of checkOptionalParameter.
 - **Why** checkOptionalParameter was removed.
@@ -226,7 +226,7 @@
 
 ### Change 29
 
-`docType` applies to `>=4.0.0 <5.0.0`. Checked through `4.13.28`. Guide 1.
+`docType` applies to `>=4.0.0 <5.0.0`. Checked through `4.13.28`. Guide 2.
 
 - Look for jsxRenderer called without a docType option
 - **Why** The rendered response text starts with a doctype when docType is omitted.
@@ -234,7 +234,7 @@
 
 ### Change 30
 
-`engines` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`engines` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Node.js below 22.12.0.
 - **Why** Node.js 22.12.0 is required.
@@ -242,7 +242,7 @@
 
 ### Change 31
 
-`getColorEnabledAsync` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`getColorEnabledAsync` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Uses of getColorEnabledAsync.
 - **Why** getColorEnabledAsync was removed.
@@ -250,7 +250,7 @@
 
 ### Change 32
 
-`getQueryStrings` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`getQueryStrings` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
 
 - Look for Uses of getQueryStrings.
 - **Why** getQueryStrings was removed.
