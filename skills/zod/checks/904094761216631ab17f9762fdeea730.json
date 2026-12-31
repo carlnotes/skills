@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\"; export default async () => { const result = z.union([z.string(), z.number()]).safeParse(true); return result.error!.issues.some((issue) => Array.isArray((issue as z.ZodInvalidUnionIssue).unionErrors)); }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\"; export default async () => { const result = z.union([z.string(), z.number()]).safeParse(true); return result.error!.issues.some((issue) => Array.isArray((issue as z.core.$ZodIssueInvalidUnion).errors)); }",
+  "mode": "runtime"
+}
