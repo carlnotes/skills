@@ -1,0 +1,8 @@
+{
+  "after": "value:true",
+  "bad": "import { z } from \"zod\";\nexport default async () => { const schema = z.object({ a: z.string().default(\"tuna\").optional() }); return \"a\" in schema.parse({}); };",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { z } from \"zod\";\nexport default async () => { const schema = z.object({ a: z.string().optional() }); return \"a\" in schema.parse({}); };",
+  "mode": "runtime"
+}

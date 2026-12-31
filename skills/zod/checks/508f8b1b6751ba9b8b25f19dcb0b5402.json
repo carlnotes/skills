@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.coerce.string();\ndeclare const input: z.input<typeof schema>;\nconst trimmed: string = input.trim();",
+  "diagnostic": 18046,
+  "good": "import { z } from \"zod\";\nconst schema = z.coerce.string();\ndeclare const input: z.input<typeof schema>;\nconst trimmed: string = String(input).trim();",
+  "identifier": "input",
+  "line": 4,
+  "mode": "types"
+}

@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.coerce.string();\ntype Input = z.input<typeof schema>;\nconst measure = (value: Input): number => value.length;\nmeasure(\"ab\");",
+  "diagnostic": 18046,
+  "good": "import { z } from \"zod\";\nconst schema = z.coerce.string();\ntype Input = z.input<typeof schema>;\nconst measure = (value: Input): number => String(value).length;\nmeasure(\"ab\");",
+  "identifier": "value",
+  "line": 4,
+  "mode": "types"
+}

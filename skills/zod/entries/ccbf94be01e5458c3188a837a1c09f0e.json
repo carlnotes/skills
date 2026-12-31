@@ -1,0 +1,16 @@
+{
+  "api": "ZodTypeDef",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Remove ZodTypeDef from annotations and give ZodType only its Output and Input types",
+  "id": "ccbf94be01e5458c3188a837a1c09f0e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type annotations that reference z.ZodTypeDef",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The z namespace has no exported ZodTypeDef type"
+}
