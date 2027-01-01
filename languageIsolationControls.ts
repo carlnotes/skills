@@ -134,7 +134,7 @@ async function acquisitionFixture() {
 		if (!check.success || safe.source || safe.scripts) throw Error("Unsafe Composer lock")
 	}
 	const expected: Record<string, string> = {
-		pypi: "Pure wheel required",
+		pypi: "Wheel required",
 		nuget: "Precompiled assembly required",
 		cargo: "Missing crate",
 	}
@@ -157,7 +157,8 @@ async function runHookFixture() {
 	const input = await Bun.stdin.json()
 	const path = "/work/"
 	await Bun.write(path + input.file, input.source)
-	const env = { ...Bun.env, HOME: "/work", TMPDIR: "/work/tmp", GOMAXPROCS: "1" }
+	// The image compiled only what an example imports, and its cache is read-only.
+	const env = { ...Bun.env, HOME: "/work", TMPDIR: "/work/tmp", GOCACHE: "/work/cache", GOMAXPROCS: "1" }
 	await Bun.write("/work/tmp/marker", "")
 	function run(cmd: string[]) {
 		const result = Bun.spawnSync(cmd, {
@@ -214,7 +215,11 @@ async function runHookFixture() {
 }
 
 async function checkFixture(registry: ControlRegistry) {
-	const image = await getCheckImage(controlPackages[registry], controlVersions[registry][1]!, registry)
+	const image = await getCheckImage({
+		registry,
+		name: controlPackages[registry],
+		version: controlVersions[registry][1]!,
+	})
 	const marker = new TextEncoder().encode("fixture")
 	const fake = zipSync({
 		"META-INF/services/javax.annotation.processing.Processor": marker,

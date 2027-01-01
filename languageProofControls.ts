@@ -1,5 +1,6 @@
 import { verifySkillEntry, removeCheckImages } from "./runSkillCheck"
 import type { SkillEntry, SkillRegistry, SkillCheck } from "./packageSkills"
+import { measuredSkillAdvice } from "./languageSkillChecks"
 import { verifiedSkillEntry } from "./renderSkillFiles"
 export const controlVersions = {
 	pypi: ["3.26.1", "4.0.0"],
@@ -72,30 +73,38 @@ const proofCases: Record<ControlRegistry, (string | SkillCheck)[]> = {
 	],
 	rubygems: ["Rack::Server", "Rack::Handler", "Rack::Session", "Rack::Request"],
 }
-function proofControl(registry: ControlRegistry, index: number): SkillEntry {
-	const name = controlPackages[registry]
-	const version = controlVersions[registry][1]!
-	const next = (registry === "go" ? "v" : "") + (Number(version.replace(/^v/, "").split(".")[0]) + 1) + ".0.0"
-	const item = proofCases[registry][index]!
-	const check = typeof item === "string" ? { mode: "removed" as const, member: item } : item
-	const api = typeof item === "string" ? item : registry === "pypi" ? "Schema" : "setFirstResult"
-	return verifiedSkillEntry({
-		registry,
-		name,
-		id: registry + "-control-" + index,
-		source: controlGuideUrls[registry],
-		check,
+// Claim a change at one release that holds until the next major. A structural claim has fixed wording.
+export function toControlEntry({
+	version,
+	api = "",
+	...claim
+}: Pick<SkillEntry, "registry" | "name" | "id" | "source" | "check"> & { version: string; api?: string }) {
+	const next = (claim.registry === "go" ? "v" : "") + (Number(version.replace(/^v/, "").split(".")[0]) + 1) + ".0.0"
+	const advice = measuredSkillAdvice(claim.check, claim.registry) ?? {
 		api,
+		lookFor: "Uses of " + api + ".",
+		why: "Compare " + api + " at the two releases.",
+		fix: "Use the compatible " + api + " form.",
+	}
+	return verifiedSkillEntry({
+		...claim,
+		...advice,
 		range: ">=" + version + " <" + next,
 		changedAt: version,
 		checkedThrough: version,
 		kinds: ["upgrades"],
-		lookFor: "Uses of " + api + ".",
-		why: typeof item === "string" ? api + " was removed." : api + " raises TypeError with the old argument.",
-		fix:
-			typeof item === "string"
-				? "Remove this reference from affected code."
-				: "Review the affected use against the migration guide.",
+	})
+}
+function proofControl(registry: ControlRegistry, index: number) {
+	const item = proofCases[registry][index]!
+	return toControlEntry({
+		registry,
+		name: controlPackages[registry],
+		version: controlVersions[registry][1]!,
+		id: registry + "-control-" + index,
+		source: controlGuideUrls[registry],
+		check: typeof item === "string" ? { mode: "removed", member: item } : item,
+		api: registry === "pypi" ? "Schema" : "setFirstResult",
 	})
 }
 export async function runLanguageControls(registries = Object.keys(proofCases) as ControlRegistry[]) {

@@ -2,7 +2,7 @@ import { skillContainsVersion } from "./renderSkillFiles"
 import { languageDockerfile } from "./languageImages"
 import { goModuleAt } from "./publishedVersions"
 import { toVersionRules } from "./registryVersions"
-import { skillPackageKey, type SkillRegistry } from "./packageSkills"
+import { skillPackageKey, toPackagePart, toPeerPackage, type SkillRegistry } from "./packageSkills"
 import type { SkillEntry, SkillCheck } from "./packageSkills"
 import { verifiedSkillEntry } from "./renderSkillFiles"
 import { validateSkillProgram } from "./validateSkillProgram"
@@ -28,9 +28,29 @@ export async function removeCheckImages() {
 	checkImages.clear()
 }
 
+// Name everything that decides what the image of a release holds.
+type CheckImage = {
+	registry: SkillRegistry
+	name: string
+	version: string
+	packagePart?: string
+	peerPackage?: string
+	kotlin?: boolean
+}
+export function toCheckImage({ registry, name, check }: SkillEntry, version: string): CheckImage {
+	const kotlin = check.mode === "example" && check.language === "kotlin"
+	return { registry, name, version, packagePart: toPackagePart(check), peerPackage: toPeerPackage(check), kotlin }
+}
+// Return one key for checks that can share an image.
+export function toImageKey({ registry, name, version, packagePart, peerPackage, kotlin }: CheckImage) {
+	const packageKey = skillPackageKey({ registry, name })
+	return JSON.stringify([packageKey, version, packagePart ?? "", peerPackage ?? "", Boolean(kotlin)])
+}
+
 // Build a fresh install for this run and this exact release.
-async function buildCheckImage(name: string, pin: string, registry: SkillRegistry = "npm", kotlin = false) {
+async function buildCheckImage({ registry, name, version, packagePart, peerPackage, kotlin }: CheckImage) {
 	const file = registry === "npm" ? null : languageDockerfile(registry, kotlin)
+	const packageName = registry === "go" ? goModuleAt(name, version) : name
 	const image = checkImagePrefix + ":" + checkImages.size
 	const build = Bun.spawn(
 		[
@@ -40,9 +60,11 @@ async function buildCheckImage(name: string, pin: string, registry: SkillRegistr
 				: ["build"]),
 			...(file ? ["--file", "-"] : ["--no-cache"]),
 			"--build-arg",
-			"PACKAGE=" + name,
+			"PACKAGE=" + packageName,
 			"--build-arg",
-			"VERSION=" + pin,
+			"VERSION=" + version,
+			...(packagePart ? ["--build-arg", "PART=" + packagePart] : []),
+			...(peerPackage ? ["--build-arg", "PEER=" + peerPackage] : []),
 			"--tag",
 			image,
 			".",
@@ -57,12 +79,11 @@ async function buildCheckImage(name: string, pin: string, registry: SkillRegistr
 	if ((await build.exited) !== 0) throw Error("Install unavailable")
 	return image
 }
-export function getCheckImage(name: string, pin: string, registry: SkillRegistry = "npm", kotlin = false) {
-	const key = skillPackageKey({ registry, name }) + "@" + pin + (kotlin ? "-kt" : "")
+export function getCheckImage(checkImage: CheckImage) {
+	const key = toImageKey(checkImage)
 	if (!checkImages.has(key) && (Date.now() > verificationDeadline || checkImages.size >= imageLimit))
 		throw Error("Proof image budget reached")
-	if (!checkImages.has(key))
-		checkImages.set(key, buildCheckImage(registry === "go" ? goModuleAt(name, pin) : name, pin, registry, kotlin))
+	if (!checkImages.has(key)) checkImages.set(key, buildCheckImage(checkImage))
 	return checkImages.get(key)!
 }
 
@@ -261,7 +282,7 @@ async function storedValueObservations(entry: SkillEntry, versions: string[]) {
 	const observations = []
 	let previousValue: string | undefined
 	for (const version of versions) {
-		const image = await getCheckImage(name, version)
+		const image = await getCheckImage(toCheckImage(entry, version))
 		const currentValue = decodeStoredValue(
 			await observeSkillExample(image, { mode: "write", name, code: check.write }),
 		)
@@ -295,16 +316,16 @@ export async function verifySkillEntry(
 	const { check, name, id } = entry
 	if (check.mode === "storedValue") {
 		try {
-			validateSkillProgram(check.write)
-			validateSkillProgram(check.read, true)
+			validateSkillProgram(check.write, name)
+			validateSkillProgram(check.read, name, true)
 		} catch {
 			return { id, status: "unrun", versions: [] }
 		}
 	}
 	if ("bad" in check && check.mode !== "example") {
 		try {
-			validateSkillProgram(check.bad)
-			validateSkillProgram(check.good)
+			validateSkillProgram(check.bad, name)
+			validateSkillProgram(check.good, name)
 		} catch {
 			return { id, status: "unrun", versions: [] }
 		}
@@ -314,12 +335,7 @@ export async function verifySkillEntry(
 		tested = skillCheckVersions(entry, versions)
 		const observations = check.mode === "storedValue" ? await storedValueObservations(entry, tested) : []
 		for (const version of check.mode === "storedValue" ? [] : tested) {
-			const image = await getCheckImage(
-				name,
-				version,
-				entry.registry,
-				check.mode === "example" && check.language === "kotlin",
-			)
+			const image = await getCheckImage(toCheckImage(entry, version))
 			const before = !skillContainsVersion(entry, version)
 			const observed = await observePackageVersion(
 				image,

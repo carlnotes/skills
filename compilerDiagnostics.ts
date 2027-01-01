@@ -2,7 +2,8 @@
 export function expressionDiagnostic(language: "go" | "kotlin" | "java" | "csharp", message: string) {
 	const diagnostics = {
 		go: [
-			/^main\.go:\d+:\d+: (undefined|cannot use|not enough arguments|too many arguments|invalid operation)/,
+			// Go writes the name of a missing field or method before the word, and that of a missing function after it.
+			/^(?:\.\/)?main\.go:\d+:\d+: (?:(undefined|cannot use|not enough arguments|too many arguments|invalid operation|unknown field)\b|.+ (undefined) \(type )/,
 			/\.go:\d+:\d+:/,
 		],
 		kotlin: [
@@ -17,10 +18,12 @@ export function expressionDiagnostic(language: "go" | "kotlin" | "java" | "cshar
 	} as const
 	const [allowed, anyError] = diagnostics[language]
 	const errors = message.split("\n").filter((line) => anyError.test(line))
-	const code = errors.length === 1 && errors[0]!.match(allowed)?.[1]
+	const match = errors.length === 1 ? errors[0]!.match(allowed) : null
+	const code = match?.[1] ?? match?.[2]
+	// An error about a helper of goExample says nothing about the package.
 	if (
 		!code ||
-		/class file for|classpath|inaccessible base|cannot access class|not referenced|missing dependency|could not import|module lookup disabled|bad class file|cant\.access/i.test(
+		/(?:call|argument) to result(?:AndError)?\b|class file for|classpath|inaccessible base|cannot access class|not referenced|missing dependency|could not import|module lookup disabled|bad class file|cant\.access/i.test(
 			message,
 		)
 	)

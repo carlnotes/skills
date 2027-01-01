@@ -5,6 +5,7 @@ export type PackageMetadata = {
 	registry: LanguageRegistry
 	name: string
 	version: string
+	// Name what a program imports: the package, or the part of it that the check uses.
 	module: string
 	artifact: string
 	minimum: string
@@ -25,10 +26,11 @@ export function languageSource(
 	switch (metadata.registry) {
 		case "pypi":
 			return [
-				"import sys, json, importlib",
-				'sys.path.insert(0, "/proof/package.whl")',
-				"import glob",
-				'sys.path.extend(glob.glob("/proof/wheels/*.whl"))',
+				"import sys, json, importlib, glob, zipfile",
+				// Unpack the wheels as an install does. Python can't import compiled code or google.protobuf from an archive.
+				'for wheel in glob.glob("/proof/wheels/*.whl"):',
+				' zipfile.ZipFile(wheel).extractall("/work/site")',
+				'sys.path.insert(0, "/work/site")',
 				"pkg=importlib.import_module(" + JSON.stringify(metadata.module) + ")",
 				"try:",
 				...(member
@@ -46,13 +48,7 @@ export function languageSource(
 						]),
 			].join("\n")
 		case "go":
-			return (
-				'package main\nimport ("fmt"; "encoding/json"; pkg ' +
-				JSON.stringify(metadata.module) +
-				')\nfunc main(){defer func(){if r:=recover();r!=nil{fmt.Print("error:Panic")}}(); b,e:=json.Marshal(' +
-				code +
-				");if e!=nil{panic(e)};fmt.Print(string(b))}"
-			)
+			return goExample(metadata.module, code)
 		case "cargo":
 			return member
 				? "use pkg::" + member.replaceAll(".", "::") + ';fn main(){println!("true");}'
@@ -68,7 +64,7 @@ export function languageSource(
 				)
 			return javaExample(code, member && javaBinaryMember(metadata.classNames, member))
 		case "nuget":
-			return dotnetExample(code, member)
+			return dotnetExample(code, member, metadata.artifact)
 		case "composer":
 			if (modifier)
 				return (
@@ -91,7 +87,7 @@ export function languageSource(
 		case "rubygems":
 			return [
 				'require "json"',
-				"require " + JSON.stringify(metadata.name),
+				"require " + JSON.stringify(metadata.module),
 				...(member
 					? [
 							"begin",
@@ -116,6 +112,68 @@ export function languageSource(
 			].join("\n")
 	}
 }
+// Print what one Go expression gives. Go lets a call with two results fill a function with two parameters, so a call
+// that returns an error beside its value compiles only inside the second helper.
+export function goExample(importPath: string, expression: string, helper = "result") {
+	return `package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"time"
+
+	pkg ${JSON.stringify(importPath)}
+)
+
+var _ = context.Background
+var _ time.Duration
+
+func main() {
+	defer func() {
+		if recover() != nil {
+			fmt.Print("error:Panic")
+		}
+	}()
+	${helper}(${expression})
+}
+
+func result[T any](value T) {
+	// a call can return nothing but an error
+	if err, isError := any(&value).(*error); isError {
+		resultAndError[any](nil, *err)
+		return
+	}
+	show(recorded(value))
+}
+
+func resultAndError[T any](value T, err error) {
+	both := map[string]any{"error": err != nil, "value": recorded(value)}
+	if err != nil {
+		both["message"] = err.Error()
+	}
+	show(both)
+}
+
+// recorded keeps the type of a value that JSON can't hold, holds empty or makes long.
+func recorded(value any) any {
+	text, err := json.Marshal(value)
+	if err != nil || string(text) == "{}" || len(text) > 256 {
+		return map[string]string{"type": fmt.Sprintf("%T", value)}
+	}
+	return json.RawMessage(text)
+}
+
+func show(value any) {
+	text, err := json.Marshal(value)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Print(string(text))
+}
+`
+}
+
 // Map a source-level nested type to the binary name actually shipped in this JAR.
 function javaBinaryMember(classNames: string[], member: string) {
 	const [owner, field] = member.split("::")
@@ -135,11 +193,13 @@ function javaExample(code: string, member?: string) {
 			');System.out.print(value instanceof String ? "\\\"" + value + "\\\"" : value);}catch(Exception e){System.out.print("error:"+e.getClass().getSimpleName());}'
 	return "public class Proof { public static void main(String[] args) throws Exception {" + probe + "}}"
 }
-function dotnetExample(code: string, member?: string) {
+function dotnetExample(code: string, member: string | undefined, artifact: string) {
 	const probe = member
 		? "var p=" +
 			JSON.stringify(member) +
-			'.Split("::");var dll=Assembly.LoadFrom("/proof/module.dll");bool found=dll.GetExportedTypes().Any(t=>t.FullName.Split((char)96)[0]==p[0]&&(p.Length==1||t.GetMember(p[1],BindingFlags.Public|BindingFlags.Instance|BindingFlags.Static).Length>0));Console.Write(found?"true":"false");'
+			'.Split("::");var dll=Assembly.LoadFrom(' +
+			JSON.stringify("/proof/assemblies/" + artifact) +
+			');bool found=dll.GetExportedTypes().Any(t=>t.FullName.Split((char)96)[0]==p[0]&&(p.Length==1||t.GetMember(p[1],BindingFlags.Public|BindingFlags.Instance|BindingFlags.Static).Length>0));Console.Write(found?"true":"false");'
 		: "try{Console.Write(System.Text.Json.JsonSerializer.Serialize(" +
 			code +
 			'));}catch(Exception e){Console.Write("error:"+e.GetType().Name);}'
