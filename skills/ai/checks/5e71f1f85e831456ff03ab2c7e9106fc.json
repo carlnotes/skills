@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { generateText } from 'ai'; const model: any = { specificationVersion: 'v3', provider: 'local', modelId: 'local', supportedUrls: {}, doGenerate: async () => ({ content: [{ type: 'text', text: 'ok' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) }; export default async () => { let seen = false; const options: any = { model, prompt: 'hi', experimental_context: { tenant: 'acme' }, prepareStep: (step: any) => { seen = step.experimental_context?.tenant === 'acme'; return {}; } }; await generateText(options); return seen; };",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { generateText } from 'ai'; const model: any = { specificationVersion: 'v3', provider: 'local', modelId: 'local', supportedUrls: {}, doGenerate: async () => ({ content: [{ type: 'text', text: 'ok' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) }; export default async () => { let seen = false; const options: any = { model, prompt: 'hi', runtimeContext: { tenant: 'acme' }, prepareStep: (step: any) => { seen = step.runtimeContext?.tenant === 'acme'; return {}; } }; await generateText(options); return seen; };",
+  "mode": "runtime"
+}

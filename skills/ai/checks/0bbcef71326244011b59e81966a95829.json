@@ -1,0 +1,8 @@
+{
+  "bad": "import { generateText, type LanguageModel } from \"ai\";\ndeclare const model: LanguageModel;\nvoid generateText({ model, prompt: \"hi\", tools: {}, experimental_activeTools: [] });",
+  "diagnostic": 2353,
+  "good": "import { generateText, type LanguageModel } from \"ai\";\ndeclare const model: LanguageModel;\nvoid generateText({ model, prompt: \"hi\", tools: {}, activeTools: [] });",
+  "identifier": "experimental_activeTools",
+  "line": 3,
+  "mode": "types"
+}

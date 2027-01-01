@@ -1,0 +1,8 @@
+{
+  "bad": "import { generateText } from \"ai\";\ntype ReasoningLevel = NonNullable<Parameters<typeof generateText>[0][\"reasoning\"]>;\nconst labels: Record<ReasoningLevel, string> = { \"provider-default\": \"Default\", none: \"None\", minimal: \"Minimal\", low: \"Low\", medium: \"Medium\", high: \"High\", xhigh: \"Extra high\" };",
+  "diagnostic": 2741,
+  "good": "import { generateText } from \"ai\";\ntype ReasoningLevel = NonNullable<Parameters<typeof generateText>[0][\"reasoning\"]>;\nconst labels: Record<ReasoningLevel, string> = { \"provider-default\": \"Default\", none: \"None\", minimal: \"Minimal\", low: \"Low\", medium: \"Medium\", high: \"High\", xhigh: \"Extra high\", max: \"Maximum\" };",
+  "identifier": "labels",
+  "line": 3,
+  "mode": "types"
+}

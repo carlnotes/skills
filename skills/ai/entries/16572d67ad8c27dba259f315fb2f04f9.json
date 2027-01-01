@@ -1,0 +1,16 @@
+{
+  "api": "toolsContext",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The value belongs in toolsContext under the tool name, with a contextSchema on the tool and the context property in its callback",
+  "id": "16572d67ad8c27dba259f315fb2f04f9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Tool callbacks in generateText calls that depend on a shared experimental_context value",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The shared experimental_context value is absent from the options of a generateText tool callback"
+}
