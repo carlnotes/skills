@@ -40,7 +40,7 @@ The details are in [docs/verification.md](docs/verification.md).
 
 - npm packages keep their name: `hono`, `zod`.
 - Other registries start with the language: `python-django`, `rust-axum`.
-- Swift names hold the GitHub owner and repository: `swift-vapor-vapor`.
+- Swift, C and C++ names hold the GitHub owner and repository: `swift-vapor-vapor`, `cpp-nlohmann-json`.
 - If you are unsure, use the folder name shown on the Skill's Topic.
 
 ## Correct an entry

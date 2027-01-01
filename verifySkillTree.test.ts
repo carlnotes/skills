@@ -260,7 +260,7 @@ test("bound decoded storage and allow only boolean read receipts", () => {
 
 import { canonicalSkillPackage, skillPackageKey, toSkillSlug } from "./packageSkills"
 import { languageDockerfile } from "./languageImages"
-import { offlineOptions } from "./runSkillCheck"
+import { offlineOptions } from "./offlineContainer"
 import { goModuleAt } from "./publishedVersions"
 import { verifiedSkillEntry } from "./renderSkillFiles"
 
@@ -310,9 +310,9 @@ test("compile only the requested toolchain and keep install hooks out of network
 		"--memory=768m",
 		"--pids-limit=96",
 	]) {
-		expect(offlineOptions(true)).toContain(flag)
+		expect(offlineOptions("medium")).toContain(flag)
 	}
-	expect(offlineOptions(true).join(" ")).not.toMatch(/--env|--volume|--mount/)
+	expect(offlineOptions("medium").join(" ")).not.toMatch(/--env|--volume|--mount/)
 })
 
 test("compare the previous module through its own Go path and accept native stable version shapes", () => {

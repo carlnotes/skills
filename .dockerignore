@@ -17,8 +17,21 @@
 !composerArchives.php
 !wheelRequirements.ts
 
+!packageRepository.ts
+!gitReader.ts
 !swiftGit.ts
 !swiftGraph.ts
 !swiftPackage.ts
 !fetchSwiftSources.ts
 !observeSwift.ts
+
+!fetchCmake.ts
+!cppBuildFiles.ts
+!cppReleaseTags.ts
+!fetchCppSources.ts
+!observeCpp.ts
+!buildCpp.ts
+!cppGaps.ts
+!cppHeaders.ts
+!cppStandards.ts
+!printCppValue.h

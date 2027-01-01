@@ -1,12 +1,7 @@
 import { toControlEntry } from "./languageProofControls"
+import { offlineOptions } from "./offlineContainer"
 import type { SkillCheck, SkillRegistry } from "./packageSkills"
-import {
-	getCheckImage,
-	observePackageVersion,
-	offlineOptions,
-	removeCheckImages,
-	verifySkillEntry,
-} from "./runSkillCheck"
+import { getCheckImage, observePackageVersion, removeCheckImages, verifySkillEntry } from "./runSkillCheck"
 
 type Outcome = "passed" | "failed" | "unrun"
 type PartPackage = {
@@ -228,10 +223,13 @@ async function checkGoExpressions() {
 	}: Record<string, Record<string, string>> = await Bun.file(new URL("./goExamples.json", import.meta.url)).json()
 	const expressions = [...Object.values(accepted!), ...Object.values(refused!)]
 	const image = await getCheckImage({ registry: "go", name: "github.com/redis/go-redis/v9", version: "v9.24.1" })
-	const parser = Bun.spawn(["docker", "run", ...offlineOptions(true), "--entrypoint=/tools/goExpressions", image], {
-		stdin: new TextEncoder().encode(JSON.stringify(expressions)),
-		stdout: "pipe",
-	})
+	const parser = Bun.spawn(
+		["docker", "run", ...offlineOptions("medium"), "--entrypoint=/tools/goExpressions", image],
+		{
+			stdin: new TextEncoder().encode(JSON.stringify(expressions)),
+			stdout: "pipe",
+		},
+	)
 	const decisions: boolean[] = JSON.parse(await new Response(parser.stdout).text())
 	const acceptedCount = Object.keys(accepted!).length
 	const wrong = expressions.filter((_, i) => decisions[i] !== i < acceptedCount)

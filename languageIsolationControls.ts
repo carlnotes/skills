@@ -1,5 +1,6 @@
 import { zipSync } from "fflate"
-import { getCheckImage, offlineOptions, removeCheckImages } from "./runSkillCheck"
+import { offlineOptions } from "./offlineContainer"
+import { getCheckImage, removeCheckImages } from "./runSkillCheck"
 import { controlPackages, controlVersions, type ControlRegistry } from "./languageProofControls"
 
 // Keep a sentinel in the parent only. No credential or directory is mounted.
@@ -240,7 +241,7 @@ async function checkFixture(registry: ControlRegistry) {
 				"run",
 				"--name",
 				id,
-				...offlineOptions(true),
+				...offlineOptions("medium"),
 				"--workdir",
 				"/work",
 				"--entrypoint",

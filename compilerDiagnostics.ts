@@ -54,3 +54,41 @@ export function swiftDiagnostic(message: string, removed?: string) {
 	}
 	throw Error("Unrecognized Swift error")
 }
+
+// List what each kind of message from GCC begins with. A suggestion can follow the message.
+const cppDiagnostics: [string, RegExp][] = [
+	[
+		"missingName",
+		/^'.+' (?:is not a member of '|was not declared in this scope|has not been declared|does not name a (?:template )?type)|^'.+ has no member named '/,
+	],
+	["argumentCount", /^too (?:few|many) arguments to /],
+	["argumentType", /^(?:invalid conversion from|cannot convert|could not convert|cannot bind) /],
+	["noMatchingFunction", /^no match(?:ing function)? for /],
+	["ambiguousCall", /^call of overloaded .+ is ambiguous|^ambiguous overload for /],
+	["deletedFunction", /^use of deleted function /],
+	["staticAssertion", /^static assertion failed/],
+	["notConstant", / is not a constant expression/],
+	["inaccessibleMember", / is (?:private|protected) within this context/],
+]
+// Return the text of each error.
+export function cppErrors(message: string): string[] {
+	return Array.from(message.matchAll(/^[^:\n]+:\d+:(?:\d+:)? (?:fatal )?error: (.*)$/gm), ([, text]) => text!)
+}
+// Name the first error of an example whose expression stands alone on line four. The expression compiled with the
+// release before the change, and the program without it compiles with this release, so every error follows from the
+// change. A template reports its error inside the package and then names line four.
+export function cppDiagnostic(message: string): string {
+	const [error = ""] = cppErrors(message)
+	const diagnostic = cppDiagnostics.find(([, pattern]) => pattern.test(error))
+	if (!diagnostic || !/^example\.cpp:4:/m.test(message)) throw Error("Unconfirmed compiler error")
+	return "diagnostic:" + diagnostic[0]
+}
+// Return the full name that the first error misses in a namespace, or nothing for a missing member of an object.
+export function missingCppName(message: string): string | undefined {
+	const [error = ""] = cppErrors(message)
+	const [, name, scope] =
+		error.match(
+			/^'([\w:]+)' (?:is not a member of '([\w:]+)'|was not declared in this scope|has not been declared)/,
+		) ?? []
+	return scope ? scope + "::" + name : name
+}

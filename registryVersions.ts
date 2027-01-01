@@ -4,6 +4,7 @@ import type { SkillRegistry } from "./packageSkills"
 export function toVersionRules(registry: SkillRegistry) {
 	const patterns = {
 		swift: /^(?:0|[1-9]\d{0,8})\.(?:0|[1-9]\d{0,8})\.(?:0|[1-9]\d{0,8})$/,
+		cpp: /^\d{1,12}(?:\.\d{1,12}){1,3}$/,
 		npm: /^\d+\.\d+\.\d+$/,
 		cargo: /^\d+\.\d+\.\d+$/,
 		go: /^v\d+\.\d+\.\d+(?:\+incompatible)?$/,

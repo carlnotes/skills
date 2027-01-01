@@ -1,6 +1,8 @@
 import { mkdirSync, renameSync } from "node:fs"
 import { posix } from "node:path"
-import { readGit, dependencyReleasesThrough, swiftTagCommits } from "./swiftGit"
+import { fetchCommit, listCommitFiles, maxFileBytes, maxProofBytes, readGit } from "./gitReader"
+import { toPackageRepository } from "./packageRepository"
+import { dependencyReleasesThrough, swiftTagCommits } from "./swiftGit"
 import {
 	freezeGraph,
 	lockedSources,
@@ -10,7 +12,7 @@ import {
 	type SwiftPin,
 	type SwiftSource,
 } from "./swiftGraph"
-import { swiftRepository, swiftVersion } from "./swiftPackage"
+import { swiftVersion } from "./swiftPackage"
 
 const tagsByPackage = new Map<string, Map<string, string>>()
 const sourcesByRelease = new Map<string, { folder: string; source: SwiftSource; lock?: string }>()
@@ -34,26 +36,16 @@ function fetchRelease(pin: SwiftPin) {
 	const cached = sourcesByRelease.get(releaseKey)
 	if (cached) return cached.source
 	const folder = "/inputs/" + sourcesByRelease.size
-	readGit(["init", "--bare", "--template=", folder])
-	readGit(
-		["fetch", "--depth=1", "--no-tags", "--no-recurse-submodules", "https://" + name + ".git", revision],
-		folder,
-	)
-	// Check the commit, immutable tree digest, object sizes and paths before exporting any object.
-	if (readGit(["rev-parse", "--verify", revision + "^{commit}"], folder).trim() !== revision)
-		throw Error("Wrong revision")
+	fetchCommit({ name, revision }, folder)
+	// Check the immutable tree digest, object sizes and paths before exporting any object.
 	const tree = readGit(["rev-parse", revision + "^{tree}"], folder).trim()
-	const files = readGit(["ls-tree", "-rlz", revision], folder).split("\0").filter(Boolean)
 	const paths = new Set<string>()
 	const links = new Map<string, string>()
-	for (const file of files) {
-		const match = file.match(/^(?:100644|100755|120000) blob [a-f0-9]{40}\s+(\d+)\t(.+)$/)
-		if (!match || /(?:^|\/)(?:\.\.?|\.git)(?:\/|$)|[\\\x00-\x1f]/i.test(match[2]!))
-			throw Error("Unsafe package tree at " + name + " " + file.slice(0, 6))
-		bytes += Number(match[1])
-		if (bytes > 512 * 1024 * 1024 || Number(match[1]) > 64 * 1024 * 1024) throw Error("Source size")
-		const path = match[2]!
-		if (file.startsWith("120000")) {
+	for (const { kind, path, size } of listCommitFiles(revision, folder)) {
+		if (kind === "submodule") throw Error("Unsafe package tree at " + name + " " + path)
+		bytes += size
+		if (bytes > maxProofBytes || size > maxFileBytes) throw Error("Source size")
+		if (kind === "link") {
 			const dest = readGit(["cat-file", "blob", revision + ":" + path], folder)
 			if (posix.isAbsolute(dest) || /[\\\x00-\x1f]/.test(dest)) throw Error("Absolute link")
 			links.set(path, posix.join(posix.dirname(path), dest))
@@ -88,7 +80,7 @@ function fetchRelease(pin: SwiftPin) {
 	return source
 }
 
-const name = swiftRepository(Bun.env.PACKAGE ?? "")
+const name = toPackageRepository(Bun.env.PACKAGE ?? "")
 const version = swiftVersion(Bun.env.VERSION ?? "")
 const revision = name && version && swiftTagCommits(name).get(version)
 if (!name || !version || !revision) throw Error("Unknown package release")
