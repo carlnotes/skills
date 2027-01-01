@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/2ead9679-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 38 of 183 listed changes. See the [official guide](https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md) (Guide 1) for details.
+Covers 38 of 184 listed changes. See the [official guide](https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
