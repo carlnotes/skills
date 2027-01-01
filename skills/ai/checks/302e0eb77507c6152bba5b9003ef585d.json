@@ -1,8 +1,0 @@
-{
-  "bad": "import type { ModelCallStreamPart } from \"ai\";\ndeclare const part: ModelCallStreamPart;\nvoid part;",
-  "diagnostic": 2305,
-  "good": "import type { LanguageModelStreamPart } from \"ai\";\ndeclare const part: LanguageModelStreamPart;\nvoid part;",
-  "identifier": "ModelCallStreamPart",
-  "line": 1,
-  "mode": "types"
-}

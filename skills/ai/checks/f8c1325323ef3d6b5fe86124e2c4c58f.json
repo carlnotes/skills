@@ -1,8 +1,0 @@
-{
-  "after": "error:InvalidPromptError",
-  "bad": "import { generateText } from \"ai\";\nexport default async () => {\n  const model: any = { specificationVersion: \"v3\", provider: \"local\", modelId: \"local\", supportedUrls: {}, doGenerate: async (o: any) => ({ content: [{ type: \"text\", text: o.prompt[0].role }], finishReason: { unified: \"stop\", raw: \"stop\" }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) };\n  const result = await generateText({ model, messages: [{ role: \"system\", content: \"Server context\" }, { role: \"user\", content: \"Hello\" }] });\n  return result.text;\n};",
-  "before": "value:\"system\"",
-  "corrected": "value:\"system\"",
-  "good": "import { generateText } from \"ai\";\nexport default async () => {\n  const model: any = { specificationVersion: \"v3\", provider: \"local\", modelId: \"local\", supportedUrls: {}, doGenerate: async (o: any) => ({ content: [{ type: \"text\", text: o.prompt[0].role }], finishReason: { unified: \"stop\", raw: \"stop\" }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) };\n  const result = await generateText({ model, allowSystemInMessages: true, messages: [{ role: \"system\", content: \"Server context\" }, { role: \"user\", content: \"Hello\" }] });\n  return result.text;\n};",
-  "mode": "runtime"
-}
