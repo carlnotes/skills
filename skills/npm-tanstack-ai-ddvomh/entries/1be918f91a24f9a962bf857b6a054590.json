@@ -1,0 +1,16 @@
+{
+  "api": "toolName",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The tool name is available on the toolCallName property of the chunk",
+  "id": "1be918f91a24f9a962bf857b6a054590",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of toolName on TOOL_CALL_START chunks",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md",
+  "why": "The toolName property no longer exists on the TOOL_CALL_START chunk type"
+}

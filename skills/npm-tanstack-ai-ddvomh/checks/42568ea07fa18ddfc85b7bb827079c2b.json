@@ -1,0 +1,8 @@
+{
+  "bad": "import { generateImage } from \"@tanstack/ai\";\ndeclare const adapter: Parameters<typeof generateImage>[0][\"adapter\"];\nconst imageOptions = { adapter, prompt: \"A lake\" };\ngenerateImage(imageOptions);",
+  "diagnostic": 2345,
+  "good": "import { generateImage } from \"@tanstack/ai\";\ndeclare const adapter: Parameters<typeof generateImage>[0][\"adapter\"];\nconst imageOptions = { adapter, prompt: \"A lake\", threadId: \"conversation\" };\ngenerateImage(imageOptions);",
+  "identifier": "imageOptions",
+  "line": 4,
+  "mode": "types"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "generationParamsFromBody",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Include string threadId and runId values in the body and place the generation input under forwardedProps",
+  "id": "a4fde492af824c04192736f7ab41cbb9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generationParamsFromBody receiving a body that holds only the generation input",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md",
+  "why": "generationParamsFromBody rejects a body that holds only the generation input"
+}

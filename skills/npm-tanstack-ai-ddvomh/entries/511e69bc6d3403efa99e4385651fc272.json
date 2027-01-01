@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Change outputSchema so its validation accepts the result shape the model actually returns.",
+  "id": "511e69bc6d3403efa99e4385651fc272",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "chat calls with outputSchema and stream: true where the model result can differ from the schema",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md",
+  "why": "A streamed result that does not satisfy the Standard Schema in outputSchema now produces RUN_ERROR."
+}

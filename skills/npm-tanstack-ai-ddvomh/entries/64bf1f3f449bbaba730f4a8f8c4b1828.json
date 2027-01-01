@@ -1,0 +1,16 @@
+{
+  "api": "StreamProcessor",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read text and thinking parts across all messages returned by getMessages",
+  "id": "64bf1f3f449bbaba730f4a8f8c4b1828",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that expects one StreamProcessor message to hold earlier text and the thinking of a later model call",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md",
+  "why": "StreamProcessor starts a new message for thinking that arrives after the STEP_FINISHED of a model call"
+}
