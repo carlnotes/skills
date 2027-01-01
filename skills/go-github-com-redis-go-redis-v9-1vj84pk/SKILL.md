@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/54a590ea-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 3 of 105 listed changes. See the [official guide](https://github.com/redis/go-redis/releases/tag/v9.18.0) (Guide 1) for details.
+Covers 3 of 111 listed changes. See the [official guide](https://github.com/redis/go-redis/releases/tag/v9.18.0) (Guide 1) for details.
 
 ## Changes
 
