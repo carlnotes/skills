@@ -13,6 +13,7 @@ export const cppGaps = {
 	missingInclude: "A header of the release includes a file that the checker doesn't have.",
 	failedHeader: "A program that only includes the header of the release doesn't work.",
 	missingCode: "The example needs code of the library that its build doesn't provide.",
+	hiddenName: "A header of the release still holds the name where a program doesn't see it.",
 }
 export type CppGap = keyof typeof cppGaps
 export class CppGapError extends Error {

@@ -115,9 +115,26 @@ export function toSafeLinks({ files, read }: CommitReader): Map<string, string> 
 	return safeLinks
 }
 
+// Write every source below one folder. Check every link before the first file is written, and write the links after the
+// last file.
+export function writeSources(folder: string, sources: { folder: string; commit: CommitReader }[]) {
+	const links = sources.flatMap((source) =>
+		Array.from(toSafeLinks(source.commit), ([path, target]) => ({
+			target,
+			path: posix.join(folder, source.folder, path),
+		})),
+	)
+	for (const source of sources) writeFiles(posix.join(folder, source.folder), source.commit)
+	for (const { path, target } of links) {
+		// A folder can hold nothing but links.
+		mkdirSync(posix.dirname(path), { recursive: true })
+		symlinkSync(target, path)
+	}
+}
+
 // Write the files of a source. Every file gets one date, so that make never rebuilds a committed file.
 const fileDate = new Date("2000-01-01")
-function writeSource(folder: string, { files, read }: CommitReader) {
+function writeFiles(folder: string, { files, read }: CommitReader) {
 	const plainFiles = files.filter(({ kind }) => kind === "file")
 	const maxBatchBytes = 64 * 1024 * 1024
 	while (plainFiles.length) {
@@ -167,11 +184,9 @@ if (import.meta.main) {
 		return tagsByRepository.get(repository)!.get(tag)
 	}
 	const sources = planCppSources({ root: { name, revision: release.revision }, openCommit, findTagCommit })
-	// Check every link before the first file is written, and write the links after the last file.
-	const links = sources.map((source) => toSafeLinks(openCommit(source)!))
-	for (const source of sources) writeSource("/proof/sources/" + source.folder, openCommit(source)!)
-	for (const [index, { folder }] of sources.entries()) {
-		for (const [path, target] of links[index]!) symlinkSync(target, posix.join("/proof/sources", folder, path))
-	}
+	writeSources(
+		"/proof/sources",
+		sources.map((source) => ({ folder: source.folder, commit: openCommit(source)! })),
+	)
 	await Bun.write("/proof/sources.json", JSON.stringify(sources))
 }

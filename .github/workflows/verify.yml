@@ -78,6 +78,7 @@ jobs:
         run: |
           bun honoProofControls.ts
           bun zodProofControls.ts
+          bun cppProofControls.ts
         env:
           SKILL_CI_BUILDER: package-skills
       - run: bun verifySkillTree.ts

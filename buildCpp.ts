@@ -23,7 +23,7 @@ const buildEnvironment = {
 // Start an empty log, so that it holds no error of a step that doesn't count.
 const clearLog = () => writeFileSync(logFile, "")
 // Run one step of a build. Write its output to a file, because a build can print more than a pipe takes.
-function isDone(command: string[], folder = sourceFolder) {
+function runBuildStep(command: string[], folder = sourceFolder) {
 	const log = openSync(logFile, "a")
 	const { exitCode } = Bun.spawnSync(command, {
 		cwd: folder,
@@ -46,7 +46,7 @@ export function isHeaderOnly(paths: string[]) {
 
 export function buildLibrary(sources: CppSource[]): CppGap | undefined {
 	mkdirSync("/work/sources")
-	if (!isDone(["cp", "-a", "/proof/sources/.", "/work/sources"], "/work")) return "limit"
+	if (!runBuildStep(["cp", "-a", "/proof/sources/.", "/work/sources"], "/work")) return "limit"
 	const hasFile = (path: string) => existsSync(sourceFolder + "/" + path)
 	// Take the first kind of build file that the library has.
 	const build = [
@@ -91,7 +91,7 @@ function buildWithCmake(sources: CppSource[]) {
 	const configure = (cacheEntries: Record<string, string>) => {
 		const definitions = Object.entries(cacheEntries).map(([name, value]) => "-D" + name + "=" + value)
 		clearLog()
-		return isDone(["cmake", "--no-warn-unused-cli", "-S", sourceFolder, "-B", buildFolder, ...definitions])
+		return runBuildStep(["cmake", "--no-warn-unused-cli", "-S", sourceFolder, "-B", buildFolder, ...definitions])
 	}
 	// Configure again without tests, examples and documents, which can need more than the library does.
 	let isConfigured = configure(settings)
@@ -102,8 +102,8 @@ function buildWithCmake(sources: CppSource[]) {
 	const build = ["cmake", "--build", buildFolder, "--parallel", "2"]
 	const install = ["cmake", "--install", buildFolder]
 	const targets = readInstalledTargets()
-	const isInstalled = (!targets.length || isDone([...build, "--target", ...targets])) && isDone(install)
-	return isInstalled || (isDone(build) && isDone(install))
+	const isInstalled = (!targets.length || runBuildStep([...build, "--target", ...targets])) && runBuildStep(install)
+	return isInstalled || (runBuildStep(build) && runBuildStep(install))
 }
 
 // List the options that are on and that add no part of the library. CMake keeps them even if it stops with an error. The
@@ -133,7 +133,7 @@ function readInstalledTargets(): string[] {
 // Build a library whose Perl script is named Configure, such as OpenSSL.
 function buildWithPerl() {
 	return (
-		isDone([
+		runBuildStep([
 			"perl",
 			"Configure",
 			"no-shared",
@@ -142,15 +142,15 @@ function buildWithPerl() {
 			"--libdir=lib",
 			"CFLAGS=" + compilerFlags,
 		]) &&
-		isDone(["make", "-j2", "build_libs"]) &&
-		isDone(["make", "install_dev"])
+		runBuildStep(["make", "-j2", "build_libs"]) &&
+		runBuildStep(["make", "install_dev"])
 	)
 }
 
 function buildWithConfigure() {
 	const script = sourceFolder + "/configure"
 	// Go on if a tool of Autoconf fails after the script is written.
-	if (!existsSync(script)) isDone(["autoreconf", "-fi"])
+	if (!existsSync(script)) runBuildStep(["autoreconf", "-fi"])
 	if (!existsSync(script)) return false
 	clearLog()
 	// A script that Autoconf didn't write can refuse a setting that it doesn't know.
@@ -158,16 +158,16 @@ function buildWithConfigure() {
 		? ["--disable-shared", "--enable-static"]
 		: []
 	return (
-		isDone(["bash", "./configure", "--prefix=" + builtFolder, ...settings]) &&
-		isDone(["make", "-j2"]) &&
-		isDone(["make", "install"])
+		runBuildStep(["bash", "./configure", "--prefix=" + builtFolder, ...settings]) &&
+		runBuildStep(["make", "-j2"]) &&
+		runBuildStep(["make", "install"])
 	)
 }
 
 function buildWithMake() {
 	const settings = ["PREFIX=" + builtFolder, "prefix=" + builtFolder]
-	if (!isDone(["make", "-j2", ...settings])) return false
+	if (!runBuildStep(["make", "-j2", ...settings])) return false
 	// A library that installs nothing is used from its own folder.
-	if (!isDone(["make", "install", ...settings])) keepSourceFolder()
+	if (!runBuildStep(["make", "install", ...settings])) keepSourceFolder()
 	return true
 }

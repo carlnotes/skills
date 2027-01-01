@@ -1,10 +1,16 @@
 import { expect, test } from "bun:test"
-import { mkdtempSync } from "node:fs"
+import { mkdtempSync, readFileSync, readlinkSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { isNamedByBuild, readBuildSources, readCmakeCalls, readSubmodules } from "./cppBuildFiles"
 import { cppReleases } from "./cppReleaseTags"
-import { type CommitReader, planCppSources, toSafeLinks, toSubmoduleRepository } from "./fetchCppSources"
+import {
+	type CommitReader,
+	planCppSources,
+	toSafeLinks,
+	toSubmoduleRepository,
+	writeSources,
+} from "./fetchCppSources"
 import { fetchCommit, listCommitFiles, maxFileBytes, readCommitFiles, readGit } from "./gitReader"
 
 const root = { name: "github.com/acme/kettle", revision: "a".repeat(40) }
@@ -198,6 +204,27 @@ test("write a link only if it ends at a file or folder of its own commit", () =>
 	expect(() => toSafeLinks(toCommitReader({ files: { a: "", "a/b": "" } }))).toThrow("Unsafe package tree")
 })
 
+test("write a folder that holds nothing but links", () => {
+	const folder = mkdtempSync(join(tmpdir(), "cpp-sources-"))
+	const commit = toCommitReader({
+		files: { "src/kettle.h": "int boil();" },
+		links: { "include/kettle/kettle.h": "../../src/kettle.h" },
+	})
+	const part = toCommitReader({ links: { "deep/lid.h": "../lid.h" }, files: { "lid.h": "int close();" } })
+	writeSources(folder, [
+		{ folder: "0", commit },
+		{ folder: "0/parts/lid", commit: part },
+	])
+	expect(readFileSync(join(folder, "0/include/kettle/kettle.h"), "utf8")).toBe("int boil();")
+	expect(readFileSync(join(folder, "0/parts/lid/deep/lid.h"), "utf8")).toBe("int close();")
+	expect(readlinkSync(join(folder, "0/include/kettle/kettle.h"))).toBe("../../src/kettle.h")
+	// An unsafe link of a later source stops the release before its first file.
+	const unsafe = { folder: "1", commit: toCommitReader({ links: { lid: "../../outside" } }) }
+	const emptyFolder = mkdtempSync(join(tmpdir(), "cpp-sources-"))
+	expect(() => writeSources(emptyFolder, [{ folder: "0", commit }, unsafe])).toThrow("A link leaves its folder")
+	expect(Array.from(new Bun.Glob("**/*").scanSync({ cwd: emptyFolder }))).toEqual([])
+})
+
 // Write a tree object by hand, because Git itself refuses to write a hostile one.
 function writeTree(folder: string, entries: { mode: string; path: string; id: string }[]) {
 	const bytes = entries.flatMap(({ mode, path, id }) => [
@@ -288,6 +315,25 @@ test("read the releases of a library from its tags", () => {
 	// Two libraries with texts of their own leave no plain release.
 	expect(readReleases({ "c-1.0.0": "a", "cpp-1.0.0": "b" })).toEqual({})
 	expect(readReleases({ "stable-c-1.0.0": "a", "stable-c-1.1.0": "b" })).toEqual({ "1.0.0": "a", "1.1.0": "b" })
+	// A date ends in its year too.
+	expect(readReleases({ "01-12-2020": "a", "KETTLE-12-30-2021": "b", "KETTLE-2.4.6": "c" })).toEqual({
+		"2.4.6": "c",
+	})
+})
+
+test("follow a library that changed the text before its versions", () => {
+	const newestRelease = (tags: string[]) => {
+		const tagLines = tags.map((tag) => "a".repeat(40) + "\trefs/tags/" + tag).join("\n")
+		return [...cppReleases(tagLines, "github.com/acme/kettle").values()].at(-1)?.tag
+	}
+	// FFmpeg writes n9.1, and its oldest tags are v0.6.3.
+	expect(newestRelease(["v0.5", "v0.6.3", "n0.6.3", "n8.0", "n9.1"])).toBe("n9.1")
+	// The old text of libxml2 has more tags and older versions.
+	expect(newestRelease(["LIBXML2.6.1", "LIBXML2.6.2", "LIBXML2.7.3", "v2.14.1", "v2.15.4"])).toBe("v2.15.4")
+	// Lerc also holds a runtime with higher numbers, which has less than half of the tags.
+	expect(newestRelease(["js_v4.3.2", "runtimecore_100.8.0.1", "runtimecore_100.8.0.2", "v4.2.0", "v4.3.1"])).toBe(
+		"v4.3.1",
+	)
 })
 
 test("read hostile build files in linear time", () => {

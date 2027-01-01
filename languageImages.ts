@@ -23,6 +23,7 @@ export const cppObserverFiles = [
 	"observeCpp.ts",
 	"buildCpp.ts",
 	"cppGaps.ts",
+	"cppHeaders.ts",
 	"cppStandards.ts",
 	"compilerDiagnostics.ts",
 	"printCppValue.h",

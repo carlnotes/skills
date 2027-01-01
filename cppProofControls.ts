@@ -40,6 +40,17 @@ async function release(label: string, files: Record<string, string>) {
 	return tag
 }
 
+// Keep two old names where a program doesn't see them, and mention another one only in a comment.
+const oldNames = `// Use post::size in place of post::length.
+#ifdef POST_OLD_NAMES
+int fold();
+#define POST_OLD(declaration) declaration
+#else
+#define POST_OLD(declaration)
+#endif
+POST_OLD(int stack();)`
+const hiddenNames = ["post::fold", "post::stack"]
+
 // Change one thing of each kind between two releases.
 const post = (isNew: boolean) => ({
 	"CMakeLists.txt": `cmake_minimum_required(VERSION 3.16)
@@ -62,11 +73,15 @@ int size();
 int count();
 int rate();
 int price(int boxes${isNew ? ", int stamps" : ""});
-${isNew ? "" : "int length();\nint weigh();"}
+${isNew ? oldNames : "int length();\nint weigh();\nint seal();\nint fold();\nint stack();"}
 }
 `,
 	"include/post/parcel.h": `#pragma once
 namespace post { ${isNew ? "int weigh();" : "struct Parcel;"} }
+`,
+	// This folder is for users, although its name is the one of many test folders.
+	"include/post/test/seal.h": `#pragma once
+namespace post { ${isNew ? "int seal();" : "struct Seal;"} }
 `,
 	"post.cc": `#include "post/post.h"
 #include "post/parcel.h"
@@ -97,8 +112,9 @@ const trueClaims: SkillCheck[] = [
 ]
 const falseClaims: SkillCheck[] = [
 	{ mode: "removed", packagePart, member: "post::count" },
-	// This function only moved to another header.
+	// These functions only moved to another header.
 	{ mode: "removed", packagePart, member: "post::weigh" },
+	{ mode: "removed", packagePart, member: "post::seal" },
 	{ ...example, bad: "post::count()", after: "value:8" },
 ]
 
@@ -139,7 +155,8 @@ const unavailable: Partial<Record<CppGap, Record<string, string>>> = {
 	failedBuild: { ...cSource, "CMakeLists.txt": "project(seven C)\nadd_library(seven absent.c)\n" },
 }
 const endless = { ...cSource, "CMakeLists.txt": "execute_process(COMMAND sleep 3600)\n" }
-const observeGap = (image: string) => observeCpp(image, seven).then(String, (error: Error) => error.message)
+const observeGap = (image: string, request: object = seven) =>
+	observeCpp(image, request).then(String, (error: Error) => error.message)
 
 const confirm = (label: string, isConfirmed: boolean, details?: unknown) => {
 	if (!isConfirmed) throw Error("Control " + label + " " + JSON.stringify(details))
@@ -162,6 +179,12 @@ try {
 		const isTrue = i < trueClaims.length
 		const label = i + " " + check.mode + (isTrue ? " proved" : " refused")
 		confirm(label, previous.passed && current.passed === isTrue, { previous, current })
+	}
+	// Leave a name unverified if the new release still has it where a program doesn't see it.
+	for (const member of hiddenNames) {
+		const request = { mode: "removed", packagePart, member }
+		const [previous, current] = await Promise.all([observeGap(before, request), observeGap(after, request)])
+		confirm(member + ": " + current, previous === "value:true" && current === cppGaps.hiddenName, previous)
 	}
 	for (const [label, files] of Object.entries(libraries))
 		confirm(label, (await observeCpp(await release(label, files), seven)) === "value:7")

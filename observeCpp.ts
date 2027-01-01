@@ -1,8 +1,9 @@
 // Build a C or C++ release, or observe one example with a build that arrives with the request.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
-import { buildLibrary, builtFolder, unusedFolders } from "./buildCpp"
+import { buildLibrary, builtFolder } from "./buildCpp"
 import { cppDiagnostic, cppErrors, missingCppName } from "./compilerDiagnostics"
 import { CppGapError, toHeaderGap } from "./cppGaps"
+import { findHeaders, findPlaces } from "./cppHeaders"
 import { cppStandards } from "./cppStandards"
 
 type CppRequest = { mode: string; packagePart?: string; expression?: string; member?: string }
@@ -17,9 +18,7 @@ function compile({ lines, standard, isLinked = false }: CppProgram): string {
 			"g++",
 			"-fdiagnostics-plain-output",
 			...(standard ? ["-std=gnu++" + standard, ...newerStandards] : ["-w"]),
-			...packageFlags.filter((flag) => /^-[ID]/.test(flag)),
-			"-I" + includeFolder,
-			"-I" + installedHeaders,
+			...toHeaderFlags(),
 			...(isLinked ? ["example.cpp", "-o", "example", ...libraries] : ["-fsyntax-only", "example.cpp"]),
 		],
 		{ env: environment, timeout: 200000, maxBuffer: 16 * 1024 * 1024, stdout: "ignore" },
@@ -29,6 +28,26 @@ function compile({ lines, standard, isLinked = false }: CppProgram): string {
 }
 // Refuse a feature of a newer standard, which GCC accepts with a warning.
 const newerStandards = cppStandards.slice(1).map((standard) => "-Werror=c++" + standard + "-extensions")
+// Tell GCC where the headers of the release are, and what the library defines for its users.
+const toHeaderFlags = () => [
+	...packageFlags.filter((flag) => /^-[ID]/.test(flag)),
+	"-I" + includeFolder,
+	"-I" + installedHeaders,
+]
+
+// Return the code and the macros that a program sees of some headers. Every condition is decided, and a macro that drops
+// its text has dropped it.
+function preprocess(headers: string[]): string {
+	writeFileSync("example.cpp", toIncludes(headers).join("\n") + "\n")
+	const { exitCode, stdout } = Bun.spawnSync(["g++", "-E", "-dD", "-w", ...toHeaderFlags(), "example.cpp"], {
+		env: environment,
+		timeout: 200000,
+		maxBuffer: 256 * 1024 * 1024,
+		stderr: "ignore",
+	})
+	if (exitCode !== 0) throw new CppGapError("limit")
+	return stdout.toString()
+}
 
 // Use the flags that the library publishes for its users.
 function readPackageFlags(): string[] {
@@ -131,23 +150,30 @@ function checkHeader(header: string) {
 	if (errors || runExample() !== "value:0") throw new CppGapError(toHeaderGap(errors))
 }
 
-// Look for a name in the whole release, because it can move to another header. Ask all headers that mention it at once if
-// they compile together. Otherwise ask each of them, after the checked header or alone.
+// Look for a name in the whole release, because it can move to another header.
 function isDeclared(name: string, header: string): boolean {
 	if (hasName([header], name)) return true
-	const word = new RegExp("\\b" + name.split("::").at(-1) + "\\b")
-	const otherHeaders = Array.from(new Bun.Glob("**/*").scanSync({ cwd: installedHeaders }))
-		.filter((file) => /\.(?:h|hh|hpp|hxx|h\+\+|ipp|inl|inc|tpp)$|(?:^|\/)[^.]+$/i.test(file))
-		.filter((file) => !unusedFolders.test(file) && installedHeaders + "/" + file !== includeFolder + "/" + header)
-		.filter((file) => word.test(readFileSync(installedHeaders + "/" + file, "utf8")))
-		.sort()
+	const lastName = name.split("::").at(-1)!
+	const placesByHeader = findHeaders(lastName)
+	const headerGroups = toCompiledGroups(header, [...placesByHeader.keys()])
+	if (headerGroups.some((headers) => hasName(headers, name))) return true
+	// Code that no program sees here can still declare the name, such as the code below an #ifdef.
+	const seenPlaces = new Set(headerGroups.flatMap((headers) => findPlaces(preprocess(headers), lastName)))
+	if ([...placesByHeader.values()].flat().some((place) => !seenPlaces.has(place)))
+		throw new CppGapError("hiddenName")
+	return false
+}
+
+// Include all headers at once if they compile together. Otherwise include each of them after the checked header or alone.
+function toCompiledGroups(header: string, otherHeaders: string[]): string[][] {
+	const isCompiled = (headers: string[]) => !compile({ lines: toIncludes(headers) })
 	const allHeaders = [header, ...otherHeaders]
-	if (!compile({ lines: toIncludes(allHeaders) })) return hasName(allHeaders, name)
+	if (isCompiled(allHeaders)) return [allHeaders]
 	if (otherHeaders.length > 40) throw Error("Too many headers mention the name")
-	return otherHeaders.some((file) => {
-		const headers = [[header, file], [file]].find((includes) => !compile({ lines: toIncludes(includes) }))
+	return otherHeaders.map((file) => {
+		const headers = [[header, file], [file]].find(isCompiled)
 		if (!headers) throw new CppGapError(toHeaderGap(compile({ lines: toIncludes([file]) })))
-		return hasName(headers, name)
+		return headers
 	})
 }
 

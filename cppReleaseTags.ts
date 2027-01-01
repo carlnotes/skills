@@ -6,6 +6,8 @@
 const versionTag = /^(.*?)(\d+([._-])\d+(?:\3\d+)*)(?:[-_.](?:final|release|stable))?$/i
 // Accept two to four numbers. A single number, a commit and a prerelease name no version.
 const stableVersion = /^\d{1,12}(?:\.\d{1,12}){1,3}$/
+// Match a date, which is no version. It starts with its year or ends in it, as in v2024-07-02 and WAMR-12-30-2021.
+const date = /^(?:\d{4}-|\d{1,2}-\d{1,2}-(?:19|20)\d\d$)/
 // Match a word for a release and the letter v, as in release-2.1.12 and VER-2-13-3.
 const releaseWord = /^(?:releases?|rel|r|version|ver)?v?$/
 
@@ -15,8 +17,7 @@ export function toCppVersionTag(tag: string, repository: string) {
 	if (tag.length > 200) return
 	const [, writtenPrefix = "", numbers = ""] = versionTag.exec(tag) ?? []
 	const version = numbers.replace(/[_-]/g, ".")
-	// A date such as v2024-07-02 is no version.
-	if (!stableVersion.test(version) || /^\d{4}-/.test(numbers)) return
+	if (!stableVersion.test(version) || date.test(numbers)) return
 	// A number before the version can be a part of it.
 	const prefix = toPlainName(writtenPrefix).replace(toPlainName(repository), "")
 	if (/\d/.test(prefix)) return
@@ -28,26 +29,44 @@ function toPlainName(name: string) {
 
 // Name the tag of a release and the commit that it leads to.
 export type CppRelease = { tag: string; revision: string }
-// List the releases by their version. A repository can hold several libraries, and each of them writes its own text
-// before its versions. Take the library without such a text, or the only one. Return nothing if neither exists.
+type VersionTag = CppRelease & { version: string; prefix: string }
+// List the releases by their version.
 export function cppReleases(tagLines: string, name: string): Map<string, CppRelease> {
 	const repository = name.split("/").at(-1)!
 	const tags = [...readTags(tagLines)].flatMap(([tag, revision]) => {
 		const match = toCppVersionTag(tag, repository)
 		return match ? [{ ...match, tag, revision }] : []
 	})
-	const prefixes = new Set(tags.map(({ prefix }) => prefix))
-	const [firstPrefix] = prefixes
-	const libraryPrefix = prefixes.has("") || prefixes.size > 1 ? "" : firstPrefix
-	const libraryTags = tags.filter(({ prefix }) => prefix === libraryPrefix)
 	// Leave out a version whose tags name two commits.
 	const releases = new Map<string, CppRelease>()
-	for (const [version, versionTags] of Map.groupBy(libraryTags, (tag) => tag.version)) {
+	for (const [version, versionTags] of Map.groupBy(findLibraryTags(tags), (tag) => tag.version)) {
 		const { tag, revision } = versionTags.at(-1)!
 		if (versionTags.every((versionTag) => versionTag.revision === revision))
 			releases.set(version, { tag, revision })
 	}
 	return releases
+}
+
+// Find the tags of the library that a repository is about. A repository can hold several libraries, and each of them
+// writes its own text before its versions. Take the tags without such a text. If more than half of all tags have one
+// text and a newer version, take those, because a library can change how it writes its tags.
+function findLibraryTags(tags: VersionTag[]): VersionTag[] {
+	const tagsByPrefix = Map.groupBy(tags, ({ prefix }) => prefix)
+	const plainTags = tagsByPrefix.get("") ?? []
+	const mostTags = [...tagsByPrefix.values()].find(({ length }) => length > tags.length / 2) ?? plainTags
+	return compareVersions(newestVersion(mostTags), newestVersion(plainTags)) > 0 ? mostTags : plainTags
+}
+function newestVersion(tags: VersionTag[]) {
+	return tags.map(({ version }) => version).reduce((a, b) => (compareVersions(a, b) < 0 ? b : a), "")
+}
+// Order two versions by their numbers. A missing number counts as 0.
+function compareVersions(first: string, second: string) {
+	const [firstNumbers, secondNumbers] = [first, second].map((version) => version.split(".").map(Number))
+	for (const index of [0, 1, 2, 3]) {
+		const difference = (firstNumbers![index] ?? 0) - (secondNumbers![index] ?? 0)
+		if (difference) return difference
+	}
+	return 0
 }
 
 // Read the commit of each tag. An annotated tag has a second line with the commit that it names.

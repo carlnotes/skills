@@ -32,5 +32,6 @@
 !observeCpp.ts
 !buildCpp.ts
 !cppGaps.ts
+!cppHeaders.ts
 !cppStandards.ts
 !printCppValue.h

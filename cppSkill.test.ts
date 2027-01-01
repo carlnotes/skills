@@ -6,6 +6,7 @@ import { isHeaderOnly } from "./buildCpp"
 import { cppDiagnostic, missingCppName } from "./compilerDiagnostics"
 import { validateCppExpression } from "./cppExpression"
 import { CppGapError, toCppGap } from "./cppGaps"
+import { findPlaces, isPublicHeader, withoutComments } from "./cppHeaders"
 import { matchesCppStandard } from "./cppStandards"
 import { languageDockerfile } from "./languageImages"
 import { toControlEntry } from "./languageProofControls"
@@ -190,6 +191,98 @@ test("see whether a library has sources of its own", () => {
 	expect(isHeaderOnly(["include/kettle.hpp", "src/kettle.cc"])).toBeFalse()
 	expect(isHeaderOnly(["kettle.h", "kettle.c"])).toBeFalse()
 	expect(isHeaderOnly(["modules/kettle.cppm"])).toBeFalse()
+})
+
+test("leave out the headers of tests, except in a folder that is for users", () => {
+	for (const path of [
+		"include/kettle/test/probe.h",
+		"include/benchmark/benchmark.h",
+		"lib/kettle/include/config.h",
+		"sources/include/kettle/examples/one.hpp",
+		"sources/single_include/kettle/json.hpp",
+		"sources/kettle.h",
+		"include/kettle/boil.tcc",
+		"sources/Kettle/Dense",
+	])
+		expect(isPublicHeader(path), path).toBeTrue()
+	for (const path of [
+		"sources/test/probe.h",
+		"sources/benchmark/include/load.h",
+		"sources/src/docs/a.hpp",
+		"lib/libkettle.a",
+		"sources/kettle.cc",
+	])
+		expect(isPublicHeader(path), path).toBeFalse()
+})
+
+test("find the places where code can declare a name, and the ones that a program sees", () => {
+	const header = withoutComments(
+		[
+			'# 1 "/kettle.h"',
+			"#pragma once",
+			"/* boil was removed,",
+			"   and boil is gone */",
+			"#ifdef KETTLE_OLD_NAMES",
+			"int boil(); // boil",
+			"#endif",
+			"#define KETTLE_TWICE(cups) \\",
+			"  boil(cups) + boil(cups)",
+			'#include "boil.h"',
+			"KETTLE_OLD(int boil(int cups);)",
+			"int limit = 1'000; // boil",
+			"int parboil(); int boiling; int cups = water. boil + pot::boil + pan->boil();",
+			"using pot::boil;",
+			"struct \\",
+			"  boil;",
+		].join("\n"),
+	)
+	expect(findPlaces(header, "boil")).toEqual([5, 7, 10, 13, 15].map((line) => "/kettle.h:" + line))
+	// This is what the preprocessor of GCC writes. It leaves out the line behind the condition, and the macro KETTLE_OLD
+	// drops its text.
+	const seenText = [
+		'# 0 "<command-line>"',
+		"#define boil 1",
+		'# 1 "/kettle.h" 1',
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"#define KETTLE_TWICE(cups) boil(cups) + boil(cups)",
+		"",
+		'# 1 "/boil.h" 1',
+		"int boil_over();",
+		'# 10 "/kettle.h" 2',
+		"",
+		"int limit = 1'000;",
+		"int parboil(); int boiling; int cups = water. boil + pot::boil + pan->boil();",
+		"using pot::boil;",
+		"struct",
+		"  boil;",
+	].join("\n")
+	expect(findPlaces(seenText, "boil")).toEqual(["<command-line>:0", "/kettle.h:7", "/kettle.h:13", "/kettle.h:15"])
+})
+
+test("remove comments and nothing else, in linear time", () => {
+	expect(withoutComments('a /* b\n"c" */ d // e \\\nf\ng "/* h */" \'"\' /* i')).toBe(
+		'a  \n  d  \n \ng "/* h */" \'"\'  ',
+	)
+	const started = performance.now()
+	for (const text of [
+		'"' + '\\"'.repeat(500_000),
+		"/*".repeat(500_000),
+		"'".repeat(1_000_000),
+		"1'".repeat(500_000),
+		" ".repeat(1_000_000),
+		"#" + " ".repeat(1_000_000),
+		"boil ".repeat(200_000),
+		"\\".repeat(1_000_000),
+	]) {
+		withoutComments(text)
+		findPlaces(text, "boil")
+	}
+	expect(performance.now() - started).toBeLessThan(5_000)
 })
 
 test("rank C++98 below C++11, and name the header that needs a standard", () => {
