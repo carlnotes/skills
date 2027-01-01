@@ -1,7 +1,7 @@
 {
   "api": "JSX.IntrinsicElements",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Check that typeof props.href is string before calling startsWith",
   "id": "c8afa4d62be21aebb2cfe9f389d249da",
   "kinds": [

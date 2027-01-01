@@ -1,7 +1,7 @@
 {
   "api": "hashFunction",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Return a string from the hashFunction given to Bearer Auth Middleware",
   "id": "7ceab5b24247215e68862ee4c6b69a70",
   "kinds": [

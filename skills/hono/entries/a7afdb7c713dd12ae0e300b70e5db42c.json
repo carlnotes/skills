@@ -1,7 +1,7 @@
 {
   "api": "SmartRouter",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "The route in the SmartRouter app can be registered as /files/* without the optional parameter",
   "id": "a7afdb7c713dd12ae0e300b70e5db42c",
   "kinds": [

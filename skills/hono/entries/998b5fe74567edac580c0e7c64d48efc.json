@@ -1,7 +1,7 @@
 {
   "api": "getColorEnabledAsync",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "getColorEnabled in hono/utils/color, passing the bindings on Cloudflare Workers",
   "id": "998b5fe74567edac580c0e7c64d48efc",
   "kinds": [

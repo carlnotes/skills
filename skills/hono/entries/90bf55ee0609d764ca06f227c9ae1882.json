@@ -1,7 +1,7 @@
 {
   "api": "Hono.prototype.mount",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "mount() in hono/mount",
   "id": "90bf55ee0609d764ca06f227c9ae1882",
   "kinds": [

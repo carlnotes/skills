@@ -1,7 +1,7 @@
 {
   "api": "parseSigned",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Signed cookie strings issued by v4 need to be reissued with serializeSigned in v5 before parseSigned can read them",
   "id": "fd7e4894e49fcc79dad65167ac71943c",
   "kinds": [

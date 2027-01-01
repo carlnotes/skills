@@ -10,7 +10,7 @@
 
 ### Change 66
 
-`timingSafeEqual` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`timingSafeEqual` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for timingSafeEqual calls that receive a boolean argument
 - **Why** A boolean argument to timingSafeEqual fails type checking
@@ -18,7 +18,7 @@
 
 ### Change 67
 
-`timingSafeEqual` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`timingSafeEqual` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
 - Look for Calls to timingSafeEqual that pass an object
 - **Why** timingSafeEqual rejects an object argument at type check

@@ -1,7 +1,7 @@
 {
   "api": "getSignedCookie",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Sign the value with serializeSigned under the same cookie name that getSignedCookie reads",
   "id": "b592df3b472c8fbb613818111dd8e7a4",
   "kinds": [

@@ -1,7 +1,7 @@
 {
   "api": "beforeRequestHook",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Move beforeRequestHook into a plugin object in the plugins option of toSSG",
   "id": "a20bfaa64044feb91354806a0a454ddd",
   "kinds": [

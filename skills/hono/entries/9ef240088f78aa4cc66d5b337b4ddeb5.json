@@ -1,7 +1,7 @@
 {
   "api": "c.req.json",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Pass the expected body type explicitly to c.req.json",
   "id": "9ef240088f78aa4cc66d5b337b4ddeb5",
   "kinds": [

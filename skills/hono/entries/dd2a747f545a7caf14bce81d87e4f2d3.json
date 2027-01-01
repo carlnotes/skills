@@ -1,7 +1,7 @@
 {
   "api": "onError",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Move the handling into app.onError and read the original thrown string from err.cause",
   "id": "dd2a747f545a7caf14bce81d87e4f2d3",
   "kinds": [

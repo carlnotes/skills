@@ -1,7 +1,7 @@
 {
   "api": "UnOfficalStatusCode",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Import UnofficialStatusCode from hono/utils/http-status",
   "id": "703dcba9cc607b921b3d2a18f21b2ec9",
   "kinds": [

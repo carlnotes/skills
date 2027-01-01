@@ -1,7 +1,7 @@
 {
   "api": "RegExpRouter",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "The RegExpRouter route can use a named parameter with a regular expression for the whole segment",
   "id": "df93317a4803ebea3db5f93f25caf7c7",
   "kinds": [

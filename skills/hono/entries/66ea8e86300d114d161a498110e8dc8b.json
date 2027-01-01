@@ -1,7 +1,7 @@
 {
   "api": "getSignedCookie",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Treat the v4 cookie as missing and issue it again with setSignedCookie under v5",
   "id": "66ea8e86300d114d161a498110e8dc8b",
   "kinds": [

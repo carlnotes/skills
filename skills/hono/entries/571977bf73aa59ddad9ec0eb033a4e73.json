@@ -1,7 +1,7 @@
 {
   "api": "CommonJS",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Use the ES module build of hono.",
   "id": "571977bf73aa59ddad9ec0eb033a4e73",
   "kinds": [
