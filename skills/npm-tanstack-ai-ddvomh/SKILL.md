@@ -11,16 +11,28 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/ec4cb335-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 4 of 649 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
+Covers 8 of 647 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
-- [`chat`](#change-1) · The chat options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
-- [`generationParamsFromBody`](#change-2) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
-- [`onMessagesChange`](#change-3) · stays silent when a MESSAGES_SNAPSHOT repeats the messages already held · `>=1.17.0 <2.0.0`
-- [`summarize`](#change-4) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`StreamProcessor`](#change-1) · starts a new message for thinking that arrives after the STEP_FINISHED of a model call · `>=1.17.0 <2.0.0`
+- [`chat`](#change-2) · The chat options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](#change-3) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](#change-4) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](#change-5) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`onMessagesChange`](#change-6) · stays silent when a MESSAGES_SNAPSHOT repeats the messages already held · `>=1.17.0 <2.0.0`
+- [`summarize`](#change-7) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`toolName`](#change-8) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
 
 ### Change 1
+
+`StreamProcessor` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for Code that expects one StreamProcessor message to hold earlier text and the thinking of a later model call
+- **Why** StreamProcessor starts a new message for thinking that arrives after the STEP_FINISHED of a model call
+- **Fix** Read text and thinking parts across all messages returned by getMessages
+
+### Change 2
 
 `chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -28,7 +40,7 @@ Covers 4 of 649 listed changes. See the [official guide](https://github.com/TanS
 - **Why** The chat options type rejects an options object that has no threadId
 - **Fix** Pass a stable threadId for the conversation in the chat options
 
-### Change 2
+### Change 3
 
 `generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -36,7 +48,23 @@ Covers 4 of 649 listed changes. See the [official guide](https://github.com/TanS
 - **Why** generationParamsFromBody rejects a body that holds only the generation input
 - **Fix** Place the generation input in forwardedProps and include threadId and runId in the body
 
-### Change 3
+### Change 4
+
+`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for generationParamsFromBody receiving a body that holds only the generation input, with no threadId
+- **Why** generationParamsFromBody rejects a body that holds only the generation input
+- **Fix** Build the body as a RunAgentInput with string threadId and runId, and place the generation input in forwardedProps
+
+### Change 5
+
+`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for generationParamsFromBody receiving a body that holds only the generation input
+- **Why** generationParamsFromBody rejects a body that holds only the generation input
+- **Fix** Include string threadId and runId values in the body and place the generation input under forwardedProps
+
+### Change 6
 
 `onMessagesChange` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -44,10 +72,18 @@ Covers 4 of 649 listed changes. See the [official guide](https://github.com/TanS
 - **Why** onMessagesChange stays silent when a MESSAGES_SNAPSHOT repeats the messages already held
 - **Fix** Code that needs the messages after an unchanged MESSAGES_SNAPSHOT can read them from getMessages on the StreamProcessor
 
-### Change 4
+### Change 7
 
 `summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
 - Look for summarize calls whose options omit threadId
 - **Why** The summarize options type rejects an options object that has no threadId
 - **Fix** Pass a stable threadId for the conversation in the summarize options
+
+### Change 8
+
+`toolName` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for Reads of toolName on TOOL_CALL_START chunks
+- **Why** The toolName property no longer exists on the TOOL_CALL_START chunk type
+- **Fix** The tool name is available on the toolCallName property of the chunk

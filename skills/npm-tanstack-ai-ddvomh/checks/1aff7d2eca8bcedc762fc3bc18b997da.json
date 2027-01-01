@@ -1,0 +1,8 @@
+{
+  "after": "error:Error",
+  "bad": "import { generationParamsFromBody } from \"@tanstack/ai\";\nexport default async () => { const p = await generationParamsFromBody(\"image\", { prompt: \"a cat\" }); return p.input.prompt; }",
+  "before": "value:\"a cat\"",
+  "corrected": "value:\"a cat\"",
+  "good": "import { generationParamsFromBody } from \"@tanstack/ai\";\nexport default async () => { const p = await generationParamsFromBody(\"image\", { threadId: \"t1\", runId: \"r1\", state: {}, messages: [], tools: [], context: [], forwardedProps: { prompt: \"a cat\" } }); return p.input.prompt; }",
+  "mode": "runtime"
+}
