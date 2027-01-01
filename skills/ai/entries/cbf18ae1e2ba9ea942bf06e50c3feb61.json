@@ -1,0 +1,17 @@
+{
+  "api": "streamText",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Set allowSystemInMessages to true on streamText for trusted system messages",
+  "id": "cbf18ae1e2ba9ea942bf06e50c3feb61",
+  "kinds": [
+    "upgrades",
+    "security"
+  ],
+  "lookFor": "streamText calls whose messages contain a system role entry",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "streamText does not reach the model for messages with a system role entry when allowSystemInMessages is unset"
+}

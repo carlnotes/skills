@@ -1,0 +1,16 @@
+{
+  "api": "runtimeContext",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Pass the shared value as runtimeContext and read runtimeContext inside prepareStep",
+  "id": "5e71f1f85e831456ff03ab2c7e9106fc",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateText calls that pass experimental_context and read it inside prepareStep",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "prepareStep no longer receives the shared value under experimental_context"
+}

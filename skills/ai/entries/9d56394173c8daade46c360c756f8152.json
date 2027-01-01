@@ -1,0 +1,16 @@
+{
+  "api": "experimental_activeTools",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The streamText call can name this option activeTools",
+  "id": "9d56394173c8daade46c360c756f8152",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "streamText calls that set the experimental_activeTools option",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "The streamText options type no longer accepts experimental_activeTools"
+}
