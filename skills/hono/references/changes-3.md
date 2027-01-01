@@ -2,7 +2,7 @@
 
 ### Change 65
 
-`serveStatic` applies to `>=4.0.0 <4.12.22`. Checked through `4.12.21`. Guide 2.
+`serveStatic` applies to `>=4.0.0 <4.12.21`. Checked through `4.12.20`. Guide 2.
 
 - Look for serveStatic from hono/cloudflare-workers called with options that omit manifest
 - **Why** The options object passed to serveStatic lacks the required manifest property

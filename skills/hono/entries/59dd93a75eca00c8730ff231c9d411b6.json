@@ -1,7 +1,7 @@
 {
   "api": "serveStatic",
   "changedAt": "4.0.0",
-  "checkedThrough": "4.12.21",
+  "checkedThrough": "4.12.20",
   "fix": "Add the manifest property to the options passed to serveStatic",
   "id": "59dd93a75eca00c8730ff231c9d411b6",
   "kinds": [
@@ -9,7 +9,7 @@
   ],
   "lookFor": "serveStatic from hono/cloudflare-workers called with options that omit manifest",
   "name": "hono",
-  "range": ">=4.0.0 <4.12.22",
+  "range": ">=4.0.0 <4.12.21",
   "registry": "npm",
   "source": "https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md",
   "why": "The options object passed to serveStatic lacks the required manifest property"
