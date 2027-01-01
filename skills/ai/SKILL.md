@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/2ead9679-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 37 of 183 listed changes. See the [official guide](https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md) (Guide 1) for details.
+Covers 38 of 183 listed changes. See the [official guide](https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
@@ -19,39 +19,40 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - [`CallSettings`](#change-2) · Reading timeout from a CallSettings value is a type error because the property was removed from the type · `>=7.0.0 <8.0.0`
 - [`CommonJS`](#change-3) · The package entry point for ai now resolves to an ES module. · `>=7.0.0 <8.0.0`
 - [`FinishReason`](#change-4) · The assertNever call in the default branch fails type checking on the interrupted member of FinishReason · `>=7.0.149 <8.0.0`
-- [`TelemetryIntegration`](#change-5) · The TelemetryIntegration type import no longer compiles because ai does not export that name · `>=7.0.0 <8.0.0`
-- [`TelemetryIntegration`](#change-6) · The TelemetryIntegration type import no longer compiles · `>=7.0.0 <8.0.0`
-- [`TelemetrySettings`](#change-7) · The ai package no longer exports a type named TelemetrySettings · `>=7.0.0 <8.0.0`
+- [`OutputInterface`](#change-5) · The ai package no longer exports the OutputInterface type, so the import fails to compile · `>=7.0.0 <7.0.66`
+- [`TelemetryIntegration`](#change-6) · The TelemetryIntegration type import no longer compiles because ai does not export that name · `>=7.0.0 <8.0.0`
+- [`TelemetryIntegration`](#change-7) · The TelemetryIntegration type import no longer compiles · `>=7.0.0 <8.0.0`
 - [`TelemetrySettings`](#change-8) · The ai package no longer exports a type named TelemetrySettings · `>=7.0.0 <8.0.0`
-- [`ToolResultOutput`](#change-9) · A ToolResultOutput value holding the deprecated media type part fails type checking · `>=7.0.0 <8.0.0`
-- [`contextSchema`](#change-10) · The needsApproval callback is no longer reached when the toolsContext entry fails contextSchema validation · `>=7.0.0 <8.0.0`
-- [`data`](#change-11) · The data property of a file part reaching middleware is no longer a plain string · `>=7.0.0 <8.0.0`
-- [`experimental_activeTools`](#change-12) · streamText passes a tool left out of experimental_activeTools to the model · `>=7.0.0 <8.0.0`
-- [`experimental_activeTools`](#change-13) · generateText passes a tool left out of experimental_activeTools to the model · `>=7.0.0 <8.0.0`
-- [`experimental_activeTools`](#change-14) · generateText ignores experimental_activeTools and passes the full tool set to the model · `>=7.0.0 <8.0.0`
-- [`experimental_context`](#change-15) · The options parameter of a tool callback no longer has an experimental_context property · `>=7.0.0 <8.0.0`
-- [`experimental_generateImage`](#change-16) · was removed. · `>=7.0.0 <8.0.0`
-- [`experimental_output`](#change-17) · generateText ignores the experimental_output option and returns output as a plain string · `>=7.0.0 <8.0.0`
-- [`experimental_output`](#change-18) · Reading experimental_output on a generateText result gives undefined · `>=7.0.0 <8.0.0`
-- [`experimental_output`](#change-19) · generateText ignores the experimental_output option and returns the output as a plain string · `>=7.0.0 <8.0.0`
-- [`experimental_output`](#change-20) · The experimental_output property on the generateText result is undefined · `>=7.0.0 <8.0.0`
-- [`experimental_prepareStep`](#change-21) · generateText no longer calls the callback passed as experimental_prepareStep · `>=7.0.0 <8.0.0`
-- [`generateObject`](#change-22) · now calls the model with a message whose text part is not a string · `>=7.0.155 <8.0.0`
-- [`generateText`](#change-23) · passes a string temperature call setting through to the model · `>=7.0.155 <8.0.0`
-- [`generateText`](#change-24) · The file part data property seen by middleware is no longer the bare string passed to generateText · `>=7.0.0 <8.0.0`
-- [`generateText`](#change-25) · now calls the model with a message whose text part is not a string · `>=7.0.155 <8.0.0`
-- [`isToolOrDynamicToolUIPart`](#change-26) · was removed. · `>=7.0.0 <8.0.0`
-- [`metadata`](#change-27) · The telemetry settings type rejects the metadata field during type checking · `>=7.0.0 <8.0.0`
-- [`metadata`](#change-28) · The metadata field in telemetry settings no longer compiles · `>=7.0.0 <8.0.0`
-- [`prepareToolsAndToolChoice`](#change-29) · was removed. · `>=7.0.0 <8.0.0`
-- [`smoothStream`](#change-30) · accepts an unsupported chunking string at creation · `>=7.0.155 <8.0.0`
-- [`streamObject`](#change-31) · now calls the model with a message whose text part is not a string · `>=7.0.155 <8.0.0`
-- [`streamText`](#change-32) · now calls the model with a message whose text part is not a string · `>=7.0.155 <8.0.0`
-- [`toUIMessageChunk`](#change-33) · includes the original tool execution error text in errorText by default · `>=7.0.171 <8.0.0`
-- [`toUIMessageChunk`](#change-34) · includes the original invalid tool call error text in errorText by default · `>=7.0.171 <8.0.0`
-- [`toUIMessageStream`](#change-35) · now puts the original invalid tool call error text in the UI message chunk · `>=7.0.171 <8.0.0`
-- [`toUIMessageStream`](#change-36) · now puts the original tool execution error text in the UI message chunk · `>=7.0.171 <8.0.0`
-- [`toolsContext`](#change-37) · The tool callback is no longer reached when its toolsContext entry fails contextSchema validation · `>=7.0.0 <8.0.0`
+- [`TelemetrySettings`](#change-9) · The ai package no longer exports a type named TelemetrySettings · `>=7.0.0 <8.0.0`
+- [`ToolResultOutput`](#change-10) · A ToolResultOutput value holding the deprecated media type part fails type checking · `>=7.0.0 <8.0.0`
+- [`contextSchema`](#change-11) · The needsApproval callback is no longer reached when the toolsContext entry fails contextSchema validation · `>=7.0.0 <8.0.0`
+- [`data`](#change-12) · The data property of a file part reaching middleware is no longer a plain string · `>=7.0.0 <8.0.0`
+- [`experimental_activeTools`](#change-13) · streamText passes a tool left out of experimental_activeTools to the model · `>=7.0.0 <8.0.0`
+- [`experimental_activeTools`](#change-14) · generateText passes a tool left out of experimental_activeTools to the model · `>=7.0.0 <8.0.0`
+- [`experimental_activeTools`](#change-15) · generateText ignores experimental_activeTools and passes the full tool set to the model · `>=7.0.0 <8.0.0`
+- [`experimental_context`](#change-16) · The options parameter of a tool callback no longer has an experimental_context property · `>=7.0.0 <8.0.0`
+- [`experimental_generateImage`](#change-17) · was removed. · `>=7.0.0 <8.0.0`
+- [`experimental_output`](#change-18) · generateText ignores the experimental_output option and returns output as a plain string · `>=7.0.0 <8.0.0`
+- [`experimental_output`](#change-19) · Reading experimental_output on a generateText result gives undefined · `>=7.0.0 <8.0.0`
+- [`experimental_output`](#change-20) · generateText ignores the experimental_output option and returns the output as a plain string · `>=7.0.0 <8.0.0`
+- [`experimental_output`](#change-21) · The experimental_output property on the generateText result is undefined · `>=7.0.0 <8.0.0`
+- [`experimental_prepareStep`](#change-22) · generateText no longer calls the callback passed as experimental_prepareStep · `>=7.0.0 <8.0.0`
+- [`generateObject`](#change-23) · now calls the model with a message whose text part is not a string · `>=7.0.155 <8.0.0`
+- [`generateText`](#change-24) · passes a string temperature call setting through to the model · `>=7.0.155 <8.0.0`
+- [`generateText`](#change-25) · The file part data property seen by middleware is no longer the bare string passed to generateText · `>=7.0.0 <8.0.0`
+- [`generateText`](#change-26) · now calls the model with a message whose text part is not a string · `>=7.0.155 <8.0.0`
+- [`isToolOrDynamicToolUIPart`](#change-27) · was removed. · `>=7.0.0 <8.0.0`
+- [`metadata`](#change-28) · The telemetry settings type rejects the metadata field during type checking · `>=7.0.0 <8.0.0`
+- [`metadata`](#change-29) · The metadata field in telemetry settings no longer compiles · `>=7.0.0 <8.0.0`
+- [`prepareToolsAndToolChoice`](#change-30) · was removed. · `>=7.0.0 <8.0.0`
+- [`smoothStream`](#change-31) · accepts an unsupported chunking string at creation · `>=7.0.155 <8.0.0`
+- [`streamObject`](#change-32) · now calls the model with a message whose text part is not a string · `>=7.0.155 <8.0.0`
+- [`streamText`](#change-33) · now calls the model with a message whose text part is not a string · `>=7.0.155 <8.0.0`
+- [`toUIMessageChunk`](#change-34) · includes the original tool execution error text in errorText by default · `>=7.0.171 <8.0.0`
+- [`toUIMessageChunk`](#change-35) · includes the original invalid tool call error text in errorText by default · `>=7.0.171 <8.0.0`
+- [`toUIMessageStream`](#change-36) · now puts the original invalid tool call error text in the UI message chunk · `>=7.0.171 <8.0.0`
+- [`toUIMessageStream`](#change-37) · now puts the original tool execution error text in the UI message chunk · `>=7.0.171 <8.0.0`
+- [`toolsContext`](#change-38) · The tool callback is no longer reached when its toolsContext entry fails contextSchema validation · `>=7.0.0 <8.0.0`
 
 ### Change 1
 
@@ -87,13 +88,21 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 
 ### Change 5
 
+`OutputInterface` applies to `>=7.0.0 <7.0.66`. Checked through `7.0.65`. Guide 1.
+
+- Look for Type imports of OutputInterface from the ai package
+- **Why** The ai package no longer exports the OutputInterface type, so the import fails to compile
+- **Fix** Remove the OutputInterface import and infer the type from the value that Output.text returns
+
+### Change 6
+
 `TelemetryIntegration` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
 - Look for Type imports of TelemetryIntegration from ai
 - **Why** The TelemetryIntegration type import no longer compiles because ai does not export that name
 - **Fix** Telemetry is the new name of the exported type for custom telemetry objects
 
-### Change 6
+### Change 7
 
 `TelemetryIntegration` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -101,7 +110,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The TelemetryIntegration type import no longer compiles
 - **Fix** The type import uses the new name Telemetry
 
-### Change 7
+### Change 8
 
 `TelemetrySettings` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -109,7 +118,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The ai package no longer exports a type named TelemetrySettings
 - **Fix** Import the TelemetryOptions type in place of TelemetrySettings
 
-### Change 8
+### Change 9
 
 `TelemetrySettings` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -117,7 +126,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The ai package no longer exports a type named TelemetrySettings
 - **Fix** The type import and its annotations need the new name TelemetryOptions
 
-### Change 9
+### Change 10
 
 `ToolResultOutput` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -125,7 +134,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** A ToolResultOutput value holding the deprecated media type part fails type checking
 - **Fix** The caller can replace the deprecated media type part in ToolResultOutput with a file data part
 
-### Change 10
+### Change 11
 
 `contextSchema` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -133,7 +142,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The needsApproval callback is no longer reached when the toolsContext entry fails contextSchema validation
 - **Fix** The toolsContext entry for the tool needs to match its contextSchema before the approval callback is reached
 
-### Change 11
+### Change 12
 
 `data` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -141,7 +150,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The data property of a file part reaching middleware is no longer a plain string
 - **Fix** Middleware reads the type tag on the data property of the file part
 
-### Change 12
+### Change 13
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -149,7 +158,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** streamText passes a tool left out of experimental_activeTools to the model
 - **Fix** The activeTools option limits which tools streamText passes to the model
 
-### Change 13
+### Change 14
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -157,7 +166,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** generateText passes a tool left out of experimental_activeTools to the model
 - **Fix** Rename the experimental_activeTools option to activeTools in the generateText call
 
-### Change 14
+### Change 15
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -165,7 +174,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** generateText ignores experimental_activeTools and passes the full tool set to the model
 - **Fix** Rename the experimental_activeTools option to activeTools in the generateText call
 
-### Change 15
+### Change 16
 
 `experimental_context` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -173,7 +182,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The options parameter of a tool callback no longer has an experimental_context property
 - **Fix** The property on the tool callback options parameter is now named context
 
-### Change 16
+### Change 17
 
 `experimental_generateImage` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -181,7 +190,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** experimental_generateImage was removed.
 - **Fix** generateImage in ai
 
-### Change 17
+### Change 18
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -189,7 +198,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** generateText ignores the experimental_output option and returns output as a plain string
 - **Fix** Rename the experimental_output option to output in the generateText call
 
-### Change 18
+### Change 19
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -197,7 +206,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** Reading experimental_output on a generateText result gives undefined
 - **Fix** Read the output property on the generateText result
 
-### Change 19
+### Change 20
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -205,7 +214,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** generateText ignores the experimental_output option and returns the output as a plain string
 - **Fix** Pass the output specification to generateText through the output option
 
-### Change 20
+### Change 21
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -213,7 +222,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The experimental_output property on the generateText result is undefined
 - **Fix** Read the output property on the generateText result
 
-### Change 21
+### Change 22
 
 `experimental_prepareStep` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -221,7 +230,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** generateText no longer calls the callback passed as experimental_prepareStep
 - **Fix** Rename the experimental_prepareStep option to prepareStep in generateText calls
 
-### Change 22
+### Change 23
 
 `generateObject` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -229,7 +238,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** generateObject now calls the model with a message whose text part is not a string
 - **Fix** Messages from untyped sources need a check with modelMessageSchema before they reach generateObject
 
-### Change 23
+### Change 24
 
 `generateText` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -237,7 +246,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** generateText passes a string temperature call setting through to the model
 - **Fix** Convert the temperature call setting to a number before it reaches generateText
 
-### Change 24
+### Change 25
 
 `generateText` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -245,7 +254,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The file part data property seen by middleware is no longer the bare string passed to generateText
 - **Fix** Check the type tag on the file part data property and read the content from its nested data property
 
-### Change 25
+### Change 26
 
 `generateText` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -253,7 +262,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** generateText now calls the model with a message whose text part is not a string
 - **Fix** Messages from untyped sources need a check with modelMessageSchema before they reach generateText
 
-### Change 26
+### Change 27
 
 `isToolOrDynamicToolUIPart` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -261,7 +270,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** isToolOrDynamicToolUIPart was removed.
 - **Fix** No replacement named in the release notes
 
-### Change 27
+### Change 28
 
 `metadata` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -269,7 +278,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The telemetry settings type rejects the metadata field during type checking
 - **Fix** Remove the metadata field from the telemetry settings
 
-### Change 28
+### Change 29
 
 `metadata` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -277,7 +286,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** The metadata field in telemetry settings no longer compiles
 - **Fix** Remove the metadata field from the telemetry settings object
 
-### Change 29
+### Change 30
 
 `prepareToolsAndToolChoice` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -285,7 +294,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** prepareToolsAndToolChoice was removed.
 - **Fix** prepareTools and prepareToolChoice
 
-### Change 30
+### Change 31
 
 `smoothStream` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -293,7 +302,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** smoothStream accepts an unsupported chunking string at creation
 - **Fix** Check that an untyped chunking string is a supported value before it reaches smoothStream
 
-### Change 31
+### Change 32
 
 `streamObject` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -301,7 +310,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** streamObject now calls the model with a message whose text part is not a string
 - **Fix** Messages from untyped sources need a check with modelMessageSchema before they reach streamObject
 
-### Change 32
+### Change 33
 
 `streamText` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -309,7 +318,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** streamText now calls the model with a message whose text part is not a string
 - **Fix** Messages from untyped sources need a check with modelMessageSchema before they reach streamText
 
-### Change 33
+### Change 34
 
 `toUIMessageChunk` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -317,7 +326,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** toUIMessageChunk includes the original tool execution error text in errorText by default
 - **Fix** The redactToolErrors option set to true keeps tool execution error text out of the chunk from toUIMessageChunk
 
-### Change 34
+### Change 35
 
 `toUIMessageChunk` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -325,7 +334,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** toUIMessageChunk includes the original invalid tool call error text in errorText by default
 - **Fix** The redactToolErrors option set to true keeps invalid tool call error text out of the chunk from toUIMessageChunk
 
-### Change 35
+### Change 36
 
 `toUIMessageStream` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -333,7 +342,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** toUIMessageStream now puts the original invalid tool call error text in the UI message chunk
 - **Fix** The redactToolErrors: true option on toUIMessageStream keeps invalid tool call error text masked
 
-### Change 36
+### Change 37
 
 `toUIMessageStream` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -341,7 +350,7 @@ Covers 37 of 183 listed changes. See the [official guide](https://github.com/ver
 - **Why** toUIMessageStream now puts the original tool execution error text in the UI message chunk
 - **Fix** The redactToolErrors: true option on toUIMessageStream keeps tool execution error text masked
 
-### Change 37
+### Change 38
 
 `toolsContext` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 

@@ -1,0 +1,8 @@
+{
+  "bad": "import type { OutputInterface } from \"ai\";\ndeclare const output: OutputInterface;\nvoid output;",
+  "diagnostic": 2305,
+  "good": "import { Output } from \"ai\";\nconst source = Output.text();\ndeclare const output: typeof source;\nvoid output;",
+  "identifier": "OutputInterface",
+  "line": 1,
+  "mode": "types"
+}
