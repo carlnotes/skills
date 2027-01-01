@@ -1,4 +1,5 @@
-import { swiftRepository, swiftVersion } from "./swiftPackage"
+import { toPackageRepository } from "./packageRepository"
+import { swiftVersion } from "./swiftPackage"
 
 export type SwiftPin = { name: string; version: string; revision: string }
 export type SwiftDependency = { name: string; url: string; range: string }
@@ -57,7 +58,7 @@ export function manifestDependencies(manifest: string) {
 		const match = call.match(
 			/^\s*(?:name:\s*"\w+"\s*,\s*)?url:\s*"(https:\/\/github\.com\/[^"]+)"\s*,\s*(?:(from|exact)\s*:\s*"([^"]+)"|"([^"]+)"\s*\.\.<\s*"([^"]+)"|\.(upToNextMajor|upToNextMinor)\s*\(\s*from:\s*"([^"]+)"\s*\))\s*(?:,\s*traits:\s*\[[^\n]*\])?\s*,?\s*\)/,
 		)
-		const name = match && swiftRepository(match[1]!)
+		const name = match && toPackageRepository(match[1]!)
 		const lowerBound = match && dependencyVersion(match[3] ?? match[4] ?? match[7]!)
 		if (!match || !name || !lowerBound || (match[5] && !dependencyVersion(match[5])))
 			throw Error("Unsupported package dependency " + (call.match(/^\s*(\w+)/)?.[1] ?? "dynamic"))
@@ -82,7 +83,7 @@ export function lockedSources(input: string) {
 	if (!Array.isArray(pins) || pins.length > 64) throw Error("Invalid lock")
 	for (const pin of pins) {
 		if (pin.kind && pin.kind !== "remoteSourceControl") throw Error("Unverified source")
-		const name = swiftRepository(pin.location ?? pin.repositoryURL ?? "")
+		const name = toPackageRepository(pin.location ?? pin.repositoryURL ?? "")
 		const version = dependencyVersion(pin.state?.version ?? "")
 		const revision = pin.state.revision
 		if (!name || !version || pin.state.branch || !/^[a-f0-9]{40}$/.test(revision) || locks.has(name))

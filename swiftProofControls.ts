@@ -3,7 +3,8 @@ import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { languageDockerfile, swiftObserverFiles } from "./languageImages"
-import { observeSwiftMembers, observePackageVersion, offlineOptions } from "./runSkillCheck"
+import { offlineOptions } from "./offlineContainer"
+import { observeSwiftMembers, observePackageVersion } from "./runSkillCheck"
 import type { SkillCheck } from "./packageSkills"
 
 // Create isolated synthetic releases from inert text. Never fetch a package in the control suite.
@@ -129,7 +130,7 @@ try {
 		"COPY --chmod=0555 swiftHostilePackage.ts /tools/",
 		'ENTRYPOINT ["bun","--no-install","/tools/swiftHostilePackage.ts"]',
 	])
-	const report = docker(["run", ...offlineOptions(true, true), hostile])
+	const report = docker(["run", ...offlineOptions("large"), hostile])
 	if (report.trim().split("\n").length !== 5) throw Error("Missing hostile stage")
 	console.log(report.trim())
 	const after = await release(false)
@@ -143,8 +144,8 @@ try {
 		throw Error("Unproved Swift references")
 	console.log("Alias, removed and retained properties, and missing name confirmed")
 	for (const [index, check] of changes.entries()) {
-		const previousResult = await observePackageVersion(before, name, check, true, true)
-		const currentResult = await observePackageVersion(after, name, check, false, true)
+		const previousResult = await observePackageVersion(before, name, check, true, "swift")
+		const currentResult = await observePackageVersion(after, name, check, false, "swift")
 		const shouldPass = index !== changes.length - 1
 		if (!previousResult.passed || currentResult.passed !== shouldPass)
 			throw Error("Control " + index + " " + JSON.stringify({ previousResult, currentResult }))

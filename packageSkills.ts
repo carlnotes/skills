@@ -1,4 +1,4 @@
-import { swiftRepository } from "./swiftPackage"
+import { toPackageRepository } from "./packageRepository"
 import { z } from "zod"
 const inspectionKinds = ["performance", "quality", "upgrades", "security"] as const
 
@@ -11,7 +11,18 @@ export const npmPackageName = z
 		/^(?:@[a-z0-9][a-z0-9._-]*\/[a-z0-9_-]|[a-z0-9])[a-z0-9._-]*$/,
 		"Enter the npm package name without a version.",
 	)
-const skillRegistryIds = ["npm", "go", "pypi", "cargo", "maven", "composer", "nuget", "rubygems", "swift"] as const
+const skillRegistryIds = [
+	"npm",
+	"go",
+	"pypi",
+	"cargo",
+	"maven",
+	"composer",
+	"nuget",
+	"rubygems",
+	"swift",
+	"cpp",
+] as const
 export const skillLanguages = {
 	npm: "JavaScript / TypeScript",
 	pypi: "Python",
@@ -22,10 +33,11 @@ export const skillLanguages = {
 	composer: "PHP",
 	rubygems: "Ruby",
 	swift: "Swift",
+	cpp: "C / C++",
 } as const
 export type SkillRegistry = keyof typeof skillLanguages
 const skillRegistry = z.enum(skillRegistryIds)
-const packageNamePatterns: Record<Exclude<SkillRegistry, "npm" | "swift">, RegExp> = {
+const packageNamePatterns: Record<Exclude<SkillRegistry, "npm" | "swift" | "cpp">, RegExp> = {
 	pypi: /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/,
 	go: /^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[a-zA-Z0-9][\w.-]*)+$/,
 	cargo: /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/,
@@ -39,8 +51,8 @@ export const packageSkill = z
 	.strictObject({ registry: skillRegistry, name: registryPackageName })
 	.refine(
 		({ registry, name }) =>
-			registry === "swift"
-				? !!swiftRepository(name)
+			registry === "swift" || registry === "cpp"
+				? !!toPackageRepository(name)
 				: registry === "npm"
 					? npmPackageName.safeParse(name).success
 					: packageNamePatterns[registry].test(name) &&
@@ -52,8 +64,8 @@ export type PackageSkill = z.infer<typeof packageSkill>
 
 // Normalize only identities whose registries ignore these spelling differences.
 export function canonicalSkillPackage({ registry, name }: PackageSkill): PackageSkill {
-	if (registry === "swift") {
-		const coordinate = swiftRepository(name)
+	if (registry === "swift" || registry === "cpp") {
+		const coordinate = toPackageRepository(name)
 		if (!coordinate) {
 			throw Error("Enter owner/repository or its public GitHub HTTPS address.")
 		}
@@ -91,20 +103,23 @@ const languagePrefix = {
 	composer: "php",
 	rubygems: "ruby",
 	swift: "swift",
+	cpp: "cpp",
 } as const
+// Give a well-known package a folder without its owner. No other package gets that folder.
+const shortSlugs: Record<string, string> = {
+	"swift:github.com/hummingbird-project/hummingbird": "swift-hummingbird",
+	"cpp:github.com/fmtlib/fmt": "cpp-fmt",
+}
 export function toSkillSlug(key: string): string {
 	const { registry, name } = skillPackageFromKey(key)
 	if (registry === "npm") return npmSkillSlug(name)
-	if (registry === "swift") {
-		if (name === "github.com/hummingbird-project/hummingbird") {
-			return "swift-hummingbird"
-		}
-		const readable =
-			"swift-" +
-			name
-				.slice("github.com/".length)
-				.replace(/[^a-z0-9]+/g, "-")
-				.replace(/^-|-$/g, "")
+	if (registry === "swift" || registry === "cpp") {
+		const path = name.slice("github.com/".length)
+		const [owner, repository] = path.split("/")
+		const toReadableSlug = (text: string) => registry + "-" + text.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+		// Write a name once if the owner of a C or C++ package has the same one.
+		const slug = toReadableSlug(registry === "cpp" && owner === repository ? repository! : path)
+		const readable = shortSlugs[key] ?? (Object.values(shortSlugs).includes(slug) ? toReadableSlug(path) : slug)
 		if (readable.length <= 64) {
 			return readable
 		}
@@ -161,7 +176,7 @@ const version = z
 const program = z.string().min(5).max(4096)
 const observation = z.string().min(1).max(512)
 const examples = { bad: program, good: program }
-// Name the part of the package that a check uses, such as a folder of a Go module.
+// Name the part of the package that a check uses, such as a folder of a Go module or a header of a C++ library.
 const packagePart = z.string().min(1).max(100).optional()
 // Name a package that the checked release declares as its peer.
 const peerPackage = npmPackageName.optional()
@@ -204,6 +219,7 @@ const removedMemberCheck = z.strictObject({
 })
 const minimumRuntimeCheck = z.strictObject({
 	mode: z.literal("minimum"),
+	packagePart,
 	minimum: z
 		.string()
 		.max(64)

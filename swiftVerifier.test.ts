@@ -12,7 +12,7 @@ import {
 } from "./swiftGraph"
 import { swiftDiagnostic } from "./compilerDiagnostics"
 import { languageDockerfile } from "./languageImages"
-import { offlineOptions } from "./runSkillCheck"
+import { offlineOptions } from "./offlineContainer"
 import { skillPackageKey, toSkillSlug } from "./packageSkills"
 
 const source = "github.com/acme/paper"
@@ -128,7 +128,7 @@ test("keep Swift and package execution out of the fetch stage, and ensure the ve
 	expect(online).not.toMatch(/RUN .*swift\s+(?:build|package|run)|checkout|submodule/)
 	expect(offline).toMatch(/@sha256:[a-f0-9]{64}/)
 	expect(offline).not.toContain("RUN ")
-	const limits = offlineOptions(true, true)
+	const limits = offlineOptions("large")
 	for (const flag of [
 		"--network=none",
 		"--read-only",

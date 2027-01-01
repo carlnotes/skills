@@ -46,7 +46,13 @@ export function parseSkillFiles(files: Record<string, string>, fileSource: "publ
 			!coverage ||
 			typeof coverage.topicId !== "string" ||
 			canonicalSkillJson(
-				renderSkillPublication(skillPackageKey(entries[0]!), entries, coverage.topicId, coverage.missing, indexFormat),
+				renderSkillPublication(
+					skillPackageKey(entries[0]!),
+					entries,
+					coverage.topicId,
+					coverage.missing,
+					indexFormat,
+				),
 			) !== canonicalSkillJson(files))
 	)
 		throw Error("Unmatched proposal")
@@ -154,6 +160,11 @@ export function checkSkillOwner(
 	if (before && after && skillPackageKey(before) !== skillPackageKey(after)) throw Error("Identity changed")
 }
 
+// Leave the reason of a gap to the summary, because CarlNotes reads the report with a fixed form.
+export function toReportedResults(results: Awaited<ReturnType<typeof verifySkillBatch>>) {
+	return results.map(({ reason, ...result }) => result)
+}
+
 async function verifySkillTree() {
 	const deadline = Date.now() + 30 * 60_000
 	const event = await Bun.file(Bun.env.GITHUB_EVENT_PATH!).json()
@@ -219,11 +230,12 @@ async function verifySkillTree() {
 					" | " +
 					result.status +
 					(result.at ? " at " + result.at : "") +
+					(result.reason ? ". " + result.reason : "") +
 					" |",
 			)
 			if (result.status !== "passed") process.exitCode = 1
 		}
-		reports.push({ slug, tree: skillDigest(files), results })
+		reports.push({ slug, tree: skillDigest(files), results: toReportedResults(results) })
 	}
 	const report = {
 		repository: event.repository.id,

@@ -31,8 +31,9 @@ Code often imports something other than the package's own name. A check can name
 | Ruby | A path for `require` | `net/ssh` of `net-ssh` |
 | Rust | One feature | `full` of `syn` |
 | .NET | An assembly | `nunit.framework` of `NUnit` |
+| C and C++ | A header | `fmt/format.h` of `github.com/fmtlib/fmt` |
 
-The part has to exist in every release that the check runs. The verifier refuses a Go folder that is a command, is internal or belongs to another module, and a module or library that comes with the language.
+The part has to exist in every release that the check runs. Every C and C++ check names its header. The verifier refuses a Go folder that is a command, is internal or belongs to another module, and a module or library that comes with the language.
 
 An npm check can name one package in `peerPackage`, such as `postgres` for `drizzle-orm`. The checked release has to declare it in `peerDependencies`, and its version range comes from there. A range that is an address or an alias is refused. The program must still use the checked package.
 
@@ -59,3 +60,17 @@ The required **Verify package skills** check reads data from one changed folder 
 `fetchSwiftSources.ts` uses Git alone to read literal dependencies and fetch exact commits. For an unlocked dependency it considers compatible versions whose commits predate or coincide with the package commit. A lock must match the exact version and commit. Prerelease dependencies require an explicit prerelease constraint. The offline stage checks the immutable mirrors and compiles a control before measuring a value, an error, a compiler message, a removal or the Swift tools minimum. The official Swift 6.2.3 Linux image is pinned by digest. Each check runs as an unprivileged user with no network, a read-only root, 2 GiB of temporary files, 4 GiB of memory, two CPUs, 384 processes and at most five minutes. Swift checks run one at a time. Up to 32 names from one module share a dependency build. The compiler checks each name separately. Each executable example gets its own fresh container. Unknown graphs, incomplete builds, Apple-only targets and ambiguous diagnostics stay unverified.
 
 Run `bun test` for the offline suite. Run `bun swiftProofControls.ts` with Docker to exercise the hostile package, C target and true and false changes. The test image uses only synthetic inputs.
+
+## C and C++
+
+Enter the GitHub owner and repository, as for Swift. For example, `cpp-openssl` follows `github.com/openssl/openssl` and `cpp-fmt` follows `github.com/fmtlib/fmt`. The language is part of the identity, because one repository can be a Swift package and a C++ library. A release is a tag that holds a version, such as `v3.12.0` or `openssl-4.0.0`. A branch, a bare commit and a date are no releases.
+
+`fetchCppSources.ts` uses Git alone. It fetches the exact commit of a release, the submodules that a build file names, and the GitHub sources that `FetchContent` and CPM declare with a literal tag or commit. It reads build files as text and runs none of them. A release can hold at most 32 sources and 512 MB.
+
+Everything of a package runs in the official GCC 16.2.0 image for Linux with CMake 4.5.2, both pinned by digest. The container has no network, no secret, a read-only root and the limits of a Swift check. The checker builds each release once and gives every check a fresh copy in a container of its own. It uses the first build file that it finds: `CMakeLists.txt`, the Perl script `Configure`, `configure` or `configure.ac`, then a Makefile. CMake gets every declared source as a folder, so it downloads nothing. Its options for tests, examples, benchmarks and documents are off. A library that only has headers is used without its build files.
+
+An example is one expression that uses the header. It gives a value, the type of an exception, or a compiler message from a closed list. The message counts only if the expression causes it and the program works without the expression. A removed name has to be missing in every header of the release, so a function that moved to another header is not removed. A minimum is the oldest C++ standard that the header compiles with, from C++98 to C++26.
+
+A release that can't be built leaves its entries unverified. The job's summary names the reason: a download, a library or file that the checker doesn't have, a compiler for graphics processors, Windows, Xcode, a limit or a failed build.
+
+Run `bun cppProofControls.ts` with Docker to build releases from text. One of them tries to reach the network, read a secret and write outside its folder while it is configured, in a step of its build, in a generator and in an example. All twelve tries have to start and fail. The suite also checks five true and three false claims, five kinds of library and a build that never ends. It downloads the tools of the recipe and no package.

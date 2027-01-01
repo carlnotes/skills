@@ -34,8 +34,9 @@ function describeSkillVersions(entries: SkillEntry[]) {
 		})
 		.join(", ")
 	// Describe the trigger without advertising or free-form text.
+	const language = registry === "cpp" ? "C and C++" : registry
 	const describeUse = (scope: string) =>
-		`Lists tested changes in the ${registry} package ${name}, ${scope}, with fixes. Use when writing, reviewing or upgrading code that imports ${name}.`
+		`Lists tested changes in the ${language} package ${name}, ${scope}, with fixes. Use when writing, reviewing or upgrading code that imports ${name}.`
 	const versionSummary = describeUse(`versions ${versions}`)
 	if (versionSummary.length < 1024) {
 		return versionSummary
@@ -84,7 +85,8 @@ export function renderSkillPublication(
 	// Preserve the stable ID when the Topic title changes.
 	const slug = toSkillSlug(packageKey)
 	const root = `skills/${slug}/`
-	files[`${root}coverage.json`] = `${JSON.stringify(indexFormat === 1 ? { missing, topicId } : { missing, topicId, format: indexFormat }, null, 2)}\n`
+	files[`${root}coverage.json`] =
+		`${JSON.stringify(indexFormat === 1 ? { missing, topicId } : { missing, topicId, format: indexFormat }, null, 2)}\n`
 	const guides = [...new Set(entries.map((entry) => entry.source))].sort()
 	const primaryGuide = guides.find((url) => /migrat|upgrade|changelog/i.test(url)) ?? guides[0]!
 	guides.splice(guides.indexOf(primaryGuide), 1)
@@ -96,6 +98,8 @@ export function renderSkillPublication(
 		}
 		return a.id < b.id ? -1 : 1
 	})
+	// Name the files that hold the version. C and C++ have no lockfile of their own.
+	const versionFiles = orderedEntries[0]!.registry === "cpp" ? "build files or package manifest" : "lockfile"
 	// Teach version selection before listing any API.
 	const header = [
 		"---",
@@ -109,7 +113,7 @@ export function renderSkillPublication(
 		`Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/${topicId})`,
 		"",
 		// Apply an upgrade against the target release.
-		"1. Find the installed version in the project’s lockfile.",
+		`1. Find the installed version in the project’s ${versionFiles}.`,
 		"2. Use only entries whose range contains that version.",
 		"3. For an upgrade, use the target version instead.",
 		"",

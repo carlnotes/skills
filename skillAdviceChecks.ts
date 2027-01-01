@@ -1,6 +1,6 @@
 import { toGoResult } from "./exampleObservations"
 import { toPartPrefix } from "./languageSkillChecks"
-import type { SkillEntry } from "./packageSkills"
+import { type SkillEntry, toPackagePart } from "./packageSkills"
 
 // Admit unusual paths and option names only as complete literals in the example and its source.
 export function checkSkillLiterals(
@@ -53,7 +53,8 @@ export function checkSkillClaims(entry: SkillEntry): void {
 		throw Error("Unsupported consequence")
 	}
 	// Bind every named error to the observed failure rather than to a string inside a program.
-	for (const error of claims.match(/\b[A-Z]\w*Error\b/g) ?? []) {
+	const errorNames = entry.registry === "cpp" ? cppErrorNames : /\b[A-Z]\w*Error\b/g
+	for (const error of claims.match(errorNames) ?? []) {
 		const isObserved = observed === "error:" + error || observed === "value:" + JSON.stringify(error)
 		if (!isObserved && !isErrorOfPackage(error, entry)) {
 			throw Error("Unobserved exception")
@@ -68,10 +69,13 @@ export function checkSkillClaims(entry: SkillEntry): void {
 	}
 }
 
-// Match an error that a release removed, and a name of a Go package that ends like one. A Go call throws no error.
+// Match the exceptions of C++ by their usual spelling.
+const cppErrorNames = /\b(?:\w+_error|bad_\w+|invalid_argument|out_of_range|[A-Z]\w*Error)\b/g
+// Match an error that a release removed, and a name of a Go or C++ package that ends like one. A Go call throws no error.
 function isErrorOfPackage(error: string, { registry, check }: SkillEntry): boolean {
 	const isRemoved = check.mode === "removed" && check.member.split(/::|\./).at(-1) === error
-	return isRemoved || (registry === "go" && toCheckedText(check).includes("pkg." + error))
+	const isNameOfPackage = registry === "cpp" && toCheckedText(check).includes(error)
+	return isRemoved || isNameOfPackage || (registry === "go" && toCheckedText(check).includes("pkg." + error))
 }
 
 // Keep a single runtime example from asserting an equivalence or covering other inputs.
@@ -122,8 +126,9 @@ function toCheckedText(check: SkillEntry["check"]): string {
 	return "bad" in check ? check.bad + "\n" + check.good : JSON.stringify(check)
 }
 
-// Match the part of the package by itself, or before a name from the examples.
+// Match the part of the package by itself, or before a name from the examples. Match the file name of a C++ header.
 function matchesPackagePart(name: string, entry: SkillEntry): boolean {
+	if (entry.registry === "cpp") return ("/" + toPackagePart(entry.check)).endsWith("/" + name)
 	const partPrefix = toPartPrefix(entry)
 	const isNameOfPart = partPrefix !== "" && (name + ".").startsWith(partPrefix)
 	return isNameOfPart && toCheckedText(entry.check).includes(name.slice(partPrefix.length))

@@ -1,42 +1,8 @@
+import { readGit, readTagLines } from "./gitReader"
 import { releaseCommits } from "./swiftGraph"
-import { swiftRepository } from "./swiftPackage"
-
-// Never use checkout, helpers, hooks, submodules or inherited credentials.
-export function readGit(args: string[], cwd?: string) {
-	const result = Bun.spawnSync(
-		[
-			"git",
-			"-c",
-			"core.hooksPath=/dev/null",
-			"-c",
-			"http.followRedirects=false",
-			"-c",
-			"credential.helper=",
-			"-c",
-			"fetch.fsckObjects=true",
-			...args,
-		],
-		{
-			cwd,
-			env: {
-				PATH: Bun.env.PATH,
-				GIT_CONFIG_GLOBAL: "/dev/null",
-				GIT_CONFIG_NOSYSTEM: "1",
-				GIT_ALLOW_PROTOCOL: "https",
-				GIT_TERMINAL_PROMPT: "0",
-			},
-			timeout: 60000,
-			maxBuffer: 8 * 1024 * 1024,
-			stderr: "ignore",
-		},
-	)
-	if (result.exitCode !== 0) throw Error("Unavailable Git input")
-	return result.stdout.toString()
-}
 
 export function swiftTagCommits(name: string, dependency = false) {
-	if (!name || swiftRepository(name) !== name) throw Error("Invalid public repository")
-	return releaseCommits(readGit(["ls-remote", "--tags", "https://" + name + ".git"]), dependency)
+	return releaseCommits(readTagLines(name), dependency)
 }
 
 // Select only dependency commits that existed when the root was committed.

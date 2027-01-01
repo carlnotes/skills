@@ -1,19 +1,20 @@
 import { skillContainsVersion } from "./renderSkillFiles"
+import { forgetCppBuilds, observeCpp } from "./cppBuilds"
+import { CppGapError } from "./cppGaps"
+import { matchesCppStandard } from "./cppStandards"
 import { languageDockerfile } from "./languageImages"
+import { checkPrefix, type ContainerSize, observeOffline, verificationDeadline } from "./offlineContainer"
 import { goModuleAt } from "./publishedVersions"
 import { toVersionRules } from "./registryVersions"
 import { skillPackageKey, toPackagePart, toPeerPackage, type SkillRegistry } from "./packageSkills"
 import type { SkillEntry, SkillCheck } from "./packageSkills"
 import { verifiedSkillEntry } from "./renderSkillFiles"
 import { validateSkillProgram } from "./validateSkillProgram"
-import { randomUUID } from "node:crypto"
 
-const verificationDeadline = Date.now() + 30 * 60_000
 export const maxSkillBatchImages = 8
 // Direct multi-language controls share their existing local cache. CI builds at most one batch at a time.
 const imageLimit = Bun.env.SKILL_CI_BUILDER ? maxSkillBatchImages : 32
 const checkImages = new Map<string, Promise<string>>()
-const checkImagePrefix = "package-proof-" + randomUUID()
 export async function removeCheckImages() {
 	for (const result of checkImages.values()) {
 		const id = await result.catch(() => null)
@@ -26,6 +27,7 @@ export async function removeCheckImages() {
 		if (removed !== 0) throw Error("Release image cleanup failed")
 	}
 	checkImages.clear()
+	forgetCppBuilds()
 }
 
 // Name everything that decides what the image of a release holds.
@@ -39,7 +41,9 @@ type CheckImage = {
 }
 export function toCheckImage({ registry, name, check }: SkillEntry, version: string): CheckImage {
 	const kotlin = check.mode === "example" && check.language === "kotlin"
-	return { registry, name, version, packagePart: toPackagePart(check), peerPackage: toPeerPackage(check), kotlin }
+	// The image of a C or C++ release serves all of its headers.
+	const packagePart = registry === "cpp" ? undefined : toPackagePart(check)
+	return { registry, name, version, packagePart, peerPackage: toPeerPackage(check), kotlin }
 }
 // Return one key for checks that can share an image.
 export function toImageKey({ registry, name, version, packagePart, peerPackage, kotlin }: CheckImage) {
@@ -51,7 +55,7 @@ export function toImageKey({ registry, name, version, packagePart, peerPackage, 
 async function buildCheckImage({ registry, name, version, packagePart, peerPackage, kotlin }: CheckImage) {
 	const file = registry === "npm" ? null : languageDockerfile(registry, kotlin)
 	const packageName = registry === "go" ? goModuleAt(name, version) : name
-	const image = checkImagePrefix + ":" + checkImages.size
+	const image = checkPrefix + ":" + checkImages.size
 	const build = Bun.spawn(
 		[
 			"docker",
@@ -73,10 +77,11 @@ async function buildCheckImage({ registry, name, version, packagePart, peerPacka
 			...(file ? { stdin: new TextEncoder().encode(file) } : {}),
 			stdout: "ignore",
 			stderr: "ignore",
-			timeout: registry === "swift" ? 300000 : 180000,
+			timeout: registry === "swift" || registry === "cpp" ? 300000 : 180000,
 		},
 	)
-	if ((await build.exited) !== 0) throw Error("Install unavailable")
+	const isBuilt = (await build.exited) === 0
+	if (!isBuilt) throw registry === "cpp" ? new CppGapError("sources") : Error("Install unavailable")
 	return image
 }
 export function getCheckImage(checkImage: CheckImage) {
@@ -87,60 +92,13 @@ export function getCheckImage(checkImage: CheckImage) {
 	return checkImages.get(key)!
 }
 
-export function offlineOptions(native: boolean, swift = false) {
-	return [
-		"--rm",
-		"-i",
-		"--network=none",
-		"--read-only",
-		"--tmpfs",
-		swift
-			? "/work:rw,exec,nosuid,nodev,size=2048m,uid=65534,gid=65534"
-			: native
-				? "/work:rw,exec,nosuid,nodev,size=384m,uid=65534,gid=65534"
-				: "/test/examples:rw,noexec,nosuid,nodev,size=1m,uid=65534,gid=65534",
-		"--user=65534:65534",
-		swift ? "--pids-limit=384" : native ? "--pids-limit=96" : "--pids-limit=64",
-		swift ? "--cpus=2" : "--cpus=1",
-		...(swift ? ["--ulimit", "fsize=536870912:536870912"] : []),
-		swift ? "--memory=4g" : native ? "--memory=768m" : "--memory=512m",
-		swift ? "--memory-swap=4g" : native ? "--memory-swap=768m" : "--memory-swap=512m",
-		"--cap-drop=ALL",
-		"--security-opt=no-new-privileges",
-		"--ulimit",
-		native ? "nofile=512:512" : "nofile=256:256",
-		"--log-driver=none",
-	]
-}
-// Use an empty read-only container for every observation.
-async function observeSkillExample(image: string, payload: object, native = false, swift = false) {
-	if (Date.now() > verificationDeadline) throw Error("Proof deadline reached")
-	const id = checkImagePrefix + "-" + randomUUID()
-	const args = ["docker", "run", "--name", id, ...offlineOptions(native, swift), image]
-	const job = Bun.spawn(args, {
-		stdin: new TextEncoder().encode(JSON.stringify(payload)),
-		stdout: "pipe",
-		stderr: "ignore",
-		timeout: swift ? Math.min(300000, verificationDeadline - Date.now()) : native ? 50000 : 18000,
-	})
-	let result = ""
-	try {
-		for await (const chunk of job.stdout) {
-			result += new TextDecoder().decode(chunk)
-			if (result.length > 4096) throw Error("Output cap")
-		}
-		if ((await job.exited) !== 0 || !result.endsWith("\n") || result.trim().includes("\n"))
-			throw Error("Unavailable")
-		return JSON.parse(result)
-	} finally {
-		if (job.exitCode !== 0)
-			await Bun.spawn(["docker", "rm", "-f", id], { stdout: "ignore", stderr: "ignore" }).exited
-	}
+function observeSkillExample(image: string, payload: object, size: ContainerSize = "small") {
+	return observeOffline({ image, input: [JSON.stringify(payload)], size })
 }
 
 // Share only compile-time checks for one package, release and module.
 export async function observeSwiftMembers(image: string, members: string[]) {
-	const results: unknown = await observeSkillExample(image, { mode: "members", members }, true, true)
+	const results: unknown = await observeSkillExample(image, { mode: "members", members }, "large")
 	if (!Array.isArray(results) || results.length !== members.length) throw Error("Missing Swift observations")
 	return results.map((result) => (result === "value:true" || result === "value:false" ? result : null))
 }
@@ -159,34 +117,37 @@ export async function observePackageVersion(
 	name: string,
 	check: SkillCheck,
 	before: boolean,
-	swift = false,
+	builder?: "swift" | "cpp",
 	observeMember?: (image: string, member: string) => Promise<string>,
 ) {
+	// A C or C++ check names a header, and it gets the build of its release.
+	const observe = (payload: object) =>
+		builder === "cpp"
+			? observeCpp(image, { ...payload, packagePart: toPackagePart(check) })
+			: observeSkillExample(image, payload, builder ? "large" : "medium")
 	if (check.mode === "example") {
 		const sample = async (expression: string) =>
-			boundedObservation(
-				await observeSkillExample(image, { mode: "example", expression, language: check.language }, true, swift),
-			)
+			boundedObservation(await observe({ mode: "example", expression, language: check.language }))
 		const bad = await sample(check.bad)
 		const good = before ? null : await sample(check.good)
 		return { bad, good, passed: before ? bad === check.before : bad === check.after && good === check.corrected }
 	}
 	if (check.mode === "modifier") {
-		const bad = boundedObservation(await observeSkillExample(image, check, true))
+		const bad = boundedObservation(await observe(check))
 		return { bad, good: null, passed: bad === (before ? "value:false" : "value:true") }
 	}
 	if (check.mode === "removed" || check.mode === "minimum") {
 		const bad = boundedObservation(
-			check.mode === "removed" && swift && observeMember
+			check.mode === "removed" && observeMember
 				? await observeMember(image, check.member)
-				: await observeSkillExample(image, check.mode === "removed" ? check : { mode: "minimum" }, true, swift),
+				: await observe(check.mode === "removed" ? check : { mode: "minimum" }),
 		)
 		if (check.mode === "removed")
 			return { bad, good: null, passed: bad === (before ? "value:true" : "value:false") }
 		if (!bad.startsWith("value:")) throw Error("Unknown runtime")
 		const minimum = JSON.parse(bad.slice(6))
-		const expected = check.minimum
-		return { bad, good: null, passed: matchesRuntimeMinimum(minimum, expected, before) }
+		const matchesMinimum = builder === "cpp" ? matchesCppStandard : matchesRuntimeMinimum
+		return { bad, good: null, passed: matchesMinimum(minimum, check.minimum, before) }
 	}
 	if (check.mode === "storedValue") throw Error("Expected paired releases")
 	if (check.mode === "compiler") {
@@ -342,7 +303,7 @@ export async function verifySkillEntry(
 				name,
 				check,
 				before,
-				entry.registry === "swift",
+				entry.registry === "swift" || entry.registry === "cpp" ? entry.registry : undefined,
 				observeMember,
 			)
 			observations.push({ version, ...observed })
@@ -350,8 +311,9 @@ export async function verifySkillEntry(
 		const mismatch = observations.find((row) => !row.passed)
 		if (mismatch) return { id, status: "failed", versions: tested, at: mismatch.version, observations }
 		return { id, status: "passed", versions: tested }
-	} catch {
-		return { id, status: "unrun", versions: tested }
+	} catch (error) {
+		const reason = error instanceof CppGapError ? error.message : undefined
+		return { id, status: "unrun", versions: tested, reason }
 	}
 }
 

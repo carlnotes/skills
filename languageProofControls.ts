@@ -29,7 +29,7 @@ const controlGuideUrls = {
 	composer: "https://github.com/doctrine/collections/blob/3.1.x/UPGRADE.md",
 	rubygems: "https://raw.githubusercontent.com/rack/rack/main/UPGRADE-GUIDE.md",
 }
-export type ControlRegistry = Exclude<SkillRegistry, "npm" | "swift">
+export type ControlRegistry = Exclude<SkillRegistry, "npm" | "swift" | "cpp">
 const proofCases: Record<ControlRegistry, (string | SkillCheck)[]> = {
 	pypi: [
 		"fields.Field.default",

@@ -1,0 +1,105 @@
+==== kettle::absent(1)
+example.cpp: In function 'int main()':
+example.cpp:4:9: error: 'absent' is not a member of 'kettle'
+==== kettle::Pot().absent
+example.cpp: In function 'int main()':
+example.cpp:4:15: error: 'struct kettle::Pot' has no member named 'absent'
+==== absent(1)
+example.cpp: In function 'int main()':
+example.cpp:4:1: error: 'absent' was not declared in this scope
+==== kettle::absent::name()
+example.cpp: In function 'int main()':
+example.cpp:4:9: error: 'kettle::absent' has not been declared
+==== kettle::price(1)
+example.cpp: In function 'int main()':
+example.cpp:4:14: error: too few arguments to function 'int kettle::price(int, int)'
+In file included from example.cpp:2:
+./kettle.h:10:12: note: declared here
+==== kettle::price(1, 2, 3)
+example.cpp: In function 'int main()':
+example.cpp:4:14: error: too many arguments to function 'int kettle::price(int, int)'
+In file included from example.cpp:2:
+./kettle.h:10:12: note: declared here
+==== kettle::price("a", 2)
+example.cpp: In function 'int main()':
+example.cpp:4:15: error: invalid conversion from 'const char*' to 'int' [-fpermissive]
+In file included from example.cpp:2:
+./kettle.h:10:22: note: initializing argument 1 of 'int kettle::price(int, int)'
+==== kettle::mix(1L)
+example.cpp: In function 'int main()':
+example.cpp:4:12: error: call of overloaded 'mix(long int)' is ambiguous
+example.cpp:4:12: note: there are 2 candidates
+In file included from example.cpp:2:
+./kettle.h:12:12: note: candidate 1: 'int kettle::mix(int)'
+./kettle.h:13:12: note: candidate 2: 'int kettle::mix(double)'
+==== kettle::weigh("a")
+In file included from example.cpp:2:
+./kettle.h: In instantiation of 'int kettle::weigh(Value) [with Value = const char*]':
+example.cpp:4:14:   required from here
+./kettle.h:15:88: error: static assertion failed: weigh needs an integer
+./kettle.h:15:88: note: 'std::integral_constant<bool, false>::value' evaluates to false
+./kettle.h:15:129: error: cast from 'const char*' to 'int' loses precision [-fpermissive]
+==== kettle::only("a")
+example.cpp: In function 'int main()':
+example.cpp:4:13: error: no matching function for call to 'only(const char [2])'
+example.cpp:4:13: note: there is 1 candidate
+In file included from example.cpp:2:
+./kettle.h:16:73: note: candidate 1: 'template<class Value> std::enable_if_t<((bool)is_integral_v<Value>), int> kettle::only(Value)'
+./kettle.h:16:73: note: template argument deduction/substitution failed:
+In file included from /usr/local/include/c++/16.2.0/charconv:48,
+                 from /tools/printCppValue.h:3,
+                 from example.cpp:1:
+/usr/local/include/c++/16.2.0/type_traits: In substitution of 'template<bool _Cond, class _Tp> using std::enable_if_t = typename std::enable_if::type [with bool _Cond = false; _Tp = int]':
+./kettle.h:16:73:   required by substitution of 'template<class Value> std::enable_if_t<((bool)is_integral_v<Value>), int> kettle::only(Value) [with Value = const char*]'
+example.cpp:4:13:   required from here
+/usr/local/include/c++/16.2.0/type_traits:2946:11: error: no type named 'type' in 'struct std::enable_if<false, int>'
+==== kettle::narrow("a")
+example.cpp: In function 'int main()':
+example.cpp:4:15: error: no matching function for call to 'narrow(const char [2])'
+example.cpp:4:15: note: there is 1 candidate
+In file included from example.cpp:2:
+./kettle.h:17:63: note: candidate 1: 'template<class Value>  requires  is_integral_v<Value> int kettle::narrow(Value)'
+./kettle.h:17:63: note: template argument deduction/substitution failed:
+./kettle.h:17:63: note: constraints not satisfied
+./kettle.h: In substitution of 'template<class Value>  requires  is_integral_v<Value> int kettle::narrow(Value) [with Value = const char*]':
+example.cpp:4:15:   required from here
+./kettle.h:17:63:   required by the constraints of 'template<class Value>  requires  is_integral_v<Value> int kettle::narrow(Value)'
+./kettle.h:17:38: note: the expression 'is_integral_v<Value> [with Value = const char*]' evaluated to 'false'
+==== kettle::check(9)
+example.cpp: In function 'int main()':
+example.cpp:4:14: error: call to consteval function 'kettle::check(9)' is not a constant expression
+In file included from example.cpp:2:
+example.cpp:4:14:   in 'constexpr' expansion of 'kettle::check(9)'
+./kettle.h:18:47: error: expression '<throw-expression>' is not a constant expression
+==== kettle::Pot().secret
+example.cpp: In function 'int main()':
+example.cpp:4:15: error: 'int kettle::Pot::secret' is private within this context
+In file included from example.cpp:2:
+./kettle.h:8:95: note: declared private here
+==== [] { kettle::Sealed one; kettle::Sealed two = one; return two.lid; }()
+example.cpp: In lambda function:
+example.cpp:4:47: error: use of deleted function 'kettle::Sealed::Sealed(const kettle::Sealed&)'
+In file included from example.cpp:2:
+./kettle.h:9:37: note: declared here
+example.cpp:4:47: note: use '-fdiagnostics-all-candidates' to display considered candidates
+==== kettle::stop()
+example.cpp: In function 'int main()':
+example.cpp:4:13: error: invalid use of void expression
+==== kettle::price(1, 2
+example.cpp: In function 'int main()':
+example.cpp:5:3: error: expected ')' before ';' token
+example.cpp:3:34: note: to match this '('
+==== kettle::Pot()
+In file included from example.cpp:1:
+/tools/printCppValue.h: In instantiation of 'void checker::print(const Value&) [with Value = kettle::Pot]':
+example.cpp:3:34:   required from here
+/tools/printCppValue.h:39:36: error: static assertion failed: Expected one value
+/tools/printCppValue.h:39:36: error: could not convert 'const kettle::Pot' to 'std::basic_string_view<char>'
+/tools/printCppValue.h:40:26: error: could not convert 'value' from 'const kettle::Pot' to 'std::string_view' {aka 'std::basic_string_view<char>'}
+==== [] { kettle::Absent pot; return 1; }()
+example.cpp: In lambda function:
+example.cpp:4:14: error: 'Absent' is not a member of 'kettle'
+==== kettle::unlinked(1)
+/usr/bin/ld: /work/ccT1kq2a.o: in function `main':
+example.cpp:(.text.startup+0x10): undefined reference to `kettle::unlinked(int)'
+collect2: error: ld returned 1 exit status

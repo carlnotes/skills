@@ -111,8 +111,9 @@ export function verifiedSkillEntry(raw: unknown) {
 	// Check all three advice fields together.
 	const prose = `${lookFor} ${why} ${fix}`
 	const fact = check.mode === "removed" ? fix : `${prose} ${api}`
+	const isCppName = entry.registry === "cpp" && /^[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*$/.test(api)
 	if (
-		(api.includes(":") && check.mode !== "removed") ||
+		(api.includes(":") && check.mode !== "removed" && !isCppName) ||
 		api.includes("//") ||
 		/\b(?:https?|ftp|mailto):|\bwww\./i.test(fact)
 	) {

@@ -1,17 +1,21 @@
+import { validateCppExpression } from "./cppExpression"
+import { cppStandards } from "./cppStandards"
 import { checkGoObservations } from "./exampleObservations"
 import { type SkillEntry, type SkillRegistry, toPackagePart } from "./packageSkills"
 
 // List how each registry writes the part of a package. npm has import paths, and the rest write a member's full name.
+// C and C++ name the header that an example includes.
 const packagePartPatterns: Partial<Record<SkillRegistry, RegExp>> = {
 	go: /^[\w-]+(?:\/[\w-]+)*$/,
 	pypi: /^[a-zA-Z]\w*(?:\.[a-zA-Z]\w*)*$/,
 	rubygems: /^[\w-]+(?:\/[\w-]+)*$/,
 	cargo: /^\w[\w.+-]*$/,
 	nuget: /^\w+(?:[.-]\w+)*$/,
+	cpp: /^[\w+-]+(?:[./][\w+-]+)*$/,
 }
 
 // Return what code writes before a name of the part that a check uses: "v1." for the Go folder api/prometheus/v1, or
-// "google.cloud.storage." for that Python module. A name in Ruby, Rust or .NET is whole without its part.
+// "google.cloud.storage." for that Python module. A name in Ruby, Rust, .NET or C++ is whole without its part.
 export function toPartPrefix({ registry, check }: Pick<SkillEntry, "registry" | "check">): string {
 	const packagePart = toPackagePart(check)
 	if (!packagePart || (registry !== "go" && registry !== "pypi")) return ""
@@ -28,6 +32,10 @@ export function toApiWithoutPart({ api, ...entry }: Pick<SkillEntry, "registry" 
 function validateLanguageExpression(registry: string, expression: string) {
 	if (registry === "go") {
 		validateGoExpression(expression)
+		return
+	}
+	if (registry === "cpp") {
+		checkExpressionNesting(validateCppExpression(expression))
 		return
 	}
 	// Refuse other characters before reading the expression.
@@ -88,12 +96,13 @@ function checkLanguageBinding(registry: string, code: string) {
 // Refuse unbalanced and oversized nesting before loading a parser.
 function checkExpressionNesting(code: string) {
 	const stack: string[] = []
+	const openings: Record<string, string> = { ")": "(", "]": "[", "}": "{" }
 	for (const c of code) {
-		if (c === "(" || c === "[") {
+		if (c === "(" || c === "[" || c === "{") {
 			stack.push(c)
 		}
 		// Match each closing delimiter to the last open one.
-		if (stack.length > 24 || (c === ")" && stack.pop() !== "(") || (c === "]" && stack.pop() !== "[")) {
+		if (stack.length > 24 || (openings[c] && stack.pop() !== openings[c])) {
 			throw Error("Unbalanced expression")
 		}
 	}
@@ -125,6 +134,9 @@ function isUnsafeName(name: string): boolean {
 // Accept a part only as its registry writes it, and require it in the API that the public text names.
 function checkPackagePart({ registry, check, api }: SkillEntry) {
 	const packagePart = toPackagePart(check)
+	// Only C and C++ need a header for every check.
+	if (registry === "cpp" ? !packagePart : check.mode === "minimum" && packagePart)
+		throw Error("Unexpected package part")
 	if (packagePart === undefined) return
 	// Refuse the folders that Go closes to other modules.
 	const isInternalFolder = registry === "go" && packagePart.split("/").includes("internal")
@@ -175,7 +187,8 @@ export function assertLanguageCheck(entry: SkillEntry) {
 		}
 	}
 	// Bind runtime advice to its metadata.
-	if (check.mode === "minimum" && !entry.why.includes(check.minimum)) {
+	const isKnownMinimum = (minimum: string) => registry !== "cpp" || cppStandards.includes(minimum)
+	if (check.mode === "minimum" && (!entry.why.includes(check.minimum) || !isKnownMinimum(check.minimum))) {
 		throw Error("Unsupported minimum")
 	}
 	return true
@@ -189,6 +202,7 @@ function checkRemovedMember(entry: SkillEntry) {
 			pypi: /^[a-zA-Z]\w*(?:\.\w+)*$/,
 			go: /^[A-Z]\w*(?:\.[A-Z]\w*)?$/,
 			swift: /^[A-Z]\w*(?:\.\w+)+$/,
+			cpp: /^[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*$/,
 			cargo: /^\w+(?:(?:::|\.)\w+)*$/,
 			maven: /^[a-zA-Z]\w*(?:\.\w+)+(?:::\w+)?$/,
 			nuget: /^\w+(?:\.\w+)+(?:::\w+)?$/,
@@ -236,6 +250,15 @@ export function measuredSkillAdvice(check: SkillEntry["check"], registry?: Skill
 					fix: "Use a Swift toolchain that supports the required tools version.",
 					lookFor: "Builds using an older Swift toolchain.",
 					why: "The package requires Swift tools version " + check.minimum + ".",
+				}
+			}
+			// Each header of a library can need another standard.
+			if (registry === "cpp") {
+				return {
+					api: "minimum",
+					fix: "Compile with C++" + check.minimum + " or a later standard.",
+					lookFor: "Builds using an older C++ standard.",
+					why: "The header " + check.packagePart + " requires C++" + check.minimum + ".",
 				}
 			}
 			return {
