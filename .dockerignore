@@ -1,9 +1,13 @@
 **
+!installPackage.ts
+!versionRange.ts
 !observeSkillExample.ts
 !package.json
 !bun.lock
 !runLanguageExample.ts
 !languageExamples.ts
+!exampleObservations.ts
+!goExpressions.go
 !fetchSkillArtifacts.ts
 
 !fetchKotlinCompiler.ts

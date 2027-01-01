@@ -4,6 +4,8 @@ import {
 	observeSwiftMembers,
 	removeCheckImages,
 	skillCheckVersions,
+	toCheckImage,
+	toImageKey,
 	verifySkillEntry,
 } from "./runSkillCheck"
 import type { SkillEntry } from "./packageSkills"
@@ -14,11 +16,9 @@ type SkillCheckCandidate = { entry: SkillEntry; versions: string[] }
 export function groupSkillChecksByRelease(candidates: SkillCheckCandidate[]) {
 	const batches: { images: Set<string>; indexes: number[] }[] = []
 	for (const [index, { entry, versions }] of candidates.entries()) {
-		const { check, registry, name } = entry
-		const kotlin = check.mode === "example" && check.language === "kotlin"
 		let images: string[] = []
 		try {
-			images = skillCheckVersions(entry, versions).map((pin) => JSON.stringify([registry, name, pin, kotlin]))
+			images = skillCheckVersions(entry, versions).map((version) => toImageKey(toCheckImage(entry, version)))
 		} catch {
 			// Preserve the row so the verifier reports a missing release as unrun.
 		}

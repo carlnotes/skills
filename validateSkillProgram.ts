@@ -1,4 +1,5 @@
 import ts from "typescript"
+import { isImportOfPackage } from "./renderSkillFiles"
 
 // Accept only a single required input, optionally annotated as a string.
 function isStoredValueParameter(parameter: ts.ParameterDeclaration) {
@@ -11,8 +12,24 @@ function isStoredValueParameter(parameter: ts.ParameterDeclaration) {
 	)
 }
 
+// Return the names that the imports of one package bind.
+function packageBindings(file: ts.SourceFile, packageName: string) {
+	return file.statements.filter(ts.isImportDeclaration).flatMap((statement) => {
+		const importPath = (statement.moduleSpecifier as ts.StringLiteral).text
+		const clause = statement.importClause
+		if (!clause || !isImportOfPackage({ packageName, importPath })) return []
+		const bindings = clause.namedBindings
+		const names = !bindings
+			? []
+			: ts.isNamespaceImport(bindings)
+				? [bindings.name]
+				: bindings.elements.map((e) => e.name)
+		return [clause.name, ...names].flatMap((name) => (name ? [name.text] : []))
+	})
+}
+
 // Refuse computed property tricks, alternate imports and unconditional throws.
-export function validateSkillProgram(code: string, reader = false) {
+export function validateSkillProgram(code: string, packageName: string, reader = false) {
 	const file = ts.createSourceFile("case.ts", code, ts.ScriptTarget.Latest, true)
 	const names = new Set<string>()
 	const interfaceNames = new Set<string>()
@@ -132,5 +149,6 @@ export function validateSkillProgram(code: string, reader = false) {
 		ts.forEachChild(node, (child) => inspect(child, depth + 1))
 	}
 	inspect(file)
-	if (![...imported].some((binding) => used.has(binding))) throw Error("Unused package")
+	// A peer only helps the checked package, so its names do not count.
+	if (!packageBindings(file, packageName).some((binding) => used.has(binding))) throw Error("Unused package")
 }

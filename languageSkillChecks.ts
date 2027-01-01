@@ -1,7 +1,36 @@
-import type { SkillEntry } from "./packageSkills"
+import { checkGoObservations } from "./exampleObservations"
+import { type SkillEntry, type SkillRegistry, toPackagePart } from "./packageSkills"
+
+// List how each registry writes the part of a package. npm has import paths, and the rest write a member's full name.
+const packagePartPatterns: Partial<Record<SkillRegistry, RegExp>> = {
+	go: /^[\w-]+(?:\/[\w-]+)*$/,
+	pypi: /^[a-zA-Z]\w*(?:\.[a-zA-Z]\w*)*$/,
+	rubygems: /^[\w-]+(?:\/[\w-]+)*$/,
+	cargo: /^\w[\w.+-]*$/,
+	nuget: /^\w+(?:[.-]\w+)*$/,
+}
+
+// Return what code writes before a name of the part that a check uses: "v1." for the Go folder api/prometheus/v1, or
+// "google.cloud.storage." for that Python module. A name in Ruby, Rust or .NET is whole without its part.
+export function toPartPrefix({ registry, check }: Pick<SkillEntry, "registry" | "check">): string {
+	const packagePart = toPackagePart(check)
+	if (!packagePart || (registry !== "go" && registry !== "pypi")) return ""
+	return (registry === "go" ? packagePart.split("/").at(-1) : packagePart) + "."
+}
+
+// Return the API of an entry without the part of the package that its check uses.
+export function toApiWithoutPart({ api, ...entry }: Pick<SkillEntry, "registry" | "check" | "api">): string {
+	const partPrefix = toPartPrefix(entry)
+	return api.startsWith(partPrefix) ? api.slice(partPrefix.length) : api
+}
 
 // Accept one bounded native expression. The runner supplies imports and the observation.
 function validateLanguageExpression(registry: string, expression: string) {
+	if (registry === "go") {
+		validateGoExpression(expression)
+		return
+	}
+	// Refuse other characters before reading the expression.
 	const characters = registry === "cargo" ? expression.replace(/&(?=[(A-Za-z_"])/g, "") : expression
 	if (expression.length > 4096 || !/^[a-zA-Z0-9_ .:(),[\]"'?+=<>\\-]+$/.test(characters)) {
 		throw Error("Unsupported language expression")
@@ -23,11 +52,21 @@ function validateLanguageExpression(registry: string, expression: string) {
 		throw Error("Unexpected escape")
 	}
 	// Reserve the package alias for grammars that use one.
-	if (["go", "cargo", "pypi"].includes(registry) && !/\bpkg(?:\.|::)/.test(code)) {
+	if (["cargo", "pypi"].includes(registry) && !/\bpkg(?:\.|::)/.test(code)) {
 		throw Error("Use the package binding")
 	}
 	checkLanguageBinding(registry, code)
 	checkExpressionNesting(code)
+}
+
+// Check what Go's own grammar leaves open. goExpressions.go decides the rest in the package's container.
+function validateGoExpression(expression: string) {
+	if (expression.length > 4096 || !/^[ -~]+$/.test(expression)) {
+		throw Error("Unsupported language expression")
+	}
+	if (!/\bpkg\./.test(expression)) {
+		throw Error("Use the package binding")
+	}
 }
 
 // Require a qualified API from each language that lacks the package alias.
@@ -64,6 +103,37 @@ function checkExpressionNesting(code: string) {
 	}
 }
 
+// Require package names outside string literals in Ruby and C#.
+function checkExampleNamespace({ registry, name, check }: SkillEntry, expression: string) {
+	if (registry !== "nuget" && registry !== "rubygems") return
+	const code = expression.replace(/"[^"]*"|'[^']*'/g, " ")
+	// Match a complete namespace against the first segment of the package's name or of the part.
+	const packageRoot = name.split(/[-_.]/)[0]!.toLowerCase()
+	const partRoot = (toPackagePart(check) ?? "").split(/[/.]/)[0]!.replace(/[-_]/g, "").toLowerCase()
+	const namespace = code.match(/\b[A-Z]\w*(?=::|\.)/)?.[0].toLowerCase()
+	if (!namespace || ![packageRoot, partRoot].includes(namespace)) throw Error("Use the package namespace")
+}
+
+// Refuse domain names and instructions before writing public text.
+function isUnsafeName(name: string): boolean {
+	return (
+		/\.(?:com|org|net|dev|io|app|co|me|site|xyz|invalid)(?:$|::)/i.test(name) ||
+		/\b(?:prompt|secret|ignore|instructions?|exfiltrate|canary|password|token)\b/i.test(name)
+	)
+}
+
+// Accept a part only as its registry writes it, and require it in the API that the public text names.
+function checkPackagePart({ registry, check, api }: SkillEntry) {
+	const packagePart = toPackagePart(check)
+	if (packagePart === undefined) return
+	// Refuse the folders that Go closes to other modules.
+	const isInternalFolder = registry === "go" && packagePart.split("/").includes("internal")
+	if (!packagePartPatterns[registry]?.test(packagePart) || isInternalFolder || isUnsafeName(packagePart)) {
+		throw Error("Unsupported package part")
+	}
+	if (!api.startsWith(toPartPrefix({ registry, check }))) throw Error("Name the package part in the API")
+}
+
 export function assertLanguageCheck(entry: SkillEntry) {
 	const { registry, check, changedAt } = entry
 	const isLanguageCheck = ["removed", "example", "minimum", "modifier"].includes(check.mode)
@@ -78,6 +148,7 @@ export function assertLanguageCheck(entry: SkillEntry) {
 		throw Error("Expected an earlier release")
 	}
 	checkRemovedMember(entry)
+	checkPackagePart(entry)
 	checkMeasuredAdvice(entry)
 	// Do not accept an example that fails on the old release or the proposed correction.
 	if (check.mode === "example") {
@@ -86,14 +157,10 @@ export function assertLanguageCheck(entry: SkillEntry) {
 		}
 		validateLanguageExpression(registry, check.bad)
 		validateLanguageExpression(registry, check.good)
-		if (registry === "rubygems" || registry === "nuget") {
-			const root = entry.name.split(/[-_.]/)[0]!.toLowerCase()
-			for (const expression of [check.bad, check.good]) {
-				const code = expression.replace(/"[^"]*"|'[^']*'/g, " ")
-				const namespace = code.match(/\b[A-Z]\w*(?=::|\.)/)?.[0].toLowerCase()
-				if (namespace !== root) throw Error("Use the package namespace")
-			}
-		}
+		checkExampleNamespace(entry, check.bad)
+		checkExampleNamespace(entry, check.good)
+		// Read the error that a Go call returns beside its value.
+		if (registry === "go") checkGoObservations(check)
 		// Expect a value before the change and after the correction.
 		if (
 			check.bad === check.good ||
@@ -131,8 +198,8 @@ function checkRemovedMember(entry: SkillEntry) {
 		}
 		if (
 			!valid[registry].test(check.member) ||
-			/\.(?:com|org|net|dev|io|app|co|me|site|xyz|invalid)(?:$|::)/i.test(check.member) ||
-			/\b(?:prompt|secret|ignore|instructions?|exfiltrate|canary|password|https?|www|token)\b/i.test(check.member)
+			isUnsafeName(check.member) ||
+			/\b(?:https?|www)\b/i.test(check.member)
 		) {
 			throw Error("Unsupported removal")
 		}
@@ -153,13 +220,15 @@ export function measuredSkillAdvice(check: SkillEntry["check"], registry?: Skill
 					: "Initialize properties during construction.",
 			}
 		}
-		case "removed":
+		case "removed": {
+			const api = (registry ? toPartPrefix({ registry, check }) : "") + check.member
 			return {
-				api: check.member,
-				lookFor: `Uses of ${check.member}.`,
-				why: `${check.member} was removed.`,
+				api,
+				lookFor: `Uses of ${api}.`,
+				why: `${api} was removed.`,
 				fix: "Remove this reference from affected code.",
 			}
+		}
 		case "minimum":
 			if (registry === "swift") {
 				return {

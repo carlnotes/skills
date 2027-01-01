@@ -62,7 +62,7 @@ test("discard foreign effects", () => {
 		"Bun.file('x')",
 		"globalThis",
 	])
-		expect(() => assertSkillExample("hono", "import {Hono} from 'hono'\nexport default ()=>" + text)).toThrow()
+		expect(() => assertSkillExample({ packageName: "hono", code: "import {Hono} from 'hono'\nexport default ()=>" + text })).toThrow()
 })
 
 test("reject indirect host access, unused imports and constant observations", () => {
@@ -76,9 +76,9 @@ test("reject indirect host access, unused imports and constant observations", ()
 		"{new Hono();return 'ok'}",
 		"other()",
 	]) {
-		expect(() => validateSkillProgram(prefix + code)).toThrow()
+		expect(() => validateSkillProgram(prefix + code, "hono")).toThrow()
 	}
-	expect(() => validateSkillProgram(prefix + "new Hono().request('/')")).not.toThrow()
+	expect(() => validateSkillProgram(prefix + "new Hono().request('/')", "hono")).not.toThrow()
 })
 test("check the bootstrap and head boundaries before executing any candidate", async () => {
 	const job = await Bun.file(".github/workflows/verify.yml").text()
@@ -180,11 +180,11 @@ test("a single runtime example proves neither alternatives nor equivalence", () 
 
 test("bind the receiver of a qualified type and keep restricted names blocked", () => {
 	const header = "import type { Api } from 'widget'; "
-	expect(() => validateSkillProgram(header + "declare const option: Api.Options")).not.toThrow()
+	expect(() => validateSkillProgram(header + "declare const option: Api.Options", "widget")).not.toThrow()
 	expect(() =>
-		validateSkillProgram(header + "declare const option: Other.Options; declare const ok: Api"),
+		validateSkillProgram(header + "declare const option: Other.Options; declare const ok: Api", "widget"),
 	).toThrow()
-	expect(() => validateSkillProgram(header + "declare const option: Api.process")).toThrow()
+	expect(() => validateSkillProgram(header + "declare const option: Api.process", "widget")).toThrow()
 })
 
 // Check fixture independence and reject tampering with the count or the source.
@@ -202,8 +202,8 @@ test("coverage is data and the guide must match the canonical skill", () => {
 test("accept only a single data parameter in an isolated reader", () => {
 	const prefix = "import {Hono} from 'hono'\nexport default async"
 	const reader = prefix + "(value:string)=>new Hono().get(value)"
-	expect(() => validateSkillProgram(reader, true)).not.toThrow()
-	expect(() => validateSkillProgram(reader)).toThrow()
+	expect(() => validateSkillProgram(reader, "hono", true)).not.toThrow()
+	expect(() => validateSkillProgram(reader, "hono")).toThrow()
 	for (const suffix of [
 		"(a?:string)=>new Hono()",
 		"(a:number)=>new Hono()",
@@ -215,7 +215,7 @@ test("accept only a single data parameter in an isolated reader", () => {
 		"(a)=>new Hono()[a]",
 		"(a)=>fetch(a)",
 	]) {
-		expect(() => validateSkillProgram(prefix + suffix, true)).toThrow()
+		expect(() => validateSkillProgram(prefix + suffix, "hono", true)).toThrow()
 	}
 })
 test("reject compiler overrides and unscoped inputs before provisioning images", async () => {
@@ -295,6 +295,10 @@ test("compile only the requested toolchain and keep install hooks out of network
 		expect(recipe.includes("composer require")).toBe(registry === "composer")
 		expect(recipe).not.toContain("fetchKotlinCompiler")
 	}
+	// Go compiles its parser and the checked folder in the image, and neither step has a network.
+	const compileSteps = languageDockerfile("go").match(/^RUN .*go build.*$/gm) ?? []
+	expect(compileSteps).toHaveLength(2)
+	for (const step of compileSteps) expect(step).toStartWith("RUN --network=none ")
 	expect(languageDockerfile("maven", true)).toContain("fetchKotlinCompiler")
 	expect(languageDockerfile("composer")).toContain("--no-plugins --no-scripts")
 	for (const flag of [
@@ -584,11 +588,11 @@ test("partition complete upgrades under the image limit without omitting a relea
 test("bind local interface names only at type references", () => {
 	const imports = "import { Hono } from 'hono'\n"
 	const shape = "interface Fields { id: string }\ntype Env = { Variables: Fields }\n"
-	expect(() => validateSkillProgram(imports + shape + "const app = new Hono<Env>()")).not.toThrow()
-	expect(() => validateSkillProgram(imports + shape + "const app = new Hono<Other>()")).toThrow()
-	expect(() => validateSkillProgram(imports + shape + "const app = new Hono(Fields)")).toThrow()
+	expect(() => validateSkillProgram(imports + shape + "const app = new Hono<Env>()", "hono")).not.toThrow()
+	expect(() => validateSkillProgram(imports + shape + "const app = new Hono<Other>()", "hono")).toThrow()
+	expect(() => validateSkillProgram(imports + shape + "const app = new Hono(Fields)", "hono")).toThrow()
 	expect(() =>
-		validateSkillProgram(imports + "interface process { id: string }\nconst app = new Hono<process>()"),
+		validateSkillProgram(imports + "interface process { id: string }\nconst app = new Hono<process>()", "hono"),
 	).toThrow()
 })
 
@@ -669,4 +673,150 @@ test("rebuild old indexes only on the base and require the checked reason in eve
 		expect(() => parseSkillFiles({ ...current, [path]: current[path]!.replace(entry.why, replacement) }, "proposal")).toThrow()
 	}
 	expect(() => parseSkillFiles({ ...previous, [path]: previous[path] + " " })).toThrow()
+})
+
+import { toImageKey, toCheckImage } from "./runSkillCheck"
+import { toGoResult, toRecordedObservation } from "./exampleObservations"
+import { goExample } from "./languageExamples"
+import { isVersionRange } from "./versionRange"
+
+const partRemoval = (registry: SkillEntry["registry"], name: string, packagePart: string | undefined, api: string) => ({
+	...entry,
+	registry,
+	name,
+	range: registry === "go" ? ">=v2.0.0 <v3.0.0" : ">=2.0.0 <3.0.0",
+	changedAt: registry === "go" ? "v2.0.0" : "2.0.0",
+	checkedThrough: registry === "go" ? "v2.0.0" : "2.0.0",
+	api,
+	lookFor: "Uses of " + api + ".",
+	why: api + " was removed.",
+	fix: "Remove this reference from affected code.",
+	check: { mode: "removed" as const, member: "Old.Name", ...(packagePart ? { packagePart } : {}) },
+})
+test("accept the part of a package in the form of its registry and name it in the API", () => {
+	const accepted = [
+		["go", "example.org/acme/v2", "api/client", "client.Old.Name"],
+		["pypi", "acme", "acme_client.text", "acme_client.text.Old.Name"],
+		["rubygems", "acme", "acme/text", "Old.Name"],
+		["cargo", "acme", "derive", "Old.Name"],
+		["nuget", "acme", "acme.framework", "Old.Name"],
+	] as const
+	for (const [registry, name, packagePart, api] of accepted)
+		expect(verifiedSkillEntry(partRemoval(registry, name, packagePart, api)).api).toBe(api)
+
+	const refused = [
+		["go", "example.org/acme/v2", "client/internal/text", "text.Old.Name"],
+		["go", "example.org/acme/v2", "../other", "other.Old.Name"],
+		["go", "example.org/acme/v2", "client", "Old.Name"],
+		["pypi", "acme", "acme._private", "acme._private.Old.Name"],
+		["rubygems", "acme", "/etc/passwd", "Old.Name"],
+		["cargo", "acme", "derive,std", "Old.Name"],
+		["nuget", "acme", "../acme", "Old.Name"],
+		["maven", "org.acme:acme", "client", "Old.Name"],
+		["composer", "acme/acme", "client", "Old.Name"],
+	] as const
+	for (const [registry, name, packagePart, api] of refused)
+		expect(() => verifiedSkillEntry(partRemoval(registry, name, packagePart, api))).toThrow()
+})
+test("build another image for another part or peer, and share it otherwise", () => {
+	const removal = partRemoval("go", "example.org/acme/v2", undefined, "Old.Name")
+	const toKey = (packagePart?: string) =>
+		toImageKey(toCheckImage({ ...removal, check: { ...removal.check, packagePart } } as SkillEntry, "v2.0.0"))
+	expect(new Set([toKey(), toKey("client"), toKey("server")]).size).toBe(3)
+	expect(toKey("client")).toBe(toKey("client"))
+
+	const program = { mode: "runtime" as const, bad: "", good: "", before: "", after: "", corrected: "" }
+	const toPeerKey = (peerPackage?: string) =>
+		toImageKey(toCheckImage({ ...entry, check: { ...program, peerPackage } } as SkillEntry, "2.0.0"))
+	expect(new Set([toPeerKey(), toPeerKey("zod"), toPeerKey("postgres")]).size).toBe(3)
+})
+test("a program can import the peer of its check and still has to use the package", () => {
+	const program = (code: string, peerPackage?: string) =>
+		assertSkillExample({ packageName: "drizzle-orm", peerPackage, code })
+	const packageImport = "import { drizzle } from 'drizzle-orm/postgres-js'\n"
+	const peerImport = "import postgres from 'postgres'\n"
+	const use = "export default async () => typeof drizzle(postgres('postgres://localhost:1/cups')).$client"
+	expect(() => program(packageImport + peerImport + use, "postgres")).not.toThrow()
+	expect(() => program(packageImport + peerImport + use)).toThrow("Unrelated import")
+	expect(() => program(packageImport + "import pg from 'pg'\n" + use, "postgres")).toThrow("Unrelated import")
+	expect(() => program(peerImport + use, "postgres")).toThrow("Import the checked package")
+
+	// An import alone is no use of the package.
+	expect(() => validateSkillProgram(packageImport + peerImport + use, "drizzle-orm")).not.toThrow()
+	const peerOnly = "export default async () => typeof postgres('postgres://localhost:1/cups')"
+	expect(() => validateSkillProgram(packageImport + peerImport + peerOnly, "drizzle-orm")).toThrow()
+})
+test("record the error and the value of a Go call as one result", () => {
+	const removal = partRemoval("go", "example.org/acme/v2", "client", "client.Parse")
+	const works = 'value:{"error":false,"value":1}'
+	const fails = 'value:{"error":true,"message":"empty","value":null}'
+	const readExample = (check: object, why = "client.Parse gives another value.") =>
+		verifiedSkillEntry({
+			...removal,
+			lookFor: "Calls to client.Parse.",
+			why,
+			fix: "Pass a text to client.Parse.",
+			check: {
+				mode: "example",
+				packagePart: "client",
+				bad: 'pkg.Parse("")',
+				good: 'pkg.Parse("a")',
+				before: works,
+				after: fails,
+				corrected: works,
+				...check,
+			},
+		} as SkillEntry)
+	expect(readExample({}).check).toMatchObject({ after: fails })
+	expect(readExample({}, "client.Parse returns an error.").why).toBe("client.Parse returns an error.")
+	expect(toGoResult(fails)).toEqual({ error: true, message: "empty", value: null })
+	expect(toRecordedObservation('value: { "value": 1, "error": false }')).toBe(works)
+
+	// A claim about an error has to match the result, and working code returns no error.
+	const changed = 'value:{"error":false,"value":2}'
+	expect(() => readExample({ after: changed }, "client.Parse returns an error.")).toThrow()
+	for (const after of ["value:2", "error:Panic", "diagnostic:undefined"])
+		expect(() => readExample({ after }, "client.Parse returns an error.")).toThrow("Unobserved error")
+	for (const claim of ["returns no error", "returns a nil error", "no longer returns an error"])
+		expect(() => readExample({}, "client.Parse " + claim + ".")).toThrow("Unobserved error")
+	expect(() => readExample({ before: fails })).toThrow()
+	expect(() => readExample({ corrected: fails, after: changed })).toThrow()
+	expect(goExample("example.org/acme/v2/client", 'pkg.Parse("")')).toContain(
+		'pkg "example.org/acme/v2/client"\n',
+	)
+})
+test("a Go compiler message counts only if it is about the package", () => {
+	const diagnostic = (...lines: string[]) =>
+		expressionDiagnostic("go", lines.map((line) => "./main.go:21:9: " + line).join("\n"))
+	expect(diagnostic("undefined: pkg.Parse")).toBe("diagnostic:undefined")
+	expect(diagnostic("pkg.Row{}.Old undefined (type acme.Row has no field or method Old)")).toBe("diagnostic:undefined")
+	expect(diagnostic("unknown field Old in struct literal of type acme.Row")).toBe("diagnostic:unknown field")
+	expect(diagnostic("not enough arguments in call to pkg.Parse\n\thave ()\n\twant (string)")).toBe(
+		"diagnostic:not enough arguments",
+	)
+
+	// These name a helper of the checker, more than one error, or a package that did not compile.
+	expect(() => diagnostic("too many arguments in call to result")).toThrow()
+	expect(() => diagnostic("not enough arguments in call to resultAndError")).toThrow()
+	expect(() => diagnostic("multiple-value pkg.Parse(1) (value of type (int, error)) in single-value context")).toThrow()
+	expect(() => diagnostic("undefined: pkg.Parse", "undefined: pkg.Format")).toThrow()
+	expect(() => diagnostic("could not import example.org/acme (undefined)")).toThrow()
+})
+test("a peer can only be installed at versions of its own package", () => {
+	for (const range of [">=3", "^8.0.0 || ^9.0.0", ">= 3.25.76 <5", "3.x", "*", "1.2.3 - 2.0.0", "~1.2.3-beta.1"])
+		expect(isVersionRange(range)).toBe(true)
+	for (const range of [
+		"npm:other@1.0.0",
+		"https://example.org/peer.tgz",
+		"git+ssh://git@example.org/peer.git",
+		"github:example/peer",
+		"example/peer",
+		"file:../peer",
+		"workspace:*",
+		"latest",
+		"",
+		undefined,
+		"1.0.0 ".repeat(60),
+	])
+		expect(isVersionRange(range)).toBe(false)
 })

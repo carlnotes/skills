@@ -60,15 +60,30 @@ export function languageDockerfile(registry: LanguageRegistry, kotlin = false) {
 		...(registry === "maven" && kotlin
 			? ["COPY fetchKotlinCompiler.ts /tools/", "RUN bun --no-install /tools/fetchKotlinCompiler.ts"]
 			: []),
+		...(registry === "go"
+			? [
+					"COPY goExpressions.go /tools/",
+					"RUN --network=none GOCACHE=/tmp/cache go build -o /tools/goExpressions /tools/goExpressions.go && rm -rf /tmp/cache",
+				]
+			: []),
 		"WORKDIR /proof",
 		"ARG PACKAGE",
 		"ARG VERSION",
+		"ARG PART",
 		...(registry === "composer" ? ["COPY --from=vendor /package/vendor /proof/vendor"] : []),
-		"ENV GOCACHE=/work/cache GOPATH=/proof/go GOTOOLCHAIN=local GOWORK=off GOVCS=*:off GOPROXY=https://proxy.golang.org GIT_TERMINAL_PROMPT=0 CARGO_HOME=/proof/cargo DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1",
+		"ENV GOCACHE=/proof/cache GOPATH=/proof/go GOTOOLCHAIN=local GOWORK=off GOVCS=*:off GOPROXY=https://proxy.golang.org GIT_TERMINAL_PROMPT=0 CARGO_HOME=/proof/cargo DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1",
 		"RUN bun --no-install /tools/fetchSkillArtifacts.ts " + registry,
-		"COPY runLanguageExample.ts languageExamples.ts compilerDiagnostics.ts /tools/",
-		"ENV HOME=/work TMPDIR=/work DOTNET_CLI_HOME=/work GOCACHE=/work/cache GOPROXY=off CARGO_NET_OFFLINE=true",
+		...(registry === "go" ? ["RUN mkdir -p /proof/cache && chown -R 65534:65534 /proof/cache"] : []),
+		"COPY runLanguageExample.ts languageExamples.ts exampleObservations.ts compilerDiagnostics.ts /tools/",
+		"ENV HOME=/work TMPDIR=/work DOTNET_CLI_HOME=/work GOPROXY=off CARGO_NET_OFFLINE=true",
 		"USER 65534:65534",
+		// Compile the checked folder once, with what every example imports. Each check then builds only its own file.
+		// A removed name and a minimum need no compiler, so the image stays usable if the folder does not compile.
+		...(registry === "go"
+			? [
+					'RUN --network=none HOME=/tmp TMPDIR=/tmp GOMEMLIMIT=800MiB timeout 90 go build -mod=readonly "$PACKAGE${PART:+/$PART}" context encoding/json fmt time || true',
+				]
+			: []),
 		'ENTRYPOINT ["bun","--no-install","/tools/runLanguageExample.ts"]',
 	].join("\n")
 }

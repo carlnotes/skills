@@ -14,11 +14,33 @@ To check a saved set of blind extraction results locally, use `bun evaluateSkill
 
 The job starts the toolchain for the changed package. Java and Kotlin share Maven Central. The Kotlin compiler is downloaded only for a Kotlin example. Every tool image uses a digest. Only the trusted branch supplies Docker instructions and the verifier.
 
-During acquisition, Python accepts wheels only. Cargo and Go fetch dependencies. Composer resolves a lock with scripts and plugins disabled. The verifier permits only immutable archive URLs and removes source fallbacks before installation. NuGet supplies compiled assemblies without MSBuild. Maven supplies a JAR and Java annotation processing stays off. Ruby downloads a gem and installs it later without network access.
+During acquisition, Python accepts wheels from PyPI only, compiled ones too, and pip adds the wheels that the dependencies need. Cargo and Go fetch dependencies. The Go image compiles the checked package once, without a network and without running its code, so each check builds only its own file. Composer resolves a lock with scripts and plugins disabled. The verifier permits only immutable archive URLs and removes source fallbacks before installation. NuGet supplies the compiled assemblies of one framework without MSBuild. Maven supplies a JAR and Java annotation processing stays off. Ruby downloads a gem and installs it later without network access.
 
 During verification, each observation gets a new read-only container with no network, no user credentials, limited CPU, memory, scratch space and time. Rust build scripts, procedural macros and Ruby extensions can run only there. An unavailable build is an unverified change. The host compares results across releases.
 
-Use `bun languageProofControls.ts` for the positive and negative controls. Run `bun languageIsolationControls.ts` for the local fixture that tries a network connection, searches for a parent-only sentinel and tries writing outside its workspace in install, build and start hooks. The acquisition fixtures also supply local metadata, dependency hooks and a lock with an unsafe source to the same fetch and archive checks. These commands use Docker. Neither command publishes files.
+Use `bun languageProofControls.ts` for the positive and negative controls, and `bun packagePartControls.ts` for parts, peers and Go calls. Run `bun languageIsolationControls.ts` for the local fixture that tries a network connection, searches for a parent-only sentinel and tries writing outside its workspace in install, build and start hooks. The acquisition fixtures also supply local metadata, dependency hooks and a lock with an unsafe source to the same fetch and archive checks. These commands use Docker. Neither command publishes files.
+
+## Check a part of a package or a package with a peer
+
+Code often imports something other than the package's own name. A check can name that part in `packagePart`:
+
+| Registry | The part | Example |
+| --- | --- | --- |
+| Go | The folder of a package inside the module | `api/prometheus/v1` of `github.com/prometheus/client_golang` |
+| Python | A module | `bs4` of `beautifulsoup4` |
+| Ruby | A path for `require` | `net/ssh` of `net-ssh` |
+| Rust | One feature | `full` of `syn` |
+| .NET | An assembly | `nunit.framework` of `NUnit` |
+
+The part has to exist in every release that the check runs. The verifier refuses a Go folder that is a command, is internal or belongs to another module, and a module or library that comes with the language.
+
+An npm check can name one package in `peerPackage`, such as `postgres` for `drizzle-orm`. The checked release has to declare it in `peerDependencies`, and its version range comes from there. A range that is an address or an alias is refused. The program must still use the checked package.
+
+## Go examples
+
+A Go example is one expression on the checked package. Go's own parser decides what it holds: calls, selectors, literals, operators, an index and composite literals of the package's types. `context.Background()`, `context.TODO()` and the durations of `time` are allowed beside them. `goExamples.json` lists accepted and refused forms, and CarlNotes tests its own parser with the same list.
+
+A call that returns a value and an error is recorded with both, as in `{"error":false,"value":7}` or `{"error":true,"message":"empty text","value":null}`. A value that JSON can't hold, such as a client, is recorded by its type. So is a function, which shows a changed signature. An error message that holds a memory address differs in each run and is refused. A compiler message counts only if it is the only one and concerns the package.
 
 ## Verification limits
 

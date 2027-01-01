@@ -161,6 +161,10 @@ const version = z
 const program = z.string().min(5).max(4096)
 const observation = z.string().min(1).max(512)
 const examples = { bad: program, good: program }
+// Name the part of the package that a check uses, such as a folder of a Go module.
+const packagePart = z.string().min(1).max(100).optional()
+// Name a package that the checked release declares as its peer.
+const peerPackage = npmPackageName.optional()
 
 const moduleFormatCheck = z.strictObject({ mode: z.literal("commonjs"), path: z.string().max(256) })
 const compilerCheck = z.strictObject({
@@ -171,12 +175,18 @@ const compilerCheck = z.strictObject({
 	diagnostic: z.union([z.literal(2307), z.literal(1479)]),
 })
 // Transfer a single string between two isolated program invocations.
-const storedValueCheck = z.strictObject({ mode: z.literal("storedValue"), write: program, read: program })
+const storedValueCheck = z.strictObject({
+	mode: z.literal("storedValue"),
+	peerPackage,
+	write: program,
+	read: program,
+})
 
 // Compare one observable result outside the code under test.
 // Compare the original and corrected expressions against their expected results.
 const languageCheck = z.strictObject({
 	mode: z.literal("example"),
+	packagePart,
 	language: z.literal("kotlin").optional(),
 	bad: program,
 	good: program,
@@ -186,6 +196,7 @@ const languageCheck = z.strictObject({
 })
 const removedMemberCheck = z.strictObject({
 	mode: z.literal("removed"),
+	packagePart,
 	member: z
 		.string()
 		.max(180)
@@ -216,6 +227,7 @@ const skillCheck = z.discriminatedUnion("mode", [
 	storedValueCheck,
 	z.strictObject({
 		mode: z.literal("runtime"),
+		peerPackage,
 		...examples,
 		before: observation,
 		after: observation,
@@ -223,6 +235,7 @@ const skillCheck = z.discriminatedUnion("mode", [
 	}),
 	z.strictObject({
 		mode: z.literal("types"),
+		peerPackage,
 		...examples,
 		diagnostic: z.number().int().positive(),
 		line: z.number().int().positive(),
@@ -231,12 +244,23 @@ const skillCheck = z.discriminatedUnion("mode", [
 	z.strictObject({ mode: z.literal("import"), path: z.string().max(256) }),
 	z.strictObject({
 		mode: z.literal("export"),
+		peerPackage,
 		path: z.string().max(256),
 		member: z.string().regex(/^[\w$]{1,100}(?:\.prototype\.[\w$]{1,100})?$/),
 	}),
 	z.strictObject({ mode: z.literal("engines"), minimum: version }),
 ])
 export type SkillCheck = z.infer<typeof skillCheck>
+
+// Return the part of the package that a check uses. A check without one uses the package itself.
+export function toPackagePart(check: SkillCheck): string | undefined {
+	return "packagePart" in check ? check.packagePart : undefined
+}
+
+// Return the peer that the programs of a check can import beside the package.
+export function toPeerPackage(check: SkillCheck): string | undefined {
+	return "peerPackage" in check ? check.peerPackage : undefined
+}
 
 // Separate sourced advice from evidence added by the trusted pipeline.
 export const skillFact = z.strictObject({

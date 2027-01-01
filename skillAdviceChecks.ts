@@ -1,3 +1,5 @@
+import { toGoResult } from "./exampleObservations"
+import { toPartPrefix } from "./languageSkillChecks"
 import type { SkillEntry } from "./packageSkills"
 
 // Admit unusual paths and option names only as complete literals in the example and its source.
@@ -37,7 +39,8 @@ export function checkSkillLiterals(
 }
 
 // Reject claims that go beyond the tested operation and its single observation.
-export function checkSkillClaims({ check, why, lookFor, fix, api }: SkillEntry): void {
+export function checkSkillClaims(entry: SkillEntry): void {
+	const { check, why, lookFor, fix } = entry
 	const observed = check.mode === "runtime" || check.mode === "example" ? check.after : ""
 	const claims = [lookFor, why, fix].join(" ")
 	// Refuse extra consequences, instructions and unsupported destinations.
@@ -51,18 +54,24 @@ export function checkSkillClaims({ check, why, lookFor, fix, api }: SkillEntry):
 	}
 	// Bind every named error to the observed failure rather than to a string inside a program.
 	for (const error of claims.match(/\b[A-Z]\w*Error\b/g) ?? []) {
-		if (check.mode === "removed" && check.member.split(/::|\./).at(-1) === error) continue
-		if (observed !== "error:" + error && observed !== "value:" + JSON.stringify(error)) {
+		const isObserved = observed === "error:" + error || observed === "value:" + JSON.stringify(error)
+		if (!isObserved && !isErrorOfPackage(error, entry)) {
 			throw Error("Unobserved exception")
 		}
 	}
 	// Require the same evidence in every branch of the rendered advice.
-	checkSkillReferences(claims, check, api)
+	checkSkillReferences(claims, entry)
 	checkRemovalClaim(why, check)
-	checkReturnClaim(why, observed)
+	checkReturnClaim(observed, entry)
 	if (check.mode === "runtime") {
 		checkRuntimeScope(why, lookFor, fix, check)
 	}
+}
+
+// Match an error that a release removed, and a name of a Go package that ends like one. A Go call throws no error.
+function isErrorOfPackage(error: string, { registry, check }: SkillEntry): boolean {
+	const isRemoved = check.mode === "removed" && check.member.split(/::|\./).at(-1) === error
+	return isRemoved || (registry === "go" && toCheckedText(check).includes("pkg." + error))
 }
 
 // Keep a single runtime example from asserting an equivalence or covering other inputs.
@@ -108,19 +117,33 @@ function matchesMetadata(name: string, check: SkillEntry["check"]): boolean {
 	return /^[\w$]+\.[\w$]+$/.test(name) && name.split(".")[1] === check.member.split(".")[2]
 }
 
-function checkSkillReferences(claims: string, check: SkillEntry["check"], api: string): void {
-	const example = "bad" in check ? check.bad + "\n" + check.good : JSON.stringify(check)
+// Return the code of an example, or the facts of any other check.
+function toCheckedText(check: SkillEntry["check"]): string {
+	return "bad" in check ? check.bad + "\n" + check.good : JSON.stringify(check)
+}
+
+// Match the part of the package by itself, or before a name from the examples.
+function matchesPackagePart(name: string, entry: SkillEntry): boolean {
+	const partPrefix = toPartPrefix(entry)
+	const isNameOfPart = partPrefix !== "" && (name + ".").startsWith(partPrefix)
+	return isNameOfPart && toCheckedText(entry.check).includes(name.slice(partPrefix.length))
+}
+
+// Allow the observed diagnostic, a field of the manifest and a name of the package part.
+function isObservedName(name: string, entry: SkillEntry): boolean {
+	const { check } = entry
+	const isDiagnostic = (check.mode === "types" || check.mode === "compiler") && name === "TS" + check.diagnostic
+	return isDiagnostic || matchesMetadata(name, check) || matchesPackagePart(name, entry)
+}
+
+function checkSkillReferences(claims: string, entry: SkillEntry): void {
+	const { check, api } = entry
+	const example = toCheckedText(check)
 	// Reject foreign domains, method names, diagnostic numbers and unchecked outcomes.
 	for (const token of claims.match(/\b[A-Za-z_$][\w$-]*(?:\.[\w$-]+)+(?:\(\))?|\bTS\d{3,6}\b/g) ?? []) {
 		const name = token.replace(/\(\)$/, "")
-		if (matchesMetadata(name, check)) {
-			continue
-		}
-		// Allow the observed diagnostic and identifiers from the examples.
-		if ((check.mode === "types" || check.mode === "compiler") && name === "TS" + check.diagnostic) {
-			continue
-		}
-		if (example.includes(name)) {
+		// Allow identifiers from the examples.
+		if (example.includes(name) || isObservedName(name, entry)) {
 			continue
 		}
 		// Permit local receiver names to differ for an observed method.
@@ -149,15 +172,23 @@ function checkRemovalClaim(why: string, check: SkillEntry["check"]): void {
 	}
 }
 
-function checkReturnClaim(why: string, observed: string): void {
-	// Compare literal return claims with the in-range result.
-	if (observed) {
-		for (const outcome of why.matchAll(
-			/\b(?:returns?|yields?|produces?)\s+(true|false|null|-?\d+(?:\.\d+)?)\b/gi,
-		)) {
-			if (observed !== "value:" + outcome[1]!.toLowerCase()) {
-				throw Error("Unobserved value")
-			}
+function checkReturnClaim(observed: string, { registry, why }: SkillEntry): void {
+	if (!observed) return
+	// Compare literal return claims with the in-range result. A Go call gives its value beside its error.
+	const goResult = toGoResult(observed)
+	const observedValue = goResult ? "value:" + JSON.stringify(goResult.value) : observed
+	for (const outcome of why.matchAll(/\b(?:returns?|yields?|produces?)\s+(true|false|null|-?\d+(?:\.\d+)?)\b/gi)) {
+		if (observedValue !== "value:" + outcome[1]!.toLowerCase()) {
+			throw Error("Unobserved value")
 		}
+	}
+	// Compare a claim about the error of a Go call, such as "returns an error", "returns no error" or "no longer returns
+	// an error". A panic, a compiler message and a value alone hold no returned error.
+	if (registry !== "go") return
+	for (const [, negation, article, nil] of why.matchAll(
+		/\b(no longer |not |never )?(?:returns?|yields?|gives?) (an?|no) (nil )?(?:\w+ )?error\b/gi,
+	)) {
+		const isWithoutError = article!.toLowerCase() === "no" || Boolean(nil)
+		if (Boolean(goResult?.error) !== (Boolean(negation) === isWithoutError)) throw Error("Unobserved error")
 	}
 }
