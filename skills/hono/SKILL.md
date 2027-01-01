@@ -79,7 +79,7 @@ Covers 68 of 89 listed changes. See the [official guide](https://github.com/hono
 - [`parseSigned`](references/changes-2.md#change-62) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
 - [`parseSigned`](references/changes-2.md#change-63) · in v5 does not return the value of a signed cookie string issued by v4 · `>=5.0.0 <6.0.0`
 - [`pathResolve`](references/changes-2.md#change-64) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
-- [`serveStatic`](references/changes-3.md#change-65) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.30`
+- [`serveStatic`](references/changes-3.md#change-65) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.25`
 - [`timingSafeEqual`](references/changes-3.md#change-66) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
 - [`timingSafeEqual`](references/changes-3.md#change-67) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
 - [`validator`](references/changes-3.md#change-68) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
