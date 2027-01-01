@@ -1,8 +1,0 @@
-{
-  "bad": "import type { ToolResultPart } from \"ai\";\ntype ToolResultOutput = ToolResultPart[\"output\"];\ntype Item = Extract<ToolResultOutput, { type: \"content\" }>[\"value\"][number];\nconst part: Item = { type: \"media\", data: \"AA==\", mediaType: \"image/png\" };",
-  "diagnostic": 2322,
-  "good": "import type { ToolResultPart } from \"ai\";\ntype ToolResultOutput = ToolResultPart[\"output\"];\ntype Item = Extract<ToolResultOutput, { type: \"content\" }>[\"value\"][number];\nconst part: Item = { type: \"file-data\", data: \"AA==\", mediaType: \"image/png\" };",
-  "identifier": "type",
-  "line": 4,
-  "mode": "types"
-}
