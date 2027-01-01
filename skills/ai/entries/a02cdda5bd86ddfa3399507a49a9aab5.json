@@ -1,0 +1,16 @@
+{
+  "api": "ToolResultOutput",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Change the removed media part in ToolResultOutput content to the supported file data part",
+  "id": "a02cdda5bd86ddfa3399507a49a9aab5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ToolResultOutput content values that still use the deprecated media part",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "ToolResultOutput content that uses the removed media part no longer type checks"
+}

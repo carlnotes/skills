@@ -1,0 +1,16 @@
+{
+  "api": "FinishReason",
+  "changedAt": "7.0.149",
+  "checkedThrough": "7.1.23",
+  "fix": "Add an interrupted property to the Record keyed by FinishReason",
+  "id": "e7c2d35dd79d3537a5740db5b5e43834",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Exhaustive Record mappings keyed by FinishReason",
+  "name": "ai",
+  "range": ">=7.0.149 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/packages/ai/CHANGELOG.md",
+  "why": "A Record keyed by FinishReason without an interrupted property fails type checking"
+}
