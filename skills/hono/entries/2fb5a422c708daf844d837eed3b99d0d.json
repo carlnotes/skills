@@ -1,7 +1,7 @@
 {
   "api": "HonoRequest.prototype.routePath",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "routePath() in hono/route",
   "id": "2fb5a422c708daf844d837eed3b99d0d",
   "kinds": [

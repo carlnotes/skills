@@ -1,7 +1,7 @@
 {
   "api": "c.json",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "A string argument in place of the symbol gives c.json a serializable value",
   "id": "88c479b4e58a0b8bb38a0a16ffa52fc6",
   "kinds": [

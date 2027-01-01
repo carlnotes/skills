@@ -1,7 +1,7 @@
 {
   "api": "invalidTokenMessage",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Replace invalidTokenMessage with the invalidToken option and put the custom text in its message property",
   "id": "bd065c49ae19a831cc36a2a7753e96d6",
   "kinds": [

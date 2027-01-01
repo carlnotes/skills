@@ -1,7 +1,7 @@
 {
   "api": "afterGenerateHook",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Pass afterGenerateHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses",
   "id": "82c1ce05551ebe7419850477ec52f57f",
   "kinds": [

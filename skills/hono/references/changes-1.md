@@ -2,7 +2,7 @@
 
 ### Change 1
 
-`CommonJS` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`CommonJS` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for Code that depends on a CommonJS build of hono.
 - **Why** The package entry point for hono now resolves to an ES module.
@@ -26,7 +26,7 @@
 
 ### Change 4
 
-`Hono.prototype.fire` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`Hono.prototype.fire` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for Uses of Hono.prototype.fire.
 - **Why** Hono.prototype.fire was removed.
@@ -34,7 +34,7 @@
 
 ### Change 5
 
-`Hono.prototype.mount` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`Hono.prototype.mount` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for Uses of Hono.prototype.mount.
 - **Why** Hono.prototype.mount was removed.
@@ -42,7 +42,7 @@
 
 ### Change 6
 
-`HonoRequest.prototype.routePath` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`HonoRequest.prototype.routePath` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for Uses of HonoRequest.prototype.routePath.
 - **Why** HonoRequest.prototype.routePath was removed.
@@ -50,7 +50,7 @@
 
 ### Change 7
 
-`JSX.IntrinsicElements` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`JSX.IntrinsicElements` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for startsWith called on props.href typed with JSX.IntrinsicElements
 - **Why** The type of props.href includes a signal that has no startsWith property
@@ -58,7 +58,7 @@
 
 ### Change 8
 
-`PatternRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`PatternRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for PatternRouter routes with a literal * at the end of a segment, such as /x*/y
 - **Why** PatternRouter returns a handler for a path with other text in place of the * at the end of a segment
@@ -74,7 +74,7 @@
 
 ### Change 10
 
-`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for RegExpRouter used directly with both /x*/y and /x/* registered
 - **Why** RegExpRouter throws an Error when /x*/y and /x/* are registered together on one instance
@@ -82,7 +82,7 @@
 
 ### Change 11
 
-`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for RegExpRouter routes with a wildcard at the end of a segment that starts with x
 - **Why** RegExpRouter returns one handler for a path with nothing after x in the wildcard segment
@@ -90,7 +90,7 @@
 
 ### Change 12
 
-`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for RegExpRouter routes with * in the middle of a segment, such as /x*y
 - **Why** RegExpRouter finds no handler for a path that relied on * in the middle of a segment
@@ -98,7 +98,7 @@
 
 ### Change 13
 
-`SmartRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`SmartRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for SmartRouter apps with an optional parameter right after a wildcard, such as /files/*/:name?
 - **Why** A SmartRouter app with the route /files/*/:name? throws when it handles a request
@@ -106,7 +106,7 @@
 
 ### Change 14
 
-`TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for TrieRouter routes with a literal * at the end of a segment, such as /x*/y
 - **Why** TrieRouter returns a handler for a path with other text in place of the * at the end of a segment
@@ -114,7 +114,7 @@
 
 ### Change 15
 
-`UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for Type imports of UnOfficalStatusCode from hono/utils/http-status
 - **Why** The module hono/utils/http-status has no exported member UnOfficalStatusCode
@@ -122,7 +122,7 @@
 
 ### Change 16
 
-`afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for toSSG options that set afterGenerateHook directly
 - **Why** toSSG does not call an afterGenerateHook set directly in its options
@@ -130,7 +130,7 @@
 
 ### Change 17
 
-`afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
 - Look for toSSG calls with afterGenerateHook set directly in the options object
 - **Why** The toSSG options type no longer has an afterGenerateHook property
@@ -138,7 +138,7 @@
 
 ### Change 18
 
-`afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
 - Look for toSSG calls with afterResponseHook set directly in the options object
 - **Why** The toSSG options type no longer has an afterResponseHook property
@@ -146,7 +146,7 @@
 
 ### Change 19
 
-`afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for toSSG options that set afterResponseHook directly
 - **Why** toSSG does not call an afterResponseHook set directly in its options
@@ -170,7 +170,7 @@
 
 ### Change 22
 
-`beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for toSSG options that set beforeRequestHook directly
 - **Why** toSSG does not call a beforeRequestHook set directly in its options
@@ -178,7 +178,7 @@
 
 ### Change 23
 
-`beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 1.
+`beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
 - Look for toSSG calls with beforeRequestHook set directly in the options object
 - **Why** The toSSG options type no longer has a beforeRequestHook property
@@ -186,7 +186,7 @@
 
 ### Change 24
 
-`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for c.json called with undefined
 - **Why** c.json throws a TypeError when passed undefined
@@ -194,7 +194,7 @@
 
 ### Change 25
 
-`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for c.json called with a symbol as the value
 - **Why** c.json throws a TypeError when its argument is a symbol
@@ -202,7 +202,7 @@
 
 ### Change 26
 
-`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for c.json called with a function as the value
 - **Why** c.json throws a TypeError when its argument is a function
@@ -218,7 +218,7 @@
 
 ### Change 28
 
-`c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for c.req.json called without an explicit type before body.name is read
 - **Why** Reading body.name from the untyped c.req.json result fails strict type checking
@@ -226,7 +226,7 @@
 
 ### Change 29
 
-`c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for Values read from c.req.queries called without a key and assigned to a string array
 - **Why** The tags value from c.req.queries may be undefined and cannot be assigned to the string array list
@@ -234,7 +234,7 @@
 
 ### Change 30
 
-`c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`c.req.query` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for Values read from c.req.query called without a key and assigned to a string
 - **Why** The name value from c.req.query may be undefined and cannot be assigned to the string text
@@ -242,7 +242,7 @@
 
 ### Change 31
 
-`checkOptionalParameter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.7`. Guide 2.
+`checkOptionalParameter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
 - Look for Uses of checkOptionalParameter.
 - **Why** checkOptionalParameter was removed.

@@ -1,7 +1,7 @@
 {
   "api": "RegExpRouter",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Use the named parameter p with a pattern for x followed by one or more characters",
   "id": "82d291212644fa04962c94914dae7785",
   "kinds": [

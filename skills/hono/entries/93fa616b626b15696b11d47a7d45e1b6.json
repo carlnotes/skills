@@ -1,7 +1,7 @@
 {
   "api": "afterResponseHook",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Move afterResponseHook into a plugin object in the plugins option of toSSG",
   "id": "93fa616b626b15696b11d47a7d45e1b6",
   "kinds": [

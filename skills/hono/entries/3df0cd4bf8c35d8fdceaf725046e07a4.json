@@ -1,7 +1,7 @@
 {
   "api": "invalidAuthenticationHeaderMessage",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Set message inside the invalidAuthenticationHeader option",
   "id": "3df0cd4bf8c35d8fdceaf725046e07a4",
   "kinds": [

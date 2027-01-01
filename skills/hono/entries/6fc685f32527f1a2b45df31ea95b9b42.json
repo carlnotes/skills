@@ -1,7 +1,7 @@
 {
   "api": "RegExpRouter",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Both routes can be registered on SmartRouter with RegExpRouter and TrieRouter as its routers",
   "id": "6fc685f32527f1a2b45df31ea95b9b42",
   "kinds": [

@@ -1,7 +1,7 @@
 {
   "api": "Hono.prototype.fire",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "fire() in @hono/service-worker",
   "id": "2a464fb558b77a9f8741b6d113bd5401",
   "kinds": [

@@ -1,7 +1,7 @@
 {
   "api": "matchedRoutes",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Call matchedRoutes from hono/route with the context",
   "id": "d26f5299083e205d7efe528310cdb30f",
   "kinds": [

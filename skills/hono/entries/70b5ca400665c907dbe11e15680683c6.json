@@ -1,7 +1,7 @@
 {
   "api": "node10",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Use bundler module resolution with ES modules.",
   "id": "70b5ca400665c907dbe11e15680683c6",
   "kinds": [

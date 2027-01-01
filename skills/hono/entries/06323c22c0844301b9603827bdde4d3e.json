@@ -1,7 +1,7 @@
 {
   "api": "TrieRouter",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "The TrieRouter route can use a named parameter whose regular expression accepts only a literal star",
   "id": "06323c22c0844301b9603827bdde4d3e",
   "kinds": [

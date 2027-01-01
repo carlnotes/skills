@@ -1,7 +1,7 @@
 {
   "api": "c.json",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "The handler can call the function and give its serializable result to c.json",
   "id": "b3d8e74862bb176f770aea2e4fcc6c17",
   "kinds": [

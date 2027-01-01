@@ -1,7 +1,7 @@
 {
   "api": "hono/lambda-edge",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "@hono/lambda-edge",
   "id": "8330c9d2713fe3052392d82df53aa044",
   "kinds": [

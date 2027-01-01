@@ -1,7 +1,7 @@
 {
   "api": "hono/bun",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "@hono/bun",
   "id": "1919ff519a7fc944b6e54de39a76137c",
   "kinds": [

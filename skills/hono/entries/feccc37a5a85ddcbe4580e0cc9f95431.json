@@ -1,7 +1,7 @@
 {
   "api": "afterGenerateHook",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "Move afterGenerateHook into a plugin object in the plugins option of toSSG",
   "id": "feccc37a5a85ddcbe4580e0cc9f95431",
   "kinds": [

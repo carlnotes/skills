@@ -1,7 +1,7 @@
 {
   "api": "checkOptionalParameter",
   "changedAt": "5.0.0",
-  "checkedThrough": "5.0.7",
+  "checkedThrough": "5.0.8",
   "fix": "No replacement offered by the source, internal router helper",
   "id": "0a1df9ae8cbaf15b97485d8fc127d986",
   "kinds": [

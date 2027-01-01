@@ -1,6 +1,6 @@
 ---
 name: hono
-description: Lists tested changes in the npm package hono, versions 2.1.0 to 2.7.8, 3.0.0 to 3.12.12, 4.0.0 to 4.13.28, 5.0.0 to 5.0.7, with fixes. Use when writing, reviewing or upgrading code that imports hono.
+description: Lists tested changes in the npm package hono, versions 2.1.0 to 2.7.8, 3.0.0 to 3.12.12, 4.0.0 to 4.13.28, 5.0.0 to 5.0.8, with fixes. Use when writing, reviewing or upgrading code that imports hono.
 ---
 
 # hono
