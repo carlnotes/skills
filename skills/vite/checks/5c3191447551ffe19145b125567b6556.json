@@ -1,8 +1,0 @@
-{
-  "bad": "import type { BuildOptions } from 'vite';\ndeclare const build: BuildOptions;\nconst output = build.rollupOptions!.output!;\nconst groups = { vendor: ['react'] };\nif (!Array.isArray(output)) {\n  const chunks: typeof output.manualChunks = groups;\n  void chunks;\n}\n",
-  "diagnostic": 2322,
-  "good": "import type { BuildOptions } from 'vite';\ndeclare const build: BuildOptions;\nconst output = build.rollupOptions!.output!;\nconst groups = [{ name: 'vendor', test: 'react' }];\nif (!Array.isArray(output)) {\n  const chunks: typeof output.codeSplitting = { groups };\n  void chunks;\n}\n",
-  "identifier": "chunks",
-  "line": 6,
-  "mode": "types"
-}
