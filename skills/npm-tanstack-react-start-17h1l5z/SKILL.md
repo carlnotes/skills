@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/0cfff737-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 3 of 49 listed changes. See the [official guide](https://github.com/TanStack/router/blob/fba76830906cc0eaf9c4bd965736143513d4f7a1/packages/react-start/CHANGELOG.md) (Guide 1) for details.
+Covers 3 of 48 listed changes. See the [official guide](https://github.com/TanStack/router/blob/fba76830906cc0eaf9c4bd965736143513d4f7a1/packages/react-start/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
