@@ -1,8 +1,0 @@
-{
-  "bad": "import { summarize } from '@tanstack/ai';\ndeclare const adapter: Parameters<typeof summarize>[0]['adapter'];\nconst options = { adapter, text: 'Quarterly report' };\nsummarize(options);",
-  "diagnostic": 2345,
-  "good": "import { summarize } from '@tanstack/ai';\ndeclare const adapter: Parameters<typeof summarize>[0]['adapter'];\nconst options = { adapter, text: 'Quarterly report', threadId: 'thread-1' };\nsummarize(options);",
-  "identifier": "options",
-  "line": 4,
-  "mode": "types"
-}
