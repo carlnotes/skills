@@ -1,8 +1,8 @@
 {
-  "after": "value:[\"FT.AGGREGATE\",\"idx\",\"q\",\"DIALECT\",2]",
-  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTAggregateWithArgs(context.Background(), \"idx\", \"q\", &pkg.FTAggregateOptions{}).Args()",
-  "before": "value:[\"FT.AGGREGATE\",\"idx\",\"q\"]",
-  "corrected": "value:[\"FT.AGGREGATE\",\"idx\",\"q\",\"DIALECT\",1]",
-  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTAggregateWithArgs(context.Background(), \"idx\", \"q\", &pkg.FTAggregateOptions{DialectVersion: 1}).Args()",
+  "after": "value:[\"q\",\"DIALECT\",2]",
+  "bad": "pkg.FTAggregateQuery(\"q\", &pkg.FTAggregateOptions{})",
+  "before": "value:[\"q\"]",
+  "corrected": "value:[\"q\",\"DIALECT\",1]",
+  "good": "pkg.FTAggregateQuery(\"q\", &pkg.FTAggregateOptions{DialectVersion: 1})",
   "mode": "example"
 }

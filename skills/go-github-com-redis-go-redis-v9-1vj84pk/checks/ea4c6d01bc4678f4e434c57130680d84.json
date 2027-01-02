@@ -1,8 +1,8 @@
 {
-  "after": "value:10",
-  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTSearchWithArgs(context.Background(), \"idx\", \"*\", &pkg.FTSearchOptions{LimitOffset: 5}).Args()[5]",
-  "before": "value:0",
-  "corrected": "value:0",
-  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTSearchWithArgs(context.Background(), \"idx\", \"*\", &pkg.FTSearchOptions{LimitOffset: 5, CountOnly: true}).Args()[5]",
+  "after": "value:[\"FT.SEARCH\",\"idx\",\"*\",\"LIMIT\",5,10,\"DIALECT\",2]",
+  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTSearchWithArgs(context.Background(), \"idx\", \"*\", &pkg.FTSearchOptions{LimitOffset: 5}).Args()",
+  "before": "value:[\"FT.SEARCH\",\"idx\",\"*\",\"LIMIT\",5,0,\"DIALECT\",2]",
+  "corrected": "value:[\"FT.SEARCH\",\"idx\",\"*\",\"LIMIT\",0,0,\"DIALECT\",2]",
+  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTSearchWithArgs(context.Background(), \"idx\", \"*\", &pkg.FTSearchOptions{CountOnly: true}).Args()",
   "mode": "example"
 }

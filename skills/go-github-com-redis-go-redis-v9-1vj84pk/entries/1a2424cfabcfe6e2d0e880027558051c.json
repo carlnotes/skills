@@ -2,15 +2,15 @@
   "api": "ParseFailoverURL",
   "changedAt": "v9.24.0",
   "checkedThrough": "v9.24.1",
-  "fix": "Use a database number of zero or higher in the URL",
+  "fix": "Use a database number of zero or higher in the URL passed to ParseFailoverURL",
   "id": "1a2424cfabcfe6e2d0e880027558051c",
   "kinds": [
     "upgrades"
   ],
-  "lookFor": "ParseFailoverURL calls whose URL contains a negative database number",
+  "lookFor": "ParseFailoverURL calls whose URL path holds a negative database number",
   "name": "github.com/redis/go-redis/v9",
   "range": ">=v9.24.0 <v10.0.0",
   "registry": "go",
   "source": "https://github.com/redis/go-redis/releases/tag/v9.24.0",
-  "why": "ParseFailoverURL returns an error for a negative database number"
+  "why": "ParseFailoverURL returns an error for a negative database number in the URL path"
 }

@@ -1,8 +1,0 @@
-{
-  "after": "diagnostic:undefined",
-  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).CFReserveArgs",
-  "before": "value:{\"type\":\"func(context.Context, string, *redis.CFReserveOptions) *redis.StatusCmd\"}",
-  "corrected": "value:{\"type\":\"func(context.Context, string, *redis.CFReserveOptions) *redis.StatusCmd\"}",
-  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).CFReserveWithArgs",
-  "mode": "example"
-}

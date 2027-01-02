@@ -7,10 +7,10 @@
   "kinds": [
     "upgrades"
   ],
-  "lookFor": "FTAggregateWithArgs calls with FTAggregateOptions that leave DialectVersion unset",
+  "lookFor": "FTAggregateQuery calls with FTAggregateOptions that leave DialectVersion unset",
   "name": "github.com/redis/go-redis/v9",
   "range": ">=v9.8.0 <v10.0.0",
   "registry": "go",
   "source": "https://github.com/redis/go-redis/releases/tag/v9.8.0",
-  "why": "FTAggregateWithArgs includes DIALECT 2 in its arguments when DialectVersion is unset"
+  "why": "FTAggregateQuery includes DIALECT 2 in its result when DialectVersion is unset"
 }

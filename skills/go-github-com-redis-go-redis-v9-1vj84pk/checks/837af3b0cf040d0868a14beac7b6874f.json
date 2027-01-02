@@ -1,0 +1,8 @@
+{
+  "after": "value:{\"error\":true,\"message\":\"redis: invalid dialer_retry_timeout duration: must be non-negative\",\"value\":null}",
+  "bad": "pkg.ParseFailoverURL(\"redis://localhost:26379/0?master_name=main&dialer_retry_timeout=-1s\")",
+  "before": "value:{\"error\":false,\"value\":{\"type\":\"*redis.FailoverOptions\"}}",
+  "corrected": "value:{\"error\":false,\"value\":{\"type\":\"*redis.FailoverOptions\"}}",
+  "good": "pkg.ParseFailoverURL(\"redis://localhost:26379/0?master_name=main&dialer_retry_timeout=0\")",
+  "mode": "example"
+}

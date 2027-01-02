@@ -1,8 +1,8 @@
 {
   "after": "diagnostic:cannot use",
-  "bad": "len([]*pkg.IntCmd{pkg.NewClient(&pkg.Options{Network: \"none\", Addr: \"localhost:1\", MaxRetries: -1}).WaitAOF(context.Background(), 1, 1, time.Second)})",
-  "before": "value:1",
-  "corrected": "value:1",
-  "good": "len([]*pkg.IntSliceCmd{pkg.NewClient(&pkg.Options{Network: \"none\", Addr: \"localhost:1\", MaxRetries: -1}).WaitAOF(context.Background(), 1, 1, time.Second)})",
+  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}) != nil || len([]*pkg.IntCmd{pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).WaitAOF(context.Background(), 1, 1, 0)}) == 1",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}) != nil || len([]*pkg.IntSliceCmd{pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).WaitAOF(context.Background(), 1, 1, 0)}) == 1",
   "mode": "example"
 }

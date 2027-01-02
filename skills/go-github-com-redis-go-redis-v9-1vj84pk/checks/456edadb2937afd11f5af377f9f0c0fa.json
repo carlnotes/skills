@@ -1,8 +1,8 @@
 {
-  "after": "value:\"5s\"",
-  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Options().ReadTimeout.String()",
-  "before": "value:\"3s\"",
-  "corrected": "value:\"3s\"",
-  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\", ReadTimeout: 3 * time.Second}).Options().ReadTimeout.String()",
+  "after": "value:5000000000",
+  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Options().ReadTimeout",
+  "before": "value:3000000000",
+  "corrected": "value:3000000000",
+  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\", ReadTimeout: 3 * time.Second}).Options().ReadTimeout",
   "mode": "example"
 }
