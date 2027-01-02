@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ToolExecutionOptions } from 'ai';\nconst readContext = (options: ToolExecutionOptions): unknown => options.experimental_context;",
+  "diagnostic": 2314,
+  "good": "import type { ToolExecutionOptions } from 'ai';\nconst readContext = (options: ToolExecutionOptions<{ tenant: string }>): unknown => options.context;",
+  "identifier": "ToolExecutionOptions",
+  "line": 2,
+  "mode": "types"
+}

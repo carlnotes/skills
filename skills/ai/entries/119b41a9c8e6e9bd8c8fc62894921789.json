@@ -1,0 +1,16 @@
+{
+  "api": "telemetry",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The caller can hold the function identifier in its own variable and read that variable inside the onStepFinish callback",
+  "id": "119b41a9c8e6e9bd8c8fc62894921789",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An onStepFinish callback of generateText that reads functionId from its event",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The onStepFinish event no longer contains the function identifier from the telemetry settings"
+}

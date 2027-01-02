@@ -1,0 +1,17 @@
+{
+  "api": "validateUIMessages",
+  "changedAt": "7.0.174",
+  "checkedThrough": "7.1.23",
+  "fix": "Make a deep copy of the messages returned by validateUIMessages before editing nested providerMetadata values",
+  "id": "c1d5054b344ef94efc37d4c544666547",
+  "kinds": [
+    "upgrades",
+    "quality"
+  ],
+  "lookFor": "Code that edits nested providerMetadata values on messages returned by validateUIMessages and later reads the input messages",
+  "name": "ai",
+  "range": ">=7.0.174 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "Editing a nested providerMetadata value on the validated message changes the same object in the input messages"
+}

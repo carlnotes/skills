@@ -1,0 +1,16 @@
+{
+  "api": "ToolResultOutput",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "ToolResultOutput needs a supported file part in place of the removed media type part",
+  "id": "393368aabb56d7f61ceb9be39c4d8e62",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code or saved messages that build ToolResultOutput with the deprecated media type part",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "Schema validation rejects a ToolResultOutput that holds the removed media type part"
+}

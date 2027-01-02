@@ -1,0 +1,16 @@
+{
+  "api": "tool",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Match the file part type that top-level message file parts use when reading tool result content.",
+  "id": "f10ebe748ad6eafbd172da491de506a5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Model middleware or custom providers that check the part type of file content in a tool result",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The file content in the tool result reaches the middleware with a different part type."
+}

@@ -1,0 +1,16 @@
+{
+  "api": "tool",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Model middleware can take the encoded string from the nested data property of the file part in the tool result.",
+  "id": "cb73e2a1c8a172f00629e16960bf4b89",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Model middleware that expects inline file data in a tool result to be a plain string",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "Inline file data in a tool result reaches model middleware as an object instead of a plain string."
+}

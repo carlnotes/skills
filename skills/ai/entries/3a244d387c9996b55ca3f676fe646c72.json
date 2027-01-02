@@ -1,0 +1,16 @@
+{
+  "api": "ToolCallOptions",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Import ToolExecutionOptions from ai and supply its context type argument",
+  "id": "3a244d387c9996b55ca3f676fe646c72",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ToolCallOptions from ai in tool code",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The ai package no longer exports the ToolCallOptions type"
+}

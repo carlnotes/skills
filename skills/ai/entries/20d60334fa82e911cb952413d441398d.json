@@ -1,0 +1,16 @@
+{
+  "api": "telemetry",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Keep the function identifier in application scope and read that variable inside the experimental_onStepStart callback",
+  "id": "20d60334fa82e911cb952413d441398d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An experimental_onStepStart callback of generateText that reads functionId from its event",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The experimental_onStepStart event no longer contains the functionId set in the telemetry settings"
+}

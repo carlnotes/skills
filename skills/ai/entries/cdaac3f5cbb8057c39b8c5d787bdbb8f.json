@@ -1,0 +1,16 @@
+{
+  "api": "experimental_telemetry",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Keep the metadata object in a variable of the calling code and read that variable inside onStepFinish",
+  "id": "cdaac3f5cbb8057c39b8c5d787bdbb8f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "onStepFinish callbacks of generateText that read metadata from the event",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The onStepFinish event no longer contains the metadata set in experimental_telemetry"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { validateUIMessages, tool, jsonSchema } from 'ai';\nexport default async () => {\n  const messages = await validateUIMessages({\n    messages: [{ id: 'm1', role: 'assistant', parts: [{ type: 'tool-weather', toolCallId: 'c1', state: 'output-available', input: { city: 'Oslo' }, output: { temp: 5 } }] }],\n    tools: { search: tool({ inputSchema: jsonSchema({ type: 'object' }) }) }\n  });\n  const part = messages[0].parts[0];\n  return part.type === 'tool-weather';\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { validateUIMessages, tool, jsonSchema } from 'ai';\nexport default async () => {\n  const messages = await validateUIMessages({\n    messages: [{ id: 'm1', role: 'assistant', parts: [{ type: 'tool-weather', toolCallId: 'c1', state: 'output-available', input: { city: 'Oslo' }, output: { temp: 5 } }] }],\n    tools: { search: tool({ inputSchema: jsonSchema({ type: 'object' }) }) }\n  });\n  const part = messages[0].parts[0];\n  return part.type === 'dynamic-tool' && part.toolName === 'weather';\n};",
+  "mode": "runtime"
+}
