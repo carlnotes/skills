@@ -1,0 +1,16 @@
+{
+  "api": "RegExpRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.8",
+  "fix": "Register /files/* in RegExpRouter without the optional parameter",
+  "id": "772438a1c587cf26c92bdc35612d3f5f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "RegExpRouter routes with an optional parameter right after a wildcard, such as /files/*/:name?",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md",
+  "why": "RegExpRouter throws an Error when a route with an optional parameter after a wildcard is registered and matched"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:500",
+  "bad": "import { Hono } from \"hono\";\nexport default async () => { const app = new Hono(); app.use(async () => { throw \"denied\"; }); app.get(\"/\", (c) => c.text(\"ok\")); try { const res = await app.request(\"/\"); return res.status; } catch (e) { return String(e); } };",
+  "before": "value:\"denied\"",
+  "corrected": "value:\"denied\"",
+  "good": "import { Hono } from \"hono\";\nexport default async () => { const app = new Hono(); app.onError((err, c) => c.text(String(err.cause))); app.use(async () => { throw \"denied\"; }); app.get(\"/\", (c) => c.text(\"ok\")); const res = await app.request(\"/\"); return await res.text(); };",
+  "mode": "runtime"
+}

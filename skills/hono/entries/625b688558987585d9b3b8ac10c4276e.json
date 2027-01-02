@@ -1,0 +1,16 @@
+{
+  "api": "router",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.8",
+  "fix": "Register a separate route for the path with the empty segment on the app that sets the router option",
+  "id": "625b688558987585d9b3b8ac10c4276e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Hono apps whose router option is a LinearRouter and whose routes have a middle segment that is only *",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md",
+  "why": "The app returns a not found status for a path with an empty segment in the * position"
+}

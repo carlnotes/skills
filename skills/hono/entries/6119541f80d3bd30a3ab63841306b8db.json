@@ -1,0 +1,16 @@
+{
+  "api": "PatternRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.8",
+  "fix": "Register /files/* and /files/*/:name as two separate PatternRouter routes",
+  "id": "6119541f80d3bd30a3ab63841306b8db",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "PatternRouter routes with an optional parameter right after a wildcard, such as /files/*/:name?",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md",
+  "why": "PatternRouter throws an Error when a route with an optional parameter after a wildcard is registered and matched"
+}
