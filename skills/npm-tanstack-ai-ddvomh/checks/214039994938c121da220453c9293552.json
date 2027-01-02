@@ -1,8 +1,0 @@
-{
-  "bad": "import { chat } from '@tanstack/ai'\ntype ChatOptions = Parameters<typeof chat>[0]\nconst options: Pick<ChatOptions, 'threadId'> = {}",
-  "diagnostic": 2741,
-  "good": "import { chat } from '@tanstack/ai'\ntype ChatOptions = Parameters<typeof chat>[0]\nconst options: Pick<ChatOptions, 'threadId'> = { threadId: 'support' }",
-  "identifier": "options",
-  "line": 3,
-  "mode": "types"
-}

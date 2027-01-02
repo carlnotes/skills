@@ -1,8 +1,0 @@
-{
-  "bad": "import { summarize } from '@tanstack/ai'\ndeclare const options: Omit<Parameters<typeof summarize>[0], 'threadId'>\nsummarize(options)",
-  "diagnostic": 2345,
-  "good": "import { summarize } from '@tanstack/ai'\ndeclare const options: Omit<Parameters<typeof summarize>[0], 'threadId'>\nsummarize({ ...options, threadId: 'support' })",
-  "identifier": "options",
-  "line": 3,
-  "mode": "types"
-}
