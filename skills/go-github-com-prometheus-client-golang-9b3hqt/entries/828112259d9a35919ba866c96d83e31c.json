@@ -1,0 +1,16 @@
+{
+  "api": "v1.TSDBBlocksResult",
+  "changedAt": "v1.25.0",
+  "checkedThrough": "v1.25.0",
+  "fix": "Remove the read of Status and use the Blocks field that TSDBBlocksResult now contains directly.",
+  "id": "828112259d9a35919ba866c96d83e31c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the Status field of TSDBBlocksResult",
+  "name": "github.com/prometheus/client_golang",
+  "range": ">=v1.25.0 <v2.0.0",
+  "registry": "go",
+  "source": "https://github.com/prometheus/client_golang/releases/tag/v1.25.0",
+  "why": "Reading Status on TSDBBlocksResult fails to compile because the field is undefined."
+}

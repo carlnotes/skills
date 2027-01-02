@@ -1,0 +1,16 @@
+{
+  "api": "v1.TSDBBlocksResult",
+  "changedAt": "v1.25.0",
+  "checkedThrough": "v1.25.0",
+  "fix": "Read the Blocks field directly on TSDBBlocksResult",
+  "id": "e95c380bb87902fff493082ae3bc441c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads Blocks through the Data field of TSDBBlocksResult",
+  "name": "github.com/prometheus/client_golang",
+  "range": ">=v1.25.0 <v2.0.0",
+  "registry": "go",
+  "source": "https://github.com/prometheus/client_golang/releases/tag/v1.25.0",
+  "why": "TSDBBlocksResult has no Data field in the new release"
+}

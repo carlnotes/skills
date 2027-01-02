@@ -1,0 +1,9 @@
+{
+  "after": "diagnostic:undefined",
+  "bad": "len(pkg.TSDBBlocksResult{}.Data.Blocks)",
+  "before": "value:0",
+  "corrected": "value:0",
+  "good": "len(pkg.TSDBBlocksResult{}.Blocks)",
+  "mode": "example",
+  "packagePart": "api/prometheus/v1"
+}
