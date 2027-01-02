@@ -1,5 +1,5 @@
 {
-  "after": "diagnostic:cannot use",
+  "after": "diagnostic:unknown field",
   "bad": "pkg.Config{SchemaRegistryURL: \"mock://\"}.SchemaRegistryURL",
   "before": "value:\"mock://\"",
   "corrected": "value:\"mock://\"",
