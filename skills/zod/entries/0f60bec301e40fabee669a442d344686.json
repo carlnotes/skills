@@ -1,0 +1,16 @@
+{
+  "api": "path",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Type the receiving variable as an array of PropertyKey.",
+  "id": "0f60bec301e40fabee669a442d344686",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that assigns the path of a ZodIssue to an array typed for strings and numbers",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Assigning the path of a ZodIssue to an array of strings and numbers fails to compile."
+}

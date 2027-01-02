@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidDateIssue } from \"zod\";\ntype DateIssue = ZodInvalidDateIssue;",
+  "diagnostic": 2305,
+  "good": "import type { z } from \"zod\";\ntype DateIssue = z.core.$ZodIssueInvalidType;",
+  "identifier": "ZodInvalidDateIssue",
+  "line": 1,
+  "mode": "types"
+}

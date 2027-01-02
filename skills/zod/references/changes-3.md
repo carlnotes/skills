@@ -2,13 +2,53 @@
 
 ### Change 65
 
+`error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Schemas created with the errorMap option
+- **Why** The message returned by the errorMap option of a schema is absent from the reported issue
+- **Fix** The schema takes a function in the error option that returns the message as a string
+
+### Change 66
+
+`error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Calls to safeParse with errorMap in the second argument
+- **Why** The message returned by an errorMap passed to safeParse is absent from the reported issue
+- **Fix** The second argument of safeParse takes a function in the error option that returns the message as a string
+
+### Change 67
+
+`errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Number schemas created with an errorMap option in TypeScript
+- **Why** The compiler rejects errorMap as an unknown property in the number schema options
+- **Fix** The schema option is now named error and its function can return the message as a plain string
+
+### Change 68
+
+`errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for safeParse calls that pass errorMap in the parse options
+- **Why** The issue message no longer comes from the errorMap function passed to safeParse
+- **Fix** The parse option is now named error and its function can return the message as a plain string
+
+### Change 69
+
+`errorMap` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Schemas created with an errorMap option that returns an object with a message
+- **Why** A schema created with the errorMap option no longer reports the custom message on a failed parse
+- **Fix** The option is now named error and its function can return the message as a plain string
+
+### Change 70
+
 `errors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Reads of the errors property on a Zod validation failure object
 - **Why** The errors property no longer holds the issue array.
 - **Fix** Read the issues property on the same object.
 
-### Change 66
+### Change 71
 
 `formErrors` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -16,7 +56,7 @@
 - **Why** The formErrors property is absent from the validation failure object.
 - **Fix** Replace the formErrors read with a call to z.treeifyError and use the errors property of its result.
 
-### Change 67
+### Change 72
 
 `implement` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -24,7 +64,7 @@
 - **Why** The function built by implement resolves to untrimmed text because the promise output schema is not applied to the async callback result
 - **Fix** Define the async function with implementAsync and declare the input and output schemas in the z.function options object
 
-### Change 68
+### Change 73
 
 `int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -32,7 +72,7 @@
 - **Why** z.number().int() throws ZodError when parsing an integer below MIN_SAFE_INTEGER
 - **Fix** A z.number() schema with a refine check based on Number.isInteger accepts the large negative integer
 
-### Change 69
+### Change 74
 
 `int` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -40,7 +80,7 @@
 - **Why** z.number().int() rejects an integer above the safe integer range
 - **Fix** Use z.bigint() and supply bigint values for integers outside the safe range
 
-### Change 70
+### Change 75
 
 `intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -48,7 +88,7 @@
 - **Why** safeParse on the intersection throws an Error when the two outputs cannot merge
 - **Fix** Change the schemas passed to z.intersection so both sides produce compatible outputs
 
-### Change 71
+### Change 76
 
 `intersection` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -56,7 +96,7 @@
 - **Why** Parsing with z.intersection throws a regular Error when the two results cannot be merged
 - **Fix** Give both sides of z.intersection compatible outputs and apply the transform to the merged result
 
-### Change 72
+### Change 77
 
 `invalid_type` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -64,7 +104,7 @@
 - **Why** z.number() now reports an invalid_type issue for Infinity
 - **Fix** Add z.literal(Infinity) to the number schema with or where infinite values are expected
 
-### Change 73
+### Change 78
 
 `invalid_type_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -72,7 +112,7 @@
 - **Why** The invalid_type_error option no longer exists in the type of the number schema options
 - **Fix** Replace invalid_type_error with an error function that returns the wrong type message when issue.input is defined
 
-### Change 74
+### Change 79
 
 `invalid_type_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -80,7 +120,7 @@
 - **Why** The custom message in invalid_type_error is absent from the issue reported for input of the wrong type
 - **Fix** Move the wrong type message into the error param
 
-### Change 75
+### Change 80
 
 `ipv6` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -88,7 +128,7 @@
 - **Why** ipv6 rejects an address with a zone identifier that the earlier IPv6 validator accepted
 - **Fix** Pass ipv6 the bare address without its zone identifier
 
-### Change 76
+### Change 81
 
 `issues` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -96,7 +136,7 @@
 - **Why** The issues from z.discriminatedUnion no longer carry the dedicated discriminator code when the discriminator value matches no option
 - **Fix** The handler can match z.discriminatedUnion issues on the general invalid union code in the code property
 
-### Change 77
+### Change 82
 
 `issues` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -104,7 +144,7 @@
 - **Why** The unionErrors property on a z.union entry in issues is no longer an array
 - **Fix** Code that reads z.union failures from issues needs the errors property of $ZodIssueInvalidUnion
 
-### Change 78
+### Change 83
 
 `literal` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -112,7 +152,7 @@
 - **Why** The z.literal call with a symbol argument fails type checking.
 - **Fix** Use z.symbol with a refine check for the expected symbol.
 
-### Change 79
+### Change 84
 
 `message` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -120,7 +160,7 @@
 - **Why** The message property of a ZodIssue is readonly and rejects assignment at compile time
 - **Fix** Create a copy of the issue with the new message value
 
-### Change 80
+### Change 85
 
 `nonempty` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -128,7 +168,7 @@
 - **Why** The type inferred from nonempty is a plain array and is not assignable to a tuple with a required first element.
 - **Fix** Define the schema with z.tuple and a rest argument where the required first element matters in the type.
 
-### Change 81
+### Change 86
 
 `nonstrict` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -136,7 +176,7 @@
 - **Why** Calling nonstrict on an object schema throws a TypeError because the method was removed
 - **Fix** The object schema can call strip in place of nonstrict
 
-### Change 82
+### Change 87
 
 `onumber` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -144,7 +184,7 @@
 - **Why** onumber was removed.
 - **Fix** An explicitly defined optional number schema
 
-### Change 83
+### Change 88
 
 `ostring` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -152,7 +192,7 @@
 - **Why** ostring was removed.
 - **Fix** An explicit optional string schema
 
-### Change 84
+### Change 89
 
 `parse` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -160,7 +200,15 @@
 - **Why** The issue message from parse now comes from the schema-level error instead of the error map passed to parse
 - **Fix** The caller can leave out the schema-level error on schemas where the error map passed into parse needs to supply the message
 
-### Change 85
+### Change 90
+
+`path` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Code that assigns the path of a ZodIssue to an array typed for strings and numbers
+- **Why** Assigning the path of a ZodIssue to an array of strings and numbers fails to compile.
+- **Fix** Type the receiving variable as an array of PropertyKey.
+
+### Change 91
 
 `path` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -168,7 +216,7 @@
 - **Why** Assigning to path on a ZodIssue fails to compile because the property is readonly
 - **Fix** Build a new object from the issue with the changed path instead of assigning to the existing issue
 
-### Change 86
+### Change 92
 
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -176,7 +224,7 @@
 - **Why** Calling innerType on the schema returned by z.preprocess throws a TypeError
 - **Fix** Read the target schema from the out property of the ZodPipe returned by z.preprocess
 
-### Change 87
+### Change 93
 
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -184,7 +232,7 @@
 - **Why** The instanceof check against z.ZodEffects on the z.preprocess result throws a TypeError
 - **Fix** The schema returned by z.preprocess is now a ZodPipe, so the instanceof check needs z.ZodPipe
 
-### Change 88
+### Change 94
 
 `preprocess` applies to `>=4.0.0 <4.4.2`. Checked through `4.4.1`. Guide 1.
 
@@ -192,7 +240,7 @@
 - **Why** The ZodEffects type annotation on a z.preprocess result fails to compile
 - **Fix** Annotate the z.preprocess result as a ZodPipe of ZodTransform and the target schema type
 
-### Change 89
+### Change 95
 
 `preprocess` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,58 +248,10 @@
 - **Why** The schema returned by z.preprocess is now a ZodPipe with no sourceType method, so the call throws a TypeError.
 - **Fix** Read the out property of the ZodPipe returned by z.preprocess to reach the wrapped schema.
 
-### Change 90
+### Change 96
 
 `record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Objects typed from a z.record schema with enum keys that leave out some keys
 - **Why** The type inferred from z.record with an enum key schema rejects an object with a missing key
 - **Fix** Use z.partialRecord when the enum keys are optional
-
-### Change 91
-
-`record` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for z.record calls with a z.enum key schema that parse input with missing enum keys
-- **Why** z.record rejects input that omits a key listed in its z.enum key schema
-- **Fix** Use z.partialRecord for the schema when enum keys are optional
-
-### Change 92
-
-`refine` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for refine calls that pass a function as the second argument to build the message
-- **Why** The refine call reports a default message when its second argument is a function
-- **Fix** Give refine an options object whose error function builds the message from the issue input
-
-### Change 93
-
-`refine` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Calls to innerType on a schema returned by refine
-- **Why** Calling innerType on a refined string schema throws a TypeError
-- **Fix** Remove the innerType call and use the schema returned by refine directly, with its refinement still applied
-
-### Change 94
-
-`refine` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Code that reads _def.schema on the schema returned by refine to reach the original schema
-- **Why** The _def.schema property on a refined string schema no longer holds a ZodString
-- **Fix** Use the refined schema directly, since refinements now live inside the schema itself
-
-### Change 95
-
-`refine` applies to `>=4.0.0 <4.3.0`. Checked through `4.2.1`. Guide 1.
-
-- Look for A type predicate passed to refine on a z.unknown schema to narrow its output type
-- **Why** refine no longer narrows the schema output type from a type predicate, so the parsed value stays unknown
-- **Fix** Declare the schema with z.string so the parsed value has the string type
-
-### Change 96
-
-`required_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Schemas created with a required_error param
-- **Why** The custom message in required_error is absent from the issue reported for missing input
-- **Fix** Move the missing input message into the error param and check for undefined issue.input

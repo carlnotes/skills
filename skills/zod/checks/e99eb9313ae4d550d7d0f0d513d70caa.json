@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst map = (issue: unknown, ctx: { defaultError: string }) => ({ message: ctx.defaultError });\nz.setErrorMap(map);",
+  "diagnostic": 2345,
+  "good": "import { z } from \"zod\";\nconst map = () => \"Invalid value\";\nz.setErrorMap(map);",
+  "identifier": "map",
+  "line": 3,
+  "mode": "types"
+}
