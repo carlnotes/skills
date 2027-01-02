@@ -1,0 +1,16 @@
+{
+  "api": "serializers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The caller can convert the Date with toISOString so that the client serializers receive a string",
+  "id": "0eea0ae1cd82c43818c538e33f28c3f0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Date objects given to the client serializers for timestamp with time zone after the client is passed to drizzle",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "The client serializers return a Date object for timestamp with time zone where they returned a string"
+}
