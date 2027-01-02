@@ -1,0 +1,16 @@
+{
+  "api": "reasoning",
+  "changedAt": "7.0.129",
+  "checkedThrough": "7.1.23",
+  "fix": "Add a max entry to the Record keyed by the reasoning type",
+  "id": "c3f3f198b1ba7d2672d97edc90b1c2f7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An exhaustive Record keyed by the reasoning call option type of a model returned by wrapLanguageModel with no max key",
+  "name": "ai",
+  "range": ">=7.0.129 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The reasoning type now includes max, so a Record that lacks that key fails type checking"
+}

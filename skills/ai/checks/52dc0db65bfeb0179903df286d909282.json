@@ -1,0 +1,9 @@
+{
+  "bad": "import type { TextStreamPart, ToolSet } from \"ai\";\nimport type { z } from \"zod\";\ndeclare const part: TextStreamPart<ToolSet>;\nconst handled: Exclude<typeof part.type, \"ping\"> = part.type;\n",
+  "diagnostic": 2322,
+  "good": "import type { TextStreamPart, ToolSet } from \"ai\";\nimport type { z } from \"zod\";\ndeclare const part: TextStreamPart<ToolSet>;\nif (part.type !== \"ping\") {\n  const handled: Exclude<typeof part.type, \"ping\"> = part.type;\n}\n",
+  "identifier": "handled",
+  "line": 4,
+  "mode": "types",
+  "peerPackage": "zod"
+}

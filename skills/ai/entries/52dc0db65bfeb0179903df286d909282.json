@@ -1,0 +1,16 @@
+{
+  "api": "ping",
+  "changedAt": "7.0.163",
+  "checkedThrough": "7.1.23",
+  "fix": "Handle the ping variant before the exhaustive handling of the other stream part types",
+  "id": "52dc0db65bfeb0179903df286d909282",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Exhaustive stream part handling that has no case for the ping variant",
+  "name": "ai",
+  "range": ">=7.0.163 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The stream part type now includes a ping variant that the exhaustive handling does not accept"
+}
