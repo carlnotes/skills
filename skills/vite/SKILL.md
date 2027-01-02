@@ -11,21 +11,17 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/70b094c4-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 11 of 380 listed changes. See the [official guide](https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/packages/vite/CHANGELOG.md) (Guide 1) for details.
+Covers 7 of 381 listed changes. See the [official guide](https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/packages/vite/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
 - [`build.minify`](#change-1) · The default resolved build.minify value no longer matches the former default minifier name · `>=8.0.0 <9.0.0`
 - [`build.target`](#change-2) · The default build.target no longer includes Chrome 107 · `>=8.0.0 <9.0.0`
-- [`build.target`](#change-3) · The default build.target resolves to a browser list without Edge 107 · `>=8.0.0 <9.0.0`
-- [`build.target`](#change-4) · The default build.target no longer includes Firefox 104 · `>=8.0.0 <9.0.0`
-- [`build.target`](#change-5) · The resolved default for build.target no longer contains Safari 16.0 · `>=8.0.0 <9.0.0`
-- [`build.target`](#change-6) · The resolved build.target for 'baseline-widely-available' no longer contains chrome107 · `>=8.0.0 <9.0.0`
-- [`optimizeDeps.rollupOptions`](#change-7) · The optimizeDeps.rollupOptions property no longer exists on the dependency optimizer options type · `>=8.4.0 <9.0.0`
-- [`renderDynamicImport`](#change-8) · The Plugin type no longer has a renderDynamicImport property · `>=8.0.0 <9.0.0`
-- [`resolveImportMeta`](#change-9) · The Plugin type no longer accepts a resolveImportMeta property · `>=8.0.0 <9.0.0`
-- [`target`](#change-10) · The resolved default for build.target no longer lists an older Chrome version · `>=8.0.0 <9.0.0`
-- [`transformWithEsbuild`](#change-11) · The transformWithEsbuild call rejects with Error when esbuild is absent from the project · `>=8.0.0 <9.0.0`
+- [`optimizeDeps.rollupOptions`](#change-3) · The optimizeDeps.rollupOptions property no longer exists on the dependency optimizer options type · `>=8.4.0 <9.0.0`
+- [`renderDynamicImport`](#change-4) · The Plugin type no longer has a renderDynamicImport property · `>=8.0.0 <9.0.0`
+- [`resolveImportMeta`](#change-5) · The Plugin type no longer accepts a resolveImportMeta property · `>=8.0.0 <9.0.0`
+- [`target`](#change-6) · The resolved default for build.target no longer lists an older Chrome version · `>=8.0.0 <9.0.0`
+- [`transformWithEsbuild`](#change-7) · The transformWithEsbuild call rejects with Error when esbuild is absent from the project · `>=8.0.0 <9.0.0`
 
 ## Other guides
 
@@ -49,45 +45,13 @@ Covers 11 of 380 listed changes. See the [official guide](https://github.com/vit
 
 ### Change 3
 
-`build.target` applies to `>=8.0.0 <9.0.0`. Checked through `8.4.6`. Guide 2.
-
-- Look for A Vite config with no build.target value in an app that still supports Edge 107
-- **Why** The default build.target resolves to a browser list without Edge 107
-- **Fix** An explicit build.target list in the Vite config can include Edge 107
-
-### Change 4
-
-`build.target` applies to `>=8.0.0 <9.0.0`. Checked through `8.4.6`. Guide 2.
-
-- Look for A Vite config that leaves build.target unset for an app that supports Firefox 104
-- **Why** The default build.target no longer includes Firefox 104
-- **Fix** An explicit build.target browser list that names Firefox 104 keeps it in the resolved config
-
-### Change 5
-
-`build.target` applies to `>=8.0.0 <9.0.0`. Checked through `8.4.6`. Guide 2.
-
-- Look for A Vite config with no build.target value in an app that supports Safari 16.0
-- **Why** The resolved default for build.target no longer contains Safari 16.0
-- **Fix** An explicit build.target browser list that names Safari 16.0 keeps that version in the resolved config
-
-### Change 6
-
-`build.target` applies to `>=8.0.0 <9.0.0`. Checked through `8.4.6`. Guide 2.
-
-- Look for A Vite config where build.target is 'baseline-widely-available' and the app still supports Chrome 107
-- **Why** The resolved build.target for 'baseline-widely-available' no longer contains chrome107
-- **Fix** An explicit browser list in build.target that names chrome107 keeps that version in the resolved config
-
-### Change 7
-
 `optimizeDeps.rollupOptions` applies to `>=8.4.0 <9.0.0`. Checked through `8.4.6`. Guide 1.
 
 - Look for optimizeDeps.rollupOptions
 - **Why** The optimizeDeps.rollupOptions property no longer exists on the dependency optimizer options type
 - **Fix** Move the dependency optimizer bundler settings to optimizeDeps.rolldownOptions
 
-### Change 8
+### Change 4
 
 `renderDynamicImport` applies to `>=8.0.0 <9.0.0`. Checked through `8.4.6`. Guide 2.
 
@@ -95,7 +59,7 @@ Covers 11 of 380 listed changes. See the [official guide](https://github.com/vit
 - **Why** The Plugin type no longer has a renderDynamicImport property
 - **Fix** Move the dynamic import replacement into the plugin transform hook
 
-### Change 9
+### Change 5
 
 `resolveImportMeta` applies to `>=8.0.0 <9.0.0`. Checked through `8.4.6`. Guide 2.
 
@@ -103,7 +67,7 @@ Covers 11 of 380 listed changes. See the [official guide](https://github.com/vit
 - **Why** The Plugin type no longer accepts a resolveImportMeta property
 - **Fix** Remove resolveImportMeta from the plugin and do the text replacement in its transform hook
 
-### Change 10
+### Change 6
 
 `target` applies to `>=8.0.0 <9.0.0`. Checked through `8.4.6`. Guide 1.
 
@@ -111,7 +75,7 @@ Covers 11 of 380 listed changes. See the [official guide](https://github.com/vit
 - **Why** The resolved default for build.target no longer lists an older Chrome version
 - **Fix** Set build.target explicitly to the browser versions the app supports
 
-### Change 11
+### Change 7
 
 `transformWithEsbuild` applies to `>=8.0.0 <9.0.0`. Checked through `8.4.6`. Guide 2.
 
