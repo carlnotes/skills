@@ -1,0 +1,16 @@
+{
+  "api": "build",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Read code from the individual entries in the errors array of the value caught from build",
+  "id": "f2b8fc8f443dfae468257aa28b0cf87d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that catches a build failure and reads code directly from the caught error",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "The value caught from a failed build no longer carries the plugin failure code in its own code property"
+}
