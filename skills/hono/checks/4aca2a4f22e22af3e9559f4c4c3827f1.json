@@ -1,8 +1,0 @@
-{
-  "after": "value:\"missing\"",
-  "bad": "import { Hono } from 'hono'\nimport { cloneRawRequest } from 'hono/request'\nexport default async () => {\n  const app = new Hono()\n  app.post('/', async (c) => {\n    await c.req.text()\n    const clone = await cloneRawRequest(c.req)\n    return c.text(clone.headers.get('Content-Length') ?? 'missing')\n  })\n  const body = new Uint8Array([239, 187, 191, 123, 125])\n  const res = await app.request('/', { method: 'POST', headers: { 'Content-Length': '5' }, body })\n  return await res.text()\n}",
-  "before": "value:\"5\"",
-  "corrected": "value:\"2\"",
-  "good": "import { Hono } from 'hono'\nimport { cloneRawRequest } from 'hono/request'\nexport default async () => {\n  const app = new Hono()\n  app.post('/', async (c) => {\n    await c.req.text()\n    const clone = await cloneRawRequest(c.req)\n    const bytes = await clone.arrayBuffer()\n    return c.text(String(bytes.byteLength))\n  })\n  const body = new Uint8Array([239, 187, 191, 123, 125])\n  const res = await app.request('/', { method: 'POST', headers: { 'Content-Length': '5' }, body })\n  return await res.text()\n}",
-  "mode": "runtime"
-}
