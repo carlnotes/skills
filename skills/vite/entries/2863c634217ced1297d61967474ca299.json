@@ -1,0 +1,16 @@
+{
+  "api": "build.target",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Set build.target explicitly to the browser versions the app supports",
+  "id": "2863c634217ced1297d61967474ca299",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A Vite config that leaves build.target unset while the app still supports Chrome 107",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "The default build.target no longer includes Chrome 107"
+}

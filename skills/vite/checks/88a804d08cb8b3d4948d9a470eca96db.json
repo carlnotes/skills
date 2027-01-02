@@ -1,0 +1,8 @@
+{
+  "after": "error:Error",
+  "bad": "import { transformWithEsbuild } from \"vite\";\nexport default async () => {\n  const result = await transformWithEsbuild(\"const total = 1;\", \"entry.js\");\n  return result.code.includes(\"total\");\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { transformWithOxc } from \"vite\";\nexport default async () => {\n  const result = await transformWithOxc(\"const total = 1;\", \"entry.js\");\n  return result.code.includes(\"total\");\n};",
+  "mode": "runtime"
+}

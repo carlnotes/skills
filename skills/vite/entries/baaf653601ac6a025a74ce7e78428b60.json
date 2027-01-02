@@ -1,0 +1,16 @@
+{
+  "api": "resolveImportMeta",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Remove resolveImportMeta from the plugin and do the text replacement in its transform hook",
+  "id": "baaf653601ac6a025a74ce7e78428b60",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A plugin object typed as Plugin that defines the resolveImportMeta hook",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "The Plugin type no longer accepts a resolveImportMeta property"
+}

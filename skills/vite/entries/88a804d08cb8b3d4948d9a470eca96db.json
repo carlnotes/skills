@@ -1,0 +1,16 @@
+{
+  "api": "transformWithEsbuild",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "The caller can use transformWithOxc, which transforms the source without esbuild",
+  "id": "88a804d08cb8b3d4948d9a470eca96db",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Plugins or scripts that call transformWithEsbuild in a project that does not list esbuild as a devDependency",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "The transformWithEsbuild call rejects with Error when esbuild is absent from the project"
+}
