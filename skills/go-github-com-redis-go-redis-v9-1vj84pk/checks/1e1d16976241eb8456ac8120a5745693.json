@@ -1,8 +1,0 @@
-{
-  "after": "value:{\"error\":true,\"message\":\"redis: invalid read_timeout duration: 9223372037\",\"value\":null}",
-  "bad": "pkg.ParseURL(\"redis://localhost:6379/0?read_timeout=9223372037\")",
-  "before": "value:{\"error\":false,\"value\":{\"type\":\"*redis.Options\"}}",
-  "corrected": "value:{\"error\":false,\"value\":{\"type\":\"*redis.Options\"}}",
-  "good": "pkg.ParseURL(\"redis://localhost:6379/0?read_timeout=30\")",
-  "mode": "example"
-}

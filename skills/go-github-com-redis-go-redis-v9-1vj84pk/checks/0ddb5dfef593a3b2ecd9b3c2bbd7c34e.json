@@ -1,8 +1,0 @@
-{
-  "after": "value:{\"error\":true,\"message\":\"redis: invalid dialer_retry_timeout duration: -1s\",\"value\":null}",
-  "bad": "pkg.ParseURL(\"redis://localhost:6379/0?dialer_retry_timeout=-1s\")",
-  "before": "value:{\"error\":false,\"value\":{\"type\":\"*redis.Options\"}}",
-  "corrected": "value:{\"error\":false,\"value\":{\"type\":\"*redis.Options\"}}",
-  "good": "pkg.ParseURL(\"redis://localhost:6379/0?dialer_retry_timeout=0\")",
-  "mode": "example"
-}

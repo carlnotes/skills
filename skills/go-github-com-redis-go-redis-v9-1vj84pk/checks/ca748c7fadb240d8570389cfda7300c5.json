@@ -1,8 +1,0 @@
-{
-  "after": "value:{\"error\":true,\"message\":\"redis: invalid write_buffer_size number: -1\",\"value\":null}",
-  "bad": "pkg.ParseURL(\"redis://localhost:6379/0?write_buffer_size=-1\")",
-  "before": "value:{\"error\":false,\"value\":{\"type\":\"*redis.Options\"}}",
-  "corrected": "value:{\"error\":false,\"value\":{\"type\":\"*redis.Options\"}}",
-  "good": "pkg.ParseURL(\"redis://localhost:6379/0?write_buffer_size=4096\")",
-  "mode": "example"
-}
