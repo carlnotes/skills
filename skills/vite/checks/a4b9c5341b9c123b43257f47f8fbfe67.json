@@ -1,0 +1,8 @@
+{
+  "after": "value:2",
+  "bad": "import { build } from \"vite\";\nexport default async () => {\n  const result: any = await build({\n    configFile: false,\n    logLevel: \"silent\",\n    define: { __CFG__: { label: \"shared_mark\" } },\n    plugins: [{\n      name: \"entry\",\n      enforce: \"pre\",\n      resolveId(id: string) { return id === \"virtual:entry\" ? id : null; },\n      load(id: string) { return id === \"virtual:entry\" ? \"postMessage([__CFG__, __CFG__]);\" : null; }\n    }],\n    build: { write: false, minify: false, rollupOptions: { input: \"virtual:entry\" } }\n  });\n  const code = result.output.map((file: any) => file.code || \"\").join(\"\");\n  return code.split(\"shared_mark\").length - 1;\n};",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { build } from \"vite\";\nexport default async () => {\n  const result: any = await build({\n    configFile: false,\n    logLevel: \"silent\",\n    define: { __CFG__: { label: \"shared_mark\" } },\n    plugins: [{\n      name: \"entry\",\n      enforce: \"pre\",\n      resolveId(id: string) { return id === \"virtual:entry\" ? id : null; },\n      load(id: string) { return id === \"virtual:entry\" ? \"const cfg = __CFG__; postMessage([cfg, cfg]);\" : null; }\n    }],\n    build: { write: false, minify: false, rollupOptions: { input: \"virtual:entry\" } }\n  });\n  const code = result.output.map((file: any) => file.code || \"\").join(\"\");\n  return code.split(\"shared_mark\").length - 1;\n};",
+  "mode": "runtime"
+}

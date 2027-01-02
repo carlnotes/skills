@@ -1,0 +1,16 @@
+{
+  "api": "build.target",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "An explicit build.target list in the Vite config can include Edge 107",
+  "id": "4533b41cc7cb13b093bf660cd1a77388",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A Vite config with no build.target value in an app that still supports Edge 107",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "The default build.target resolves to a browser list without Edge 107"
+}
