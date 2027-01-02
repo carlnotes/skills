@@ -1,0 +1,16 @@
+{
+  "api": "bundle",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Match output between hooks by file name and read from the bundle object passed to the current hook.",
+  "id": "3870014e0b29e2e282b292f5b81203f3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Plugins that keep the bundle object from one hook and rely on its identity in another hook",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "The bundle object saved in one generateBundle hook is a different reference in the next plugin's generateBundle hook."
+}

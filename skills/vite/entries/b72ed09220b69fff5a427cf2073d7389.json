@@ -1,0 +1,16 @@
+{
+  "api": "define",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Assign the define value to one constant in the module and use that constant wherever the shared object is needed.",
+  "id": "b72ed09220b69fff5a427cf2073d7389",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An object passed to define whose name is used more than once in a module",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "Each use of the define name receives its own copy of the object."
+}
