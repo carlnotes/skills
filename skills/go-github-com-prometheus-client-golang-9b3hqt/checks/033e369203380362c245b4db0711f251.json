@@ -1,0 +1,5 @@
+{
+  "member": "Collectors",
+  "mode": "removed",
+  "packagePart": "prometheus/push"
+}

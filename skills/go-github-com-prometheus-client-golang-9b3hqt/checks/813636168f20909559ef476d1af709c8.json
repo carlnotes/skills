@@ -1,0 +1,9 @@
+{
+  "after": "diagnostic:undefined",
+  "bad": "pkg.SummaryOpts{Objectives: pkg.DefObjectives}.Objectives[0.5]",
+  "before": "value:0.05",
+  "corrected": "value:0.05",
+  "good": "pkg.SummaryOpts{Objectives: map[float64]float64{0.5: 0.05}}.Objectives[0.5]",
+  "mode": "example",
+  "packagePart": "prometheus"
+}

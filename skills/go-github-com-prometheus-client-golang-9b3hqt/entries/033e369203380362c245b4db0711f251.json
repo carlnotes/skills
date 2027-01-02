@@ -1,0 +1,16 @@
+{
+  "api": "push.Collectors",
+  "changedAt": "v1.0.0",
+  "checkedThrough": "v1.25.0",
+  "fix": "Remove this reference from affected code.",
+  "id": "033e369203380362c245b4db0711f251",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of push.Collectors.",
+  "name": "github.com/prometheus/client_golang",
+  "range": ">=v1.0.0 <v2.0.0",
+  "registry": "go",
+  "source": "https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md",
+  "why": "push.Collectors was removed."
+}
