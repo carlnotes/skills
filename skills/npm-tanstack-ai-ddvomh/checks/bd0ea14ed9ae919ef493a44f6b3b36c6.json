@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ToolCallStartEvent } from \"@tanstack/ai\";\nconst read = (chunk: ToolCallStartEvent) => {\n  return chunk.toolName;\n};",
+  "diagnostic": 2339,
+  "good": "import type { ToolCallStartEvent } from \"@tanstack/ai\";\nconst read = (chunk: ToolCallStartEvent) => {\n  return chunk.toolCallName;\n};",
+  "identifier": "toolName",
+  "line": 3,
+  "mode": "types"
+}

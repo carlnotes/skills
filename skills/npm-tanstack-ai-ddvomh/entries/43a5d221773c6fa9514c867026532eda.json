@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The adapter can read the content of each text part when the message content is an array",
+  "id": "43a5d221773c6fa9514c867026532eda",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom adapters that read user message content as a string in chatStream",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md",
+  "why": "A string search on the content misses the text because the adapter receives an array of parts"
+}

@@ -66,13 +66,21 @@
 
 ### Change 9
 
+`STEP_STARTED` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Code that treats a STEP_STARTED event in chat output as a sign of thinking
+- **Why** The chat stream contains STEP_STARTED for a model call that produced no reasoning
+- **Fix** Detect thinking from the reasoning events in the chat stream instead of STEP_STARTED
+
+### Change 10
+
 `StreamChunkType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
 - Look for Type imports of StreamChunkType from @tanstack/ai
 - **Why** The package no longer exports the StreamChunkType type.
 - **Fix** Type the chunk kind with the EventType enum.
 
-### Change 10
+### Change 11
 
 `StreamChunkType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -80,7 +88,7 @@
 - **Why** The StreamChunkType import no longer compiles
 - **Fix** Import EventType and use it to type the chunk type value
 
-### Change 11
+### Change 12
 
 `StreamProcessor` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -88,7 +96,7 @@
 - **Why** StreamProcessor starts a new message for thinking that arrives after the STEP_FINISHED of a model call
 - **Fix** Read text and thinking parts across all messages returned by getMessages
 
-### Change 12
+### Change 13
 
 `ToolInputAvailableEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -96,7 +104,7 @@
 - **Why** The package no longer exports the ToolInputAvailableEvent type.
 - **Fix** Read the interrupt outcome on the RUN_FINISHED event.
 
-### Change 13
+### Change 14
 
 `ToolInputAvailableEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -104,7 +112,7 @@
 - **Why** The ToolInputAvailableEvent import no longer compiles
 - **Fix** Type the event as RunFinishedEvent and read the interrupt from its outcome
 
-### Change 14
+### Change 15
 
 `UsageTotals` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -112,7 +120,7 @@
 - **Why** The UsageTotals import no longer compiles
 - **Fix** Import TokenUsage and use it to type the usage value
 
-### Change 15
+### Change 16
 
 `UsageTotals` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -120,7 +128,23 @@
 - **Why** The package no longer exports the UsageTotals type.
 - **Fix** Type usage data with TokenUsage.
 
-### Change 16
+### Change 17
+
+`VideoAdapter` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for Objects typed as VideoAdapter that do not define getVideo
+- **Why** The VideoAdapter type rejects an adapter object that has no getVideo method.
+- **Fix** Define getVideo on the adapter object and return the job id and url from it.
+
+### Change 18
+
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+
+- Look for Custom adapters for chat that yield their own STEP_STARTED events to report progress
+- **Why** Middleware onChunk no longer receives a STEP_STARTED event that the adapter yields
+- **Fix** The adapter can report progress as a custom event instead, and middleware onChunk can match on that event
+
+### Change 19
 
 `chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -128,7 +152,15 @@
 - **Why** The chat options type rejects the conversationId property.
 - **Fix** Rename the conversationId option to threadId in the chat call and review the value it receives.
 
-### Change 17
+### Change 20
+
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for Calls to chat that pass the conversationId option
+- **Why** The chat options type rejects the conversationId property
+- **Fix** Rename the conversationId option to threadId in the chat call and review the value passed to it
+
+### Change 21
 
 `chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -136,7 +168,15 @@
 - **Why** The chat options type rejects an options object that has no threadId
 - **Fix** Pass a stable threadId for the conversation in the chat options
 
-### Change 18
+### Change 22
+
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+
+- Look for Custom adapters that read user message content as a string in chatStream
+- **Why** A string search on the content misses the text because the adapter receives an array of parts
+- **Fix** The adapter can read the content of each text part when the message content is an array
+
+### Change 23
 
 `chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -144,7 +184,31 @@
 - **Why** The first event of the resumed chat stream is RUN_STARTED instead of a tool event
 - **Fix** Read the tool events after the RUN_STARTED event
 
-### Change 19
+### Change 24
+
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Calls to chat that pass conversationId to identify the conversation
+- **Why** The adapter does not receive the conversationId value as its threadId.
+- **Fix** Pass the conversation identifier to chat in the threadId option.
+
+### Change 25
+
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for Calls to chat with options that have no threadId
+- **Why** The chat options type rejects a call that omits threadId.
+- **Fix** Include the conversation threadId in the options passed to chat.
+
+### Change 26
+
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for Code that treats STEP_STARTED events from chat as a sign of thinking
+- **Why** chat emits STEP_STARTED for each model call even when the adapter produces no reasoning
+- **Fix** Thinking detection in the caller can rely on the reasoning events in the chat stream
+
+### Change 27
 
 `chatParamsFromRequest` applies to `>=1.7.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -152,7 +216,7 @@
 - **Why** chatParamsFromRequest no longer returns an app metadata key that the client put on a tool message
 - **Fix** Carry client app data in forwardedProps and read it from the forwardedProps result of chatParamsFromRequest
 
-### Change 20
+### Change 28
 
 `chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -160,7 +224,7 @@
 - **Why** The result of chatParamsFromRequestBody no longer holds the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 21
+### Change 29
 
 `chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -168,7 +232,15 @@
 - **Why** The result of chatParamsFromRequestBody no longer has the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 22
+### Change 30
+
+`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for chat middleware that reads ctx.conversationId
+- **Why** The middleware context no longer carries the thread identifier in ctx.conversationId.
+- **Fix** Read ctx.threadId in the middleware and supply threadId in the chat options.
+
+### Change 31
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -176,82 +248,10 @@
 - **Why** The middleware context type has no conversationId property.
 - **Fix** Middleware reads the identifier from ctx.threadId.
 
-### Change 23
-
-`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
-
-- Look for chat calls that pass the conversationId option
-- **Why** The chat options type rejects conversationId as an unknown property.
-- **Fix** The chat call compiles when the option is named threadId.
-
-### Change 24
-
-`convertMessagesToModelMessages` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
-
-- Look for Code that reads content from convertMessagesToModelMessages as a string for a user message sent with empty text
-- **Why** convertMessagesToModelMessages returns null content for a wire user message with empty text
-- **Fix** Handle null content in the result of convertMessagesToModelMessages before using it as text
-
-### Change 25
-
-`durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
-
-- Look for Code that reads durationSeconds from a TokenUsage value
-- **Why** The durationSeconds property no longer exists on the TokenUsage type
-- **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
-
-### Change 26
-
-`durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
-
-- Look for Code that reads durationSeconds from a TokenUsage value
-- **Why** TokenUsage no longer declares durationSeconds, so reading it fails type checking
-- **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
-
-### Change 27
-
-`generateImage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
-
-- Look for generateImage calls whose options have no threadId
-- **Why** The options type of generateImage rejects an object that has no threadId.
-- **Fix** The options passed to generateImage need a threadId. In a generation route it is available from generationParamsFromRequest.
-
-### Change 28
-
-`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for generationParamsFromBody receiving a body that holds only the generation input
-- **Why** generationParamsFromBody rejects a body that holds only the generation input
-- **Fix** Place the generation input in forwardedProps and include threadId and runId in the body
-
-### Change 29
-
-`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for generationParamsFromBody receiving a body that holds only the generation input, with no threadId
-- **Why** generationParamsFromBody rejects a body that holds only the generation input
-- **Fix** Build the body as a RunAgentInput with string threadId and runId, and place the generation input in forwardedProps
-
-### Change 30
-
-`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for generationParamsFromBody receiving a body that holds only the generation input
-- **Why** generationParamsFromBody rejects a body that holds only the generation input
-- **Fix** Include string threadId and runId values in the body and place the generation input under forwardedProps
-
-### Change 31
-
-`generationParamsFromRequest` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
-
-- Look for generationParamsFromRequest reading a request body that holds only the generation input
-- **Why** generationParamsFromRequest rejects a request body that has no AG-UI envelope
-- **Fix** The request body needs an AG-UI envelope with threadId and runId around the generation input
-
 ### Change 32
 
-`getVideoJobStatus` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
-- Look for getVideoJobStatus called with a self-written adapter that defines getVideoUrl but not getVideo
-- **Why** getVideoJobStatus no longer returns the expected url when the adapter defines only getVideoUrl
-- **Fix** The adapter needs a getVideo method in place of getVideoUrl, with the url included in its returned object
+- Look for chat calls that set the conversationId option
+- **Why** The chat options type no longer has a conversationId property.
+- **Fix** Rename the conversationId option to threadId in the chat options.

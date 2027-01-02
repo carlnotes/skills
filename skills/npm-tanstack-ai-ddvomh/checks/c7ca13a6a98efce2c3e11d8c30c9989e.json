@@ -1,0 +1,8 @@
+{
+  "bad": "import { chat } from \"@tanstack/ai\";\ndeclare const options: Omit<Parameters<typeof chat>[0], \"threadId\">;\nconst input: Parameters<typeof chat>[0] = options;",
+  "diagnostic": 2741,
+  "good": "import { chat } from \"@tanstack/ai\";\ndeclare const options: Omit<Parameters<typeof chat>[0], \"threadId\">;\nconst input: Parameters<typeof chat>[0] = { ...options, threadId: \"chat\" };",
+  "identifier": "input",
+  "line": 3,
+  "mode": "types"
+}

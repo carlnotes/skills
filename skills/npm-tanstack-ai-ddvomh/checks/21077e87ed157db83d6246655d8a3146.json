@@ -1,0 +1,8 @@
+{
+  "bad": "import { chat } from \"@tanstack/ai\";\ndeclare const options: Parameters<typeof chat>[0];\nString(options.conversationId);",
+  "diagnostic": 2339,
+  "good": "import { chat } from \"@tanstack/ai\";\ndeclare const options: Parameters<typeof chat>[0];\nString(options.threadId);",
+  "identifier": "conversationId",
+  "line": 3,
+  "mode": "types"
+}
