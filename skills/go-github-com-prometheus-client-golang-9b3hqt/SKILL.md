@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/77aa7114-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 15 of 134 listed changes. See the [official guide](https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md) (Guide 1) for details.
+Covers 17 of 166 listed changes. See the [official guide](https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
@@ -28,8 +28,10 @@ Covers 15 of 134 listed changes. See the [official guide](https://github.com/pro
 - [`push.AddFromGatherer`](#change-11) · was removed. · `>=v1.0.0 <v2.0.0`
 - [`push.Collectors`](#change-12) · was removed. · `>=v1.0.0 <v2.0.0`
 - [`push.FromGatherer`](#change-13) · was removed. · `>=v1.0.0 <v2.0.0`
-- [`v1.TSDBBlocksResult`](#change-14) · Reading Status on TSDBBlocksResult fails to compile because the field is undefined. · `>=v1.25.0 <v2.0.0`
-- [`v1.TSDBBlocksResult`](#change-15) · TSDBBlocksResult has no Data field in the new release · `>=v1.25.0 <v2.0.0`
+- [`v1.RuntimeinfoResult`](#change-14) · The start timestamp of RuntimeinfoResult is a time value and its comparison with a string fails to compile · `>=v1.8.0 <v2.0.0`
+- [`v1.RuntimeinfoResult`](#change-15) · The LastConfigTime field of RuntimeinfoResult is a time value and its comparison with a string fails to compile · `>=v1.8.0 <v2.0.0`
+- [`v1.TSDBBlocksResult`](#change-16) · Reading Status on TSDBBlocksResult fails to compile because the field is undefined. · `>=v1.25.0 <v2.0.0`
+- [`v1.TSDBBlocksResult`](#change-17) · TSDBBlocksResult has no Data field in the new release · `>=v1.25.0 <v2.0.0`
 
 ## Other guides
 
@@ -141,13 +143,29 @@ Covers 15 of 134 listed changes. See the [official guide](https://github.com/pro
 
 ### Change 14
 
+`v1.RuntimeinfoResult` applies to `>=v1.8.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
+
+- Look for Code that compares the start timestamp of RuntimeinfoResult with a string
+- **Why** The start timestamp of RuntimeinfoResult is a time value and its comparison with a string fails to compile
+- **Fix** Treat the start timestamp of RuntimeinfoResult as a time value and use its zero check to detect an unset timestamp
+
+### Change 15
+
+`v1.RuntimeinfoResult` applies to `>=v1.8.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
+
+- Look for Code that compares the LastConfigTime field of RuntimeinfoResult with a string
+- **Why** The LastConfigTime field of RuntimeinfoResult is a time value and its comparison with a string fails to compile
+- **Fix** Code that reads LastConfigTime from RuntimeinfoResult can handle it as a time value and detect an unset timestamp through IsZero
+
+### Change 16
+
 `v1.TSDBBlocksResult` applies to `>=v1.25.0 <v2.0.0`. Checked through `v1.25.0`. Guide 4.
 
 - Look for Code that reads the Status field of TSDBBlocksResult
 - **Why** Reading Status on TSDBBlocksResult fails to compile because the field is undefined.
 - **Fix** Remove the read of Status and use the Blocks field that TSDBBlocksResult now contains directly.
 
-### Change 15
+### Change 17
 
 `v1.TSDBBlocksResult` applies to `>=v1.25.0 <v2.0.0`. Checked through `v1.25.0`. Guide 4.
 

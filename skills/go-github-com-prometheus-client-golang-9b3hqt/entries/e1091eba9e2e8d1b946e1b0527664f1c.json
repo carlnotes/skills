@@ -1,0 +1,16 @@
+{
+  "api": "v1.RuntimeinfoResult",
+  "changedAt": "v1.8.0",
+  "checkedThrough": "v1.25.0",
+  "fix": "Code that reads LastConfigTime from RuntimeinfoResult can handle it as a time value and detect an unset timestamp through IsZero",
+  "id": "e1091eba9e2e8d1b946e1b0527664f1c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that compares the LastConfigTime field of RuntimeinfoResult with a string",
+  "name": "github.com/prometheus/client_golang",
+  "range": ">=v1.8.0 <v2.0.0",
+  "registry": "go",
+  "source": "https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md",
+  "why": "The LastConfigTime field of RuntimeinfoResult is a time value and its comparison with a string fails to compile"
+}

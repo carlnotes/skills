@@ -1,0 +1,9 @@
+{
+  "after": "diagnostic:invalid operation",
+  "bad": "pkg.RuntimeinfoResult{}.StartTime == \"\"",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "pkg.RuntimeinfoResult{}.StartTime.IsZero()",
+  "mode": "example",
+  "packagePart": "api/prometheus/v1"
+}

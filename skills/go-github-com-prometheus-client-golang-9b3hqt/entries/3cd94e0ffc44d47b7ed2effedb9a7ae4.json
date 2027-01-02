@@ -1,0 +1,16 @@
+{
+  "api": "v1.RuntimeinfoResult",
+  "changedAt": "v1.8.0",
+  "checkedThrough": "v1.25.0",
+  "fix": "Treat the start timestamp of RuntimeinfoResult as a time value and use its zero check to detect an unset timestamp",
+  "id": "3cd94e0ffc44d47b7ed2effedb9a7ae4",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that compares the start timestamp of RuntimeinfoResult with a string",
+  "name": "github.com/prometheus/client_golang",
+  "range": ">=v1.8.0 <v2.0.0",
+  "registry": "go",
+  "source": "https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md",
+  "why": "The start timestamp of RuntimeinfoResult is a time value and its comparison with a string fails to compile"
+}
