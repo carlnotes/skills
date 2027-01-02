@@ -1,0 +1,16 @@
+{
+  "api": "custom",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Add custom and the other current content types to the list that the code accepts",
+  "id": "33acdf0b930faf647be2ed441f955fb0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that assigns the type of a ContentPart to a closed list of content types without custom",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The type of a ContentPart no longer fits a closed list that leaves out custom"
+}

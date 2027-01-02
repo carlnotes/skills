@@ -1,0 +1,16 @@
+{
+  "api": "tool",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The onChunk callback can await a promise that onInputStart resolves after it updates the shared state",
+  "id": "ba378bc7fc4a583a82a65f893a9cc712",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A tool with an async onInputStart callback that updates state read by onChunk in streamText",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The onChunk callback in streamText reads the shared state before the async onInputStart callback has updated it"
+}

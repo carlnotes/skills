@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TranscriptionEndEvent } from \"ai\";\ndeclare const event: TranscriptionEndEvent;\nconst size: number = event.audio.byteLength;\n",
+  "diagnostic": 2322,
+  "good": "import type { TranscriptionEndEvent } from \"ai\";\ndeclare const event: TranscriptionEndEvent;\nconst size: number = event.audio.byteLength ?? 0;\n",
+  "identifier": "size",
+  "line": 3,
+  "mode": "types"
+}

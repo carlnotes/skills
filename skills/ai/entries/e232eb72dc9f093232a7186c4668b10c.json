@@ -1,0 +1,16 @@
+{
+  "api": "FinishReason",
+  "changedAt": "7.0.149",
+  "checkedThrough": "7.1.23",
+  "fix": "Add interrupted to the hand-written union that receives the FinishReason value",
+  "id": "e232eb72dc9f093232a7186c4668b10c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A FinishReason value assigned to a hand-written union type that lists only the earlier finish reasons",
+  "name": "ai",
+  "range": ">=7.0.149 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The assignment fails type checking because FinishReason now includes interrupted and the hand-written union does not"
+}

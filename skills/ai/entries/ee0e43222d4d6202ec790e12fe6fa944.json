@@ -1,0 +1,16 @@
+{
+  "api": "telemetry",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Keep the metadata in an application variable and read that variable inside the onFinish callback",
+  "id": "ee0e43222d4d6202ec790e12fe6fa944",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateText onFinish callbacks that read telemetry metadata from event.metadata",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The onFinish event of generateText no longer carries the metadata from the telemetry settings"
+}

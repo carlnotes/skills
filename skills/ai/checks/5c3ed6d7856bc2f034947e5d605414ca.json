@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TranscriptionEndEvent } from \"ai\";\ndeclare const event: TranscriptionEndEvent;\nconst kind: string = event.audio.mediaType;\n",
+  "diagnostic": 2322,
+  "good": "import type { TranscriptionEndEvent } from \"ai\";\ndeclare const event: TranscriptionEndEvent;\nconst kind: string = event.audio.mediaType ?? \"unknown\";\n",
+  "identifier": "kind",
+  "line": 3,
+  "mode": "types"
+}

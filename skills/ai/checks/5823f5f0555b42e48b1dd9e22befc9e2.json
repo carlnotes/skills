@@ -1,0 +1,8 @@
+{
+  "after": "value:1",
+  "bad": "import { safeValidateUIMessages } from \"ai\"; export default async () => { const messages = [{ id: \"a\", role: \"other\", parts: [{ type: \"text\", text: \"hi\" }] }, { id: \"b\", role: \"other\", parts: [{ type: \"text\", text: \"hi\" }] }]; const r = await safeValidateUIMessages({ messages }); if (r.success) return 0; const issues = (r.error as any).cause.issues as { path: unknown[] }[]; return new Set(issues.map((i) => i.path[0])).size; }",
+  "before": "value:2",
+  "corrected": "value:2",
+  "good": "import { safeValidateUIMessages } from \"ai\"; export default async () => { const messages = [{ id: \"a\", role: \"other\", parts: [{ type: \"text\", text: \"hi\" }] }, { id: \"b\", role: \"other\", parts: [{ type: \"text\", text: \"hi\" }] }]; const results = await Promise.all(messages.map((m) => safeValidateUIMessages({ messages: [m] }))); return results.filter((r) => !r.success).length; }",
+  "mode": "runtime"
+}

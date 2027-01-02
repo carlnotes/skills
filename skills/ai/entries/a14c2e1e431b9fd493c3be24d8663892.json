@@ -1,0 +1,16 @@
+{
+  "api": "experimental_output",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Pass the same output specification to streamText through the output option",
+  "id": "a14c2e1e431b9fd493c3be24d8663892",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "streamText calls that pass the experimental_output option",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The output of streamText resolves to a plain string when the specification is passed as experimental_output"
+}

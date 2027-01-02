@@ -1,0 +1,16 @@
+{
+  "api": "safeValidateUIMessages",
+  "changedAt": "7.0.171",
+  "checkedThrough": "7.1.23",
+  "fix": "Call safeValidateUIMessages separately for each message when the app needs to report every invalid message",
+  "id": "5823f5f0555b42e48b1dd9e22befc9e2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the error cause issues from safeValidateUIMessages to list every invalid message",
+  "name": "ai",
+  "range": ">=7.0.171 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The issues from a single safeValidateUIMessages call cover only the first invalid message"
+}
