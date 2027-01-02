@@ -1,9 +1,0 @@
-{
-  "bad": "import { wrapLanguageModel } from \"ai\";\nimport { z } from \"zod\";\ntype Level = NonNullable<Parameters<ReturnType<typeof wrapLanguageModel>[\"doGenerate\"]>[0][\"reasoning\"]>;\nconst budgets: Record<Level, number> = { \"provider-default\": 0, none: 0, minimal: 1, low: 2, medium: 3, high: 4, xhigh: 5 };\nz.number().parse(budgets.high).toFixed();\n",
-  "diagnostic": 2741,
-  "good": "import { wrapLanguageModel } from \"ai\";\nimport { z } from \"zod\";\ntype Level = NonNullable<Parameters<ReturnType<typeof wrapLanguageModel>[\"doGenerate\"]>[0][\"reasoning\"]>;\nconst budgets: Record<Level, number> = { \"provider-default\": 0, none: 0, minimal: 1, low: 2, medium: 3, high: 4, xhigh: 5, max: 6 };\nz.number().parse(budgets.high).toFixed();\n",
-  "identifier": "budgets",
-  "line": 4,
-  "mode": "types",
-  "peerPackage": "zod"
-}

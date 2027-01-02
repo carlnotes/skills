@@ -1,8 +1,0 @@
-{
-  "bad": "import type { FinishReason } from 'ai';\ndeclare const handled: { stop: string; length: string; 'content-filter': string; 'tool-calls': string; error: string; other: string };\nconst labels: Record<FinishReason, string> = handled;\nlabels.stop.trim();\n",
-  "diagnostic": 2741,
-  "good": "import type { FinishReason } from 'ai';\ndeclare const handled: { stop: string; length: string; 'content-filter': string; 'tool-calls': string; error: string; other: string; interrupted: string };\nconst labels: Record<FinishReason, string> = handled;\nlabels.stop.trim();\n",
-  "identifier": "labels",
-  "line": 3,
-  "mode": "types"
-}

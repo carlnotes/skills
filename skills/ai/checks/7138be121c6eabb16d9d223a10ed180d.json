@@ -1,9 +1,0 @@
-{
-  "bad": "import type { ToolCallOptions } from \"ai\";\nimport { z } from \"zod\";\nconst schema = z.string();\nschema.parse(\"id\");",
-  "diagnostic": 2305,
-  "good": "import type { ToolExecutionOptions } from \"ai\";\nimport { z } from \"zod\";\nconst schema = z.string();\nschema.parse(\"id\");",
-  "identifier": "ToolCallOptions",
-  "line": 1,
-  "mode": "types",
-  "peerPackage": "zod"
-}

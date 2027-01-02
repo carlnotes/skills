@@ -2,37 +2,13 @@
 
 ### Change 33
 
-`experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
-
-- Look for generateText calls that pass the experimental_output option
-- **Why** generateText ignores the experimental_output option and returns the output as a plain string
-- **Fix** Pass the output specification to generateText through the output option
-
-### Change 34
-
-`experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
-
-- Look for Reads of experimental_output on the result of generateText
-- **Why** The experimental_output property on the generateText result is undefined
-- **Fix** Read the output property on the generateText result
-
-### Change 35
-
-`experimental_prepareStep` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
-
-- Look for generateText calls that pass the experimental_prepareStep option
-- **Why** generateText no longer calls the callback passed as experimental_prepareStep
-- **Fix** Rename the experimental_prepareStep option to prepareStep in generateText calls
-
-### Change 36
-
 `experimental_prepareStep` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
 - Look for generateText calls in TypeScript that include the experimental_prepareStep option
 - **Why** The generateText options type no longer accepts the experimental_prepareStep property
 - **Fix** Rename the experimental_prepareStep option to prepareStep in the generateText call
 
-### Change 37
+### Change 34
 
 `generateObject` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -40,7 +16,7 @@
 - **Why** generateObject now calls the model with a message whose text part is not a string
 - **Fix** Messages from untyped sources need a check with modelMessageSchema before they reach generateObject
 
-### Change 38
+### Change 35
 
 `generateText` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -48,7 +24,7 @@
 - **Why** generateText passes a string temperature call setting through to the model
 - **Fix** Convert the temperature call setting to a number before it reaches generateText
 
-### Change 39
+### Change 36
 
 `generateText` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -56,7 +32,7 @@
 - **Why** The file part data property seen by middleware is no longer the bare string passed to generateText
 - **Fix** Check the type tag on the file part data property and read the content from its nested data property
 
-### Change 40
+### Change 37
 
 `generateText` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -64,7 +40,7 @@
 - **Why** generateText now calls the model with a message whose text part is not a string
 - **Fix** Messages from untyped sources need a check with modelMessageSchema before they reach generateText
 
-### Change 41
+### Change 38
 
 `generateText` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -72,7 +48,7 @@
 - **Why** generateText rejects a system role entry in messages when allowSystemInMessages is unset
 - **Fix** Set allowSystemInMessages to true on generateText calls whose system messages come only from trusted server code
 
-### Change 42
+### Change 39
 
 `isToolOrDynamicToolUIPart` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -80,7 +56,7 @@
 - **Why** isToolOrDynamicToolUIPart was removed.
 - **Fix** No replacement named in the release notes
 
-### Change 43
+### Change 40
 
 `mediaType` applies to `>=7.0.163 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -88,7 +64,7 @@
 - **Why** The type of audio.mediaType now includes undefined
 - **Fix** Handle a missing audio.mediaType before using it as a string
 
-### Change 44
+### Change 41
 
 `metadata` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -96,7 +72,7 @@
 - **Why** The telemetry settings type rejects the metadata field during type checking
 - **Fix** Remove the metadata field from the telemetry settings
 
-### Change 45
+### Change 42
 
 `metadata` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -104,15 +80,7 @@
 - **Why** The metadata field in telemetry settings no longer compiles
 - **Fix** Remove the metadata field from the telemetry settings object
 
-### Change 46
-
-`ping` applies to `>=7.0.163 <8.0.0`. Checked through `7.1.23`. Guide 1.
-
-- Look for Exhaustive stream part handling that has no case for the ping variant
-- **Why** The stream part type now includes a ping variant that the exhaustive handling does not accept
-- **Fix** Handle the ping variant before the exhaustive handling of the other stream part types
-
-### Change 47
+### Change 43
 
 `prepareToolsAndToolChoice` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -120,15 +88,7 @@
 - **Why** prepareToolsAndToolChoice was removed.
 - **Fix** prepareTools and prepareToolChoice
 
-### Change 48
-
-`reasoning` applies to `>=7.0.129 <8.0.0`. Checked through `7.1.23`. Guide 1.
-
-- Look for An exhaustive Record keyed by the reasoning call option type of a model returned by wrapLanguageModel with no max key
-- **Why** The reasoning type now includes max, so a Record that lacks that key fails type checking
-- **Fix** Add a max entry to the Record keyed by the reasoning type
-
-### Change 49
+### Change 44
 
 `runtimeContext` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -136,7 +96,7 @@
 - **Why** prepareStep no longer receives the shared value under experimental_context
 - **Fix** Pass the shared value as runtimeContext and read runtimeContext inside prepareStep
 
-### Change 50
+### Change 45
 
 `safeValidateUIMessages` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -144,7 +104,7 @@
 - **Why** The issues from a single safeValidateUIMessages call cover only the first invalid message
 - **Fix** Call safeValidateUIMessages separately for each message when the app needs to report every invalid message
 
-### Change 51
+### Change 46
 
 `safeValidateUIMessages` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -152,7 +112,7 @@
 - **Why** The issue for an invalid text part has no nested errors array
 - **Fix** Read the path of the issue from safeValidateUIMessages to find the invalid field of the text part
 
-### Change 52
+### Change 47
 
 `safeValidateUIMessages` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -160,7 +120,7 @@
 - **Why** The issue for a non-JSON value in providerMetadata no longer has a nested errors array
 - **Fix** Read the message of the issue itself in place of its nested errors array
 
-### Change 53
+### Change 48
 
 `safeValidateUIMessages` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -168,7 +128,7 @@
 - **Why** safeValidateUIMessages stops at the first invalid part of a message
 - **Fix** Validate each part in its own safeValidateUIMessages call when the issues of every invalid part are needed
 
-### Change 54
+### Change 49
 
 `smoothStream` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -176,7 +136,7 @@
 - **Why** smoothStream accepts an unsupported chunking string at creation
 - **Fix** Check that an untyped chunking string is a supported value before it reaches smoothStream
 
-### Change 55
+### Change 50
 
 `streamObject` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -184,7 +144,7 @@
 - **Why** streamObject now calls the model with a message whose text part is not a string
 - **Fix** Messages from untyped sources need a check with modelMessageSchema before they reach streamObject
 
-### Change 56
+### Change 51
 
 `streamText` applies to `>=7.0.155 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -192,7 +152,7 @@
 - **Why** streamText now calls the model with a message whose text part is not a string
 - **Fix** Messages from untyped sources need a check with modelMessageSchema before they reach streamText
 
-### Change 57
+### Change 52
 
 `streamText` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -200,7 +160,7 @@
 - **Why** streamText does not reach the model for messages with a system role entry when allowSystemInMessages is unset
 - **Fix** Set allowSystemInMessages to true on streamText for trusted system messages
 
-### Change 58
+### Change 53
 
 `telemetry` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -208,7 +168,7 @@
 - **Why** The event passed to the finish callback no longer contains the telemetry function identifier
 - **Fix** Keep the function identifier in a variable in the calling code and read that variable inside the callback
 
-### Change 59
+### Change 54
 
 `telemetry` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -216,7 +176,7 @@
 - **Why** The onFinish event of generateText no longer carries the metadata from the telemetry settings
 - **Fix** Keep the metadata in an application variable and read that variable inside the onFinish callback
 
-### Change 60
+### Change 55
 
 `toUIMessageChunk` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -224,7 +184,7 @@
 - **Why** toUIMessageChunk includes the original tool execution error text in errorText by default
 - **Fix** The redactToolErrors option set to true keeps tool execution error text out of the chunk from toUIMessageChunk
 
-### Change 61
+### Change 56
 
 `toUIMessageChunk` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -232,7 +192,7 @@
 - **Why** toUIMessageChunk includes the original invalid tool call error text in errorText by default
 - **Fix** The redactToolErrors option set to true keeps invalid tool call error text out of the chunk from toUIMessageChunk
 
-### Change 62
+### Change 57
 
 `toUIMessageStream` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -240,7 +200,7 @@
 - **Why** toUIMessageStream now puts the original invalid tool call error text in the UI message chunk
 - **Fix** The redactToolErrors: true option on toUIMessageStream keeps invalid tool call error text masked
 
-### Change 63
+### Change 58
 
 `toUIMessageStream` applies to `>=7.0.171 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -248,10 +208,26 @@
 - **Why** toUIMessageStream now puts the original tool execution error text in the UI message chunk
 - **Fix** The redactToolErrors: true option on toUIMessageStream keeps tool execution error text masked
 
-### Change 64
+### Change 59
 
 `tool` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
 - Look for A tool with an async onInputStart callback that updates state read by onChunk in streamText
 - **Why** The onChunk callback in streamText reads the shared state before the async onInputStart callback has updated it
 - **Fix** The onChunk callback can await a promise that onInputStart resolves after it updates the shared state
+
+### Change 60
+
+`toolsContext` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
+
+- Look for Tool callbacks in generateText calls that depend on a shared experimental_context value
+- **Why** The shared experimental_context value is absent from the options of a generateText tool callback
+- **Fix** The value belongs in toolsContext under the tool name, with a contextSchema on the tool and the context property in its callback
+
+### Change 61
+
+`toolsContext` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
+
+- Look for Tools with a contextSchema whose toolsContext entry has a field of the wrong type
+- **Why** The tool callback is no longer reached when its toolsContext entry fails contextSchema validation
+- **Fix** The toolsContext entry for the tool needs to match the contextSchema declared on that tool
