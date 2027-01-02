@@ -98,13 +98,21 @@
 
 ### Change 13
 
+`ToolExecutionOptions` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
+
+- Look for Type annotations that use ToolExecutionOptions without a context type argument
+- **Why** A bare ToolExecutionOptions annotation fails to compile because the type is now generic over the context
+- **Fix** Supply the context type as the type argument of ToolExecutionOptions
+
+### Change 14
+
 `ToolResultOutput` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
 - Look for Tool results typed as ToolResultOutput that still include the deprecated media type part
 - **Why** A ToolResultOutput value holding the deprecated media type part fails type checking
 - **Fix** The caller can replace the deprecated media type part in ToolResultOutput with a file data part
 
-### Change 14
+### Change 15
 
 `byteLength` applies to `>=7.0.163 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -112,7 +120,7 @@
 - **Why** The type of audio.byteLength now includes undefined
 - **Fix** Handle a missing audio.byteLength before using it as a number
 
-### Change 15
+### Change 16
 
 `contextSchema` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -120,7 +128,7 @@
 - **Why** The needsApproval callback is no longer reached when the toolsContext entry fails contextSchema validation
 - **Fix** The toolsContext entry for the tool needs to match its contextSchema before the approval callback is reached
 
-### Change 16
+### Change 17
 
 `custom` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -128,7 +136,7 @@
 - **Why** The type of a ContentPart no longer fits a closed list that leaves out custom
 - **Fix** Add custom and the other current content types to the list that the code accepts
 
-### Change 17
+### Change 18
 
 `data` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -136,7 +144,7 @@
 - **Why** The data property of a file part reaching middleware is no longer a plain string
 - **Fix** Middleware reads the type tag on the data property of the file part
 
-### Change 18
+### Change 19
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -144,7 +152,7 @@
 - **Why** The generateText options type no longer accepts experimental_activeTools
 - **Fix** The generateText call needs activeTools as the option name
 
-### Change 19
+### Change 20
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -152,7 +160,7 @@
 - **Why** streamText passes a tool left out of experimental_activeTools to the model
 - **Fix** The activeTools option limits which tools streamText passes to the model
 
-### Change 20
+### Change 21
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -160,7 +168,7 @@
 - **Why** generateText passes a tool left out of experimental_activeTools to the model
 - **Fix** Rename the experimental_activeTools option to activeTools in the generateText call
 
-### Change 21
+### Change 22
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -168,7 +176,7 @@
 - **Why** The streamText options type no longer accepts experimental_activeTools
 - **Fix** The streamText call can name this option activeTools
 
-### Change 22
+### Change 23
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -176,7 +184,7 @@
 - **Why** generateText ignores experimental_activeTools and passes the full tool set to the model
 - **Fix** Rename the experimental_activeTools option to activeTools in the generateText call
 
-### Change 23
+### Change 24
 
 `experimental_context` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -184,7 +192,7 @@
 - **Why** The options parameter of a tool callback no longer has an experimental_context property
 - **Fix** The property on the tool callback options parameter is now named context
 
-### Change 24
+### Change 25
 
 `experimental_generateImage` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -192,7 +200,7 @@
 - **Why** experimental_generateImage was removed.
 - **Fix** generateImage in ai
 
-### Change 25
+### Change 26
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -200,7 +208,7 @@
 - **Why** generateText ignores the experimental_output option and returns output as a plain string
 - **Fix** Rename the experimental_output option to output in the generateText call
 
-### Change 26
+### Change 27
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -208,7 +216,7 @@
 - **Why** Reading experimental_output on a generateText result gives undefined
 - **Fix** Read the output property on the generateText result
 
-### Change 27
+### Change 28
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -216,7 +224,7 @@
 - **Why** The output of streamText resolves to a plain string when the specification is passed as experimental_output
 - **Fix** Pass the same output specification to streamText through the output option
 
-### Change 28
+### Change 29
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -224,7 +232,7 @@
 - **Why** streamText ignores experimental_output and its output promise resolves to a plain string
 - **Fix** Pass the output specification to streamText in the output option
 
-### Change 29
+### Change 30
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -232,7 +240,7 @@
 - **Why** generateText ignores the experimental_output option and returns the output as a plain string
 - **Fix** Pass the output specification to generateText through the output option
 
-### Change 30
+### Change 31
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -240,18 +248,10 @@
 - **Why** The experimental_output property on the generateText result is undefined
 - **Fix** Read the output property on the generateText result
 
-### Change 31
+### Change 32
 
 `experimental_prepareStep` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
 - Look for generateText calls that pass the experimental_prepareStep option
 - **Why** generateText no longer calls the callback passed as experimental_prepareStep
 - **Fix** Rename the experimental_prepareStep option to prepareStep in generateText calls
-
-### Change 32
-
-`experimental_prepareStep` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
-
-- Look for generateText calls in TypeScript that include the experimental_prepareStep option
-- **Why** The generateText options type no longer accepts the experimental_prepareStep property
-- **Fix** Rename the experimental_prepareStep option to prepareStep in the generateText call
