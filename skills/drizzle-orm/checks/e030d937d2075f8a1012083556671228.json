@@ -1,0 +1,8 @@
+{
+  "bad": "import type { PgVectorBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const column: PgVectorBuilderInitial<\"embedding\">;\ncolumn;",
+  "diagnostic": 2314,
+  "good": "import type { PgVectorBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const column: PgVectorBuilderInitial<\"embedding\", 3>;\ncolumn;",
+  "identifier": "PgVectorBuilderInitial",
+  "line": 2,
+  "mode": "types"
+}

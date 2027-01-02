@@ -1,0 +1,16 @@
+{
+  "api": "SQLiteTextBuilderInitial",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Supply the column length type as the third type argument of SQLiteTextBuilderInitial",
+  "id": "288fb540a793a443888ff378fbad0f6b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom wrappers that reference SQLiteTextBuilderInitial with only column name and enum type arguments",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "SQLiteTextBuilderInitial with two type arguments fails to compile"
+}

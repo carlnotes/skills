@@ -1,0 +1,8 @@
+{
+  "bad": "import type { PgBinaryVectorBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const column: PgBinaryVectorBuilderInitial<\"flags\">;\ncolumn.notNull();",
+  "diagnostic": 2314,
+  "good": "import type { PgBinaryVectorBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const column: PgBinaryVectorBuilderInitial<\"flags\", 3>;\ncolumn.notNull();",
+  "identifier": "PgBinaryVectorBuilderInitial",
+  "line": 2,
+  "mode": "types"
+}

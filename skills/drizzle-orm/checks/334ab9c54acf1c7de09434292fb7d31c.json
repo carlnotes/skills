@@ -1,0 +1,8 @@
+{
+  "bad": "import type { PgCharBuilderInitial } from 'drizzle-orm/pg-core';\ndeclare const column: PgCharBuilderInitial<'code', [string, ...string[]]>;\ncolumn.notNull();",
+  "diagnostic": 2314,
+  "good": "import type { PgCharBuilderInitial } from 'drizzle-orm/pg-core';\ndeclare const column: PgCharBuilderInitial<'code', [string, ...string[]], 10>;\ncolumn.notNull();",
+  "identifier": "PgCharBuilderInitial",
+  "line": 2,
+  "mode": "types"
+}
