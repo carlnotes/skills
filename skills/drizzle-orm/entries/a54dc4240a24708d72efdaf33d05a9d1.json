@@ -1,0 +1,16 @@
+{
+  "api": "where",
+  "changedAt": "0.29.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Call $dynamic on the update query builder before the repeated where calls",
+  "id": "a54dc4240a24708d72efdaf33d05a9d1",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An update query builder on which where is called more than once",
+  "name": "drizzle-orm",
+  "range": ">=0.29.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0",
+  "why": "The update query builder type has no where method after where has been called"
+}

@@ -1,0 +1,8 @@
+{
+  "bad": "import { QueryBuilder, integer, pgTable } from \"drizzle-orm/pg-core\";\nconst users = pgTable(\"users\", { id: integer(\"id\"), age: integer(\"age\") });\nconst query = new QueryBuilder().select().from(users).orderBy(users.id);\nquery.orderBy(users.age);",
+  "diagnostic": 2339,
+  "good": "import { QueryBuilder, integer, pgTable } from \"drizzle-orm/pg-core\";\nconst users = pgTable(\"users\", { id: integer(\"id\"), age: integer(\"age\") });\nconst query = new QueryBuilder().select().from(users).$dynamic().orderBy(users.id);\nquery.orderBy(users.age);",
+  "identifier": "orderBy",
+  "line": 4,
+  "mode": "types"
+}

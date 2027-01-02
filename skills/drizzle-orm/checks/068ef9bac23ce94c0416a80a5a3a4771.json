@@ -1,0 +1,8 @@
+{
+  "bad": "import { eq } from \"drizzle-orm\";\nimport { QueryBuilder, integer, pgTable } from \"drizzle-orm/pg-core\";\nconst users = pgTable(\"users\", { id: integer(\"id\") });\nlet query = new QueryBuilder().select().from(users);\nquery = query.where(eq(users.id, 1));",
+  "diagnostic": 2740,
+  "good": "import { eq } from \"drizzle-orm\";\nimport { QueryBuilder, integer, pgTable } from \"drizzle-orm/pg-core\";\nconst users = pgTable(\"users\", { id: integer(\"id\") });\nlet query = new QueryBuilder().select().from(users).$dynamic();\nquery = query.where(eq(users.id, 1));",
+  "identifier": "query",
+  "line": 5,
+  "mode": "types"
+}

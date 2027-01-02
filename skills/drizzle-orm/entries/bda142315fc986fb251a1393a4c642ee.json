@@ -1,0 +1,16 @@
+{
+  "api": "timestamp_with_timezone",
+  "changedAt": "0.41.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Read the column through a typed select on a table that declares it as a timestamp array with the withTimezone option",
+  "id": "bda142315fc986fb251a1393a4c642ee",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "SQL string queries on node-postgres that read a timestamp with time zone array column as a JavaScript array",
+  "name": "drizzle-orm",
+  "range": ">=0.41.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.41.0",
+  "why": "The timestamp_with_timezone array column in a raw SQL result is not a JavaScript array"
+}

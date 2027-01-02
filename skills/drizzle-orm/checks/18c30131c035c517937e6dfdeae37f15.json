@@ -1,0 +1,8 @@
+{
+  "bad": "import { eq } from \"drizzle-orm\";\nimport { QueryBuilder, integer, pgTable } from \"drizzle-orm/pg-core\";\nconst users = pgTable(\"users\", { id: integer(\"id\") });\nconst query = new QueryBuilder().select().from(users).groupBy(users.id).having(eq(users.id, 1));\nquery.having(eq(users.id, 2));",
+  "diagnostic": 2339,
+  "good": "import { eq } from \"drizzle-orm\";\nimport { QueryBuilder, integer, pgTable } from \"drizzle-orm/pg-core\";\nconst users = pgTable(\"users\", { id: integer(\"id\") });\nconst query = new QueryBuilder().select().from(users).$dynamic().groupBy(users.id).having(eq(users.id, 1));\nquery.having(eq(users.id, 2));",
+  "identifier": "having",
+  "line": 5,
+  "mode": "types"
+}

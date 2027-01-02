@@ -1,0 +1,8 @@
+{
+  "bad": "import { eq } from \"drizzle-orm\";\nimport { type PgDatabase, integer, pgTable } from \"drizzle-orm/pg-core\";\nconst users = pgTable(\"users\", { id: integer(\"id\"), age: integer(\"age\") });\ndeclare const db: PgDatabase<any, any, any>;\nconst query = db.update(users).set({ age: 1 }).where(eq(users.id, 1));\nquery.where(eq(users.id, 2));",
+  "diagnostic": 2339,
+  "good": "import { eq } from \"drizzle-orm\";\nimport { type PgDatabase, integer, pgTable } from \"drizzle-orm/pg-core\";\nconst users = pgTable(\"users\", { id: integer(\"id\"), age: integer(\"age\") });\ndeclare const db: PgDatabase<any, any, any>;\nconst query = db.update(users).set({ age: 1 }).$dynamic().where(eq(users.id, 1));\nquery.where(eq(users.id, 2));",
+  "identifier": "where",
+  "line": 6,
+  "mode": "types"
+}

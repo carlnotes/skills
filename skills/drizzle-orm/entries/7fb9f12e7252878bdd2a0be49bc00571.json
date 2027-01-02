@@ -1,0 +1,16 @@
+{
+  "api": "parsers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Date values read from the client need conversion from string to Date before any Date method call, which a date column in date mode can do",
+  "id": "7fb9f12e7252878bdd2a0be49bc00571",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that passes a postgres client to drizzle and also treats dates parsed by that client as Date objects",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "After the client is passed to drizzle, its date entry in parsers returns a string, so a Date method call on the result fails with TypeError"
+}

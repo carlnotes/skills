@@ -1,0 +1,9 @@
+{
+  "after": "value:false",
+  "bad": "import { drizzle } from \"drizzle-orm/node-postgres\";\nexport default async () => {\n  const client = { query: async (config: any) => ({ rows: [{ breaks: config.types.getTypeParser(1187, \"text\")(\"{01:00:00}\") }] }) };\n  const db = drizzle({ client: client as any });\n  const result = await db.execute(\"select breaks from shifts\");\n  return Array.isArray(result.rows[0].breaks);\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { drizzle } from \"drizzle-orm/node-postgres\";\nimport { pgTable, interval } from \"drizzle-orm/pg-core\";\nexport default async () => {\n  const shifts = pgTable(\"shifts\", { breaks: interval(\"breaks\").array() });\n  const client = { query: async (config: any) => ({ rows: [[config.types.getTypeParser(1187, \"text\")(\"{01:00:00}\")]] }) };\n  const db = drizzle({ client: client as any });\n  const rows = await db.select({ breaks: shifts.breaks }).from(shifts);\n  return Array.isArray(rows[0].breaks);\n};",
+  "mode": "runtime",
+  "peerPackage": "pg"
+}

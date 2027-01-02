@@ -1,0 +1,16 @@
+{
+  "api": "drizzle",
+  "changedAt": "0.33.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Convert the object with JSON.stringify before the json serializer on the shared client receives it",
+  "id": "59f7e0948252a8009950dae1d536fe0e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A postgres client passed to drizzle and also used directly to write objects to json columns",
+  "name": "drizzle-orm",
+  "range": ">=0.33.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.33.0",
+  "why": "The json serializer on the client passed to drizzle returns an object instead of JSON text"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "where",
+  "changedAt": "0.29.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Call $dynamic on the select query before storing it in the variable that is reassigned",
+  "id": "068ef9bac23ce94c0416a80a5a3a4771",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A let variable holding a select query that is reassigned to the result of where",
+  "name": "drizzle-orm",
+  "range": ">=0.29.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0",
+  "why": "The result of where no longer has the type of the select query variable outside dynamic mode"
+}

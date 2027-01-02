@@ -1,0 +1,9 @@
+{
+  "after": "value:false",
+  "bad": "import pg from 'pg';\nimport { drizzle } from 'drizzle-orm/node-postgres';\nexport default async () => {\n  const client: any = new pg.Client();\n  client.query = async (config: any) => ({ rows: [{ timestamp_with_timezone: config.types.getTypeParser(1185, 'text')('{\"2024-01-01 00:00:00+00\"}') }] });\n  const db = drizzle({ client });\n  const result: any = await db.execute('select timestamp_with_timezone from events');\n  return Array.isArray(result.rows[0].timestamp_with_timezone);\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import pg from 'pg';\nimport { drizzle } from 'drizzle-orm/node-postgres';\nimport { pgTable, timestamp } from 'drizzle-orm/pg-core';\nexport default async () => {\n  const client: any = new pg.Client();\n  client.query = async (config: any) => ({ rows: [[config.types.getTypeParser(1185, 'text')('{\"2024-01-01 00:00:00+00\"}')]] });\n  const db = drizzle({ client });\n  const events = pgTable('events', { timestamp_with_timezone: timestamp('timestamp_with_timezone', { withTimezone: true }).array() });\n  const rows: any = await db.select().from(events);\n  return Array.isArray(rows[0].timestamp_with_timezone);\n};",
+  "mode": "runtime",
+  "peerPackage": "pg"
+}
