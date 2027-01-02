@@ -1,0 +1,16 @@
+{
+  "api": "RUN_ERROR",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Set the message text in the top-level message field of the RUN_ERROR event",
+  "id": "541c82fdd37188f9193c4b90457b92df",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom servers that stream RUN_ERROR with the message text only inside a nested error object",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The client does not read the message nested inside the error object of a RUN_ERROR event"
+}

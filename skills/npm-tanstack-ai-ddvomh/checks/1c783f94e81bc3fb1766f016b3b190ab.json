@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ChatMiddlewareContext } from '@tanstack/ai';\ndeclare const ctx: ChatMiddlewareContext;\nconst id = ctx.conversationId;",
+  "diagnostic": 2339,
+  "good": "import type { ChatMiddlewareContext } from '@tanstack/ai';\ndeclare const ctx: ChatMiddlewareContext;\nconst id = ctx.threadId;",
+  "identifier": "conversationId",
+  "line": 3,
+  "mode": "types"
+}

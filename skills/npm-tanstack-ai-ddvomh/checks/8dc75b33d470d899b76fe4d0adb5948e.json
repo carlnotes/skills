@@ -1,0 +1,8 @@
+{
+  "after": "value:null",
+  "bad": "import { convertMessagesToModelMessages } from \"@tanstack/ai\";\nexport default async () => {\n  const input: any = [{ id: \"m1\", role: \"user\", content: \"\" }];\n  const out: any = convertMessagesToModelMessages(input);\n  return out[0].content;\n};",
+  "before": "value:\"\"",
+  "corrected": "value:\"\"",
+  "good": "import { convertMessagesToModelMessages } from \"@tanstack/ai\";\nexport default async () => {\n  const input: any = [{ id: \"m1\", role: \"user\", content: \"\" }];\n  const out: any = convertMessagesToModelMessages(input);\n  return out[0].content ?? \"\";\n};",
+  "mode": "runtime"
+}

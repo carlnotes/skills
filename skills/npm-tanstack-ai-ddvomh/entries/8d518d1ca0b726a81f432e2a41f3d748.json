@@ -1,0 +1,16 @@
+{
+  "api": "ApprovalRequestedEvent",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Type the event as RunFinishedEvent and read the interrupt from its outcome",
+  "id": "8d518d1ca0b726a81f432e2a41f3d748",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ApprovalRequestedEvent from @tanstack/ai",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The ApprovalRequestedEvent import no longer compiles"
+}

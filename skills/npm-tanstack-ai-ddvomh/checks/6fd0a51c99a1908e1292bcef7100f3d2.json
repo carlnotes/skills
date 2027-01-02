@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ApprovalRequestedEvent } from \"@tanstack/ai\";\ndeclare const event: ApprovalRequestedEvent;\nconst value: ApprovalRequestedEvent = event;",
+  "diagnostic": 2305,
+  "good": "import type { RunFinishedEvent } from \"@tanstack/ai\";\ndeclare const event: RunFinishedEvent;\nconst value = event.outcome;",
+  "identifier": "ApprovalRequestedEvent",
+  "line": 1,
+  "mode": "types"
+}

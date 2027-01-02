@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read the tool events after the RUN_STARTED event",
+  "id": "4d751b60efd99b485cb5d6520bbdee91",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that expects tool events at the start of a chat stream that resumes a pending tool call",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md",
+  "why": "The first event of the resumed chat stream is RUN_STARTED instead of a tool event"
+}

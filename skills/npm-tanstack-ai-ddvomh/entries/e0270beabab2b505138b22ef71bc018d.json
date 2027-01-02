@@ -1,0 +1,16 @@
+{
+  "api": "OtelSpanKind",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Import OtelSpanScope from @tanstack/ai/middlewares/otel for this type.",
+  "id": "e0270beabab2b505138b22ef71bc018d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of OtelSpanKind from @tanstack/ai/middlewares/otel",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md",
+  "why": "The otel middleware module no longer exports the OtelSpanKind type."
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { chatParamsFromRequest } from \"@tanstack/ai\";\nexport default async () => {\n  const req = new Request(\"http://localhost/\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ threadId: \"t1\", runId: \"r1\", state: {}, messages: [{ id: \"m1\", role: \"tool\", toolCallId: \"c1\", content: \"ok\", metadata: { reviewed: true } }], tools: [], context: [], forwardedProps: {} }) });\n  const params = await chatParamsFromRequest(req);\n  const row = params.messages[0] as any;\n  return row.metadata?.reviewed === true;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { chatParamsFromRequest } from \"@tanstack/ai\";\nexport default async () => {\n  const req = new Request(\"http://localhost/\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ threadId: \"t1\", runId: \"r1\", state: {}, messages: [{ id: \"m1\", role: \"tool\", toolCallId: \"c1\", content: \"ok\" }], tools: [], context: [], forwardedProps: { reviewed: true } }) });\n  const params = await chatParamsFromRequest(req);\n  const props = params.forwardedProps as any;\n  return props.reviewed === true;\n};",
+  "mode": "runtime"
+}

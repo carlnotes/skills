@@ -11,79 +11,54 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/ec4cb335-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 8 of 647 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
+Covers 43 of 399 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
-- [`StreamProcessor`](#change-1) · starts a new message for thinking that arrives after the STEP_FINISHED of a model call · `>=1.17.0 <2.0.0`
-- [`chat`](#change-2) · The chat options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
-- [`generationParamsFromBody`](#change-3) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
-- [`generationParamsFromBody`](#change-4) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
-- [`generationParamsFromBody`](#change-5) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
-- [`onMessagesChange`](#change-6) · stays silent when a MESSAGES_SNAPSHOT repeats the messages already held · `>=1.17.0 <2.0.0`
-- [`summarize`](#change-7) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
-- [`toolName`](#change-8) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
+- [`AGUIEventType`](references/changes-1.md#change-1) · The package no longer exports the AGUIEventType type. · `>=1.0.0 <2.0.0`
+- [`AGUIEventType`](references/changes-1.md#change-2) · The AGUIEventType import no longer compiles · `>=1.0.0 <2.0.0`
+- [`ApprovalRequestedEvent`](references/changes-1.md#change-3) · The package no longer exports the ApprovalRequestedEvent type. · `>=1.0.0 <2.0.0`
+- [`ApprovalRequestedEvent`](references/changes-1.md#change-4) · The ApprovalRequestedEvent import no longer compiles · `>=1.0.0 <2.0.0`
+- [`OtelSpanKind`](references/changes-1.md#change-5) · The otel middleware module no longer exports the OtelSpanKind type. · `>=1.0.0 <2.0.0`
+- [`OtelSpanKind`](references/changes-1.md#change-6) · The OtelSpanKind import no longer compiles · `>=1.0.0 <2.0.0`
+- [`RUN_ERROR`](references/changes-1.md#change-7) · The client does not read the message nested inside the error object of a RUN_ERROR event · `>=1.0.0 <2.0.0`
+- [`RUN_ERROR`](references/changes-1.md#change-8) · The client ignores the text inside the nested error object of a RUN_ERROR event · `>=1.0.0 <2.0.0`
+- [`StreamChunkType`](references/changes-1.md#change-9) · The package no longer exports the StreamChunkType type. · `>=1.0.0 <2.0.0`
+- [`StreamChunkType`](references/changes-1.md#change-10) · The StreamChunkType import no longer compiles · `>=1.0.0 <2.0.0`
+- [`StreamProcessor`](references/changes-1.md#change-11) · starts a new message for thinking that arrives after the STEP_FINISHED of a model call · `>=1.17.0 <2.0.0`
+- [`ToolInputAvailableEvent`](references/changes-1.md#change-12) · The package no longer exports the ToolInputAvailableEvent type. · `>=1.0.0 <2.0.0`
+- [`ToolInputAvailableEvent`](references/changes-1.md#change-13) · The ToolInputAvailableEvent import no longer compiles · `>=1.0.0 <2.0.0`
+- [`UsageTotals`](references/changes-1.md#change-14) · The UsageTotals import no longer compiles · `>=1.0.0 <2.0.0`
+- [`UsageTotals`](references/changes-1.md#change-15) · The package no longer exports the UsageTotals type. · `>=1.0.0 <2.0.0`
+- [`chat`](references/changes-1.md#change-16) · The chat options type rejects the conversationId property. · `>=1.0.0 <2.0.0`
+- [`chat`](references/changes-1.md#change-17) · The chat options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`chat`](references/changes-1.md#change-18) · The first event of the resumed chat stream is RUN_STARTED instead of a tool event · `>=1.17.0 <2.0.0`
+- [`chatParamsFromRequest`](references/changes-1.md#change-19) · no longer returns an app metadata key that the client put on a tool message · `>=1.7.0 <2.0.0`
+- [`chatParamsFromRequestBody`](references/changes-1.md#change-20) · The result of chatParamsFromRequestBody no longer holds the request context array under context · `>=1.0.0 <2.0.0`
+- [`chatParamsFromRequestBody`](references/changes-1.md#change-21) · The result of chatParamsFromRequestBody no longer has the request context array under context · `>=1.0.0 <2.0.0`
+- [`conversationId`](references/changes-1.md#change-22) · The middleware context type has no conversationId property. · `>=1.0.0 <2.0.0`
+- [`conversationId`](references/changes-1.md#change-23) · The chat options type rejects conversationId as an unknown property. · `>=1.0.0 <2.0.0`
+- [`convertMessagesToModelMessages`](references/changes-1.md#change-24) · returns null content for a wire user message with empty text · `>=1.17.0 <2.0.0`
+- [`durationSeconds`](references/changes-1.md#change-25) · The durationSeconds property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
+- [`durationSeconds`](references/changes-1.md#change-26) · TokenUsage no longer declares durationSeconds, so reading it fails type checking · `>=1.0.0 <2.0.0`
+- [`generateImage`](references/changes-1.md#change-27) · The options type of generateImage rejects an object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](references/changes-1.md#change-28) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](references/changes-1.md#change-29) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](references/changes-1.md#change-30) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`generationParamsFromRequest`](references/changes-1.md#change-31) · rejects a request body that has no AG-UI envelope · `>=1.0.0 <2.0.0`
+- [`getVideoJobStatus`](references/changes-1.md#change-32) · no longer returns the expected url when the adapter defines only getVideoUrl · `>=1.0.0 <2.0.0`
+- [`getVideoJobStatus`](references/changes-2.md#change-33) · no longer returns the url from an adapter that only implements getVideoUrl. · `>=1.0.0 <2.0.0`
+- [`getVideoUrl`](references/changes-2.md#change-34) · The VideoAdapter type no longer declares getVideoUrl · `>=1.0.0 <2.0.0`
+- [`getVideoUrl`](references/changes-2.md#change-35) · The VideoAdapter type no longer declares getVideoUrl · `>=1.0.0 <2.0.0`
+- [`onMessagesChange`](references/changes-2.md#change-36) · The onMessagesChange callback is not called when TOOL_CALL_RESULT repeats a result the chat already shows · `>=1.17.0 <2.0.0`
+- [`onMessagesChange`](references/changes-2.md#change-37) · stays silent when a MESSAGES_SNAPSHOT repeats the messages already held · `>=1.17.0 <2.0.0`
+- [`startAssistantMessage`](references/changes-2.md#change-38) · Reading an id from startAssistantMessage throws because the method is gone. · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-39) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`threadId`](references/changes-2.md#change-40) · The chat options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-2.md#change-41) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
+- [`unitsBilled`](references/changes-2.md#change-42) · The unitsBilled property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
+- [`unitsBilled`](references/changes-2.md#change-43) · TokenUsage no longer declares unitsBilled, so reading it fails type checking · `>=1.0.0 <2.0.0`
 
-### Change 1
+## Other guides
 
-`StreamProcessor` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for Code that expects one StreamProcessor message to hold earlier text and the thinking of a later model call
-- **Why** StreamProcessor starts a new message for thinking that arrives after the STEP_FINISHED of a model call
-- **Fix** Read text and thinking parts across all messages returned by getMessages
-
-### Change 2
-
-`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for chat calls whose options omit threadId
-- **Why** The chat options type rejects an options object that has no threadId
-- **Fix** Pass a stable threadId for the conversation in the chat options
-
-### Change 3
-
-`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for generationParamsFromBody receiving a body that holds only the generation input
-- **Why** generationParamsFromBody rejects a body that holds only the generation input
-- **Fix** Place the generation input in forwardedProps and include threadId and runId in the body
-
-### Change 4
-
-`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for generationParamsFromBody receiving a body that holds only the generation input, with no threadId
-- **Why** generationParamsFromBody rejects a body that holds only the generation input
-- **Fix** Build the body as a RunAgentInput with string threadId and runId, and place the generation input in forwardedProps
-
-### Change 5
-
-`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for generationParamsFromBody receiving a body that holds only the generation input
-- **Why** generationParamsFromBody rejects a body that holds only the generation input
-- **Fix** Include string threadId and runId values in the body and place the generation input under forwardedProps
-
-### Change 6
-
-`onMessagesChange` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for onMessagesChange callbacks used to detect each MESSAGES_SNAPSHOT
-- **Why** onMessagesChange stays silent when a MESSAGES_SNAPSHOT repeats the messages already held
-- **Fix** Code that needs the messages after an unchanged MESSAGES_SNAPSHOT can read them from getMessages on the StreamProcessor
-
-### Change 7
-
-`summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for summarize calls whose options omit threadId
-- **Why** The summarize options type rejects an options object that has no threadId
-- **Fix** Pass a stable threadId for the conversation in the summarize options
-
-### Change 8
-
-`toolName` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for Reads of toolName on TOOL_CALL_START chunks
-- **Why** The toolName property no longer exists on the TOOL_CALL_START chunk type
-- **Fix** The tool name is available on the toolCallName property of the chunk
+[Guide 2](https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md) · [Guide 3](https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md) · [Guide 4](https://tanstack.com/ai/latest/docs/migration/v1)

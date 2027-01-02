@@ -1,0 +1,16 @@
+{
+  "api": "durationSeconds",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read billed from TokenUsage and use its quantity when its unit is seconds",
+  "id": "d7e9874da1954cf1840e95e04b6d756b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads durationSeconds from a TokenUsage value",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md",
+  "why": "TokenUsage no longer declares durationSeconds, so reading it fails type checking"
+}

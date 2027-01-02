@@ -1,0 +1,16 @@
+{
+  "api": "getVideoUrl",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Call getVideoJobStatus with the adapter and jobId",
+  "id": "d97c0293993a88c8f4e2c206b2444ed0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "App code that calls adapter.getVideoUrl on a VideoAdapter",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The VideoAdapter type no longer declares getVideoUrl"
+}

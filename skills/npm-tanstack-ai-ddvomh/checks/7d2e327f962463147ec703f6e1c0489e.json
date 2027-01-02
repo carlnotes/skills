@@ -1,0 +1,8 @@
+{
+  "bad": "import type { VideoAdapter } from '@tanstack/ai/adapters';\ndeclare const adapter: VideoAdapter;\nvoid adapter.getVideoUrl('job');",
+  "diagnostic": 2551,
+  "good": "import { getVideoJobStatus } from '@tanstack/ai';\nimport type { VideoAdapter } from '@tanstack/ai/adapters';\ndeclare const adapter: VideoAdapter;\nvoid getVideoJobStatus({ adapter, jobId: 'job' });",
+  "identifier": "getVideoUrl",
+  "line": 3,
+  "mode": "types"
+}

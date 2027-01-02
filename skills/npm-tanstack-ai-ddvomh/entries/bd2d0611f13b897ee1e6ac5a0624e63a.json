@@ -1,0 +1,16 @@
+{
+  "api": "UsageTotals",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Import TokenUsage and use it to type the usage value",
+  "id": "bd2d0611f13b897ee1e6ac5a0624e63a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of UsageTotals from @tanstack/ai",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The UsageTotals import no longer compiles"
+}

@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TokenUsage } from \"@tanstack/ai\";\ndeclare const usage: TokenUsage;\nconst seconds = usage.durationSeconds;",
+  "diagnostic": 2339,
+  "good": "import type { TokenUsage } from \"@tanstack/ai\";\ndeclare const usage: TokenUsage;\nconst billed = usage.billed;\nconst seconds = billed?.unit === \"seconds\" ? billed.quantity : undefined;",
+  "identifier": "durationSeconds",
+  "line": 3,
+  "mode": "types"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "AGUIEventType",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Import EventType and use it to type the event type value",
+  "id": "94096b715a721018e5d1c3e88d4365fa",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of AGUIEventType from @tanstack/ai",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The AGUIEventType import no longer compiles"
+}

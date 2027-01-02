@@ -1,0 +1,16 @@
+{
+  "api": "onMessagesChange",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read the current messages with StreamProcessor getMessages after processing the event",
+  "id": "9862ee99139a925d63b2a258e3c9b9da",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that waits for onMessagesChange after each TOOL_CALL_RESULT event, including a repeated result",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md",
+  "why": "The onMessagesChange callback is not called when TOOL_CALL_RESULT repeats a result the chat already shows"
+}

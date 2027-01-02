@@ -1,0 +1,16 @@
+{
+  "api": "ApprovalRequestedEvent",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read the interrupt outcome on the RUN_FINISHED event.",
+  "id": "6fd0a51c99a1908e1292bcef7100f3d2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ApprovalRequestedEvent from @tanstack/ai",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md",
+  "why": "The package no longer exports the ApprovalRequestedEvent type."
+}

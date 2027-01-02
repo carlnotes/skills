@@ -1,0 +1,16 @@
+{
+  "api": "chatParamsFromRequest",
+  "changedAt": "1.7.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Carry client app data in forwardedProps and read it from the forwardedProps result of chatParamsFromRequest",
+  "id": "9ccaede5a1317423ce8f1d7d7c464f06",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Server code that reads app metadata from tool messages returned by chatParamsFromRequest",
+  "name": "@tanstack/ai",
+  "range": ">=1.7.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md",
+  "why": "chatParamsFromRequest no longer returns an app metadata key that the client put on a tool message"
+}

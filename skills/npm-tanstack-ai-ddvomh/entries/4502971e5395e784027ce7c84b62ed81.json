@@ -1,0 +1,16 @@
+{
+  "api": "durationSeconds",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read billed from TokenUsage and use its quantity when its unit is seconds",
+  "id": "4502971e5395e784027ce7c84b62ed81",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads durationSeconds from a TokenUsage value",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The durationSeconds property no longer exists on the TokenUsage type"
+}

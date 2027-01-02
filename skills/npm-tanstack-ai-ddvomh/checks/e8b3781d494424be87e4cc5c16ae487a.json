@@ -1,0 +1,9 @@
+{
+  "bad": "import type { OtelSpanKind } from \"@tanstack/ai/middlewares/otel\";\nimport type { Span } from \"@opentelemetry/api\";\nconst tag = (span: Span, scope: OtelSpanKind) => span.setAttribute(\"scope\", String(scope));",
+  "diagnostic": 2724,
+  "good": "import type { OtelSpanScope } from \"@tanstack/ai/middlewares/otel\";\nimport type { Span } from \"@opentelemetry/api\";\nconst tag = (span: Span, scope: OtelSpanScope) => span.setAttribute(\"scope\", String(scope));",
+  "identifier": "OtelSpanKind",
+  "line": 1,
+  "mode": "types",
+  "peerPackage": "@opentelemetry/api"
+}

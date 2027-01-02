@@ -1,0 +1,8 @@
+{
+  "bad": "import type { UsageTotals } from \"@tanstack/ai\";\nconst read = (usage: UsageTotals) => JSON.stringify(usage);",
+  "diagnostic": 2305,
+  "good": "import type { TokenUsage } from \"@tanstack/ai\";\nconst read = (usage: TokenUsage) => JSON.stringify(usage);",
+  "identifier": "UsageTotals",
+  "line": 1,
+  "mode": "types"
+}

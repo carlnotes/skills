@@ -1,0 +1,16 @@
+{
+  "api": "generationParamsFromRequest",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The request body needs an AG-UI envelope with threadId and runId around the generation input",
+  "id": "35f6828e75c17dbb6b9c1080830d8ee2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generationParamsFromRequest reading a request body that holds only the generation input",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "generationParamsFromRequest rejects a request body that has no AG-UI envelope"
+}

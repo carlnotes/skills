@@ -1,0 +1,16 @@
+{
+  "api": "convertMessagesToModelMessages",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Handle null content in the result of convertMessagesToModelMessages before using it as text",
+  "id": "8dc75b33d470d899b76fe4d0adb5948e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads content from convertMessagesToModelMessages as a string for a user message sent with empty text",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md",
+  "why": "convertMessagesToModelMessages returns null content for a wire user message with empty text"
+}

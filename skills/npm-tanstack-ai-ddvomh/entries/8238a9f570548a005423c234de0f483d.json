@@ -1,0 +1,16 @@
+{
+  "api": "getVideoJobStatus",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The adapter class needs its getVideoUrl method renamed to getVideo so that getVideoJobStatus can return the url.",
+  "id": "8238a9f570548a005423c234de0f483d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "getVideoJobStatus called with an adapter that implements getVideoUrl but not getVideo",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "getVideoJobStatus no longer returns the url from an adapter that only implements getVideoUrl."
+}

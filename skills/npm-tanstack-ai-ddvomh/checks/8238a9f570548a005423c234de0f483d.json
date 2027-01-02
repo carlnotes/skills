@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { getVideoJobStatus } from '@tanstack/ai';\nexport default async () => {\n  const adapter: any = { kind: 'video', name: 'custom', model: 'clip', getVideoStatus: async (jobId: string) => ({ jobId, status: 'completed' }), getVideoUrl: async (jobId: string) => ({ jobId, url: 'https://example.com/clip.mp4' }) };\n  const result = await getVideoJobStatus({ adapter, jobId: 'job' });\n  return result.url === 'https://example.com/clip.mp4';\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { getVideoJobStatus } from '@tanstack/ai';\nexport default async () => {\n  const adapter: any = { kind: 'video', name: 'custom', model: 'clip', getVideoStatus: async (jobId: string) => ({ jobId, status: 'completed' }), getVideo: async (jobId: string) => ({ jobId, url: 'https://example.com/clip.mp4' }) };\n  const result = await getVideoJobStatus({ adapter, jobId: 'job' });\n  return result.url === 'https://example.com/clip.mp4';\n};",
+  "mode": "runtime"
+}

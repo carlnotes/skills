@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { chatParamsFromRequestBody } from \"@tanstack/ai\";\nexport default async () => {\n  const params = await chatParamsFromRequestBody({ threadId: \"t1\", runId: \"r1\", state: {}, messages: [{ id: \"m1\", role: \"user\", content: \"hi\" }], tools: [], context: [{ description: \"locale\", value: \"en\" }], forwardedProps: {} });\n  return Array.isArray(params.context);\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { chatParamsFromRequestBody } from \"@tanstack/ai\";\nexport default async () => {\n  const params = await chatParamsFromRequestBody({ threadId: \"t1\", runId: \"r1\", state: {}, messages: [{ id: \"m1\", role: \"user\", content: \"hi\" }], tools: [], context: [{ description: \"locale\", value: \"en\" }], forwardedProps: {} });\n  return Array.isArray(params.aguiContext);\n};",
+  "mode": "runtime"
+}

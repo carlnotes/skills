@@ -1,0 +1,16 @@
+{
+  "api": "unitsBilled",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read the quantity from billed on TokenUsage and check its unit",
+  "id": "06cbdd5820775358d318d555e454cbb9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads unitsBilled from a TokenUsage value",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The unitsBilled property no longer exists on the TokenUsage type"
+}
