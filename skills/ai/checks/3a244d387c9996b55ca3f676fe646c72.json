@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ToolCallOptions } from \"ai\";\ndeclare const options: ToolCallOptions;\nconst id: string = options.toolCallId;\nvoid id;",
+  "diagnostic": 2305,
+  "good": "import type { ToolExecutionOptions } from \"ai\";\ndeclare const options: ToolExecutionOptions<any>;\nconst id: string = options.toolCallId;\nvoid id;",
+  "identifier": "ToolCallOptions",
+  "line": 1,
+  "mode": "types"
+}

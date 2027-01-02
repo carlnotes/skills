@@ -1,0 +1,16 @@
+{
+  "api": "telemetry",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Supply an entry in the integrations option of telemetry to receive events from generateText.",
+  "id": "8aecf3e1096e796443b1204f6f04d4d2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateText calls that pass a tracer in experimental_telemetry",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The tracer in experimental_telemetry receives no span from generateText."
+}

@@ -1,0 +1,16 @@
+{
+  "api": "tool",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Read state set by the tool when onChunk receives the tool result.",
+  "id": "976d460362391ada717daa30167e1a94",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "streamText callbacks that use state set by a tool while the model is still streaming text",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The tool has not executed when onChunk receives text that follows the tool call in the same model call."
+}

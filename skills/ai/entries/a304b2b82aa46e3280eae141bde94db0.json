@@ -1,0 +1,16 @@
+{
+  "api": "onFinish",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Rename the onFinish option of the UI message stream to onEnd",
+  "id": "a304b2b82aa46e3280eae141bde94db0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "UI message streams created with an onFinish callback",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The onFinish callback on a UI message stream is not called when the stream completes"
+}

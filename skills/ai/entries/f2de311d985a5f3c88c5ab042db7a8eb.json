@@ -1,0 +1,16 @@
+{
+  "api": "experimental_context",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Supply the context type as the type argument of ToolExecutionOptions and read the value from its context property",
+  "id": "f2de311d985a5f3c88c5ab042db7a8eb",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A tool callback that reads experimental_context from a parameter typed as ToolExecutionOptions with no type argument",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "Reading experimental_context through ToolExecutionOptions fails type checking when the type argument is left out"
+}
