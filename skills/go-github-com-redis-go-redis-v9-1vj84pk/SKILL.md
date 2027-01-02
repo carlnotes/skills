@@ -15,8 +15,8 @@ Covers 14 of 485 listed changes. See the [official guide](https://github.com/red
 
 ## Changes
 
-- [`DIALECT`](#change-1) · FTAggregateQuery includes DIALECT 2 in its result when DialectVersion is unset · `>=v9.8.0 <v9.14.0`
-- [`DIALECT`](#change-2) · FTAggregateQuery now appends DIALECT 2 to the aggregation arguments when DialectVersion is unset · `>=v9.8.0 <v9.12.0`
+- [`DIALECT`](#change-1) · FTAggregateQuery includes DIALECT 2 in its result when DialectVersion is unset · `>=v9.8.0 <v9.12.0`
+- [`DIALECT`](#change-2) · FTAggregateQuery now appends DIALECT 2 to the aggregation arguments when DialectVersion is unset · `>=v9.8.0 <v9.13.0`
 - [`LimitOffset`](#change-3) · FTSearchWithArgs puts a limit of 10 in the query when LimitOffset is set and Limit is 0 · `>=v9.24.0 <v10.0.0`
 - [`ParseClusterURL`](#change-4) · returns an error for a negative dialer_retry_timeout · `>=v9.24.0 <v10.0.0`
 - [`ParseFailoverURL`](#change-5) · returns an error for a plain-second read_timeout that overflows int64 nanoseconds · `>=v9.24.0 <v10.0.0`
@@ -37,7 +37,7 @@ Covers 14 of 485 listed changes. See the [official guide](https://github.com/red
 
 ### Change 1
 
-`DIALECT` applies to `>=v9.8.0 <v9.14.0`. Checked through `v9.13.0`. Guide 6.
+`DIALECT` applies to `>=v9.8.0 <v9.12.0`. Checked through `v9.11.0`. Guide 6.
 
 - Look for FTAggregateQuery calls with FTAggregateOptions that leave DialectVersion unset
 - **Why** FTAggregateQuery includes DIALECT 2 in its result when DialectVersion is unset
@@ -45,7 +45,7 @@ Covers 14 of 485 listed changes. See the [official guide](https://github.com/red
 
 ### Change 2
 
-`DIALECT` applies to `>=v9.8.0 <v9.12.0`. Checked through `v9.11.0`. Guide 6.
+`DIALECT` applies to `>=v9.8.0 <v9.13.0`. Checked through `v9.12.1`. Guide 6.
 
 - Look for FTAggregateQuery calls whose FTAggregateOptions leave DialectVersion unset
 - **Why** FTAggregateQuery now appends DIALECT 2 to the aggregation arguments when DialectVersion is unset
