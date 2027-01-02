@@ -226,13 +226,21 @@
 
 ### Change 61
 
+`streamToText` applies to `>=1.12.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Calls to streamToText that expect the text of a subagent started by a tool call
+- **Why** streamToText leaves out text events that carry subagentRunId from a subagent started by a tool call
+- **Fix** Read the subagent text from the stream chunks that have subagentRunId and combine it with the streamToText result
+
+### Change 62
+
 `summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Calls to summarize whose options object has no threadId.
 - **Why** The options type of summarize requires threadId, so a call with only an adapter and text does not compile.
 - **Fix** Pass threadId in the summarize options.
 
-### Change 62
+### Change 63
 
 `summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -240,18 +248,10 @@
 - **Why** The summarize options type rejects an options object that has no threadId
 - **Fix** Pass a stable threadId for the conversation in the summarize options
 
-### Change 63
+### Change 64
 
 `summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
 - Look for summarize calls whose options have no threadId
 - **Why** The summarize options type rejects an options object that has no threadId.
 - **Fix** Pass the conversation id as threadId in the summarize options.
-
-### Change 64
-
-`summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
-
-- Look for Calls to summarize whose options object has no threadId
-- **Why** The options type of summarize rejects an object that has no threadId.
-- **Fix** Include the conversation id as threadId in the options passed to summarize.

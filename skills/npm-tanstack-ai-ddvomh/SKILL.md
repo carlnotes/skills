@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/ec4cb335-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 71 of 426 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/docs/migration/v1.md) (Guide 1) for details.
+Covers 72 of 427 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/docs/migration/v1.md) (Guide 1) for details.
 
 ## Changes
 
@@ -75,17 +75,18 @@ Covers 71 of 426 listed changes. See the [official guide](https://github.com/Tan
 - [`outputSchema`](references/changes-2.md#change-58) · The first RUN_FINISHED event now arrives after the tool turn and before the response text · `>=1.17.0 <2.0.0`
 - [`startAssistantMessage`](references/changes-2.md#change-59) · The removed startAssistantMessage method on StreamProcessor fails with a TypeError · `>=1.0.0 <2.0.0`
 - [`startAssistantMessage`](references/changes-2.md#change-60) · Reading an id from startAssistantMessage throws because the method is gone. · `>=1.0.0 <2.0.0`
-- [`summarize`](references/changes-2.md#change-61) · The options type of summarize requires threadId, so a call with only an adapter and text does not compile. · `>=1.0.0 <2.0.0`
-- [`summarize`](references/changes-2.md#change-62) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
-- [`summarize`](references/changes-2.md#change-63) · The summarize options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
-- [`summarize`](references/changes-2.md#change-64) · The options type of summarize rejects an object that has no threadId. · `>=1.0.0 <2.0.0`
-- [`threadId`](references/changes-3.md#change-65) · The chat options type rejects an options object that lacks threadId. · `>=1.0.0 <2.0.0`
-- [`threadId`](references/changes-3.md#change-66) · The chat options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
-- [`toolName`](references/changes-3.md#change-67) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
-- [`toolName`](references/changes-3.md#change-68) · The type of a TOOL_CALL_START chunk no longer declares the toolName property. · `>=1.0.0 <2.0.0`
-- [`toolName`](references/changes-3.md#change-69) · The toolName property no longer exists on the ToolCallStartEvent type · `>=1.0.0 <2.0.0`
-- [`unitsBilled`](references/changes-3.md#change-70) · The unitsBilled property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
-- [`unitsBilled`](references/changes-3.md#change-71) · TokenUsage no longer declares unitsBilled, so reading it fails type checking · `>=1.0.0 <2.0.0`
+- [`streamToText`](references/changes-2.md#change-61) · leaves out text events that carry subagentRunId from a subagent started by a tool call · `>=1.12.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-62) · The options type of summarize requires threadId, so a call with only an adapter and text does not compile. · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-63) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-64) · The summarize options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-3.md#change-65) · The options type of summarize rejects an object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`threadId`](references/changes-3.md#change-66) · The chat options type rejects an options object that lacks threadId. · `>=1.0.0 <2.0.0`
+- [`threadId`](references/changes-3.md#change-67) · The chat options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-3.md#change-68) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-3.md#change-69) · The type of a TOOL_CALL_START chunk no longer declares the toolName property. · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-3.md#change-70) · The toolName property no longer exists on the ToolCallStartEvent type · `>=1.0.0 <2.0.0`
+- [`unitsBilled`](references/changes-3.md#change-71) · The unitsBilled property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
+- [`unitsBilled`](references/changes-3.md#change-72) · TokenUsage no longer declares unitsBilled, so reading it fails type checking · `>=1.0.0 <2.0.0`
 
 ## Other guides
 

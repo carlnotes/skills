@@ -1,0 +1,16 @@
+{
+  "api": "streamToText",
+  "changedAt": "1.12.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read the subagent text from the stream chunks that have subagentRunId and combine it with the streamToText result",
+  "id": "ecccf57d8468b08c685432f77bb84206",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to streamToText that expect the text of a subagent started by a tool call",
+  "name": "@tanstack/ai",
+  "range": ">=1.12.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/packages/ai/CHANGELOG.md",
+  "why": "streamToText leaves out text events that carry subagentRunId from a subagent started by a tool call"
+}
