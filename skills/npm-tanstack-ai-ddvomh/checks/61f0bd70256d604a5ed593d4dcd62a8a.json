@@ -1,0 +1,8 @@
+{
+  "bad": "import type { VideoAdapter } from \"@tanstack/ai/adapters\";\ndeclare const custom: Omit<VideoAdapter<string>, \"getVideo\">;\nconst adapter: VideoAdapter<string> = custom;\n",
+  "diagnostic": 2741,
+  "good": "import type { VideoAdapter } from \"@tanstack/ai/adapters\";\ndeclare const custom: Omit<VideoAdapter<string>, \"getVideo\">;\nconst adapter: VideoAdapter<string> = { ...custom, getVideo: async (jobId: string) => ({ jobId, url: jobId }) };\n",
+  "identifier": "adapter",
+  "line": 3,
+  "mode": "types"
+}

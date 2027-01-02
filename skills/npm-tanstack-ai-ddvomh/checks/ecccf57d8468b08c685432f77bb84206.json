@@ -1,0 +1,8 @@
+{
+  "after": "value:\"parent\"",
+  "bad": "import { streamToText } from '@tanstack/ai';\nexport default async () => {\n  const chunks: any[] = [\n    { type: 'TEXT_MESSAGE_CONTENT', messageId: 'm1', delta: 'child ', subagentRunId: 'r1' },\n    { type: 'TEXT_MESSAGE_CONTENT', messageId: 'm2', delta: 'parent' }\n  ];\n  async function* stream(): any { yield* chunks; }\n  return await streamToText(stream());\n};",
+  "before": "value:\"child parent\"",
+  "corrected": "value:\"child parent\"",
+  "good": "import { streamToText } from '@tanstack/ai';\nexport default async () => {\n  const chunks: any[] = [\n    { type: 'TEXT_MESSAGE_CONTENT', messageId: 'm1', delta: 'child ', subagentRunId: 'r1' },\n    { type: 'TEXT_MESSAGE_CONTENT', messageId: 'm2', delta: 'parent' }\n  ];\n  async function* stream(): any { yield* chunks; }\n  const text = await streamToText(stream());\n  const nested = chunks.filter((c) => c.type === 'TEXT_MESSAGE_CONTENT' && c.subagentRunId).map((c) => c.delta).join('');\n  return nested + text;\n};",
+  "mode": "runtime"
+}
