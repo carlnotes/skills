@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass the schemas to z.function through the input and output options and expect the invalid_type issue code for an argument of the wrong type.",
+  "id": "72604ec64758041aa0dd45c5b5bb2f63",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling that expects the invalid_arguments code from a z.function wrapper with positional schemas",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "A wrapper built by z.function with a positional argument schema runs its callback on an invalid argument."
+}

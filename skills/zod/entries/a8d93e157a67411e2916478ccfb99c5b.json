@@ -1,0 +1,16 @@
+{
+  "api": "z.coerce",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "A z.coerce.boolean() field with .default() declares the fallback for a missing key",
+  "id": "a8d93e157a67411e2916478ccfb99c5b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Object schemas with a z.coerce.boolean() field that parse input where the key can be missing",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Parsing an object without the key of a z.coerce.boolean() field throws a ZodError"
+}

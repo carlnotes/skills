@@ -1,0 +1,8 @@
+{
+  "after": "value:true",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.string().min(5).default(\"abc\");\n  return schema.safeParse(undefined).success;\n};",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.string().min(5).prefault(\"abc\");\n  return schema.safeParse(undefined).success;\n};",
+  "mode": "runtime"
+}

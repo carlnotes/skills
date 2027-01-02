@@ -1,0 +1,16 @@
+{
+  "api": "default",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "A schema declared with .prefault() in place of .default() applies its checks to the fallback value.",
+  "id": "152a90881c2c338ec77bb8b1981952c2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas with checks where the .default() value does not satisfy those checks",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "For undefined input, .default() returns its fallback value without applying the schema checks."
+}

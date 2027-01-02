@@ -1,0 +1,8 @@
+{
+  "after": "value:\"ok\"",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const greet = z.function(z.tuple([z.string()]), z.string()).implement((name) => \"ok\");\n  try {\n    return greet(1 as any);\n  } catch (error) {\n    return (error as any).issues[0].code;\n  }\n};",
+  "before": "value:\"invalid_arguments\"",
+  "corrected": "value:\"invalid_type\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const greet = z.function({ input: [z.string()], output: z.string() }).implement((name) => \"ok\");\n  try {\n    return greet(1 as any);\n  } catch (error) {\n    return (error as any).issues[0].code;\n  }\n};",
+  "mode": "runtime"
+}

@@ -220,11 +220,27 @@
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
+- Look for Schemas with checks where the .default() value does not satisfy those checks
+- **Why** For undefined input, .default() returns its fallback value without applying the schema checks.
+- **Fix** A schema declared with .prefault() in place of .default() applies its checks to the fallback value.
+
+### Change 61
+
+`default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Object schemas with an empty object passed to .default() whose fields declare their own defaults
+- **Why** The object given to .default() is returned for undefined input without the defaults of its nested fields.
+- **Fix** Replace the outer .default() with .prefault() so the fallback object is parsed and its field defaults are filled in.
+
+### Change 62
+
+`default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
 - Look for A schema that calls .default() after .transform() with a fallback of the input type
 - **Why** The .default() method returns its fallback for undefined input without applying the transform.
 - **Fix** Replacing .default() with .prefault() passes the fallback through the transform.
 
-### Change 61
+### Change 63
 
 `default` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -232,26 +248,10 @@
 - **Why** The compiler rejects a default() argument that does not match the output type of the schema.
 - **Fix** Pass the input-typed value to prefault().
 
-### Change 62
+### Change 64
 
 `defaultError` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Error maps passed to setErrorMap that read ctx.defaultError from a second parameter
 - **Why** The compiler rejects an error map with a required ctx parameter when it is passed to setErrorMap
 - **Fix** The error map can drop the ctx parameter and return its own message as a plain string
-
-### Change 63
-
-`error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Schemas created with a required_error option to customize the message for a missing value
-- **Why** The required_error message is absent from the issue reported when the value is undefined
-- **Fix** Replace required_error with an error function that returns the custom message when the issue input is undefined
-
-### Change 64
-
-`error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Schemas created with the invalid_type_error option
-- **Why** The custom message in invalid_type_error is absent from the issue reported for input of the wrong type
-- **Fix** The custom message for input of the wrong type belongs in the error option of the schema

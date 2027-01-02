@@ -1,0 +1,16 @@
+{
+  "api": "default",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replace the outer .default() with .prefault() so the fallback object is parsed and its field defaults are filled in.",
+  "id": "830e820c7c18e794386e177a39cdd386",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Object schemas with an empty object passed to .default() whose fields declare their own defaults",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The object given to .default() is returned for undefined input without the defaults of its nested fields."
+}
