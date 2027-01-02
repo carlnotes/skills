@@ -1,0 +1,16 @@
+{
+  "api": "TrieRouter",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.8",
+  "fix": "Use a named parameter with a pattern that requires more text after the literal part",
+  "id": "e3d93c35fe8c868437010ceb4d61c02d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "TrieRouter routes with a * at the end of a segment that also has literal text",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md",
+  "why": "TrieRouter returns a handler when the path has only the literal text of the wildcard segment"
+}

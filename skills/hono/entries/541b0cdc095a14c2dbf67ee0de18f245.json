@@ -1,0 +1,16 @@
+{
+  "api": "c.req.json",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.8",
+  "fix": "Property edits belong on a shallow copy of the c.req.json result so later reads keep the parsed top-level values",
+  "id": "541b0cdc095a14c2dbf67ee0de18f245",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Handlers or middleware that edit the object from c.req.json and later call c.req.json again on the same request",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md",
+  "why": "A later c.req.json call returns the same object with the earlier edits still in it"
+}

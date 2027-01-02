@@ -1,0 +1,8 @@
+{
+  "after": "value:\"changed\"",
+  "bad": "import { Hono } from 'hono';\nexport default async () => {\n  const app = new Hono();\n  app.post('/', async (c) => {\n    const body = await c.req.json<{ name: string }>();\n    body.name = 'changed';\n    const again = await c.req.json<{ name: string }>();\n    return c.text(again.name);\n  });\n  const res = await app.request('/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{\"name\":\"original\"}' });\n  return await res.text();\n};",
+  "before": "value:\"original\"",
+  "corrected": "value:\"original\"",
+  "good": "import { Hono } from 'hono';\nexport default async () => {\n  const app = new Hono();\n  app.post('/', async (c) => {\n    const body = { ...(await c.req.json<{ name: string }>()) };\n    body.name = 'changed';\n    const again = await c.req.json<{ name: string }>();\n    return c.text(again.name);\n  });\n  const res = await app.request('/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{\"name\":\"original\"}' });\n  return await res.text();\n};",
+  "mode": "runtime"
+}

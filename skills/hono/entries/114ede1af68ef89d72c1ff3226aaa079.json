@@ -1,0 +1,16 @@
+{
+  "api": "SSG_DISABLED_RESPONSE",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.8",
+  "fix": "X_HONO_DISABLE_SSG_HEADER_KEY in hono/ssg",
+  "id": "114ede1af68ef89d72c1ff3226aaa079",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of SSG_DISABLED_RESPONSE.",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md",
+  "why": "SSG_DISABLED_RESPONSE was removed."
+}
