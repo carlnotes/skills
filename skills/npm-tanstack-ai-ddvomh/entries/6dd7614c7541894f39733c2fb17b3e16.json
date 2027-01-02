@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Skip the STEP_STARTED event before reading the start of the text message",
+  "id": "6dd7614c7541894f39733c2fb17b3e16",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads events from a chat stream by position",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/packages/ai/CHANGELOG.md",
+  "why": "The event after RUN_STARTED is now STEP_STARTED instead of the start of the text message"
+}

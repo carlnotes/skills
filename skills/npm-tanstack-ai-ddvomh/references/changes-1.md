@@ -2,7 +2,7 @@
 
 ### Change 1
 
-`AGUIEventType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`AGUIEventType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Type imports of AGUIEventType from @tanstack/ai
 - **Why** The package no longer exports the AGUIEventType type.
@@ -10,7 +10,7 @@
 
 ### Change 2
 
-`AGUIEventType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`AGUIEventType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Type imports of AGUIEventType from @tanstack/ai
 - **Why** The AGUIEventType import no longer compiles
@@ -18,7 +18,7 @@
 
 ### Change 3
 
-`ApprovalRequestedEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`ApprovalRequestedEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Type imports of ApprovalRequestedEvent from @tanstack/ai
 - **Why** The package no longer exports the ApprovalRequestedEvent type.
@@ -26,7 +26,7 @@
 
 ### Change 4
 
-`ApprovalRequestedEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`ApprovalRequestedEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Type imports of ApprovalRequestedEvent from @tanstack/ai
 - **Why** The ApprovalRequestedEvent import no longer compiles
@@ -34,7 +34,7 @@
 
 ### Change 5
 
-`BaseVideoAdapter` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`BaseVideoAdapter` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Classes that extend BaseVideoAdapter and implement getVideoUrl without getVideo
 - **Why** A concrete BaseVideoAdapter subclass without getVideo no longer compiles
@@ -42,7 +42,7 @@
 
 ### Change 6
 
-`ImageUsage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`ImageUsage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Type imports of ImageUsage from @tanstack/ai
 - **Why** The ImageUsage type is no longer exported from @tanstack/ai
@@ -58,7 +58,7 @@
 
 ### Change 8
 
-`OtelSpanKind` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`OtelSpanKind` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Type imports of OtelSpanKind from @tanstack/ai/middlewares/otel
 - **Why** The otel middleware module no longer exports the OtelSpanKind type.
@@ -66,7 +66,7 @@
 
 ### Change 9
 
-`OtelSpanKind` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`OtelSpanKind` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Type imports of OtelSpanKind from @tanstack/ai/middlewares/otel
 - **Why** The OtelSpanKind import no longer compiles
@@ -74,7 +74,7 @@
 
 ### Change 10
 
-`RUN_ERROR` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`RUN_ERROR` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Custom servers that stream RUN_ERROR with the message text only inside a nested error object
 - **Why** The client does not read the message nested inside the error object of a RUN_ERROR event
@@ -82,7 +82,7 @@
 
 ### Change 11
 
-`RUN_ERROR` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`RUN_ERROR` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for RUN_ERROR events that hold their text only inside a nested error object
 - **Why** The client ignores the text inside the nested error object of a RUN_ERROR event
@@ -90,7 +90,7 @@
 
 ### Change 12
 
-`StreamChunkType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`StreamChunkType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Type imports of StreamChunkType from @tanstack/ai
 - **Why** The package no longer exports the StreamChunkType type.
@@ -98,7 +98,7 @@
 
 ### Change 13
 
-`StreamChunkType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`StreamChunkType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Type imports of StreamChunkType from @tanstack/ai
 - **Why** The StreamChunkType import no longer compiles
@@ -106,7 +106,7 @@
 
 ### Change 14
 
-`StreamProcessor` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+`StreamProcessor` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
 - Look for Code that expects one StreamProcessor message to hold earlier text and the thinking of a later model call
 - **Why** StreamProcessor starts a new message for thinking that arrives after the STEP_FINISHED of a model call
@@ -114,7 +114,7 @@
 
 ### Change 15
 
-`ToolInputAvailableEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`ToolInputAvailableEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Type imports of ToolInputAvailableEvent from @tanstack/ai
 - **Why** The package no longer exports the ToolInputAvailableEvent type.
@@ -122,7 +122,7 @@
 
 ### Change 16
 
-`ToolInputAvailableEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`ToolInputAvailableEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Type imports of ToolInputAvailableEvent from @tanstack/ai
 - **Why** The ToolInputAvailableEvent import no longer compiles
@@ -130,7 +130,7 @@
 
 ### Change 17
 
-`UsageTotals` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`UsageTotals` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Type imports of UsageTotals from @tanstack/ai
 - **Why** The UsageTotals import no longer compiles
@@ -138,7 +138,7 @@
 
 ### Change 18
 
-`UsageTotals` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`UsageTotals` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Type imports of UsageTotals from @tanstack/ai
 - **Why** The package no longer exports the UsageTotals type.
@@ -146,7 +146,7 @@
 
 ### Change 19
 
-`VideoAdapter` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`VideoAdapter` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Custom objects typed as VideoAdapter that have no getVideo method
 - **Why** An object without getVideo is no longer assignable to VideoAdapter
@@ -154,104 +154,104 @@
 
 ### Change 20
 
-`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for A custom adapter that searches user message content as a string when chat receives several text parts
+- **Why** The text search on the message content misses because the content is now an array of parts
+- **Fix** Handle array content in the adapter and search the content of each text part
+
+### Change 21
+
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for chat calls that pass the conversationId option
 - **Why** The chat options type rejects the conversationId property.
 - **Fix** Rename the conversationId option to threadId in the chat call and review the value it receives.
 
-### Change 21
+### Change 22
 
-`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Calls to chat whose options object has no threadId
 - **Why** The options type of chat rejects an object that has no threadId.
 - **Fix** Include the conversation id as threadId in the options passed to chat.
 
-### Change 22
+### Change 23
 
-`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
 - Look for chat calls whose options omit threadId
 - **Why** The chat options type rejects an options object that has no threadId
 - **Fix** Pass a stable threadId for the conversation in the chat options
 
-### Change 23
+### Change 24
 
-`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
 
 - Look for Code that expects tool events at the start of a chat stream that resumes a pending tool call
 - **Why** The first event of the resumed chat stream is RUN_STARTED instead of a tool event
 - **Fix** Read the tool events after the RUN_STARTED event
 
-### Change 24
+### Change 25
 
-`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Code that reads the chat stream and treats STEP_STARTED as the start of thinking
 - **Why** The chat stream contains a STEP_STARTED event for a model call that has no reasoning
 - **Fix** Detect thinking in the chat stream from its reasoning events instead of STEP_STARTED
 
-### Change 25
+### Change 26
 
-`chatParamsFromRequest` applies to `>=1.7.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Code that reads events from a chat stream by position
+- **Why** The event after RUN_STARTED is now STEP_STARTED instead of the start of the text message
+- **Fix** Skip the STEP_STARTED event before reading the start of the text message
+
+### Change 27
+
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for A custom adapter that yields its own STEP_STARTED event through chat
+- **Why** The STEP_STARTED event from the adapter no longer reaches the reader of the chat stream
+- **Fix** Yield adapter progress as a custom event and read it by its name in the chat stream
+
+### Change 28
+
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Code that treats the opening event of a chat stream as model output when a custom adapter sends no RUN_STARTED
+- **Why** The opening event of the chat stream is now RUN_STARTED instead of the event the adapter yields
+- **Fix** Skip the RUN_STARTED event before reading the opening model event from the chat stream
+
+### Change 29
+
+`chatParamsFromRequest` applies to `>=1.7.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
 
 - Look for Server code that reads app metadata from tool messages returned by chatParamsFromRequest
 - **Why** chatParamsFromRequest no longer returns an app metadata key that the client put on a tool message
 - **Fix** Carry client app data in forwardedProps and read it from the forwardedProps result of chatParamsFromRequest
 
-### Change 26
+### Change 30
 
-`chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+`chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Server code that reads context from the result of chatParamsFromRequestBody
 - **Why** The result of chatParamsFromRequestBody no longer holds the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 27
+### Change 31
 
-`chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Server code that reads context from the result of chatParamsFromRequestBody
 - **Why** The result of chatParamsFromRequestBody no longer has the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 28
+### Change 32
 
-`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Middleware that reads ctx.conversationId
 - **Why** The middleware context type has no conversationId property.
 - **Fix** Middleware reads the identifier from ctx.threadId.
-
-### Change 29
-
-`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
-
-- Look for chat calls that pass the conversationId option
-- **Why** The chat options type rejects conversationId as an unknown property.
-- **Fix** Rename the option to threadId and pass the thread id of the conversation.
-
-### Change 30
-
-`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
-
-- Look for Code that reads or sets conversationId on a TextOptions value
-- **Why** The TextOptions type no longer declares conversationId
-- **Fix** Use the threadId property on TextOptions in place of conversationId
-
-### Change 31
-
-`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for Chat middleware that reads ctx.conversationId
-- **Why** ctx.conversationId does not hold the conversation id inside chat middleware.
-- **Fix** Pass threadId to chat and read ctx.threadId in the middleware.
-
-### Change 32
-
-`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
-
-- Look for chat calls that pass the conversationId option
-- **Why** The chat options type rejects conversationId as an unknown property.
-- **Fix** The chat call compiles when the option is named threadId.

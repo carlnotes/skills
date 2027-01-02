@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Yield adapter progress as a custom event and read it by its name in the chat stream",
+  "id": "afa0c90ee18926818783e591cf181bd2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A custom adapter that yields its own STEP_STARTED event through chat",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/packages/ai/CHANGELOG.md",
+  "why": "The STEP_STARTED event from the adapter no longer reaches the reader of the chat stream"
+}
