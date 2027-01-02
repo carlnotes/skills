@@ -1,8 +1,8 @@
 {
   "after": "value:false",
-  "bad": "import { build } from \"vite\";\nexport default async () => {\n  try {\n    await build({ configFile: false, logLevel: \"silent\", plugins: [{ name: \"content-check\", buildStart() { this.error(new Error(\"Invalid content\")); } }], build: { write: false, rollupOptions: { input: \"entry\" } } });\n    return \"built\";\n  } catch (e: any) {\n    return e.code === \"PLUGIN_ERROR\";\n  }\n};",
+  "bad": "import { build } from \"vite\";\nexport default async () => {\n  try {\n    await build({ configFile: false, envDir: false, publicDir: false, logLevel: \"silent\", plugins: [{ name: \"content-check\", enforce: \"pre\", resolveId(id) { return id === \"virtual:entry\" ? id : null; }, load() { return this.error(\"Invalid content\"); } }], build: { write: false, minify: false, rollupOptions: { input: \"virtual:entry\" } } });\n    return \"built\";\n  } catch (e: any) {\n    return e.code === \"PLUGIN_ERROR\";\n  }\n};",
   "before": "value:true",
   "corrected": "value:true",
-  "good": "import { build } from \"vite\";\nexport default async () => {\n  try {\n    await build({ configFile: false, logLevel: \"silent\", plugins: [{ name: \"content-check\", buildStart() { this.error(new Error(\"Invalid content\")); } }], build: { write: false, rollupOptions: { input: \"entry\" } } });\n    return \"built\";\n  } catch (e: any) {\n    return e.errors.some((error: any) => error.code === \"PLUGIN_ERROR\");\n  }\n};",
+  "good": "import { build } from \"vite\";\nexport default async () => {\n  try {\n    await build({ configFile: false, envDir: false, publicDir: false, logLevel: \"silent\", plugins: [{ name: \"content-check\", enforce: \"pre\", resolveId(id) { return id === \"virtual:entry\" ? id : null; }, load() { return this.error(\"Invalid content\"); } }], build: { write: false, minify: false, rollupOptions: { input: \"virtual:entry\" } } });\n    return \"built\";\n  } catch (e: any) {\n    return e.errors.some((error: any) => error.code === \"PLUGIN_ERROR\");\n  }\n};",
   "mode": "runtime"
 }
