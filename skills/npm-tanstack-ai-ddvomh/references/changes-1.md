@@ -162,13 +162,21 @@
 
 ### Change 21
 
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for chat calls that omit threadId and rely on the server to create one
+- **Why** The chat call throws an Error when its options omit threadId.
+- **Fix** Pass the threadId of the conversation in the chat options.
+
+### Change 22
+
 `chatParamsFromRequest` applies to `>=1.7.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
 
 - Look for Server code that reads app metadata from tool messages returned by chatParamsFromRequest
 - **Why** chatParamsFromRequest no longer returns an app metadata key that the client put on a tool message
 - **Fix** Carry client app data in forwardedProps and read it from the forwardedProps result of chatParamsFromRequest
 
-### Change 22
+### Change 23
 
 `chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -176,7 +184,7 @@
 - **Why** The result of chatParamsFromRequestBody no longer holds the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 23
+### Change 24
 
 `chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -184,7 +192,7 @@
 - **Why** The result of chatParamsFromRequestBody no longer has the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 24
+### Change 25
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -192,7 +200,7 @@
 - **Why** The middleware context no longer exposes the configured conversation identifier as conversationId.
 - **Fix** Pass threadId to chat and read ctx.threadId in the middleware hook.
 
-### Change 25
+### Change 26
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -200,7 +208,7 @@
 - **Why** The middleware context type has no conversationId property.
 - **Fix** Middleware reads the identifier from ctx.threadId.
 
-### Change 26
+### Change 27
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -208,7 +216,7 @@
 - **Why** The chat options type rejects conversationId as an unknown property.
 - **Fix** Rename the option to threadId and pass the thread id of the conversation.
 
-### Change 27
+### Change 28
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -216,7 +224,7 @@
 - **Why** The TextOptions type no longer declares conversationId
 - **Fix** Use the threadId property on TextOptions in place of conversationId
 
-### Change 28
+### Change 29
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -224,7 +232,7 @@
 - **Why** The chat options type rejects conversationId as an unknown property.
 - **Fix** The chat call compiles when the option is named threadId.
 
-### Change 29
+### Change 30
 
 `convertMessagesToModelMessages` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
 
@@ -232,7 +240,7 @@
 - **Why** convertMessagesToModelMessages returns null content for a wire user message with empty text
 - **Fix** Handle null content in the result of convertMessagesToModelMessages before using it as text
 
-### Change 30
+### Change 31
 
 `durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -240,18 +248,10 @@
 - **Why** The durationSeconds property no longer exists on the TokenUsage type
 - **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
 
-### Change 31
+### Change 32
 
 `durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Code that reads durationSeconds from a TokenUsage value
 - **Why** TokenUsage no longer declares durationSeconds, so reading it fails type checking
 - **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
-
-### Change 32
-
-`generateImage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
-
-- Look for generateImage calls whose options have no threadId
-- **Why** The options type of generateImage rejects an object that has no threadId.
-- **Fix** The options passed to generateImage need a threadId. In a generation route it is available from generationParamsFromRequest.
