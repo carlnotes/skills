@@ -1,0 +1,8 @@
+{
+  "bad": "import { generateImage } from '@tanstack/ai';\ndeclare const options: Omit<Parameters<typeof generateImage>[0], 'threadId'>;\ngenerateImage(options);",
+  "diagnostic": 2345,
+  "good": "import { generateImage } from '@tanstack/ai';\ndeclare const options: Omit<Parameters<typeof generateImage>[0], 'threadId'>;\ngenerateImage({ ...options, threadId: 'conversation' });",
+  "identifier": "options",
+  "line": 3,
+  "mode": "types"
+}

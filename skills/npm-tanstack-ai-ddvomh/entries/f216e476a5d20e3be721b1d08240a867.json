@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Thinking detection in the caller can rely on the reasoning events in the chat stream",
+  "id": "f216e476a5d20e3be721b1d08240a867",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that treats STEP_STARTED events from chat as a sign of thinking",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "chat emits STEP_STARTED for each model call even when the adapter produces no reasoning"
+}
