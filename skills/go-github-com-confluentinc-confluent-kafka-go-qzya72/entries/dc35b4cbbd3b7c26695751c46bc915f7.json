@@ -1,0 +1,16 @@
+{
+  "api": "schemaregistry.Config",
+  "changedAt": "v2.5.0",
+  "checkedThrough": "v2.16.1",
+  "fix": "Build the configuration with NewConfig, which takes the registry URL and sets SchemaRegistryURL",
+  "id": "dc35b4cbbd3b7c26695751c46bc915f7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "schemaregistry.Config composite literals that set SchemaRegistryURL by name",
+  "name": "github.com/confluentinc/confluent-kafka-go/v2",
+  "range": ">=v2.5.0 <v3.0.0",
+  "registry": "go",
+  "source": "https://github.com/confluentinc/confluent-kafka-go/blob/3bead54cc43d5440eb6dee6bde9629f67d244f57/CHANGELOG.md",
+  "why": "A Config literal that names SchemaRegistryURL fails to compile with an unknown field error"
+}
