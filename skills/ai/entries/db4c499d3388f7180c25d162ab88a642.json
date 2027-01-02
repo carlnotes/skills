@@ -1,0 +1,16 @@
+{
+  "api": "data",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Check the type tag on data and read the URL from its url property",
+  "id": "db4c499d3388f7180c25d162ab88a642",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Middleware that checks whether the data property of a file part is a URL object",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The data property of a file part supplied as a URL is no longer itself a URL object in middleware"
+}

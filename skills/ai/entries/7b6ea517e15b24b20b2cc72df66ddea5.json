@@ -1,0 +1,16 @@
+{
+  "api": "experimental_context",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Read the context from the variable the caller already holds instead of from the onStepFinish event",
+  "id": "7b6ea517e15b24b20b2cc72df66ddea5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An onStepFinish callback on generateText that reads experimental_context from its event",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The onStepFinish event no longer carries the experimental_context value passed to generateText"
+}

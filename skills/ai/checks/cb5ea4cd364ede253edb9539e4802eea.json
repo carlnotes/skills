@@ -1,0 +1,8 @@
+{
+  "after": "value:null",
+  "bad": "import { generateText } from \"ai\";\nimport { MockLanguageModelV3 } from \"ai/test\";\nexport default async () => {\n  const model = new MockLanguageModelV3({ doGenerate: async () => ({ content: [{ type: \"text\", text: \"ok\" }], finishReason: { unified: \"stop\", raw: \"stop\" }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) });\n  const functionId = \"summary\";\n  let seen: any = \"unset\";\n  await generateText({ model, prompt: \"hi\", experimental_telemetry: { functionId }, onStepFinish: (event: any) => { seen = event.functionId ?? null; } });\n  return seen;\n};",
+  "before": "value:\"summary\"",
+  "corrected": "value:\"summary\"",
+  "good": "import { generateText } from \"ai\";\nimport { MockLanguageModelV3 } from \"ai/test\";\nexport default async () => {\n  const model = new MockLanguageModelV3({ doGenerate: async () => ({ content: [{ type: \"text\", text: \"ok\" }], finishReason: { unified: \"stop\", raw: \"stop\" }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) });\n  const functionId = \"summary\";\n  let seen: any = \"unset\";\n  await generateText({ model, prompt: \"hi\", experimental_telemetry: { functionId }, onStepFinish: () => { seen = functionId; } });\n  return seen;\n};",
+  "mode": "runtime"
+}

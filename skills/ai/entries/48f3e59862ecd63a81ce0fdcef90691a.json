@@ -1,0 +1,16 @@
+{
+  "api": "Experimental_Sandbox",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Change the imported type name and its annotations to Experimental_SandboxSession.",
+  "id": "48f3e59862ecd63a81ce0fdcef90691a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of Experimental_Sandbox from ai",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The type import of Experimental_Sandbox no longer resolves to an exported member."
+}

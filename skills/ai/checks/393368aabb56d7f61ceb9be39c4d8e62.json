@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { toolModelMessageSchema } from 'ai';\nexport default async () => {\n  const ToolResultOutput = { type: 'content', value: [{ type: 'media', data: 'aGk=', mediaType: 'image/png' }] };\n  return toolModelMessageSchema.safeParse({ role: 'tool', content: [{ type: 'tool-result', toolCallId: 'c', toolName: 't', output: ToolResultOutput }] }).success;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { toolModelMessageSchema } from 'ai';\nexport default async () => {\n  const ToolResultOutput = { type: 'content', value: [{ type: 'file-data', data: 'aGk=', mediaType: 'image/png' }] };\n  return toolModelMessageSchema.safeParse({ role: 'tool', content: [{ type: 'tool-result', toolCallId: 'c', toolName: 't', output: ToolResultOutput }] }).success;\n};",
+  "mode": "runtime"
+}

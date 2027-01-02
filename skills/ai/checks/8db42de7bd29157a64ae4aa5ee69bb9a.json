@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TextStreamPart, ToolSet } from 'ai';\ndeclare const part: TextStreamPart<ToolSet>;\ntype Known = Exclude<TextStreamPart<ToolSet>['type'], 'ping'>;\nconst kind: Known = part.type;\n",
+  "diagnostic": 2322,
+  "good": "import type { TextStreamPart, ToolSet } from 'ai';\ndeclare const part: TextStreamPart<ToolSet>;\ntype Known = Exclude<TextStreamPart<ToolSet>['type'], 'ping'>;\nif (part.type !== 'ping') {\n  const kind: Known = part.type;\n}\n",
+  "identifier": "kind",
+  "line": 4,
+  "mode": "types"
+}

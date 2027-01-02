@@ -1,0 +1,8 @@
+{
+  "after": "error:Error",
+  "bad": "import { DefaultChatTransport } from \"ai\";\nexport default async () => {\n  const transport = new DefaultChatTransport({ api: \"data:text/plain,chat\" });\n  const stream = await transport.reconnectToStream({ chatId: \"..\" });\n  return stream !== null;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { DefaultChatTransport } from \"ai\";\nexport default async () => {\n  const transport = new DefaultChatTransport({\n    api: \"data:text/plain,chat\",\n    prepareReconnectToStreamRequest: (options) => ({ api: options.api + \"-resume-\" + options.id })\n  });\n  const stream = await transport.reconnectToStream({ chatId: \"..\" });\n  return stream !== null;\n};",
+  "mode": "runtime"
+}

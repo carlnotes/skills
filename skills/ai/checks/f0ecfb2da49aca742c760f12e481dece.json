@@ -1,0 +1,9 @@
+{
+  "after": "value:false",
+  "bad": "import { tool, validateUIMessages } from 'ai';\nimport { z } from 'zod';\nexport default async () => {\n  const messages = await validateUIMessages({\n    messages: [{ id: 'm1', role: 'assistant', parts: [{ type: 'tool-lookup', toolCallId: 'c1', state: 'output-error', errorText: 'failed' }] }],\n    tools: { lookup: tool({ inputSchema: z.object({ city: z.string() }) }) }\n  });\n  return messages[0].parts[0].type === 'tool-lookup';\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { tool, validateUIMessages, isToolUIPart, getToolName } from 'ai';\nimport { z } from 'zod';\nexport default async () => {\n  const messages = await validateUIMessages({\n    messages: [{ id: 'm1', role: 'assistant', parts: [{ type: 'tool-lookup', toolCallId: 'c1', state: 'output-error', errorText: 'failed' }] }],\n    tools: { lookup: tool({ inputSchema: z.object({ city: z.string() }) }) }\n  });\n  const part = messages[0].parts[0];\n  return isToolUIPart(part) && getToolName(part) === 'lookup';\n};",
+  "mode": "runtime",
+  "peerPackage": "zod"
+}

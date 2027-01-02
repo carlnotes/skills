@@ -1,0 +1,16 @@
+{
+  "api": "runtimeContext",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Pass the shared value as runtimeContext and read runtimeContext from the onFinish event",
+  "id": "802cd1d75cae3028aeb0fe79ddc9b170",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateText calls that pass experimental_context and read it from the onFinish event",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The onFinish event no longer contains the shared value under experimental_context"
+}

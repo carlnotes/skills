@@ -1,0 +1,16 @@
+{
+  "api": "tool",
+  "changedAt": "7.0.83",
+  "checkedThrough": "7.1.23",
+  "fix": "Identify the saved part with isToolUIPart and getToolName in place of a match on the static part type",
+  "id": "f0ecfb2da49aca742c760f12e481dece",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that loads saved messages with validateUIMessages and matches the static part type of a tool whose saved error has no input",
+  "name": "ai",
+  "range": ">=7.0.83 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "A saved tool error with a missing required input loads as a dynamic tool part, so a match on its static part type fails"
+}

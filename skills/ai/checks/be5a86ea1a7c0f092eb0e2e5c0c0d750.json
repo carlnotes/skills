@@ -1,0 +1,8 @@
+{
+  "bad": "import { generateText } from \"ai\";\ntype Level = NonNullable<Parameters<typeof generateText>[0][\"reasoning\"]>;\nconst labels: Record<Level, number> = { \"provider-default\": 0, none: 1, minimal: 2, low: 3, medium: 4, high: 5, xhigh: 6 };\n",
+  "diagnostic": 2741,
+  "good": "import { generateText } from \"ai\";\ntype Level = NonNullable<Parameters<typeof generateText>[0][\"reasoning\"]>;\nconst labels: Record<Level, number> = { \"provider-default\": 0, none: 1, minimal: 2, low: 3, medium: 4, high: 5, xhigh: 6, max: 7 };\n",
+  "identifier": "labels",
+  "line": 3,
+  "mode": "types"
+}

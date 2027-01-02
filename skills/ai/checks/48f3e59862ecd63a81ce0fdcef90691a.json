@@ -1,0 +1,8 @@
+{
+  "bad": "import type { Experimental_Sandbox } from \"ai\";\ndeclare const sandbox: Experimental_Sandbox;\nvoid sandbox;",
+  "diagnostic": 2305,
+  "good": "import type { Experimental_SandboxSession } from \"ai\";\ndeclare const sandbox: Experimental_SandboxSession;\nvoid sandbox;",
+  "identifier": "Experimental_Sandbox",
+  "line": 1,
+  "mode": "types"
+}

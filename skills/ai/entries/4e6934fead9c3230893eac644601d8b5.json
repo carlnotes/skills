@@ -1,0 +1,16 @@
+{
+  "api": "reasoning",
+  "changedAt": "7.0.129",
+  "checkedThrough": "7.1.23",
+  "fix": "Add a max case to the exhaustive switch over the reasoning type",
+  "id": "4e6934fead9c3230893eac644601d8b5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An exhaustive switch over the reasoning type of generateText that has no max case",
+  "name": "ai",
+  "range": ">=7.0.129 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The widened reasoning type leaves max unhandled in the exhaustive switch"
+}

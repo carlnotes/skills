@@ -1,0 +1,16 @@
+{
+  "api": "tool",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "State from the tool is available once the toolResults promise on the streamText result has resolved",
+  "id": "026cbf075b56a6f3be1f8ea7ed663a3b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An onChunk callback in streamText that depends on state a tool sets during the model stream",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The state from the tool is not yet set when onChunk in streamText receives a text chunk"
+}

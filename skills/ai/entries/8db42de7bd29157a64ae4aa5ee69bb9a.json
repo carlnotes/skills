@@ -1,0 +1,16 @@
+{
+  "api": "ping",
+  "changedAt": "7.0.163",
+  "checkedThrough": "7.1.23",
+  "fix": "Handle the ping variant before passing the part type to code that accepts only the earlier part types",
+  "id": "8db42de7bd29157a64ae4aa5ee69bb9a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Exhaustive handling of the type field on TextStreamPart values with no ping case",
+  "name": "ai",
+  "range": ">=7.0.163 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The type field of a stream part now includes ping, which a closed list of the earlier part types does not accept"
+}

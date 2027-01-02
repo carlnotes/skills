@@ -1,0 +1,8 @@
+{
+  "bad": "import type { Experimental_SandboxSession } from 'ai';\ndeclare const custom: Omit<Experimental_SandboxSession, 'stat' | 'listDirectory' | 'deleteFile'>;\nconst session: Experimental_SandboxSession = custom;",
+  "diagnostic": 2739,
+  "good": "import type { Experimental_SandboxSession } from 'ai';\ndeclare const custom: Omit<Experimental_SandboxSession, 'stat' | 'listDirectory' | 'deleteFile'>;\ndeclare const added: Pick<Experimental_SandboxSession, 'stat' | 'listDirectory' | 'deleteFile'>;\nconst session: Experimental_SandboxSession = { ...custom, ...added };",
+  "identifier": "session",
+  "line": 3,
+  "mode": "types"
+}

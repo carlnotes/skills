@@ -1,0 +1,8 @@
+{
+  "bad": "import { generateText } from \"ai\";\ntype Level = NonNullable<Parameters<typeof generateText>[0][\"reasoning\"]>;\ndeclare const level: Level;\nswitch (level) {\n  case \"provider-default\": case \"none\": case \"minimal\": case \"low\": case \"medium\": case \"high\": case \"xhigh\": break;\n  default: { const unhandled: never = level; void unhandled; }\n}",
+  "diagnostic": 2322,
+  "good": "import { generateText } from \"ai\";\ntype Level = NonNullable<Parameters<typeof generateText>[0][\"reasoning\"]>;\ndeclare const level: Level;\nswitch (level) {\n  case \"provider-default\": case \"none\": case \"minimal\": case \"low\": case \"medium\": case \"high\": case \"xhigh\": case \"max\": break;\n  default: { const unhandled: never = level; void unhandled; }\n}",
+  "identifier": "unhandled",
+  "line": 6,
+  "mode": "types"
+}

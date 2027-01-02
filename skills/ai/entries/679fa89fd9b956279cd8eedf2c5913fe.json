@@ -1,0 +1,16 @@
+{
+  "api": "prepareReconnectToStreamRequest",
+  "changedAt": "7.0.122",
+  "checkedThrough": "7.1.23",
+  "fix": "Return a custom URL from prepareReconnectToStreamRequest when a chatId can be a standalone dot segment",
+  "id": "679fa89fd9b956279cd8eedf2c5913fe",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "DefaultChatTransport calls to reconnectToStream where chatId is only dots and no prepareReconnectToStreamRequest option is set",
+  "name": "ai",
+  "range": ">=7.0.122 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The default reconnectToStream call throws for a chatId that is a standalone dot segment"
+}

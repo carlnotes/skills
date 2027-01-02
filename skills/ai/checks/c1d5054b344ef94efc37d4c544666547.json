@@ -1,0 +1,8 @@
+{
+  "after": "value:2",
+  "bad": "import { validateUIMessages } from \"ai\";\nexport default async () => {\n  const cache = { hits: 1 };\n  const messages: any = [{ id: \"m1\", role: \"assistant\", parts: [{ type: \"text\", text: \"hi\", providerMetadata: { acme: { cache } } }] }];\n  const result: any = await validateUIMessages({ messages });\n  result[0].parts[0].providerMetadata.acme.cache.hits = 2;\n  return cache.hits;\n};",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { validateUIMessages } from \"ai\";\nexport default async () => {\n  const cache = { hits: 1 };\n  const messages: any = [{ id: \"m1\", role: \"assistant\", parts: [{ type: \"text\", text: \"hi\", providerMetadata: { acme: { cache } } }] }];\n  const result: any = JSON.parse(JSON.stringify(await validateUIMessages({ messages })));\n  result[0].parts[0].providerMetadata.acme.cache.hits = 2;\n  return cache.hits;\n};",
+  "mode": "runtime"
+}

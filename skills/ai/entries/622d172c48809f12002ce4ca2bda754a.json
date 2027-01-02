@@ -1,0 +1,16 @@
+{
+  "api": "telemetry",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The onStepFinish callback can read the metadata from a variable declared in the scope around the generateText call",
+  "id": "622d172c48809f12002ce4ca2bda754a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "An onStepFinish callback of generateText that reads metadata from its event",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The onStepFinish event no longer contains the metadata from the telemetry settings"
+}
