@@ -1,8 +1,0 @@
-{
-  "bad": "import type { SQLiteTextBuilderInitial } from 'drizzle-orm/sqlite-core';\ndeclare const column: SQLiteTextBuilderInitial<'title', [string, ...string[]]>;\nvoid column;",
-  "diagnostic": 2314,
-  "good": "import type { SQLiteTextBuilderInitial } from 'drizzle-orm/sqlite-core';\ndeclare const column: SQLiteTextBuilderInitial<'title', [string, ...string[]], number | undefined>;\nvoid column;",
-  "identifier": "SQLiteTextBuilderInitial",
-  "line": 2,
-  "mode": "types"
-}

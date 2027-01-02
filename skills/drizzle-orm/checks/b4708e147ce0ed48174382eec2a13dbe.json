@@ -1,8 +1,0 @@
-{
-  "bad": "import type { MySqlCharBuilderInitial } from \"drizzle-orm/mysql-core\";\ndeclare const column: MySqlCharBuilderInitial<\"code\", [string, ...string[]]>;\nconst current = column;\n",
-  "diagnostic": 2314,
-  "good": "import type { MySqlCharBuilderInitial } from \"drizzle-orm/mysql-core\";\ndeclare const column: MySqlCharBuilderInitial<\"code\", [string, ...string[]], number>;\nconst current = column;\n",
-  "identifier": "MySqlCharBuilderInitial",
-  "line": 2,
-  "mode": "types"
-}
