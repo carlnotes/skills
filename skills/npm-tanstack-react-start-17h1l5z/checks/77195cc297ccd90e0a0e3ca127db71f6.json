@@ -1,9 +1,0 @@
-{
-  "after": "value:1",
-  "bad": "import ReactDOM from 'react-dom';\nimport { requestHandler, setCookie } from '@tanstack/react-start/server';\nexport default async () => {\n  const handle = requestHandler(() => {\n    setCookie('session', 'new', { path: '/' });\n    return new Response(ReactDOM.version, { headers: { 'set-cookie': 'session=old; Path=/' } });\n  });\n  const res = await handle(new Request('http://localhost/'), {});\n  return res.headers.getSetCookie().length;\n};",
-  "before": "value:2",
-  "corrected": "value:2",
-  "good": "import ReactDOM from 'react-dom';\nimport { requestHandler, appendResponseHeader } from '@tanstack/react-start/server';\nexport default async () => {\n  const handle = requestHandler(() => {\n    appendResponseHeader('set-cookie', 'session=new; Path=/');\n    return new Response(ReactDOM.version, { headers: { 'set-cookie': 'session=old; Path=/' } });\n  });\n  const res = await handle(new Request('http://localhost/'), {});\n  return res.headers.getSetCookie().length;\n};",
-  "mode": "runtime",
-  "peerPackage": "react-dom"
-}

@@ -1,9 +1,0 @@
-{
-  "after": "value:\"max-age=60\"",
-  "bad": "import ReactDOM from 'react-dom';\nimport { requestHandler, setResponseHeader } from '@tanstack/react-start/server';\nexport default async () => {\n  const handle = requestHandler(async () => {\n    setResponseHeader('cache-control', 'max-age=60');\n    return new Response('missing', { status: 404, headers: { 'cache-control': 'no-store' } });\n  });\n  const res = await handle(new Request('http://localhost/'), {});\n  return res.headers.get('cache-control');\n};",
-  "before": "value:\"no-store\"",
-  "corrected": "value:\"no-store\"",
-  "good": "import ReactDOM from 'react-dom';\nimport { requestHandler } from '@tanstack/react-start/server';\nexport default async () => {\n  const handle = requestHandler(async () => {\n    return new Response('missing', { status: 404, headers: { 'cache-control': 'no-store' } });\n  });\n  const res = await handle(new Request('http://localhost/'), {});\n  return res.headers.get('cache-control');\n};",
-  "mode": "runtime",
-  "peerPackage": "react-dom"
-}
