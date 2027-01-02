@@ -1,9 +1,0 @@
-{
-  "after": "value:{\"type\":\"*prometheus.noObjectivesSummary\"}",
-  "bad": "pkg.NewSummary(pkg.SummaryOpts{Name: \"latency\", Help: \"latency\"})",
-  "before": "value:{\"type\":\"*prometheus.summary\"}",
-  "corrected": "value:{\"type\":\"*prometheus.summary\"}",
-  "good": "pkg.NewSummary(pkg.SummaryOpts{Name: \"latency\", Help: \"latency\", Objectives: map[float64]float64{0.5: 0.05}})",
-  "mode": "example",
-  "packagePart": "prometheus"
-}

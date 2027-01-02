@@ -1,6 +1,6 @@
 ---
 name: go-github-com-prometheus-client-golang-9b3hqt
-description: Lists tested changes in the go package github.com/prometheus/client_golang, versions v1.0.0 to v1.25.0, with fixes. Use when writing, reviewing or upgrading code that imports github.com/prometheus/client_golang.
+description: Lists tested changes in the go package github.com/prometheus/client_golang, versions v1.8.0 to v1.25.0, with fixes. Use when writing, reviewing or upgrading code that imports github.com/prometheus/client_golang.
 ---
 
 # github.com/prometheus/client_golang
@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/77aa7114-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 17 of 166 listed changes. See the [official guide](https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md) (Guide 1) for details.
+Covers 12 of 166 listed changes. See the [official guide](https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
@@ -23,15 +23,10 @@ Covers 17 of 166 listed changes. See the [official guide](https://github.com/pro
 - [`minimum`](#change-6) · The minimum runtime version is 1.20. · `>=v1.19.0 <v1.21.0`
 - [`minimum`](#change-7) · The minimum runtime version is 1.25. · `>=v1.24.0 <v1.25.0`
 - [`minimum`](#change-8) · The minimum runtime version is 1.19. · `>=v1.17.0 <v1.19.0`
-- [`prometheus.SummaryOpts`](#change-9) · NewSummary builds a summary without objectives when SummaryOpts leaves Objectives unset · `>=v1.0.0 <v2.0.0`
-- [`prometheus.SummaryOpts`](#change-10) · SummaryOpts that takes its Objectives from DefObjectives no longer compiles because the name is undefined · `>=v1.0.0 <v2.0.0`
-- [`push.AddFromGatherer`](#change-11) · was removed. · `>=v1.0.0 <v2.0.0`
-- [`push.Collectors`](#change-12) · was removed. · `>=v1.0.0 <v2.0.0`
-- [`push.FromGatherer`](#change-13) · was removed. · `>=v1.0.0 <v2.0.0`
-- [`v1.RuntimeinfoResult`](#change-14) · The start timestamp of RuntimeinfoResult is a time value and its comparison with a string fails to compile · `>=v1.8.0 <v2.0.0`
-- [`v1.RuntimeinfoResult`](#change-15) · The LastConfigTime field of RuntimeinfoResult is a time value and its comparison with a string fails to compile · `>=v1.8.0 <v2.0.0`
-- [`v1.TSDBBlocksResult`](#change-16) · Reading Status on TSDBBlocksResult fails to compile because the field is undefined. · `>=v1.25.0 <v2.0.0`
-- [`v1.TSDBBlocksResult`](#change-17) · TSDBBlocksResult has no Data field in the new release · `>=v1.25.0 <v2.0.0`
+- [`v1.RuntimeinfoResult`](#change-9) · The start timestamp of RuntimeinfoResult is a time value and its comparison with a string fails to compile · `>=v1.8.0 <v2.0.0`
+- [`v1.RuntimeinfoResult`](#change-10) · The LastConfigTime field of RuntimeinfoResult is a time value and its comparison with a string fails to compile · `>=v1.8.0 <v2.0.0`
+- [`v1.TSDBBlocksResult`](#change-11) · Reading Status on TSDBBlocksResult fails to compile because the field is undefined. · `>=v1.25.0 <v2.0.0`
+- [`v1.TSDBBlocksResult`](#change-12) · TSDBBlocksResult has no Data field in the new release · `>=v1.25.0 <v2.0.0`
 
 ## Other guides
 
@@ -103,53 +98,13 @@ Covers 17 of 166 listed changes. See the [official guide](https://github.com/pro
 
 ### Change 9
 
-`prometheus.SummaryOpts` applies to `>=v1.0.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
-
-- Look for NewSummary called with SummaryOpts that leaves Objectives unset
-- **Why** NewSummary builds a summary without objectives when SummaryOpts leaves Objectives unset
-- **Fix** Set Objectives explicitly in SummaryOpts for each summary that needs quantiles
-
-### Change 10
-
-`prometheus.SummaryOpts` applies to `>=v1.0.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
-
-- Look for SummaryOpts with Objectives taken from prometheus.DefObjectives
-- **Why** SummaryOpts that takes its Objectives from DefObjectives no longer compiles because the name is undefined
-- **Fix** Set Objectives explicitly in SummaryOpts with a map of quantiles to allowed errors
-
-### Change 11
-
-`push.AddFromGatherer` applies to `>=v1.0.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
-
-- Look for Uses of push.AddFromGatherer.
-- **Why** push.AddFromGatherer was removed.
-- **Fix** Remove this reference from affected code.
-
-### Change 12
-
-`push.Collectors` applies to `>=v1.0.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
-
-- Look for Uses of push.Collectors.
-- **Why** push.Collectors was removed.
-- **Fix** Remove this reference from affected code.
-
-### Change 13
-
-`push.FromGatherer` applies to `>=v1.0.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
-
-- Look for Uses of push.FromGatherer.
-- **Why** push.FromGatherer was removed.
-- **Fix** Remove this reference from affected code.
-
-### Change 14
-
 `v1.RuntimeinfoResult` applies to `>=v1.8.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
 
 - Look for Code that compares the start timestamp of RuntimeinfoResult with a string
 - **Why** The start timestamp of RuntimeinfoResult is a time value and its comparison with a string fails to compile
 - **Fix** Treat the start timestamp of RuntimeinfoResult as a time value and use its zero check to detect an unset timestamp
 
-### Change 15
+### Change 10
 
 `v1.RuntimeinfoResult` applies to `>=v1.8.0 <v2.0.0`. Checked through `v1.25.0`. Guide 1.
 
@@ -157,7 +112,7 @@ Covers 17 of 166 listed changes. See the [official guide](https://github.com/pro
 - **Why** The LastConfigTime field of RuntimeinfoResult is a time value and its comparison with a string fails to compile
 - **Fix** Code that reads LastConfigTime from RuntimeinfoResult can handle it as a time value and detect an unset timestamp through IsZero
 
-### Change 16
+### Change 11
 
 `v1.TSDBBlocksResult` applies to `>=v1.25.0 <v2.0.0`. Checked through `v1.25.0`. Guide 4.
 
@@ -165,7 +120,7 @@ Covers 17 of 166 listed changes. See the [official guide](https://github.com/pro
 - **Why** Reading Status on TSDBBlocksResult fails to compile because the field is undefined.
 - **Fix** Remove the read of Status and use the Blocks field that TSDBBlocksResult now contains directly.
 
-### Change 17
+### Change 12
 
 `v1.TSDBBlocksResult` applies to `>=v1.25.0 <v2.0.0`. Checked through `v1.25.0`. Guide 4.
 
