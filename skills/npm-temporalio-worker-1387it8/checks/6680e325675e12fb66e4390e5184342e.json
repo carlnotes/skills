@@ -1,0 +1,8 @@
+{
+  "after": "value:0",
+  "bad": "import { appendDefaultInterceptors } from '@temporalio/worker';\nexport default async () => { return (appendDefaultInterceptors({}).activityInbound ?? []).length; };",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { appendDefaultInterceptors } from '@temporalio/worker';\nexport default async () => { const logger = { log() {}, trace() {}, debug() {}, info() {}, warn() {}, error() {} }; return (appendDefaultInterceptors({}, logger).activityInbound ?? []).length; };",
+  "mode": "runtime"
+}

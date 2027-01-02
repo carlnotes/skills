@@ -1,0 +1,5 @@
+{
+  "member": "isFlushableLogger",
+  "mode": "export",
+  "path": "@temporalio/worker/lib/logger"
+}
