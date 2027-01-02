@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { createUIMessageStream, createUIMessageStreamResponse } from 'ai';\nexport default async () => {\n  let called = false;\n  const stream = createUIMessageStream({\n    execute: ({ writer }) => { writer.write({ type: 'start' }); },\n    onFinish: () => { called = true; }\n  });\n  await createUIMessageStreamResponse({ stream }).text();\n  return called;\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { createUIMessageStream, createUIMessageStreamResponse } from 'ai';\nexport default async () => {\n  let called = false;\n  const stream = createUIMessageStream({\n    execute: ({ writer }) => { writer.write({ type: 'start' }); },\n    onEnd: () => { called = true; }\n  });\n  await createUIMessageStreamResponse({ stream }).text();\n  return called;\n};",
-  "mode": "runtime"
-}

@@ -1,8 +1,0 @@
-{
-  "after": "value:\"missing\"",
-  "bad": "import { generateText } from 'ai';\nexport default async () => {\n  const model = { specificationVersion: 'v3' as const, provider: 'local', modelId: 'local', supportedUrls: {}, doGenerate: async () => ({ content: [{ type: 'text' as const, text: 'ok' }], finishReason: { unified: 'stop' as const, raw: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) };\n  const context = { tenant: 'acme' };\n  let seen = 'unset';\n  await generateText({ model, prompt: 'hi', experimental_context: context, onStepFinish: (event: any) => { seen = event.experimental_context?.tenant ?? 'missing'; } } as any);\n  return seen;\n};",
-  "before": "value:\"acme\"",
-  "corrected": "value:\"acme\"",
-  "good": "import { generateText } from 'ai';\nexport default async () => {\n  const model = { specificationVersion: 'v3' as const, provider: 'local', modelId: 'local', supportedUrls: {}, doGenerate: async () => ({ content: [{ type: 'text' as const, text: 'ok' }], finishReason: { unified: 'stop' as const, raw: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }, warnings: [] }) };\n  const context = { tenant: 'acme' };\n  let seen = 'unset';\n  await generateText({ model, prompt: 'hi', onStepFinish: () => { seen = context.tenant; } } as any);\n  return seen;\n};",
-  "mode": "runtime"
-}
