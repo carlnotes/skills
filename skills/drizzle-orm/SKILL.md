@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/aa5b8abb-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 49 of 121 listed changes. See the [official guide](https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0) (Guide 1) for details.
+Covers 49 of 110 listed changes. See the [official guide](https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0) (Guide 1) for details.
 
 ## Changes
 
