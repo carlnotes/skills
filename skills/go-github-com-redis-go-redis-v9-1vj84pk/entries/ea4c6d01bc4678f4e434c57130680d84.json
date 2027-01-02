@@ -1,0 +1,16 @@
+{
+  "api": "LimitOffset",
+  "changedAt": "v9.24.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "Set CountOnly in FTSearchOptions where the search should return no documents",
+  "id": "ea4c6d01bc4678f4e434c57130680d84",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "FTSearchOptions values that set LimitOffset and leave Limit at 0",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.24.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.24.0",
+  "why": "FTSearchWithArgs puts a limit of 10 in the query when LimitOffset is set and Limit is 0"
+}
