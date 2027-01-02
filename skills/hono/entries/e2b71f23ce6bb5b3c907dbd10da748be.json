@@ -1,0 +1,16 @@
+{
+  "api": "onError",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.8",
+  "fix": "Move the handling of the thrown string into app.onError, where err.cause holds the original value",
+  "id": "e2b71f23ce6bb5b3c907dbd10da748be",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Middleware registered with app.use that throws a string, with a catch block around app.request reading it",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md",
+  "why": "A string thrown by middleware now goes to onError, so the catch block around app.request does not receive it"
+}

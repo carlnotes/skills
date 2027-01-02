@@ -1,0 +1,8 @@
+{
+  "after": "value:404",
+  "bad": "import { Hono } from \"hono\"\nimport { LinearRouter } from \"hono/router/linear-router\"\nexport default async () => {\n  const app = new Hono({ router: new LinearRouter() })\n  app.get(\"/wild/*/card\", (c) => c.text(\"card\"))\n  const res = await app.request(\"http://localhost/wild//card\")\n  return res.status\n}",
+  "before": "value:200",
+  "corrected": "value:200",
+  "good": "import { Hono } from \"hono\"\nimport { LinearRouter } from \"hono/router/linear-router\"\nexport default async () => {\n  const app = new Hono({ router: new LinearRouter() })\n  app.get(\"/wild/*/card\", (c) => c.text(\"card\"))\n  app.get(\"/wild//card\", (c) => c.text(\"card\"))\n  const res = await app.request(\"http://localhost/wild//card\")\n  return res.status\n}",
+  "mode": "runtime"
+}
