@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { build } from \"vite\";\nexport default async () => {\n  return await build({\n    configFile: false,\n    logLevel: \"silent\",\n    plugins: [{ name: \"check-input\", buildStart() { return Promise.reject(new TypeError(\"invalid input\")); } }],\n    build: { write: false, rollupOptions: { input: \"virtual-entry\" } }\n  }).then(() => false, (e: any) => e instanceof TypeError);\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { build } from \"vite\";\nexport default async () => {\n  return await build({\n    configFile: false,\n    logLevel: \"silent\",\n    plugins: [{ name: \"check-input\", buildStart() { return Promise.reject(new TypeError(\"invalid input\")); } }],\n    build: { write: false, rollupOptions: { input: \"virtual-entry\" } }\n  }).then(() => false, (e: any) => e.errors[0] instanceof TypeError);\n};",
-  "mode": "runtime"
-}

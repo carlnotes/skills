@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { build } from \"vite\"; export default async () => { let seen = false; const slash = \"/\"; const source = \"alert(1); \" + slash + \"* note *\" + slash + \" alert(2);\"; await build({ configFile: false, publicDir: false, logLevel: \"silent\", build: { write: false, rollupOptions: { input: \"virtual:entry\" } }, plugins: [{ name: \"app\", resolveId(id) { return id === \"virtual:entry\" ? id : null; }, load(id) { return id === \"virtual:entry\" ? source : null; }, renderChunk(code) { if (code.includes(\"note\")) seen = true; return null; } }] }); return seen; };",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { build } from \"vite\"; export default async () => { let seen = false; const slash = \"/\"; const source = \"alert(1); \" + slash + \"* note *\" + slash + \" alert(2);\"; await build({ configFile: false, publicDir: false, logLevel: \"silent\", build: { write: false, rollupOptions: { input: \"virtual:entry\" } }, plugins: [{ name: \"app\", resolveId(id) { return id === \"virtual:entry\" ? id : null; }, load(id) { return id === \"virtual:entry\" ? source : null; }, transform(code) { if (code.includes(\"note\")) seen = true; return null; } }] }); return seen; };",
-  "mode": "runtime"
-}

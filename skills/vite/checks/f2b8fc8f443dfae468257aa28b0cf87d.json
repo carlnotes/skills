@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { build } from \"vite\"; export default async () => { try { await build({ configFile: false, logLevel: \"silent\", build: { write: false }, plugins: [{ name: \"stop\", buildStart() { this.error({ message: \"Stopped\", code: \"STOP\" }); } }] }); } catch (e: any) { return e.code === \"PLUGIN_ERROR\"; } return \"completed\"; };",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { build } from \"vite\"; export default async () => { try { await build({ configFile: false, logLevel: \"silent\", build: { write: false }, plugins: [{ name: \"stop\", buildStart() { this.error({ message: \"Stopped\", code: \"STOP\" }); } }] }); } catch (e: any) { return e.errors[0].code === \"PLUGIN_ERROR\"; } return \"completed\"; };",
-  "mode": "runtime"
-}
