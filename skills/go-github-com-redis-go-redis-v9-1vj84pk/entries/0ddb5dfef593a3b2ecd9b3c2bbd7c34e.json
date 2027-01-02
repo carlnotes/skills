@@ -1,0 +1,16 @@
+{
+  "api": "ParseURL",
+  "changedAt": "v9.24.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "Set dialer_retry_timeout to 0 for no delay, or omit it for the default 100 ms delay",
+  "id": "0ddb5dfef593a3b2ecd9b3c2bbd7c34e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ParseURL calls whose URL sets a negative dialer_retry_timeout",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.24.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.24.0",
+  "why": "ParseURL returns an error for a negative dialer_retry_timeout"
+}

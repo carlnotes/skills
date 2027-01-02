@@ -1,0 +1,16 @@
+{
+  "api": "DIALECT",
+  "changedAt": "v9.8.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "An explicit Dialect value in FTSpellCheckOptions selects the DIALECT version the query was written for",
+  "id": "285774331551d10930c5838201254066",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "FTSpellCheckWithArgs calls where FTSpellCheckOptions has no Dialect value",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.8.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.8.0",
+  "why": "FTSpellCheckWithArgs includes DIALECT 2 in its arguments when Dialect is unset"
+}

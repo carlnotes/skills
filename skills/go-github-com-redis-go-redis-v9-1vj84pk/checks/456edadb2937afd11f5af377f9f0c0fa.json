@@ -1,0 +1,8 @@
+{
+  "after": "value:\"5s\"",
+  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Options().ReadTimeout.String()",
+  "before": "value:\"3s\"",
+  "corrected": "value:\"3s\"",
+  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\", ReadTimeout: 3 * time.Second}).Options().ReadTimeout.String()",
+  "mode": "example"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "WaitAOF",
+  "changedAt": "v9.22.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "Change the type that holds the WaitAOF result to *IntSliceCmd",
+  "id": "e1883de25fc61ca1d1d480daec0b73ba",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to WaitAOF whose result is stored or passed as *IntCmd",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.22.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.22.0",
+  "why": "The result of WaitAOF is no longer assignable to *IntCmd"
+}

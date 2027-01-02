@@ -1,0 +1,16 @@
+{
+  "api": "WriteTimeout",
+  "changedAt": "v9.22.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "Set WriteTimeout in Options to the write limit the application needs",
+  "id": "86124ac3fcecee893624573a2748aba6",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Clients built with NewClient whose Options leave WriteTimeout unset",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.22.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.22.0",
+  "why": "A client without an explicit WriteTimeout now gets a default of 5s instead of 3s"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:10",
+  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTSearchWithArgs(context.Background(), \"idx\", \"*\", &pkg.FTSearchOptions{LimitOffset: 5}).Args()[5]",
+  "before": "value:0",
+  "corrected": "value:0",
+  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTSearchWithArgs(context.Background(), \"idx\", \"*\", &pkg.FTSearchOptions{LimitOffset: 5, CountOnly: true}).Args()[5]",
+  "mode": "example"
+}

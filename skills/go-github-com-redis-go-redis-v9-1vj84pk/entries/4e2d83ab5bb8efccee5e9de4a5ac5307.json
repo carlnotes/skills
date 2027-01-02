@@ -1,0 +1,16 @@
+{
+  "api": "FTHybridWithArgs",
+  "changedAt": "v9.24.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "Leave Window out of the LINEAR Combine option where the query should not carry it",
+  "id": "4e2d83ab5bb8efccee5e9de4a5ac5307",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "FTHybridWithArgs calls that set Window in a LINEAR Combine option",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.24.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.24.0",
+  "why": "FTHybridWithArgs counts Window among the COMBINE LINEAR parameters"
+}
