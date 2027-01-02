@@ -1,0 +1,16 @@
+{
+  "api": "ToolInputAvailableEvent",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Type the event as RunFinishedEvent and read the interrupt from its outcome",
+  "id": "ef9ce17c0856bdc5c39808b6da759ba5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ToolInputAvailableEvent from @tanstack/ai",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The ToolInputAvailableEvent import no longer compiles"
+}

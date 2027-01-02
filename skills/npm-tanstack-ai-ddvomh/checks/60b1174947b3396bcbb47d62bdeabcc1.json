@@ -1,0 +1,8 @@
+{
+  "bad": "import type { AGUIEventType } from \"@tanstack/ai\";\ndeclare const kind: AGUIEventType;\nconst value: string = kind;",
+  "diagnostic": 2724,
+  "good": "import type { EventType } from \"@tanstack/ai\";\ndeclare const kind: EventType;\nconst value: string = kind;",
+  "identifier": "AGUIEventType",
+  "line": 1,
+  "mode": "types"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "toolName",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read toolCallName from the chunk.",
+  "id": "41f4a96186b4e51c8439148000950b46",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Reads of toolName on TOOL_CALL_START chunks",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md",
+  "why": "The toolName field on a TOOL_CALL_START chunk no longer type checks as a string."
+}

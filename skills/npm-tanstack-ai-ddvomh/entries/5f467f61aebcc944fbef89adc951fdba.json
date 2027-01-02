@@ -1,0 +1,16 @@
+{
+  "api": "STEP_FINISHED",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The server sends thinking text as REASONING_* events",
+  "id": "5f467f61aebcc944fbef89adc951fdba",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom servers that stream thinking text in STEP_STARTED and STEP_FINISHED events",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The client does not add a thinking part from STEP_FINISHED text"
+}

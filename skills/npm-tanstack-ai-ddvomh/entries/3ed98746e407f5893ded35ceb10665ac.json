@@ -1,0 +1,16 @@
+{
+  "api": "generateImage",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The options passed to generateImage need a threadId. In a generation route it is available from generationParamsFromRequest.",
+  "id": "3ed98746e407f5893ded35ceb10665ac",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generateImage calls whose options have no threadId",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The options type of generateImage rejects an object that has no threadId."
+}

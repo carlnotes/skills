@@ -1,0 +1,16 @@
+{
+  "api": "UsageTotals",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Type usage data with TokenUsage.",
+  "id": "d2bf353bcd73d6d13127c5ad6b283992",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of UsageTotals from @tanstack/ai",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md",
+  "why": "The package no longer exports the UsageTotals type."
+}

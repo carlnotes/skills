@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TokenUsage } from \"@tanstack/ai\";\ndeclare const usage: TokenUsage;\nconst units = usage.unitsBilled;",
+  "diagnostic": 2339,
+  "good": "import type { TokenUsage } from \"@tanstack/ai\";\ndeclare const usage: TokenUsage;\nconst units = usage.billed?.quantity;\nconst unit = usage.billed?.unit;",
+  "identifier": "unitsBilled",
+  "line": 3,
+  "mode": "types"
+}

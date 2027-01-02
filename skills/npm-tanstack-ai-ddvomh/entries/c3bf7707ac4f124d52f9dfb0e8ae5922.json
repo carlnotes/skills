@@ -1,0 +1,16 @@
+{
+  "api": "unitsBilled",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read the quantity from billed on TokenUsage, which also holds its unit",
+  "id": "c3bf7707ac4f124d52f9dfb0e8ae5922",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads unitsBilled from a TokenUsage value",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md",
+  "why": "TokenUsage no longer declares unitsBilled, so reading it fails type checking"
+}

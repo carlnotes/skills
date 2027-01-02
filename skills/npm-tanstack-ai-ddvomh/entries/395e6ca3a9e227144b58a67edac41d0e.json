@@ -1,0 +1,16 @@
+{
+  "api": "BaseVideoAdapter.prototype.getVideoUrl",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "getVideo method on BaseVideoAdapter subclasses, or getVideoJobStatus for app code",
+  "id": "395e6ca3a9e227144b58a67edac41d0e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of BaseVideoAdapter.prototype.getVideoUrl.",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "BaseVideoAdapter.prototype.getVideoUrl was removed."
+}

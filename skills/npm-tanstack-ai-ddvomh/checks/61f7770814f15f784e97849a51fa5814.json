@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ToolInputAvailableEvent } from \"@tanstack/ai\";\ndeclare const event: ToolInputAvailableEvent;\nconst value: ToolInputAvailableEvent = event;",
+  "diagnostic": 2305,
+  "good": "import type { RunFinishedEvent } from \"@tanstack/ai\";\ndeclare const event: RunFinishedEvent;\nconst value = event.outcome;",
+  "identifier": "ToolInputAvailableEvent",
+  "line": 1,
+  "mode": "types"
+}

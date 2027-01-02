@@ -1,0 +1,8 @@
+{
+  "bad": "import type { StreamChunkType } from \"@tanstack/ai\";\ndeclare const kind: StreamChunkType;\nconst value: string = kind;",
+  "diagnostic": 2724,
+  "good": "import type { EventType } from \"@tanstack/ai\";\ndeclare const kind: EventType;\nconst value: string = kind;",
+  "identifier": "StreamChunkType",
+  "line": 1,
+  "mode": "types"
+}

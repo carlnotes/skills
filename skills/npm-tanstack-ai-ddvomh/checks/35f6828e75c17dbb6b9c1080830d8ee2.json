@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { generationParamsFromRequest } from '@tanstack/ai'; export default async () => { const request = new Request('http://localhost/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: 'cat' }) }); return await generationParamsFromRequest('image', request).then(() => true, () => false); }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { generationParamsFromRequest } from '@tanstack/ai'; export default async () => { const request = new Request('http://localhost/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ threadId: 'thread', runId: 'run', state: {}, messages: [], tools: [], context: [], forwardedProps: { prompt: 'cat' }, data: { prompt: 'cat' } }) }); return await generationParamsFromRequest('image', request).then(() => true, () => false); }",
+  "mode": "runtime"
+}

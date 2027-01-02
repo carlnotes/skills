@@ -1,0 +1,16 @@
+{
+  "api": "OtelSpanKind",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Import OtelSpanScope from @tanstack/ai/middlewares/otel and use it in the type annotation",
+  "id": "e8b3781d494424be87e4cc5c16ae487a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of OtelSpanKind from @tanstack/ai/middlewares/otel",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The OtelSpanKind import no longer compiles"
+}

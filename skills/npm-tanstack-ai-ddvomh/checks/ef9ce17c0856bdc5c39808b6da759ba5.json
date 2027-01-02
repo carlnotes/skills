@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ToolInputAvailableEvent } from \"@tanstack/ai\";\nconst read = (event: ToolInputAvailableEvent) => JSON.stringify(event);",
+  "diagnostic": 2305,
+  "good": "import type { RunFinishedEvent } from \"@tanstack/ai\";\nconst read = (event: RunFinishedEvent) => JSON.stringify(event.outcome);",
+  "identifier": "ToolInputAvailableEvent",
+  "line": 1,
+  "mode": "types"
+}

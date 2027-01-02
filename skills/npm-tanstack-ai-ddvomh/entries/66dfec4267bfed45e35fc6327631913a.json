@@ -1,0 +1,16 @@
+{
+  "api": "chatParamsFromRequestBody",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Read aguiContext from the result of chatParamsFromRequestBody",
+  "id": "66dfec4267bfed45e35fc6327631913a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Server code that reads context from the result of chatParamsFromRequestBody",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The result of chatParamsFromRequestBody no longer holds the request context array under context"
+}

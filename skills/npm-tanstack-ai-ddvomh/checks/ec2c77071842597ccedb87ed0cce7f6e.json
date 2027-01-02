@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { chat } from '@tanstack/ai';\nexport default async () => {\n  let seen: any = null;\n  const adapter: any = {\n    kind: 'text', name: 'local', model: 'local',\n    async *chatStream() {\n      yield { type: 'RUN_STARTED', runId: 'r', threadId: 'support', timestamp: 1 };\n      yield { type: 'RUN_FINISHED', runId: 'r', threadId: 'support', timestamp: 1, finishReason: 'stop' };\n    }\n  };\n  const options: any = {\n    adapter, messages: [{ role: 'user', content: 'Hi' }], stream: false,\n    threadId: 'support', conversationId: 'support',\n    middleware: [{ name: 'reader', onStart: (ctx: any) => { seen = ctx.conversationId; } }]\n  };\n  await chat(options);\n  return seen === 'support';\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { chat } from '@tanstack/ai';\nexport default async () => {\n  let seen: any = null;\n  const adapter: any = {\n    kind: 'text', name: 'local', model: 'local',\n    async *chatStream() {\n      yield { type: 'RUN_STARTED', runId: 'r', threadId: 'support', timestamp: 1 };\n      yield { type: 'RUN_FINISHED', runId: 'r', threadId: 'support', timestamp: 1, finishReason: 'stop' };\n    }\n  };\n  const options: any = {\n    adapter, messages: [{ role: 'user', content: 'Hi' }], stream: false,\n    threadId: 'support',\n    middleware: [{ name: 'reader', onStart: (ctx: any) => { seen = ctx.threadId; } }]\n  };\n  await chat(options);\n  return seen === 'support';\n};",
+  "mode": "runtime"
+}

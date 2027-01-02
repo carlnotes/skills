@@ -1,0 +1,16 @@
+{
+  "api": "startAssistantMessage",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Call prepareAssistantMessage, then read the id from the processor messages after the first content arrives.",
+  "id": "ef6b694e22836bda1720cf6ba345f829",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the message id returned by startAssistantMessage",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md",
+  "why": "Reading an id from startAssistantMessage throws because the method is gone."
+}

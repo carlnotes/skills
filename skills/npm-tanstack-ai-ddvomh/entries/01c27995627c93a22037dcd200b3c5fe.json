@@ -1,0 +1,16 @@
+{
+  "api": "outputSchema",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The finishReason on each RUN_FINISHED event lets the caller distinguish the end of a tool turn from the end of the response",
+  "id": "01c27995627c93a22037dcd200b3c5fe",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that treats every RUN_FINISHED event from a streamed chat with outputSchema and tools as the end of the response",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md",
+  "why": "A streamed chat with outputSchema and tools contains an extra RUN_FINISHED event for the tool turn"
+}

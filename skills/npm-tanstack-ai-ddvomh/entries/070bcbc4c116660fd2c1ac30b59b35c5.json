@@ -1,0 +1,16 @@
+{
+  "api": "getVideoJobStatus",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The adapter needs a getVideo method in place of getVideoUrl, with the url included in its returned object",
+  "id": "070bcbc4c116660fd2c1ac30b59b35c5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "getVideoJobStatus called with a self-written adapter that defines getVideoUrl but not getVideo",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md",
+  "why": "getVideoJobStatus no longer returns the expected url when the adapter defines only getVideoUrl"
+}

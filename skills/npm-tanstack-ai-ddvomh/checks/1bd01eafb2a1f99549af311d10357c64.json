@@ -1,0 +1,8 @@
+{
+  "bad": "import { chat, type AnyTextAdapter } from '@tanstack/ai';\ndeclare const adapter: AnyTextAdapter;\nconst options = { adapter, messages: [] };\nchat(options);",
+  "diagnostic": 2345,
+  "good": "import { chat, type AnyTextAdapter } from '@tanstack/ai';\ndeclare const adapter: AnyTextAdapter;\nconst options = { adapter, messages: [], threadId: 'support' };\nchat(options);",
+  "identifier": "options",
+  "line": 4,
+  "mode": "types"
+}

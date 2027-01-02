@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Include the conversation threadId in the options passed to chat.",
+  "id": "af5985a58506f36492cfb283af0d7366",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to chat with options that have no threadId",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The chat options type rejects a call that omits threadId."
+}

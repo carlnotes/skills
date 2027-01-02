@@ -1,0 +1,16 @@
+{
+  "api": "StreamChunkType",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Import EventType and use it to type the chunk type value",
+  "id": "b473ad722fb24f2ba011800d52ae9d91",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of StreamChunkType from @tanstack/ai",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The StreamChunkType import no longer compiles"
+}

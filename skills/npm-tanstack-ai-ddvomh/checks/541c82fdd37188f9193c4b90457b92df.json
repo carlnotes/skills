@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { StreamProcessor } from '@tanstack/ai';\nexport default async () => {\n  let seen = '';\n  const processor = new StreamProcessor({ events: { onError: (e: any) => { seen = e.message; } } });\n  processor.processChunk({ type: 'RUN_ERROR', timestamp: 1, error: { message: 'Model unavailable' } } as any);\n  return seen === 'Model unavailable';\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { StreamProcessor } from '@tanstack/ai';\nexport default async () => {\n  let seen = '';\n  const processor = new StreamProcessor({ events: { onError: (e: any) => { seen = e.message; } } });\n  processor.processChunk({ type: 'RUN_ERROR', timestamp: 1, message: 'Model unavailable' } as any);\n  return seen === 'Model unavailable';\n};",
+  "mode": "runtime"
+}

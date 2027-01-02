@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { StreamProcessor } from '@tanstack/ai'; export default async () => { let seen = ''; const p = new StreamProcessor({ events: { onError: (e: any) => { seen = e.message; } } }); p.processChunk({ type: 'RUN_ERROR', error: { message: 'limit reached' } } as any); return seen === 'limit reached'; }",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { StreamProcessor } from '@tanstack/ai'; export default async () => { let seen = ''; const p = new StreamProcessor({ events: { onError: (e: any) => { seen = e.message; } } }); p.processChunk({ type: 'RUN_ERROR', message: 'limit reached' } as any); return seen === 'limit reached'; }",
+  "mode": "runtime"
+}
