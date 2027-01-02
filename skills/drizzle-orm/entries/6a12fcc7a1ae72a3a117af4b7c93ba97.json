@@ -1,0 +1,16 @@
+{
+  "api": "serializers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The serializers entry for the date type returns a string when the caller supplies the toISOString result of the Date object",
+  "id": "6a12fcc7a1ae72a3a117af4b7c93ba97",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Date objects passed to the serializers entry for the date type on a client already given to drizzle",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "The serializers entry for the date type returns a Date object unchanged after drizzle receives the client"
+}

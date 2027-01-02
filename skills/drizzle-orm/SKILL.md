@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/aa5b8abb-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 45 of 117 listed changes. See the [official guide](https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0) (Guide 1) for details.
+Covers 49 of 121 listed changes. See the [official guide](https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0) (Guide 1) for details.
 
 ## Changes
 
@@ -42,24 +42,28 @@ Covers 45 of 117 listed changes. See the [official guide](https://github.com/dri
 - [`drizzle`](references/changes-1.md#change-25) · After drizzle receives the client, its jsonb serializer returns an object unchanged instead of JSON text · `>=0.33.0 <1.0.0`
 - [`drizzle`](references/changes-1.md#change-26) · The json serializer on the client passed to drizzle returns an object instead of JSON text · `>=0.33.0 <1.0.0`
 - [`drizzle`](references/changes-1.md#change-27) · With the libsql adapter, drizzle throws a TypeError when it receives an empty placeholder object · `>=0.35.0 <1.0.0`
-- [`interval`](references/changes-1.md#change-28) · An interval array column in a raw SQL result on node-postgres is not decoded into an array · `>=0.41.0 <1.0.0`
-- [`limit`](references/changes-1.md#change-29) · The second limit call on a select query builder is a type error · `>=0.29.0 <1.0.0`
-- [`offset`](references/changes-1.md#change-30) · The second offset call on a select query builder is a type error · `>=0.29.0 <1.0.0`
-- [`parsers`](references/changes-1.md#change-31) · The timestamp entry in parsers returns a string after the client is passed to drizzle · `>=0.30.0 <1.0.0`
-- [`parsers`](references/changes-1.md#change-32) · The time entry in parsers returns an unconverted string after the client is passed to drizzle · `>=0.30.0 <1.0.0`
-- [`parsers`](references/changes-2.md#change-33) · After the client is passed to drizzle, its date entry in parsers returns a string, so a Date method call on the result fails with TypeError · `>=0.30.0 <1.0.0`
-- [`prepare`](references/changes-2.md#change-34) · The prepare call on a sql-js query no longer creates a database statement · `>=0.41.0 <1.0.0`
-- [`select`](references/changes-2.md#change-35) · The select query builder type has no having method after having has been called · `>=0.29.0 <1.0.0`
-- [`select`](references/changes-2.md#change-36) · The select query builder type has no orderBy method after orderBy has been called · `>=0.29.0 <1.0.0`
-- [`select`](references/changes-2.md#change-37) · The select query builder type has no groupBy method after groupBy has been called · `>=0.29.0 <1.0.0`
-- [`serializers`](references/changes-2.md#change-38) · The serializers entry for the time type returns its input unchanged after Drizzle receives the client · `>=0.30.0 <1.0.0`
-- [`serializers`](references/changes-2.md#change-39) · The timestamp entry in serializers returns a Date object unchanged once the client has been passed to drizzle · `>=0.30.0 <1.0.0`
-- [`timestamp`](references/changes-2.md#change-40) · The timestamp array column in the result rows of a SQL string query is no longer an array · `>=0.41.0 <1.0.0`
-- [`timestamp`](references/changes-2.md#change-41) · The mapped driver value of a timestamp column with withTimezone no longer has the UTC date string suffix · `>=0.30.0 <1.0.0`
-- [`timestamp_with_timezone`](references/changes-2.md#change-42) · The timestamp_with_timezone array column in a raw SQL result is not a JavaScript array · `>=0.41.0 <1.0.0`
-- [`where`](references/changes-2.md#change-43) · The result of where no longer has the type of the select query variable outside dynamic mode · `>=0.29.0 <1.0.0`
-- [`where`](references/changes-2.md#change-44) · The second where call on a select query builder no longer compiles · `>=0.29.0 <1.0.0`
-- [`where`](references/changes-2.md#change-45) · The update query builder type has no where method after where has been called · `>=0.29.0 <1.0.0`
+- [`drizzle-orm/connect`](references/changes-1.md#change-28) · The drizzle-orm/connect subpath no longer resolves. · `>=0.35.0 <1.0.0`
+- [`interval`](references/changes-1.md#change-29) · An interval array column in a raw SQL result on node-postgres is not decoded into an array · `>=0.41.0 <1.0.0`
+- [`limit`](references/changes-1.md#change-30) · The second limit call on a select query builder is a type error · `>=0.29.0 <1.0.0`
+- [`offset`](references/changes-1.md#change-31) · The second offset call on a select query builder is a type error · `>=0.29.0 <1.0.0`
+- [`parsers`](references/changes-1.md#change-32) · A Date method call on the parsers result for a timestamp with timezone fails because the result is a string · `>=0.30.0 <1.0.0`
+- [`parsers`](references/changes-2.md#change-33) · The timestamp entry in parsers returns a string after the client is passed to drizzle · `>=0.30.0 <1.0.0`
+- [`parsers`](references/changes-2.md#change-34) · The time entry in parsers returns an unconverted string after the client is passed to drizzle · `>=0.30.0 <1.0.0`
+- [`parsers`](references/changes-2.md#change-35) · After the client is passed to drizzle, its date entry in parsers returns a string, so a Date method call on the result fails with TypeError · `>=0.30.0 <1.0.0`
+- [`prepare`](references/changes-2.md#change-36) · The prepare call on a sql-js query no longer creates a database statement · `>=0.41.0 <1.0.0`
+- [`select`](references/changes-2.md#change-37) · The select query builder type has no having method after having has been called · `>=0.29.0 <1.0.0`
+- [`select`](references/changes-2.md#change-38) · The select query builder type has no orderBy method after orderBy has been called · `>=0.29.0 <1.0.0`
+- [`select`](references/changes-2.md#change-39) · The select query builder type has no groupBy method after groupBy has been called · `>=0.29.0 <1.0.0`
+- [`serializers`](references/changes-2.md#change-40) · The client serializers return a Date object for timestamp with time zone where they returned a string · `>=0.30.0 <1.0.0`
+- [`serializers`](references/changes-2.md#change-41) · The serializers entry for the date type returns a Date object unchanged after drizzle receives the client · `>=0.30.0 <1.0.0`
+- [`serializers`](references/changes-2.md#change-42) · The serializers entry for the time type returns its input unchanged after Drizzle receives the client · `>=0.30.0 <1.0.0`
+- [`serializers`](references/changes-2.md#change-43) · The timestamp entry in serializers returns a Date object unchanged once the client has been passed to drizzle · `>=0.30.0 <1.0.0`
+- [`timestamp`](references/changes-2.md#change-44) · The timestamp array column in the result rows of a SQL string query is no longer an array · `>=0.41.0 <1.0.0`
+- [`timestamp`](references/changes-2.md#change-45) · The mapped driver value of a timestamp column with withTimezone no longer has the UTC date string suffix · `>=0.30.0 <1.0.0`
+- [`timestamp_with_timezone`](references/changes-2.md#change-46) · The timestamp_with_timezone array column in a raw SQL result is not a JavaScript array · `>=0.41.0 <1.0.0`
+- [`where`](references/changes-2.md#change-47) · The result of where no longer has the type of the select query variable outside dynamic mode · `>=0.29.0 <1.0.0`
+- [`where`](references/changes-2.md#change-48) · The second where call on a select query builder no longer compiles · `>=0.29.0 <1.0.0`
+- [`where`](references/changes-2.md#change-49) · The update query builder type has no where method after where has been called · `>=0.29.0 <1.0.0`
 
 ## Other guides
 

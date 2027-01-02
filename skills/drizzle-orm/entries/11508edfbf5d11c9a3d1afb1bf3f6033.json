@@ -1,0 +1,16 @@
+{
+  "api": "parsers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The returned string needs conversion to a Date through a timestamp column before Date methods are called",
+  "id": "11508edfbf5d11c9a3d1afb1bf3f6033",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Date method calls on values returned by client.options.parsers for timestamps with timezone after the client is passed to Drizzle",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "A Date method call on the parsers result for a timestamp with timezone fails because the result is a string"
+}

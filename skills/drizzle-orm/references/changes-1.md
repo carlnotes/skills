@@ -218,13 +218,21 @@
 
 ### Change 28
 
+`drizzle-orm/connect` applies to `>=0.35.0 <1.0.0`. Checked through `0.45.4`. Guide 5.
+
+- Look for Imports of drizzle-orm/connect.
+- **Why** The drizzle-orm/connect subpath no longer resolves.
+- **Fix** drizzle from the driver subpath, such as drizzle-orm/node-postgres, with a connection string or a connection option
+
+### Change 29
+
 `interval` applies to `>=0.41.0 <1.0.0`. Checked through `0.45.4`. Guide 7.
 
 - Look for Code on node-postgres that treats an interval array column in a raw SQL result as an array
 - **Why** An interval array column in a raw SQL result on node-postgres is not decoded into an array
 - **Fix** Read the column through db.select with an interval array column, which decodes the value into an array
 
-### Change 29
+### Change 30
 
 `limit` applies to `>=0.29.0 <1.0.0`. Checked through `0.45.4`. Guide 1.
 
@@ -232,7 +240,7 @@
 - **Why** The second limit call on a select query builder is a type error
 - **Fix** Call $dynamic on the query builder before calling limit repeatedly
 
-### Change 30
+### Change 31
 
 `offset` applies to `>=0.29.0 <1.0.0`. Checked through `0.45.4`. Guide 1.
 
@@ -240,18 +248,10 @@
 - **Why** The second offset call on a select query builder is a type error
 - **Fix** Call $dynamic on the query builder before calling offset repeatedly
 
-### Change 31
-
-`parsers` applies to `>=0.30.0 <1.0.0`. Checked through `0.45.4`. Guide 2.
-
-- Look for Code that passes a postgres client to drizzle and also relies on the timestamp entry in its parsers option to produce Date objects
-- **Why** The timestamp entry in parsers returns a string after the client is passed to drizzle
-- **Fix** A separate postgres client that is not passed to drizzle has a timestamp entry in parsers that produces Date objects
-
 ### Change 32
 
 `parsers` applies to `>=0.30.0 <1.0.0`. Checked through `0.45.4`. Guide 2.
 
-- Look for A postgres client with a custom time entry in parsers that is passed to drizzle
-- **Why** The time entry in parsers returns an unconverted string after the client is passed to drizzle
-- **Fix** Convert the time string in the calling code after the parsers entry returns it
+- Look for Date method calls on values returned by client.options.parsers for timestamps with timezone after the client is passed to Drizzle
+- **Why** A Date method call on the parsers result for a timestamp with timezone fails because the result is a string
+- **Fix** The returned string needs conversion to a Date through a timestamp column before Date methods are called

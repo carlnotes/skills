@@ -1,0 +1,16 @@
+{
+  "api": "drizzle-orm/connect",
+  "changedAt": "0.35.0",
+  "checkedThrough": "0.45.4",
+  "fix": "drizzle from the driver subpath, such as drizzle-orm/node-postgres, with a connection string or a connection option",
+  "id": "61b0879da4d25f3c2e8992f024567801",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of drizzle-orm/connect.",
+  "name": "drizzle-orm",
+  "range": ">=0.35.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.35.0",
+  "why": "The drizzle-orm/connect subpath no longer resolves."
+}
