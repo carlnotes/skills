@@ -7,10 +7,10 @@
   "kinds": [
     "upgrades"
   ],
-  "lookFor": "Code that calls appendResponseHeader and then reads headers from the original response object",
+  "lookFor": "Code that calls appendResponseHeader and then reads headers from the original error response object",
   "name": "@tanstack/react-start",
   "range": ">=1.169.0 <2.0.0",
   "registry": "npm",
   "source": "https://github.com/TanStack/router/blob/7d0c668aa25625fa5e4a7c66cbe9e941bc9c624e/packages/react-start/CHANGELOG.md",
-  "why": "The original response does not receive the set-cookie header added by appendResponseHeader"
+  "why": "The original error response does not receive the set-cookie header added by appendResponseHeader"
 }

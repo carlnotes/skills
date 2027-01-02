@@ -15,7 +15,7 @@ Covers 5 of 49 listed changes. See the [official guide](https://github.com/TanSt
 
 ## Changes
 
-- [`appendResponseHeader`](#change-1) · The original response does not receive the set-cookie header added by appendResponseHeader · `>=1.169.0 <2.0.0`
+- [`appendResponseHeader`](#change-1) · The original error response does not receive the set-cookie header added by appendResponseHeader · `>=1.169.0 <2.0.0`
 - [`appendResponseHeader`](#change-2) · The cookie on the returned response is replaced by the one given to setResponseHeader · `>=1.169.0 <2.0.0`
 - [`createMiddleware`](#change-3) · Calling inputValidator on a createMiddleware builder throws a TypeError · `>=1.169.0 <2.0.0`
 - [`createStartHandler`](#change-4) · A createStartHandler handler now rejects when its callback throws · `>=1.169.0 <2.0.0`
@@ -29,8 +29,8 @@ Covers 5 of 49 listed changes. See the [official guide](https://github.com/TanSt
 
 `appendResponseHeader` applies to `>=1.169.0 <2.0.0`. Checked through `1.170.3`. Guide 1.
 
-- Look for Code that calls appendResponseHeader and then reads headers from the original response object
-- **Why** The original response does not receive the set-cookie header added by appendResponseHeader
+- Look for Code that calls appendResponseHeader and then reads headers from the original error response object
+- **Why** The original error response does not receive the set-cookie header added by appendResponseHeader
 - **Fix** Read the headers from the response returned by Start
 
 ### Change 2
