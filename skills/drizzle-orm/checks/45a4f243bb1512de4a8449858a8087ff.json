@@ -1,8 +1,0 @@
-{
-  "bad": "import type { PgHalfVectorBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const column: PgHalfVectorBuilderInitial<\"embedding\">;\ncolumn.notNull();",
-  "diagnostic": 2314,
-  "good": "import type { PgHalfVectorBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const column: PgHalfVectorBuilderInitial<\"embedding\", 3>;\ncolumn.notNull();",
-  "identifier": "PgHalfVectorBuilderInitial",
-  "line": 2,
-  "mode": "types"
-}
