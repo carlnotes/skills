@@ -147,6 +147,18 @@ const libraries = {
 	},
 	shared: { ...cSource, Makefile: sharedRules },
 	"not-installed": { ...cSource, Makefile: buildRule },
+	// C++98 has no <cstdint>, and this library uses a type of it without any header.
+	"old-standard": {
+		"CMakeLists.txt": `cmake_minimum_required(VERSION 3.16)
+project(seven CXX)
+set(CMAKE_CXX_STANDARD 98)
+add_library(seven seven.cc)
+install(TARGETS seven)
+install(FILES seven.h TYPE INCLUDE)
+`,
+		"seven.h": "int seven();\n",
+		"seven.cc": "uint32_t count = 7;\nint seven() { return count; }\n",
+	},
 }
 const unavailable: Partial<Record<CppGap, Record<string, string>>> = {
 	library: { ...cSource, "CMakeLists.txt": "project(seven C)\nfind_package(Kettlebell REQUIRED)\n" },

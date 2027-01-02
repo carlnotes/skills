@@ -74,7 +74,7 @@ const cppErrorNames = /\b(?:\w+_error|bad_\w+|invalid_argument|out_of_range|[A-Z
 // Match an error that a release removed, and a name of a Go or C++ package that ends like one. A Go call throws no error.
 function isErrorOfPackage(error: string, { registry, check }: SkillEntry): boolean {
 	const isRemoved = check.mode === "removed" && check.member.split(/::|\./).at(-1) === error
-	const isNameOfPackage = registry === "cpp" && toCheckedText(check).includes(error)
+	const isNameOfPackage = registry === "cpp" && new RegExp("\\b" + error + "\\b").test(toCheckedText(check))
 	return isRemoved || isNameOfPackage || (registry === "go" && toCheckedText(check).includes("pkg." + error))
 }
 

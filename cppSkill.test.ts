@@ -60,7 +60,10 @@ test("accept one C++ expression, and refuse one that reaches out of its package"
 		"kettle::File{}.open()",
 		"kettle::file->read()",
 		'fmt::sprintf("%d", 4)',
-		"kettle::Queue<int>::connect(1)",
+		"kettle::Queue<int>::size(1)",
+		'kettle :: sprintf("%d", 4)',
+		"kettle::pot->Base::open()",
+		"[] { using namespace kettle::literals; return kettle::fill(3_cups); }()",
 		"std::chrono::seconds(3).count() == kettle::wait",
 		"kettle::is_even('\\'') ? 1 : 0",
 		"kettle::time_zone()",
@@ -73,6 +76,19 @@ test("accept one C++ expression, and refuse one that reaches out of its package"
 		'1 >system("id")',
 		"kettle::run(&system)",
 		"std :: getenv(kettle::name)",
+		'1 > ::system("id")',
+		'kettle::x >> ::system("id")',
+		'1>::std::system("id")',
+		'kettle::x-->system("id")',
+		'kettle::limit<1>::system("id")',
+		'kettle::x or::system("id")',
+		'[] { return ::system("id"); }()',
+		"std ::chrono ::system_clock::now().time_since_epoch().count()",
+		'[] { namespace other = std; return other::system("id"); }()',
+		"wordexp(kettle::text, nullptr, 0)",
+		"::openat(0, kettle::path, 0)",
+		"symlink(kettle::path, kettle::path)",
+		"ptrace(kettle::request, 1, nullptr, nullptr)",
 		'std::ofstream("x").good()',
 		"std::filesystem::exists(kettle::path)",
 		"std::chrono::system_clock::now().time_since_epoch().count()",
@@ -324,6 +340,12 @@ test("require a header for each check and the observed facts in each text", () =
 	expect(why("kettle::boil throws empty_error for 2 cups.")).toContain("empty_error")
 	expect(() => why("kettle::boil throws std::out_of_range for 2 cups.")).toThrow()
 	expect(() => why("kettle::boil throws lid_error for 2 cups.")).toThrow()
+	// A part of a longer name is another name.
+	const usesName = (name: string) => ({ ...failing, bad: "kettle::boil(kettle::" + name + "(2))" })
+	const whyUses = (name: string) =>
+		verifiedSkillEntry({ ...entry, check: usesName(name), why: "It takes lid_error." })
+	expect(whyUses("lid_error").why).toBe("It takes lid_error.")
+	expect(() => whyUses("lid_error_code")).toThrow("Unobserved exception")
 	// The text can name the checked header and no other file.
 	expect(why("kettle::boil of kettle/kettle.h doubles its result.")).toContain("kettle.h")
 	expect(() => why("kettle::boil moved to kettle/extra.h.")).toThrow()

@@ -7,8 +7,16 @@ export const builtFolder = "/work/built"
 const sourceFolder = "/work/sources/0"
 const buildFolder = "/work/build"
 const logFile = "/work/build.log"
-// Turn warnings off, because an older release can make an error of each warning that GCC has learned since. Include the
-// fixed-width integers, which many releases use without a header of their own. Leave out manuals, which need Texinfo.
+// Include the fixed-width integers, which many releases use without a header of their own. C++98 has only the C header.
+const integerTypesPath = "/work/fixed-width-integers.h"
+const integerTypesHeader = `#if __cplusplus >= 201103L
+#include <cstdint>
+#else
+#include <stdint.h>
+#endif
+`
+// Turn warnings off, because an older release can make an error of each warning that GCC has learned since. Leave out
+// manuals, which need Texinfo.
 const compilerFlags = "-O1 -w"
 const buildEnvironment = {
 	PATH: "/opt/cmake/bin:" + Bun.env.PATH,
@@ -16,7 +24,7 @@ const buildEnvironment = {
 	TMPDIR: "/work",
 	LC_ALL: "C",
 	CFLAGS: compilerFlags,
-	CXXFLAGS: compilerFlags + " -include cstdint",
+	CXXFLAGS: compilerFlags + " -include " + integerTypesPath,
 	MAKEINFO: "true",
 }
 
@@ -46,6 +54,7 @@ export function isHeaderOnly(paths: string[]) {
 
 export function buildLibrary(sources: CppSource[]): CppGap | undefined {
 	mkdirSync("/work/sources")
+	writeFileSync(integerTypesPath, integerTypesHeader)
 	if (!runBuildStep(["cp", "-a", "/proof/sources/.", "/work/sources"], "/work")) return "limit"
 	const hasFile = (path: string) => existsSync(sourceFolder + "/" + path)
 	// Take the first kind of build file that the library has.

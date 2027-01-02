@@ -11,11 +11,19 @@ const systemNames = [
 	"cin|cout|cerr|clog|socket|connect|listen|accept|send(?:to|msg)?|recv(?:from|msg)?|gethostbyname|getaddrinfo",
 	"(?:secure_)?getenv|(?:un)?setenv|putenv|environ|time|clock|\\w+_clock|clock_gettime|gettimeofday|localtime|s?rand",
 	"random|srandom|arc4random\\w*|random_device|u?sleep|nanosleep|alarm|this_thread|j?thread|async|pthread_\\w+",
+	"(?:open|link|symlink|unlink|rename|mkdir)at|(?:sym|read)?link|(?:open|read|scan)dir|n?ftw|glob|wordexp|f?truncate",
+	"mkfifo|mknod|mkdtemp|shm_open|p(?:read|write)v?|(?:read|write)v|sendfile|ioctl|fcntl|ptrace|prctl|dlmopen|mprotect",
+	"daemon|chroot|socketpair|getpw(?:nam|uid)|gethostname|uname",
 ].join("|")
 // Leave a library its own names, as in file.open() and fmt::printf().
-const systemUse = new RegExp(
-	"(?<![\\w.]|->|[\\w>]::)(?:(?<!>)::)?(?:std::(?:\\w+::)*)?(?:" + systemNames + ")(?!\\w)",
-)
+const systemUse = new RegExp("(?<![\\w.]|(?<!-)->|::)(?:std::(?:\\w+::)*)?(?:" + systemNames + ")(?!\\w)")
+// List the words of C++ that can stand before a global name, as in return ::system("id").
+const wordsBeforeGlobalName = [
+	"and|and_eq|bitand|bitor|compl|not|not_eq|or|or_eq|xor|xor_eq|return|throw|new|delete|sizeof|alignof|else|case",
+	"co_(?:await|return|yield)|const|constexpr|static|volatile|typename",
+].join("|")
+// Count a :: after a > as the start of a global name, because a<b>::system can compare two values.
+const globalScope = new RegExp("(?<=(?:^|[^\\w\\s]|\\b(?:" + wordsBeforeGlobalName + "))\\s*)::\\s*", "g")
 
 export function validateCppExpression(expression: string): string {
 	if (expression.length > 4096 || !/^[ -~]+$/.test(expression)) throw Error("Unsupported language expression")
@@ -25,9 +33,11 @@ export function validateCppExpression(expression: string): string {
 			if (expression[position - 1] === "R") throw Error("Unsupported raw string")
 			return " "
 		})
+		.replace(globalScope, " ")
 		.replace(/\s*(::|\.|->)\s*/g, "$1")
 	// Refuse directives, comments, names of the compiler and every literal of another form.
 	if (/["'\\#@$`]|%:|\?\?|\/\/|\/\*|__/.test(code)) throw Error("Unsupported language expression")
-	if (/\b(?:asm|goto|while|for|do|extern)\b/.test(code) || systemUse.test(code)) throw Error("Forbidden operation")
+	if (/\b(?:asm|goto|while|for|do|extern|namespace\s+\w+\s*=)(?!\w)/.test(code) || systemUse.test(code))
+		throw Error("Forbidden operation")
 	return code
 }
