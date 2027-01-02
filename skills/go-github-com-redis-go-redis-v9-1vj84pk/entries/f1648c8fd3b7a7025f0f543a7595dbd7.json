@@ -1,0 +1,16 @@
+{
+  "api": "DIALECT",
+  "changedAt": "v9.8.0",
+  "checkedThrough": "v9.13.0",
+  "fix": "Set DialectVersion in FTAggregateOptions to the DIALECT the query was written for",
+  "id": "f1648c8fd3b7a7025f0f543a7595dbd7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "FTAggregateQuery calls whose FTAggregateOptions leave DialectVersion unset",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.8.0 <v9.14.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.8.0",
+  "why": "FTAggregateQuery now appends DIALECT 2 to the aggregation arguments when DialectVersion is unset"
+}
