@@ -1,0 +1,16 @@
+{
+  "api": "renderDynamicImport",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Move the dynamic import replacement into the plugin transform hook",
+  "id": "26483b37f70cd87e8d4ff177beaf3be8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code typed with Plugin that uses the renderDynamicImport hook",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "The Plugin type no longer has a renderDynamicImport property"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:2",
+  "bad": "import { build } from 'vite';\nexport default async () => {\n  const result: any = await build({ configFile: false, logLevel: 'silent', define: { __CFG__: { tag: 'shared-object' } }, build: { write: false, minify: false, rollupOptions: { input: '/entry.js' } }, plugins: [{ name: 'entry', enforce: 'pre', resolveId(id) { return id === '/entry.js' ? id : null; }, load(id) { return id === '/entry.js' ? 'show(__CFG__, __CFG__);' : null; } }] });\n  return result.output[0].code.split('shared-object').length - 1;\n};",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { build } from 'vite';\nexport default async () => {\n  const result: any = await build({ configFile: false, logLevel: 'silent', define: { __CFG__: { tag: 'shared-object' } }, build: { write: false, minify: false, rollupOptions: { input: '/entry.js' } }, plugins: [{ name: 'entry', enforce: 'pre', resolveId(id) { return id === '/entry.js' ? id : null; }, load(id) { return id === '/entry.js' ? 'const cfg = __CFG__; show(cfg, cfg);' : null; } }] });\n  return result.output[0].code.split('shared-object').length - 1;\n};",
+  "mode": "runtime"
+}

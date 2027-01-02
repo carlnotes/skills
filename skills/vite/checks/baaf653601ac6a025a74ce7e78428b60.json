@@ -1,0 +1,8 @@
+{
+  "bad": "import type { Plugin } from \"vite\";\nconst plugin: Plugin = { name: \"page-name\", resolveImportMeta: () => null };",
+  "diagnostic": 2353,
+  "good": "import type { Plugin } from \"vite\";\nconst plugin: Plugin = { name: \"page-name\", transform: (code: string) => code.replace(\"PAGE_NAME\", \"home\") };",
+  "identifier": "resolveImportMeta",
+  "line": 2,
+  "mode": "types"
+}
