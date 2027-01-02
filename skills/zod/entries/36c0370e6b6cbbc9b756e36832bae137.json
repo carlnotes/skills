@@ -1,0 +1,16 @@
+{
+  "api": "registry",
+  "changedAt": "4.3.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Track the ids in your own code and check for a duplicate before adding a schema to the registry",
+  "id": "36c0370e6b6cbbc9b756e36832bae137",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that relies on add throwing for a duplicate id in a z.registry instance",
+  "name": "zod",
+  "range": ">=4.3.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/colinhacks/zod/releases/tag/v4.3.0",
+  "why": "A z.registry instance accepts a second schema whose metadata id is already registered"
+}

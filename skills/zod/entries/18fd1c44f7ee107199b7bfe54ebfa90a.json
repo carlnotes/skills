@@ -1,0 +1,16 @@
+{
+  "api": "safe",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "A number schema without the safe method accepts decimal numbers.",
+  "id": "18fd1c44f7ee107199b7bfe54ebfa90a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Number schemas that call safe and receive decimal numbers",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The safe method on a number schema no longer accepts a decimal number."
+}

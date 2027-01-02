@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst isText = (v: unknown): v is string => typeof v === \"string\";\nconst schema = z.unknown().refine(isText);\nconst parsed = schema.parse(\"a\");\nconst text: string = parsed;",
+  "diagnostic": 2322,
+  "good": "import { z } from \"zod\";\nconst isText = (v: unknown): v is string => typeof v === \"string\";\nconst schema = z.string().refine(isText);\nconst parsed = schema.parse(\"a\");\nconst text: string = parsed;",
+  "identifier": "text",
+  "line": 5,
+  "mode": "types"
+}

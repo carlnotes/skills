@@ -1,0 +1,16 @@
+{
+  "api": "enum",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Match the invalid value code when handling a z.enum mismatch.",
+  "id": "13896d30e2f633cc549269e46b07c1e9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling that matches the issue code of a z.enum mismatch",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The issue code for a z.enum mismatch no longer matches the dedicated enum code."
+}

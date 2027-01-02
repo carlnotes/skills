@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => { const r = z.registry<{ id: string }>(); r.add(z.string(), { id: \"User\" }); try { r.add(z.number(), { id: \"User\" }); return false; } catch { return true; } };",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => { const r = z.registry<{ id: string }>(); const ids = new Set<string>(); r.add(z.string(), { id: \"User\" }); ids.add(\"User\"); const duplicate = ids.has(\"User\"); if (!duplicate) { r.add(z.number(), { id: \"User\" }); } return duplicate; };",
+  "mode": "runtime"
+}

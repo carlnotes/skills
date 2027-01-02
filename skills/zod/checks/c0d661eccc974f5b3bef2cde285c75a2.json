@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => { return z.array(z.string())._def.type.safeParse(\"a\").success; };",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => { return z.array(z.string())._zod.def.element.safeParse(\"a\").success; };",
+  "mode": "runtime"
+}

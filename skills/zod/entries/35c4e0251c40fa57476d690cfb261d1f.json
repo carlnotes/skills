@@ -1,0 +1,16 @@
+{
+  "api": "z.string",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Set reportInput to true in the safeParse options and read the input property of the issue.",
+  "id": "35c4e0251c40fa57476d690cfb261d1f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling that reads received on an issue from a z.string schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The received property of the issue no longer names the type of the rejected input."
+}

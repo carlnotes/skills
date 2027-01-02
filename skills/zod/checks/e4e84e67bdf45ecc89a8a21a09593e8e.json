@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const r = z.string().safeParse(1);\n  return r.error!.errors.length;\n};",
+  "before": "value:1",
+  "corrected": "value:1",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const r = z.string().safeParse(1);\n  return r.error!.issues.length;\n};",
+  "mode": "runtime"
+}

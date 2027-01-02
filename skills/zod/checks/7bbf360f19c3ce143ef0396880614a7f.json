@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const result = z.string().safeParse(42);\n  return String(result.error?.stack).includes(\"    at \");\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  try {\n    z.string().parse(42);\n    return false;\n  } catch (error) {\n    return String((error as Error).stack).includes(\"    at \");\n  }\n};",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "ZodTypeAny",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Annotate the schema as z.ZodType with its concrete output type as the first generic",
+  "id": "e8af9737e0383a4f9673d928ab9f75da",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas annotated as z.ZodTypeAny whose parsed output is assigned to a string",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The parsed output of a z.ZodTypeAny schema has type unknown, so the compiler rejects its assignment to a string"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "email",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Match the invalid format code when handling a failed email check.",
+  "id": "a4f40505aa326cc1f28d0a2e531d0b0a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling that matches the issue code of a failed email check",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The issue code for a failed email check no longer matches the code used for invalid strings."
+}

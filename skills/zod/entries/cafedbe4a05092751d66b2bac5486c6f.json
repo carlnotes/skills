@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The caller can define the schemas through the input and output options of z.function and have the error handler match the code of the argument issue itself.",
+  "id": "cafedbe4a05092751d66b2bac5486c6f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling that checks the issue code after a z.function wrapper rejects an argument",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "An argument rejected by a z.function wrapper no longer yields an issue with the dedicated arguments code."
+}

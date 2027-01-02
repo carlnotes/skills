@@ -1,0 +1,16 @@
+{
+  "api": "nonstrict",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Use z.looseObject to keep unknown keys.",
+  "id": "2c96b1c97bf0098d47db5780fcabfde3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Object schemas that call nonstrict",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling nonstrict on an object schema throws a TypeError."
+}

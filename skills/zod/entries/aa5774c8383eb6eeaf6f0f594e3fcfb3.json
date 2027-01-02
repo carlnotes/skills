@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass the return schema in the output option of z.function.",
+  "id": "aa5774c8383eb6eeaf6f0f594e3fcfb3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to z.function followed by returns",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling returns on the result of z.function throws a TypeError."
+}

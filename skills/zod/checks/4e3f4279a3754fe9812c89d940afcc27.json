@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidEnumValueIssue } from \"zod\";\ndeclare const issue: ZodInvalidEnumValueIssue;\nconst text: string = issue.message;",
+  "diagnostic": 2305,
+  "good": "import { z } from \"zod\";\ndeclare const issue: z.core.$ZodIssueInvalidValue;\nconst text: string = issue.message;",
+  "identifier": "ZodInvalidEnumValueIssue",
+  "line": 1,
+  "mode": "types"
+}

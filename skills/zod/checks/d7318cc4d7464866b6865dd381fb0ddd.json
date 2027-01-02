@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => z.enum([\"a\"]).Values.a;",
+  "before": "value:\"a\"",
+  "corrected": "value:\"a\"",
+  "good": "import { z } from \"zod\";\nexport default async () => z.enum([\"a\"]).enum.a;",
+  "mode": "runtime"
+}

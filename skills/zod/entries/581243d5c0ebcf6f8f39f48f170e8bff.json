@@ -1,0 +1,16 @@
+{
+  "api": "_def",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read defaultValue as a plain property under _zod.def",
+  "id": "581243d5c0ebcf6f8f39f48f170e8bff",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that calls defaultValue under _def to obtain the default of a schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling defaultValue under _def of a schema with a string default throws TypeError"
+}

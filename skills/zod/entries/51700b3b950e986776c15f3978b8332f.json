@@ -1,0 +1,16 @@
+{
+  "api": "optional",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "A field declared with optional and no default stays absent from the parsed object when its key is missing.",
+  "id": "51700b3b950e986776c15f3978b8332f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Object schemas with a field that chains default and then optional",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The parsed object now contains the default value for an optional field whose key is missing from the input."
+}

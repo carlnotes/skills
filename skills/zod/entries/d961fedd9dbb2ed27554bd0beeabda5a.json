@@ -1,0 +1,16 @@
+{
+  "api": "process",
+  "changedAt": "4.6.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The renamed JSON Schema process helper; the release notes do not state its new name",
+  "id": "d961fedd9dbb2ed27554bd0beeabda5a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of process.",
+  "name": "zod",
+  "range": ">=4.6.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/colinhacks/zod/releases/tag/v4.6.0",
+  "why": "process was removed."
+}

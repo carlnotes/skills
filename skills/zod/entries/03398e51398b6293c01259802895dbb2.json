@@ -1,0 +1,16 @@
+{
+  "api": "_def",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the enum members from the entries object under _zod.def",
+  "id": "03398e51398b6293c01259802895dbb2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the list of enum members from the values field under _def",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Reading the length of the values field under _def of an enum schema throws TypeError"
+}

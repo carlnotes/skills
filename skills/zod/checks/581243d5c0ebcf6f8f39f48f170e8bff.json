@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => { return z.string().default(\"draft\")._def.defaultValue(); };",
+  "before": "value:\"draft\"",
+  "corrected": "value:\"draft\"",
+  "good": "import { z } from \"zod\";\nexport default async () => { return z.string().default(\"draft\")._zod.def.defaultValue; };",
+  "mode": "runtime"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  z.setErrorMap((issue, ctx) => ({ message: ctx.defaultError }));\n  return z.string().safeParse(1).success;\n};",
+  "before": "value:false",
+  "corrected": "value:false",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  z.setErrorMap((issue) => undefined);\n  return z.string().safeParse(1).success;\n};",
+  "mode": "runtime"
+}
