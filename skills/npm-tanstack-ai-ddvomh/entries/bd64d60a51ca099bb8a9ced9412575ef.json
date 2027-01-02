@@ -12,5 +12,5 @@
   "range": ">=1.17.0 <2.0.0",
   "registry": "npm",
   "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/packages/ai/CHANGELOG.md",
-  "why": "The onChunk handler now receives STEP events for a model call"
+  "why": "The onChunk handler now receives a STEP_STARTED event for a model call"
 }

@@ -2,7 +2,7 @@
   "api": "STEP_STARTED",
   "changedAt": "1.0.0",
   "checkedThrough": "1.17.0",
-  "fix": "Detect thinking from the REASONING_MESSAGE_START event",
+  "fix": "Detect thinking from event types that start with REASONING_",
   "id": "a8165afcf8a8c5bacb16726e8a7ff56a",
   "kinds": [
     "upgrades"

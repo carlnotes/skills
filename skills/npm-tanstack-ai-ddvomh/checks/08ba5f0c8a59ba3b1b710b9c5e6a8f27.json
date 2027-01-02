@@ -1,7 +1,7 @@
 {
-  "bad": "import { summarize } from \"@tanstack/ai\";\ndeclare const adapter: Parameters<typeof summarize>[0][\"adapter\"];\nconst options = { adapter, text: \"article\" };\nsummarize(options);",
-  "diagnostic": 2345,
-  "good": "import { summarize } from \"@tanstack/ai\";\ndeclare const adapter: Parameters<typeof summarize>[0][\"adapter\"];\nconst options = { adapter, text: \"article\", threadId: \"conversation\" };\nsummarize(options);",
+  "bad": "import { summarize } from \"@tanstack/ai\";\ntype Options = Parameters<typeof summarize>[0];\ndeclare const adapter: Options[\"adapter\"];\nconst options: Options = { adapter, text: \"article\" };\nsummarize(options);",
+  "diagnostic": 2741,
+  "good": "import { summarize } from \"@tanstack/ai\";\ntype Options = Parameters<typeof summarize>[0];\ndeclare const adapter: Options[\"adapter\"];\nconst options: Options = { adapter, text: \"article\", threadId: \"conversation\" };\nsummarize(options);",
   "identifier": "options",
   "line": 4,
   "mode": "types"

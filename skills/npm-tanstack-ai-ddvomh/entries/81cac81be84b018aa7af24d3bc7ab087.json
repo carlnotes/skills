@@ -12,5 +12,5 @@
   "range": ">=1.0.0 <2.0.0",
   "registry": "npm",
   "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/docs/migration/v1.md",
-  "why": "The summarize options type rejects an options object that has no threadId."
+  "why": "The summarize call rejects an options object that has no threadId."
 }

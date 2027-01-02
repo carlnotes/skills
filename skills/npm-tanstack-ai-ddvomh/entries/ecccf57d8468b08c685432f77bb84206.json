@@ -2,7 +2,7 @@
   "api": "streamToText",
   "changedAt": "1.12.0",
   "checkedThrough": "1.17.0",
-  "fix": "Read the subagent text from the stream chunks that have subagentRunId and combine it with the streamToText result",
+  "fix": "Read the subagent text from the chunks that have subagentRunId and combine it with the streamToText result",
   "id": "ecccf57d8468b08c685432f77bb84206",
   "kinds": [
     "upgrades"

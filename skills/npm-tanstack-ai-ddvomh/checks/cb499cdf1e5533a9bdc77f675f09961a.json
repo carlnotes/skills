@@ -1,8 +1,8 @@
 {
-  "bad": "import { chat } from \"@tanstack/ai\";\ndeclare const adapter: Parameters<typeof chat>[0][\"adapter\"];\nconst options = { adapter, messages: [] };\nchat(options);",
+  "bad": "import { chat } from \"@tanstack/ai\";\nimport type { AnyTextAdapter } from \"@tanstack/ai\";\ndeclare const adapter: AnyTextAdapter;\nconst options = { adapter, messages: [] };\nchat(options);",
   "diagnostic": 2345,
-  "good": "import { chat } from \"@tanstack/ai\";\ndeclare const adapter: Parameters<typeof chat>[0][\"adapter\"];\nconst options = { adapter, messages: [], threadId: \"thread\" };\nchat(options);",
+  "good": "import { chat } from \"@tanstack/ai\";\nimport type { AnyTextAdapter } from \"@tanstack/ai\";\ndeclare const adapter: AnyTextAdapter;\nconst options = { adapter, messages: [], threadId: \"thread\" };\nchat(options);",
   "identifier": "options",
-  "line": 4,
+  "line": 5,
   "mode": "types"
 }

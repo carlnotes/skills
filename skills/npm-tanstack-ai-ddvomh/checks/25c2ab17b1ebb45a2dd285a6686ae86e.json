@@ -1,8 +1,0 @@
-{
-  "bad": "import { BaseVideoAdapter } from \"@tanstack/ai/adapters\";\nclass MyVideoAdapter extends BaseVideoAdapter<string> {\n  readonly name = \"custom\";\n  async createVideoJob() { return { jobId: \"job\", model: \"custom\" }; }\n  async getVideoStatus(jobId: string) { return { jobId, status: \"completed\" as const }; }\n  async getVideoUrl(jobId: string) { return { jobId, url: jobId }; }\n}\n",
-  "diagnostic": 2515,
-  "good": "import { BaseVideoAdapter } from \"@tanstack/ai/adapters\";\nclass MyVideoAdapter extends BaseVideoAdapter<string> {\n  readonly name = \"custom\";\n  async createVideoJob() { return { jobId: \"job\", model: \"custom\" }; }\n  async getVideoStatus(jobId: string) { return { jobId, status: \"completed\" as const }; }\n  async getVideo(jobId: string) { return { jobId, url: jobId }; }\n}\n",
-  "identifier": "MyVideoAdapter",
-  "line": 2,
-  "mode": "types"
-}

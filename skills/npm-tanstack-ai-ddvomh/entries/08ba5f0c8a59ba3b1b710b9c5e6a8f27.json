@@ -2,7 +2,7 @@
   "api": "summarize",
   "changedAt": "1.0.0",
   "checkedThrough": "1.17.0",
-  "fix": "Pass threadId in the summarize options.",
+  "fix": "Include threadId in the summarize options.",
   "id": "08ba5f0c8a59ba3b1b710b9c5e6a8f27",
   "kinds": [
     "upgrades"
@@ -12,5 +12,5 @@
   "range": ">=1.0.0 <2.0.0",
   "registry": "npm",
   "source": "https://tanstack.com/ai/latest/docs/migration/v1",
-  "why": "The options type of summarize requires threadId, so a call with only an adapter and text does not compile."
+  "why": "The options type of summarize requires threadId, so an options object with only an adapter and text does not compile."
 }
