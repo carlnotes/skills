@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { resolveConfig } from \"vite\";\nexport default async () => {\n  const c = await resolveConfig({ configFile: false }, \"build\");\n  return JSON.stringify(c.build.target).includes('\"edge107\"');\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { resolveConfig } from \"vite\";\nexport default async () => {\n  const c = await resolveConfig({ configFile: false, build: { target: [\"chrome107\", \"edge107\", \"firefox104\", \"safari16\"] } }, \"build\");\n  return JSON.stringify(c.build.target).includes('\"edge107\"');\n};",
+  "mode": "runtime"
+}
