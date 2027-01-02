@@ -1,0 +1,8 @@
+{
+  "bad": "import type { Plugin } from \"vite\";\ndeclare const plugin: Plugin;\nvoid plugin.renderDynamicImport;",
+  "diagnostic": 2551,
+  "good": "import type { Plugin } from \"vite\";\ndeclare const plugin: Plugin;\nvoid plugin.transform;",
+  "identifier": "renderDynamicImport",
+  "line": 3,
+  "mode": "types"
+}
