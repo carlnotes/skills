@@ -1,0 +1,17 @@
+{
+  "api": "maxConcurrentWorkflowTaskExecutions",
+  "changedAt": "1.8.0",
+  "checkedThrough": "1.28.0",
+  "fix": "Set maxConcurrentWorkflowTaskExecutions explicitly in WorkerOptions to the limit the worker was tuned for",
+  "id": "e516c7febfd053f64c596c48585bea7b",
+  "kinds": [
+    "performance",
+    "upgrades"
+  ],
+  "lookFor": "WorkerOptions that omit maxConcurrentWorkflowTaskExecutions and rely on its default",
+  "name": "@temporalio/worker",
+  "range": ">=1.8.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.8.0",
+  "why": "The default for maxConcurrentWorkflowTaskExecutions is now 40 when WorkerOptions omits it"
+}

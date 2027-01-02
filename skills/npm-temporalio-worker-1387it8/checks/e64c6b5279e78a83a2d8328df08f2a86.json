@@ -1,0 +1,4 @@
+{
+  "mode": "import",
+  "path": "@temporalio/worker/lib/worker.js"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "NexusInboundCallsInterceptor",
+  "changedAt": "1.16.0",
+  "checkedThrough": "1.28.0",
+  "fix": "Move the start logic into executeStartOperation and the cancel logic into executeCancelOperation",
+  "id": "fb0f605df6c602f562bddb3db62eeaf9",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Interceptor objects typed as NexusInboundCallsInterceptor that define the old generic method",
+  "name": "@temporalio/worker",
+  "range": ">=1.16.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.16.0",
+  "why": "The old generic method is no longer a known property of the NexusInboundCallsInterceptor type"
+}
