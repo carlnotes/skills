@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/0cfff737-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 10 of 49 listed changes. See the [official guide](https://github.com/TanStack/router/blob/4f53fbb99af789d748c49571662b2cf2c3754f35/packages/react-start/CHANGELOG.md) (Guide 1) for details.
+Covers 8 of 48 listed changes. See the [official guide](https://github.com/TanStack/router/blob/4f53fbb99af789d748c49571662b2cf2c3754f35/packages/react-start/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
@@ -23,8 +23,6 @@ Covers 10 of 49 listed changes. See the [official guide](https://github.com/TanS
 - [`headers`](#change-6) · The original Response object no longer receives headers set through a response helper · `>=1.169.0 <2.0.0`
 - [`headers`](#change-7) · The header value set by the helper replaces the value on the returned error Response · `>=1.169.0 <2.0.0`
 - [`inputValidator`](#change-8) · Calling inputValidator on a createServerFn builder throws a TypeError · `>=1.169.0 <2.0.0`
-- [`transferResponseBodyOwnership`](#change-9) · was removed. · `>=1.169.0 <2.0.0`
-- [`useSession`](#change-10) · was removed. · `>=1.169.0 <2.0.0`
 
 ## Other guides
 
@@ -93,19 +91,3 @@ Covers 10 of 49 listed changes. See the [official guide](https://github.com/TanS
 - Look for createServerFn chains that call inputValidator
 - **Why** Calling inputValidator on a createServerFn builder throws a TypeError
 - **Fix** Rename inputValidator to validator on the createServerFn chain and keep the same validator
-
-### Change 9
-
-`transferResponseBodyOwnership` applies to `>=1.169.0 <2.0.0`. Checked through `1.170.3`. Guide 1.
-
-- Look for Uses of transferResponseBodyOwnership.
-- **Why** transferResponseBodyOwnership was removed.
-- **Fix** Return the derived response directly from request middleware
-
-### Change 10
-
-`useSession` applies to `>=1.169.0 <2.0.0`. Checked through `1.170.3`. Guide 1.
-
-- Look for Uses of useSession.
-- **Why** useSession was removed.
-- **Fix** A session library such as iron-session, connected through getCookie and setCookie, with explicit saves
