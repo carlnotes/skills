@@ -1,8 +1,0 @@
-{
-  "after": "value:true",
-  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Options().PipelinePoolSize > 0",
-  "before": "value:false",
-  "corrected": "value:false",
-  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\", PipelinePoolSize: -1}).Options().PipelinePoolSize > 0",
-  "mode": "example"
-}

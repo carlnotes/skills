@@ -1,8 +1,0 @@
-{
-  "after": "value:7",
-  "bad": "len(pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTHybridWithArgs(context.Background(), \"idx\", &pkg.FTHybridOptions{Combine: &pkg.FTHybridCombineOptions{Method: pkg.FTHybridCombineLinear, Window: 20}}).Args())",
-  "before": "value:4",
-  "corrected": "value:4",
-  "good": "len(pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTHybridWithArgs(context.Background(), \"idx\", &pkg.FTHybridOptions{Combine: &pkg.FTHybridCombineOptions{Method: pkg.FTHybridCombineLinear}}).Args())",
-  "mode": "example"
-}
