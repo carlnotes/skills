@@ -1,0 +1,16 @@
+{
+  "api": "VideoAdapter",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Add a getVideo method that returns the job id and url to the custom VideoAdapter object",
+  "id": "61f0bd70256d604a5ed593d4dcd62a8a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom objects typed as VideoAdapter that have no getVideo method",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "An object without getVideo is no longer assignable to VideoAdapter"
+}

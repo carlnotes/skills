@@ -1,0 +1,16 @@
+{
+  "api": "getVideo",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The adapter subclass can define getVideo in place of its getVideoUrl method",
+  "id": "54768c34d97986bd2d22c076ca2059d2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Classes extending BaseVideoAdapter that define getVideoUrl and have no getVideo method",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/docs/migration/v1.md",
+  "why": "BaseVideoAdapter now requires getVideo, so a subclass without that method fails type checking"
+}

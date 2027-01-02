@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Pass the conversation id of the app as threadId in the chat options.",
+  "id": "a2dc5f99f7b0452c72024c81b76dd082",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to chat that omit threadId and rely on a generated conversation id.",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The adapter receives no threadId when the caller of chat omits it."
+}
