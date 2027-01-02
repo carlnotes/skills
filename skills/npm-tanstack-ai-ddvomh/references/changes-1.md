@@ -146,29 +146,13 @@
 
 ### Change 19
 
-`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
-
-- Look for Calls to chat with an adapter and messages but no threadId
-- **Why** The chat options type rejects a call that omits threadId.
-- **Fix** Include the conversation threadId in the options passed to chat.
-
-### Change 20
-
-`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
-
-- Look for Code that treats STEP_STARTED events from chat as a sign of thinking
-- **Why** chat emits STEP_STARTED for a model call when the adapter produces no reasoning
-- **Fix** Thinking detection in the caller can rely on the REASONING_* events in the chat stream
-
-### Change 21
-
 `chatParamsFromRequest` applies to `>=1.7.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
 - Look for Server code that reads app metadata from tool messages returned by chatParamsFromRequest
 - **Why** chatParamsFromRequest no longer returns an app metadata key that the client put on a tool message
 - **Fix** Carry client app data in forwardedProps and read it from the forwardedProps result of chatParamsFromRequest
 
-### Change 22
+### Change 20
 
 `chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -176,7 +160,7 @@
 - **Why** The result of chatParamsFromRequestBody no longer holds the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 23
+### Change 21
 
 `chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -184,7 +168,7 @@
 - **Why** The result of chatParamsFromRequestBody no longer has the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 24
+### Change 22
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -192,7 +176,7 @@
 - **Why** The middleware context type has no conversationId property.
 - **Fix** Middleware reads the identifier from ctx.threadId.
 
-### Change 25
+### Change 23
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -200,7 +184,7 @@
 - **Why** The chat options type rejects conversationId as an unknown property.
 - **Fix** The chat call compiles when the option is named threadId.
 
-### Change 26
+### Change 24
 
 `convertMessagesToModelMessages` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -208,15 +192,7 @@
 - **Why** convertMessagesToModelMessages returns null content for a wire user message with empty text
 - **Fix** Handle null content in the result of convertMessagesToModelMessages before using it as text
 
-### Change 27
-
-`defaultModelOptions` applies to `>=1.12.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
-
-- Look for A custom adapter class that extends BaseSummarizeAdapter from @tanstack/ai/adapters and declares a private defaultModelOptions field
-- **Why** The base adapter class now has its own defaultModelOptions field, so a private field with that name in the subclass is a type error
-- **Fix** Remove the private defaultModelOptions declaration from the subclass so that it uses the field inherited from the base class
-
-### Change 28
+### Change 25
 
 `durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -224,7 +200,7 @@
 - **Why** The durationSeconds property no longer exists on the TokenUsage type
 - **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
 
-### Change 29
+### Change 26
 
 `durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -232,7 +208,7 @@
 - **Why** TokenUsage no longer declares durationSeconds, so reading it fails type checking
 - **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
 
-### Change 30
+### Change 27
 
 `generateImage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -240,18 +216,42 @@
 - **Why** The options type of generateImage rejects an object that has no threadId.
 - **Fix** The options passed to generateImage need a threadId. In a generation route it is available from generationParamsFromRequest.
 
-### Change 31
-
-`generateImage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
-
-- Look for Calls to generateImage with options that have no threadId
-- **Why** The generateImage options type rejects a call that omits threadId.
-- **Fix** Include the conversation threadId in the options passed to generateImage.
-
-### Change 32
+### Change 28
 
 `generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
 - Look for generationParamsFromBody receiving a body that holds only the generation input
 - **Why** generationParamsFromBody rejects a body that holds only the generation input
 - **Fix** Place the generation input in forwardedProps and include threadId and runId in the body
+
+### Change 29
+
+`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for generationParamsFromBody receiving a body that holds only the generation input, with no threadId
+- **Why** generationParamsFromBody rejects a body that holds only the generation input
+- **Fix** Build the body as a RunAgentInput with string threadId and runId, and place the generation input in forwardedProps
+
+### Change 30
+
+`generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for generationParamsFromBody receiving a body that holds only the generation input
+- **Why** generationParamsFromBody rejects a body that holds only the generation input
+- **Fix** Include string threadId and runId values in the body and place the generation input under forwardedProps
+
+### Change 31
+
+`generationParamsFromRequest` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for generationParamsFromRequest reading a request body that holds only the generation input
+- **Why** generationParamsFromRequest rejects a request body that has no AG-UI envelope
+- **Fix** The request body needs an AG-UI envelope with threadId and runId around the generation input
+
+### Change 32
+
+`getVideoJobStatus` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for getVideoJobStatus called with a self-written adapter that defines getVideoUrl but not getVideo
+- **Why** getVideoJobStatus no longer returns the expected url when the adapter defines only getVideoUrl
+- **Fix** The adapter needs a getVideo method in place of getVideoUrl, with the url included in its returned object
