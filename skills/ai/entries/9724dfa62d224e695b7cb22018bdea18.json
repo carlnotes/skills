@@ -12,5 +12,5 @@
   "range": ">=7.0.0 <8.0.0",
   "registry": "npm",
   "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
-  "why": "ToolExecutionOptions is now generic over the context type, so a bare ToolExecutionOptions annotation fails to compile"
+  "why": "A bare ToolExecutionOptions annotation fails to compile because the type is now generic over the context"
 }

@@ -36,9 +36,9 @@
 
 `FinishReason` applies to `>=7.0.149 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
-- Look for A Record keyed by FinishReason that lists only the earlier finish reasons
-- **Why** The Record declaration fails type checking because the interrupted key required by FinishReason is missing
-- **Fix** Add an interrupted entry to the Record keyed by FinishReason
+- Look for A Record keyed by FinishReason that is filled from a map of only the earlier finish reasons
+- **Why** The assignment fails type checking because the interrupted key required by FinishReason is missing
+- **Fix** Add an interrupted entry to the map assigned to the Record keyed by FinishReason
 
 ### Change 6
 
@@ -58,21 +58,13 @@
 
 ### Change 8
 
-`ModelCallStreamPart` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
-
-- Look for Type imports of ModelCallStreamPart from ai
-- **Why** The ai package no longer exports a type named ModelCallStreamPart
-- **Fix** Import the type under its new name LanguageModelStreamPart
-
-### Change 9
-
 `OutputInterface` applies to `>=7.0.0 <7.0.66`. Checked through `7.0.65`. Guide 2.
 
 - Look for Type imports of OutputInterface from the ai package
 - **Why** The ai package no longer exports the OutputInterface type, so the import fails to compile
 - **Fix** Remove the OutputInterface import and infer the type from the value that Output.text returns
 
-### Change 10
+### Change 9
 
 `TelemetryIntegration` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -80,7 +72,7 @@
 - **Why** The TelemetryIntegration type is no longer exported from ai
 - **Fix** The type import and its annotations use the name Telemetry
 
-### Change 11
+### Change 10
 
 `TelemetryIntegration` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -88,7 +80,7 @@
 - **Why** The TelemetryIntegration type import no longer compiles because ai does not export that name
 - **Fix** Telemetry is the new name of the exported type for custom telemetry objects
 
-### Change 12
+### Change 11
 
 `TelemetryIntegration` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -96,7 +88,7 @@
 - **Why** The TelemetryIntegration type is no longer exported from ai under that name.
 - **Fix** Import the Telemetry type from ai and use it in the annotations that named TelemetryIntegration.
 
-### Change 13
+### Change 12
 
 `TelemetryIntegration` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -104,7 +96,7 @@
 - **Why** The TelemetryIntegration type import no longer compiles
 - **Fix** The type import uses the new name Telemetry
 
-### Change 14
+### Change 13
 
 `TelemetrySettings` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -112,7 +104,7 @@
 - **Why** The ai package no longer exports a type named TelemetrySettings
 - **Fix** Import the TelemetryOptions type in place of TelemetrySettings
 
-### Change 15
+### Change 14
 
 `TelemetrySettings` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -120,7 +112,7 @@
 - **Why** The ai package no longer exports a type named TelemetrySettings
 - **Fix** The type import and its annotations need the new name TelemetryOptions
 
-### Change 16
+### Change 15
 
 `ToolCallOptions` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -128,15 +120,15 @@
 - **Why** The ai package no longer exports the ToolCallOptions type
 - **Fix** Import the ToolExecutionOptions type from ai in place of ToolCallOptions
 
-### Change 17
+### Change 16
 
 `ToolExecutionOptions` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
 - Look for Type annotations that use ToolExecutionOptions without a context type argument
-- **Why** ToolExecutionOptions is now generic over the context type, so a bare ToolExecutionOptions annotation fails to compile
+- **Why** A bare ToolExecutionOptions annotation fails to compile because the type is now generic over the context
 - **Fix** Supply the context type as the type argument of ToolExecutionOptions
 
-### Change 18
+### Change 17
 
 `ToolResultOutput` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -144,7 +136,7 @@
 - **Why** A ToolResultOutput value holding the deprecated media type part fails type checking
 - **Fix** The caller can replace the deprecated media type part in ToolResultOutput with a file data part
 
-### Change 19
+### Change 18
 
 `byteLength` applies to `>=7.0.163 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -152,7 +144,7 @@
 - **Why** The type of audio.byteLength now includes undefined
 - **Fix** Handle a missing audio.byteLength before using it as a number
 
-### Change 20
+### Change 19
 
 `contextSchema` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -160,7 +152,7 @@
 - **Why** The needsApproval callback is no longer reached when the toolsContext entry fails contextSchema validation
 - **Fix** The toolsContext entry for the tool needs to match its contextSchema before the approval callback is reached
 
-### Change 21
+### Change 20
 
 `custom` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
@@ -168,7 +160,7 @@
 - **Why** The type of a ContentPart no longer fits a closed list that leaves out custom
 - **Fix** Add custom and the other current content types to the list that the code accepts
 
-### Change 22
+### Change 21
 
 `data` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -176,7 +168,7 @@
 - **Why** The data property of a file part reaching middleware is no longer a plain string
 - **Fix** Middleware reads the type tag on the data property of the file part
 
-### Change 23
+### Change 22
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -184,7 +176,7 @@
 - **Why** The generateText options type no longer accepts experimental_activeTools
 - **Fix** The generateText call needs activeTools as the option name
 
-### Change 24
+### Change 23
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -192,7 +184,7 @@
 - **Why** streamText passes a tool left out of experimental_activeTools to the model
 - **Fix** The activeTools option limits which tools streamText passes to the model
 
-### Change 25
+### Change 24
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -200,7 +192,7 @@
 - **Why** generateText passes a tool left out of experimental_activeTools to the model
 - **Fix** Rename the experimental_activeTools option to activeTools in the generateText call
 
-### Change 26
+### Change 25
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -208,7 +200,7 @@
 - **Why** The streamText options type no longer accepts experimental_activeTools
 - **Fix** The streamText call can name this option activeTools
 
-### Change 27
+### Change 26
 
 `experimental_activeTools` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -216,7 +208,7 @@
 - **Why** generateText ignores experimental_activeTools and passes the full tool set to the model
 - **Fix** Rename the experimental_activeTools option to activeTools in the generateText call
 
-### Change 28
+### Change 27
 
 `experimental_context` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -224,7 +216,7 @@
 - **Why** The options parameter of a tool callback no longer has an experimental_context property
 - **Fix** The property on the tool callback options parameter is now named context
 
-### Change 29
+### Change 28
 
 `experimental_generateImage` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -232,7 +224,7 @@
 - **Why** experimental_generateImage was removed.
 - **Fix** generateImage in ai
 
-### Change 30
+### Change 29
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -240,7 +232,7 @@
 - **Why** generateText ignores the experimental_output option and returns output as a plain string
 - **Fix** Rename the experimental_output option to output in the generateText call
 
-### Change 31
+### Change 30
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 2.
 
@@ -248,10 +240,18 @@
 - **Why** Reading experimental_output on a generateText result gives undefined
 - **Fix** Read the output property on the generateText result
 
-### Change 32
+### Change 31
 
 `experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
 
 - Look for streamText calls that pass the experimental_output option
 - **Why** The output of streamText resolves to a plain string when the specification is passed as experimental_output
 - **Fix** Pass the same output specification to streamText through the output option
+
+### Change 32
+
+`experimental_output` applies to `>=7.0.0 <8.0.0`. Checked through `7.1.23`. Guide 1.
+
+- Look for streamText calls that pass an output specification in the experimental_output option
+- **Why** streamText ignores experimental_output and its output promise resolves to a plain string
+- **Fix** Pass the output specification to streamText in the output option

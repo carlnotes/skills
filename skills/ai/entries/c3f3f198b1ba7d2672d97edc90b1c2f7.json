@@ -7,7 +7,7 @@
   "kinds": [
     "upgrades"
   ],
-  "lookFor": "An exhaustive Record keyed by the reasoning option type of generateText with no max key",
+  "lookFor": "An exhaustive Record keyed by the reasoning call option type of a model returned by wrapLanguageModel with no max key",
   "name": "ai",
   "range": ">=7.0.129 <8.0.0",
   "registry": "npm",
