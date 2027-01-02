@@ -1,0 +1,16 @@
+{
+  "api": "STEP_STARTED",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Detect thinking from the REASONING_MESSAGE_START event",
+  "id": "a8165afcf8a8c5bacb16726e8a7ff56a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that treats a STEP_STARTED event from chat as the start of thinking",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/docs/migration/v1.md",
+  "why": "The chat stream contains a STEP_STARTED event for a model call that has no reasoning"
+}

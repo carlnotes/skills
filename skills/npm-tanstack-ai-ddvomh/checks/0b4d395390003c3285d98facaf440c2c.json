@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { chat } from '@tanstack/ai'\nexport default async () => {\n  let seen = false\n  const adapter: any = { kind: 'text', name: 'local', model: 'local', chatStream: async function* () {\n    yield { type: 'RUN_STARTED', runId: 'r', threadId: 'support', timestamp: 1 }\n    yield { type: 'TEXT_MESSAGE_CONTENT', messageId: 'm', delta: 'ok', timestamp: 1 }\n    yield { type: 'RUN_FINISHED', runId: 'r', threadId: 'support', finishReason: 'stop', timestamp: 1 }\n  } }\n  const options: any = { adapter, messages: [{ role: 'user', content: 'Hi' }], stream: false, threadId: 'support', conversationId: 'support', middleware: [{ name: 'reader', onStart: (ctx: any) => { seen = ctx.conversationId === 'support' } }] }\n  await chat(options)\n  return seen\n}",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { chat } from '@tanstack/ai'\nexport default async () => {\n  let seen = false\n  const adapter: any = { kind: 'text', name: 'local', model: 'local', chatStream: async function* () {\n    yield { type: 'RUN_STARTED', runId: 'r', threadId: 'support', timestamp: 1 }\n    yield { type: 'TEXT_MESSAGE_CONTENT', messageId: 'm', delta: 'ok', timestamp: 1 }\n    yield { type: 'RUN_FINISHED', runId: 'r', threadId: 'support', finishReason: 'stop', timestamp: 1 }\n  } }\n  const options: any = { adapter, messages: [{ role: 'user', content: 'Hi' }], stream: false, threadId: 'support', middleware: [{ name: 'reader', onStart: (ctx: any) => { seen = ctx.threadId === 'support' } }] }\n  await chat(options)\n  return seen\n}",
+  "mode": "runtime"
+}

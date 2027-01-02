@@ -1,0 +1,16 @@
+{
+  "api": "STEP_FINISHED",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Move model thoughts from STEP_FINISHED to the REASONING events that StreamProcessor reads",
+  "id": "a873ccd707f18ee3913510a48cf6797d",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom servers that stream model thoughts in STEP_FINISHED events",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "StreamProcessor leaves model thoughts carried by a STEP_FINISHED event out of the message it builds"
+}

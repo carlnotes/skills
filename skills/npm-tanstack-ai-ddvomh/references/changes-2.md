@@ -2,13 +2,93 @@
 
 ### Change 33
 
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
+
+- Look for Calls to chat that pass an adapter and messages without threadId
+- **Why** The chat options type rejects an object that has no threadId.
+- **Fix** Include threadId in the chat options. In a chat route, take it from the params returned by chatParamsFromRequest.
+
+### Change 34
+
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Code that treats the opening event of a chat stream as model output when a custom adapter sends no RUN_STARTED
+- **Why** The opening event of the chat stream is now RUN_STARTED instead of the event the adapter yields
+- **Fix** Skip the RUN_STARTED event before reading the opening model event from the chat stream
+
+### Change 35
+
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for chat calls that omit threadId and rely on the server to create one
+- **Why** The adapter receives no threadId when the chat call omits it.
+- **Fix** Pass the threadId of the conversation in the chat options.
+
+### Change 36
+
+`chatParamsFromRequest` applies to `>=1.7.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
+
+- Look for Server code that reads app metadata from tool messages returned by chatParamsFromRequest
+- **Why** chatParamsFromRequest no longer returns an app metadata key that the client put on a tool message
+- **Fix** Carry client app data in forwardedProps and read it from the forwardedProps result of chatParamsFromRequest
+
+### Change 37
+
+`chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
+
+- Look for Server code that reads context from the result of chatParamsFromRequestBody
+- **Why** The result of chatParamsFromRequestBody no longer holds the request context array under context
+- **Fix** Read aguiContext from the result of chatParamsFromRequestBody
+
+### Change 38
+
+`chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for Server code that reads context from the result of chatParamsFromRequestBody
+- **Why** The result of chatParamsFromRequestBody no longer has the request context array under context
+- **Fix** Read aguiContext from the result of chatParamsFromRequestBody
+
+### Change 39
+
+`chunkIndex` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Middleware whose onChunk handler uses ctx.chunkIndex to locate a message content chunk in the stream
+- **Why** ctx.chunkIndex for a message content chunk now includes the STEP event that opens the model call
+- **Fix** A separate count kept in onChunk can leave out the STEP events of each model call
+
+### Change 40
+
+`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
+
+- Look for Middleware hooks that read ctx.conversationId during a chat call
+- **Why** The middleware context no longer exposes the configured conversation identifier as conversationId.
+- **Fix** Pass threadId to chat and read ctx.threadId in the middleware hook.
+
+### Change 41
+
+`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for Middleware that reads ctx.conversationId
+- **Why** The middleware context type has no conversationId property.
+- **Fix** Middleware reads the identifier from ctx.threadId.
+
+### Change 42
+
+`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for Calls to chat that pass conversationId and middleware that reads ctx.conversationId
+- **Why** The middleware context no longer carries the conversationId value given to chat
+- **Fix** Pass the identifier to chat as threadId and read ctx.threadId in the middleware
+
+### Change 43
+
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for chat calls that pass the conversationId option
 - **Why** The chat options type rejects conversationId as an unknown property.
 - **Fix** Rename the option to threadId and pass the thread id of the conversation.
 
-### Change 34
+### Change 44
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -16,7 +96,15 @@
 - **Why** The TextOptions type no longer declares conversationId
 - **Fix** Use the threadId property on TextOptions in place of conversationId
 
-### Change 35
+### Change 45
+
+`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
+
+- Look for chat calls that pass conversationId to set the conversation identity
+- **Why** chat does not pass the conversationId value to the adapter as its threadId
+- **Fix** Pass the conversation identity to chat in the threadId option
+
+### Change 46
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -24,7 +112,7 @@
 - **Why** ctx.conversationId does not hold the conversation id inside chat middleware.
 - **Fix** Pass threadId to chat and read ctx.threadId in the middleware.
 
-### Change 36
+### Change 47
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -32,7 +120,7 @@
 - **Why** The chat options type rejects conversationId as an unknown property.
 - **Fix** The chat call compiles when the option is named threadId.
 
-### Change 37
+### Change 48
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -40,7 +128,7 @@
 - **Why** The options type of chat no longer has a conversationId property
 - **Fix** Rename the conversationId option of chat to threadId and review the value passed to it
 
-### Change 38
+### Change 49
 
 `convertMessagesToModelMessages` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
 
@@ -48,7 +136,15 @@
 - **Why** convertMessagesToModelMessages returns null content for a wire user message with empty text
 - **Fix** Handle null content in the result of convertMessagesToModelMessages before using it as text
 
-### Change 39
+### Change 50
+
+`defaultModelOptions` applies to `>=1.12.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Custom adapter classes that extend a base adapter from @tanstack/ai/adapters and declare their own private defaultModelOptions field
+- **Why** The base adapter class now declares defaultModelOptions, so a subclass with a private field of that name fails type checking
+- **Fix** Remove the defaultModelOptions field from the subclass and read the one stored by the base adapter class
+
+### Change 51
 
 `durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -56,7 +152,7 @@
 - **Why** The durationSeconds property no longer exists on the TokenUsage type
 - **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
 
-### Change 40
+### Change 52
 
 `durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -64,7 +160,7 @@
 - **Why** TokenUsage no longer declares durationSeconds, so reading it fails type checking
 - **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
 
-### Change 41
+### Change 53
 
 `generateImage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -72,7 +168,7 @@
 - **Why** The options type of generateImage rejects an object that has no threadId.
 - **Fix** The options passed to generateImage need a threadId. In a generation route it is available from generationParamsFromRequest.
 
-### Change 42
+### Change 54
 
 `generateImage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -80,7 +176,7 @@
 - **Why** The generateImage options type rejects an options object that has no threadId.
 - **Fix** Pass threadId in the generateImage options.
 
-### Change 43
+### Change 55
 
 `generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -88,7 +184,7 @@
 - **Why** generationParamsFromBody rejects a body that holds only the generation input
 - **Fix** Place the generation input in forwardedProps and include threadId and runId in the body
 
-### Change 44
+### Change 56
 
 `generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -96,7 +192,7 @@
 - **Why** generationParamsFromBody rejects a body that holds only the generation input
 - **Fix** Build the body as a RunAgentInput with string threadId and runId, and place the generation input in forwardedProps
 
-### Change 45
+### Change 57
 
 `generationParamsFromBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -104,7 +200,7 @@
 - **Why** generationParamsFromBody rejects a body that holds only the generation input
 - **Fix** Include string threadId and runId values in the body and place the generation input under forwardedProps
 
-### Change 46
+### Change 58
 
 `generationParamsFromRequest` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -112,7 +208,7 @@
 - **Why** generationParamsFromRequest throws for a body that holds only the input.
 - **Fix** Have the caller post the AG-UI envelope with threadId and runId around the input.
 
-### Change 47
+### Change 59
 
 `generationParamsFromRequest` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -120,7 +216,7 @@
 - **Why** generationParamsFromRequest rejects a request body that has no AG-UI envelope
 - **Fix** The request body needs an AG-UI envelope with threadId and runId around the generation input
 
-### Change 48
+### Change 60
 
 `getVideo` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -128,7 +224,7 @@
 - **Why** BaseVideoAdapter now requires getVideo, so a subclass without that method fails type checking
 - **Fix** The adapter subclass can define getVideo in place of its getVideoUrl method
 
-### Change 49
+### Change 61
 
 `getVideoJobStatus` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -136,7 +232,7 @@
 - **Why** getVideoJobStatus no longer returns the expected url when the adapter defines only getVideoUrl
 - **Fix** The adapter needs a getVideo method in place of getVideoUrl, with the url included in its returned object
 
-### Change 50
+### Change 62
 
 `getVideoJobStatus` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -144,7 +240,7 @@
 - **Why** getVideoJobStatus no longer returns the url from an adapter that only implements getVideoUrl.
 - **Fix** The adapter class needs its getVideoUrl method renamed to getVideo so that getVideoJobStatus can return the url.
 
-### Change 51
+### Change 63
 
 `getVideoUrl` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -152,106 +248,10 @@
 - **Why** BaseVideoAdapter no longer declares getVideoUrl, so the direct call fails type checking
 - **Fix** Application code can call getVideoJobStatus with the adapter and jobId in place of adapter.getVideoUrl
 
-### Change 52
+### Change 64
 
 `getVideoUrl` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for App code that calls getVideoUrl on a value typed as VideoAdapter
 - **Why** The VideoAdapter type no longer declares getVideoUrl
 - **Fix** App code calls getVideoJobStatus with the adapter and jobId
-
-### Change 53
-
-`getVideoUrl` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
-
-- Look for App code that calls adapter.getVideoUrl on a VideoAdapter
-- **Why** The VideoAdapter type no longer declares getVideoUrl
-- **Fix** Call getVideoJobStatus with the adapter and jobId
-
-### Change 54
-
-`getVideoUrl` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
-
-- Look for Calls to getVideoUrl on a value typed as BaseVideoAdapter
-- **Why** The BaseVideoAdapter type no longer declares getVideoUrl
-- **Fix** Use getVideo on the BaseVideoAdapter value in adapter code
-
-### Change 55
-
-`onChunk` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
-
-- Look for Middleware whose onChunk handler records every chunk it receives
-- **Why** The onChunk handler now receives STEP events for a model call
-- **Fix** Return early from onChunk for STEP_STARTED and STEP_FINISHED before recording the chunk
-
-### Change 56
-
-`onMessagesChange` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
-
-- Look for Code that waits for onMessagesChange after each TOOL_CALL_RESULT event, including a repeated result
-- **Why** The onMessagesChange callback is not called when TOOL_CALL_RESULT repeats a result the chat already shows
-- **Fix** Read the current messages with StreamProcessor getMessages after processing the event
-
-### Change 57
-
-`onMessagesChange` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
-
-- Look for onMessagesChange callbacks used to detect each MESSAGES_SNAPSHOT
-- **Why** onMessagesChange stays silent when a MESSAGES_SNAPSHOT repeats the messages already held
-- **Fix** Code that needs the messages after an unchanged MESSAGES_SNAPSHOT can read them from getMessages on the StreamProcessor
-
-### Change 58
-
-`outputSchema` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
-
-- Look for Code that treats the first RUN_FINISHED event from a streamed chat with outputSchema and tools as the end of the response
-- **Why** The first RUN_FINISHED event now arrives after the tool turn and before the response text
-- **Fix** Reading the chat stream until it completes includes the response text that follows the RUN_FINISHED event of a tool turn
-
-### Change 59
-
-`startAssistantMessage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
-
-- Look for Code that keeps the message id returned by startAssistantMessage on a StreamProcessor
-- **Why** The removed startAssistantMessage method on StreamProcessor fails with a TypeError
-- **Fix** Call prepareAssistantMessage, which returns nothing, and read the id from getMessages after the first content arrives
-
-### Change 60
-
-`startAssistantMessage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
-
-- Look for Code that reads the message id returned by startAssistantMessage
-- **Why** Reading an id from startAssistantMessage throws because the method is gone.
-- **Fix** Call prepareAssistantMessage, then read the id from the processor messages after the first content arrives.
-
-### Change 61
-
-`streamToText` applies to `>=1.12.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
-
-- Look for Calls to streamToText that expect the text of a subagent started by a tool call
-- **Why** streamToText leaves out text events that carry subagentRunId from a subagent started by a tool call
-- **Fix** Read the subagent text from the stream chunks that have subagentRunId and combine it with the streamToText result
-
-### Change 62
-
-`summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
-
-- Look for Calls to summarize whose options object has no threadId.
-- **Why** The options type of summarize requires threadId, so a call with only an adapter and text does not compile.
-- **Fix** Pass threadId in the summarize options.
-
-### Change 63
-
-`summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
-
-- Look for summarize calls whose options omit threadId
-- **Why** The summarize options type rejects an options object that has no threadId
-- **Fix** Pass a stable threadId for the conversation in the summarize options
-
-### Change 64
-
-`summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
-
-- Look for summarize calls whose options have no threadId
-- **Why** The summarize options type rejects an options object that has no threadId.
-- **Fix** Pass the conversation id as threadId in the summarize options.

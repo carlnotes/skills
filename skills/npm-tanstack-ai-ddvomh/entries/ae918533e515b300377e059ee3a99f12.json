@@ -1,0 +1,16 @@
+{
+  "api": "conversationId",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Pass the conversation identity to chat in the threadId option",
+  "id": "ae918533e515b300377e059ee3a99f12",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "chat calls that pass conversationId to set the conversation identity",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "chat does not pass the conversationId value to the adapter as its threadId"
+}

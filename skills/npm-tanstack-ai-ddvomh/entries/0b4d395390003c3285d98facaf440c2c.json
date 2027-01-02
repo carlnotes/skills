@@ -1,0 +1,16 @@
+{
+  "api": "conversationId",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Pass threadId to chat and read ctx.threadId in the middleware hook.",
+  "id": "0b4d395390003c3285d98facaf440c2c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Middleware hooks that read ctx.conversationId during a chat call",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The middleware context no longer exposes the configured conversation identifier as conversationId."
+}

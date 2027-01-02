@@ -1,0 +1,16 @@
+{
+  "api": "onStreamEnd",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Handling for messages from a standalone MESSAGES_SNAPSHOT belongs in the onMessagesChange callback",
+  "id": "7b7c07ad3c95d36cc9bf79098b0f79a3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A StreamProcessor with an onStreamEnd callback that handles a standalone MESSAGES_SNAPSHOT of stored messages",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/packages/ai/CHANGELOG.md",
+  "why": "The onStreamEnd callback is not called for a standalone MESSAGES_SNAPSHOT passed to processChunk"
+}

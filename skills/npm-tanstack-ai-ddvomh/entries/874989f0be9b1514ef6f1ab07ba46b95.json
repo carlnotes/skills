@@ -1,0 +1,16 @@
+{
+  "api": "defaultModelOptions",
+  "changedAt": "1.12.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Remove the defaultModelOptions field from the subclass and read the one stored by the base adapter class",
+  "id": "874989f0be9b1514ef6f1ab07ba46b95",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom adapter classes that extend a base adapter from @tanstack/ai/adapters and declare their own private defaultModelOptions field",
+  "name": "@tanstack/ai",
+  "range": ">=1.12.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/packages/ai/CHANGELOG.md",
+  "why": "The base adapter class now declares defaultModelOptions, so a subclass with a private field of that name fails type checking"
+}
