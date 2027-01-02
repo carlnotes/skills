@@ -50,13 +50,21 @@
 
 ### Change 103
 
+`refine` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for A refine call whose second argument is a function that builds the message from the value
+- **Why** The refine type rejects a function in the second argument position
+- **Fix** Pass an object with a message property as the second argument of refine
+
+### Change 104
+
 `refine` applies to `>=4.0.0 <4.3.0`. Checked through `4.2.1`. Guide 1.
 
 - Look for A type predicate passed to refine on a z.unknown schema to narrow its output type
 - **Why** refine no longer narrows the schema output type from a type predicate, so the parsed value stays unknown
 - **Fix** Declare the schema with z.string so the parsed value has the string type
 
-### Change 104
+### Change 105
 
 `required_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -64,7 +72,7 @@
 - **Why** The custom message in required_error is absent from the issue reported for missing input
 - **Fix** Move the missing input message into the error param and check for undefined issue.input
 
-### Change 105
+### Change 106
 
 `required_error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -72,7 +80,7 @@
 - **Why** The required_error option no longer exists in the type of the number schema options
 - **Fix** Replace required_error with an error function that returns the missing input message when issue.input is undefined
 
-### Change 106
+### Change 107
 
 `safe` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -80,7 +88,7 @@
 - **Why** z.number().safe() throws a ZodError when it parses a float.
 - **Fix** Replace safe() with min and max bounds set to Number.MIN_SAFE_INTEGER and Number.MAX_SAFE_INTEGER.
 
-### Change 107
+### Change 108
 
 `transform` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -88,7 +96,7 @@
 - **Why** The instanceof check against ZodEffects on a schema returned by .transform() throws a TypeError
 - **Fix** Check schemas returned by .transform() against ZodPipe
 
-### Change 108
+### Change 109
 
 `transform` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -96,7 +104,7 @@
 - **Why** Calling sourceType on a transformed string schema throws a TypeError
 - **Fix** Keep the source schema in its own variable before calling transform and use that variable in place of sourceType
 
-### Change 109
+### Change 110
 
 `transform` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -104,7 +112,7 @@
 - **Why** The ZodEffects type import for a schema returned by transform fails to compile.
 - **Fix** Annotate the schema returned by transform with ZodPipe and ZodTransform.
 
-### Change 110
+### Change 111
 
 `transform` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -112,7 +120,7 @@
 - **Why** The _def.schema property on a transformed string schema no longer holds a ZodString
 - **Fix** Read the in property of the schema returned by transform to reach the input schema
 
-### Change 111
+### Change 112
 
 `transform` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -120,7 +128,7 @@
 - **Why** Calling innerType on the schema returned by transform throws a TypeError
 - **Fix** Read the source schema from the in property of the ZodPipe returned by transform
 
-### Change 112
+### Change 113
 
 `transform` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -128,7 +136,7 @@
 - **Why** Reading _def.effect.type on a transformed string schema throws a TypeError
 - **Fix** Read _def.type on the schema returned by transform, which reports pipe
 
-### Change 113
+### Change 114
 
 `type` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -136,7 +144,7 @@
 - **Why** The type property of a too small issue no longer names the kind of data that failed
 - **Fix** The kind of data is available in the origin property of $ZodIssueTooSmall
 
-### Change 114
+### Change 115
 
 `uuid` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -144,7 +152,7 @@
 - **Why** z.string().uuid() throws a ZodError when parsing an identifier with nonstandard variant bits.
 - **Fix** The schema can be changed to z.guid(), which accepts the UUID layout with nonstandard variant bits.
 
-### Change 115
+### Change 116
 
 `z.any` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -152,7 +160,7 @@
 - **Why** The inferred type now requires the key of a z.any() field
 - **Fix** Include the z.any() key in each object typed from the schema
 
-### Change 116
+### Change 117
 
 `z.coerce` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -160,7 +168,7 @@
 - **Why** The input type of a z.coerce.string() schema is unknown and cannot be assigned to string.
 - **Fix** Parse the input with the schema and use the typed output.
 
-### Change 117
+### Change 118
 
 `z.coerce` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -168,7 +176,7 @@
 - **Why** Parsing an object without the key of a z.coerce.boolean() field throws a ZodError
 - **Fix** A z.coerce.boolean() field with .default() declares the fallback for a missing key
 
-### Change 118
+### Change 119
 
 `z.function` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -176,7 +184,23 @@
 - **Why** The positional argument schema given to z.function is not applied, so the callback receives the untrimmed argument.
 - **Fix** Pass one object to z.function with the argument schemas under input and the return schema under output.
 
-### Change 119
+### Change 120
+
+`z.function` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for z.function() used as a field schema inside z.object()
+- **Why** Parsing an object throws an Error when one of its fields is the result of z.function()
+- **Fix** Declare the callback field with z.custom() and a check that the value is a function
+
+### Change 121
+
+`z.function` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for z.infer applied to the result of z.function()
+- **Why** The type inferred from the result of z.function() is unknown, so calling a value of that type does not compile
+- **Fix** Infer the callback type from a z.custom() schema that declares the function type
+
+### Change 122
 
 `z.function` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -184,7 +208,7 @@
 - **Why** The second positional schema given to z.function is ignored, so the wrapped function returns untrimmed text.
 - **Fix** Pass the return schema as the output option of z.function.
 
-### Change 120
+### Change 123
 
 `z.function` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -192,7 +216,7 @@
 - **Why** A wrapper built by z.function with a positional argument schema runs its callback on an invalid argument.
 - **Fix** Pass the schemas to z.function through the input and output options and expect the invalid_type issue code for an argument of the wrong type.
 
-### Change 121
+### Change 124
 
 `z.function` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,7 +224,7 @@
 - **Why** An invalid return value from the z.function callback no longer yields an issue with the dedicated return type code
 - **Fix** The return schema belongs in the output option of z.function, and error handling can read the code of the underlying schema issue
 
-### Change 122
+### Change 125
 
 `z.function` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -208,7 +232,7 @@
 - **Why** A z.function wrapper called with a rejected argument no longer reports the dedicated arguments issue code
 - **Fix** z.function takes argument schemas through its input option, and the error handler needs to match the issue code from the failed argument schema
 
-### Change 123
+### Change 126
 
 `z.function` applies to `>=4.0.0 <4.1.0`. Checked through `4.0.17`. Guide 1.
 
@@ -216,7 +240,7 @@
 - **Why** The result of z.function has no parse method, so the call throws a TypeError.
 - **Fix** Define input and output in z.function and wrap the callback with implement.
 
-### Change 124
+### Change 127
 
 `z.map` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -224,34 +248,10 @@
 - **Why** z.map reports a rejected object key under a wrapping key issue with a different top-level code
 - **Fix** The key schema's own code is available from the nested issues list on the wrapping key issue
 
-### Change 125
+### Change 128
 
 `z.map` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Error handling that reads the issue code for a rejected z.map value stored under an object key
 - **Why** The top-level issue code for a rejected z.map value under an object key is invalid_element.
 - **Fix** Read the value schema issue code from the nested issues array of the z.map issue.
-
-### Change 126
-
-`z.map` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Code that reads the top-level issue code after z.map rejects an entry value stored under an object key
-- **Why** The top-level issue code for an entry value rejected by z.map under an object key now identifies the map element
-- **Fix** Error handling can read the value schema's code from the nested issues of the top-level z.map issue
-
-### Change 127
-
-`z.number` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for z.number() schemas that receive negative infinity
-- **Why** z.number() throws a ZodError when it parses negative infinity.
-- **Fix** Accept negative infinity explicitly with z.union of z.number() and z.literal.
-
-### Change 128
-
-`z.number` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for z.number() schemas that receive positive infinity
-- **Why** z.number() throws a ZodError when it parses positive infinity.
-- **Fix** Accept positive infinity explicitly with z.union of z.number() and z.literal.

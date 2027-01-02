@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst messageFor = (val: string) => ({ message: val });\nz.string().refine((val) => val.length > 10, messageFor);",
+  "diagnostic": 2345,
+  "good": "import { z } from \"zod\";\nconst messageOptions = { message: \"Too short\" };\nz.string().refine((val) => val.length > 10, messageOptions);",
+  "identifier": "messageFor",
+  "line": 3,
+  "mode": "types"
+}

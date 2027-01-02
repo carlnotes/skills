@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Infer the callback type from a z.custom() schema that declares the function type",
+  "id": "582d319c4b409e80cd95b08cb4f316b3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.infer applied to the result of z.function()",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The type inferred from the result of z.function() is unknown, so calling a value of that type does not compile"
+}

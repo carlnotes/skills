@@ -1,0 +1,16 @@
+{
+  "api": "refine",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass an object with a message property as the second argument of refine",
+  "id": "8c02a19653066f1541724e9417dc9cfb",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A refine call whose second argument is a function that builds the message from the value",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The refine type rejects a function in the second argument position"
+}
