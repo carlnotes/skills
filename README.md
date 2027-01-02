@@ -6,7 +6,7 @@
 
 A Skill is a tested list of what changed in one package, written for a model to read. Your coding agent uses it to write and review code for the version you have installed.
 
-[CarlNotes](https://carlnotes.com) keeps the Skills up to date and uses them when it inspects your code. Read how in [How CarlNotes inspects your code](https://carlnotes.com/topics/8c5f5fb7-8ec2-47a5-bd1c-2bae6dfcfa55/carlnotes-documentation/posts/5d51a39b-0bba-4f12-a051-92bcb159a06e/read-everything-obey-nothing).
+[CarlNotes](https://carlnotes.com) keeps the Skills up to date and uses them when it inspects your code. Read how in [How CarlNotes inspects your code](https://carlnotes.com/topics/8c5f5fb7-8ec2-47a5-bd1c-2bae6dfcfa55/carlnotes-documentation/posts/de23b076-ced0-41c0-a5b6-da84bf3f9b31/how-carlnotes-inspects-your-code).
 
 <br clear="left" />
 
