@@ -1,0 +1,16 @@
+{
+  "api": "prometheus.SummaryOpts",
+  "changedAt": "v1.0.0",
+  "checkedThrough": "v1.25.0",
+  "fix": "Set Objectives explicitly in SummaryOpts with a map of quantiles to allowed errors",
+  "id": "813636168f20909559ef476d1af709c8",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "SummaryOpts with Objectives taken from prometheus.DefObjectives",
+  "name": "github.com/prometheus/client_golang",
+  "range": ">=v1.0.0 <v2.0.0",
+  "registry": "go",
+  "source": "https://github.com/prometheus/client_golang/blob/07a649b587de471c21cbd692ed2a9164a445ff9f/CHANGELOG.md",
+  "why": "SummaryOpts that takes its Objectives from DefObjectives no longer compiles because the name is undefined"
+}
