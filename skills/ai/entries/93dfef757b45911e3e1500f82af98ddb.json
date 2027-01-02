@@ -1,0 +1,16 @@
+{
+  "api": "Experimental_SandboxSession",
+  "changedAt": "7.0.158",
+  "checkedThrough": "7.1.23",
+  "fix": "The custom session object needs its own stat, listDirectory and deleteFile methods matching Experimental_SandboxSession",
+  "id": "93dfef757b45911e3e1500f82af98ddb",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom sandbox session objects typed as Experimental_SandboxSession that lack stat, listDirectory and deleteFile",
+  "name": "ai",
+  "range": ">=7.0.158 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "A custom session object without stat, listDirectory and deleteFile is not assignable to Experimental_SandboxSession"
+}

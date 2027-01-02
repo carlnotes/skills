@@ -1,0 +1,8 @@
+{
+  "bad": "import type { FinishReason } from 'ai';\nconst labels: Record<FinishReason, string> = { stop: 'Done', length: 'Too long', 'content-filter': 'Filtered', 'tool-calls': 'Tools', error: 'Failed', other: 'Other' };\n",
+  "diagnostic": 2741,
+  "good": "import type { FinishReason } from 'ai';\nconst labels: Record<FinishReason, string> = { stop: 'Done', length: 'Too long', 'content-filter': 'Filtered', 'tool-calls': 'Tools', error: 'Failed', other: 'Other', interrupted: 'Interrupted' };\n",
+  "identifier": "labels",
+  "line": 2,
+  "mode": "types"
+}
