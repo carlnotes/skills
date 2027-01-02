@@ -42,13 +42,21 @@
 
 ### Change 38
 
+`outputSchema` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
+
+- Look for Code that treats the first RUN_FINISHED event from a streamed chat with outputSchema and tools as the end of the response
+- **Why** The first RUN_FINISHED event now arrives after the tool turn and before the response text
+- **Fix** Reading the chat stream until it completes includes the response text that follows the RUN_FINISHED event of a tool turn
+
+### Change 39
+
 `startAssistantMessage` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
 - Look for Code that reads the message id returned by startAssistantMessage
 - **Why** Reading an id from startAssistantMessage throws because the method is gone.
 - **Fix** Call prepareAssistantMessage, then read the id from the processor messages after the first content arrives.
 
-### Change 39
+### Change 40
 
 `summarize` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -56,7 +64,7 @@
 - **Why** The summarize options type rejects an options object that has no threadId
 - **Fix** Pass a stable threadId for the conversation in the summarize options
 
-### Change 40
+### Change 41
 
 `threadId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -64,7 +72,7 @@
 - **Why** The chat options type rejects an options object that has no threadId.
 - **Fix** Each chat call needs a threadId in its options.
 
-### Change 41
+### Change 42
 
 `toolName` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -72,7 +80,23 @@
 - **Why** The toolName property no longer exists on the TOOL_CALL_START chunk type
 - **Fix** The tool name is available on the toolCallName property of the chunk
 
-### Change 42
+### Change 43
+
+`toolName` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Reads of toolName on TOOL_CALL_START chunks
+- **Why** The type of a TOOL_CALL_START chunk no longer declares the toolName property.
+- **Fix** Read toolCallName from the chunk.
+
+### Change 44
+
+`toolName` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
+
+- Look for Code that reads toolName from a ToolCallStartEvent
+- **Why** The toolName property no longer exists on the ToolCallStartEvent type
+- **Fix** Read toolCallName from the ToolCallStartEvent
+
+### Change 45
 
 `unitsBilled` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -80,7 +104,7 @@
 - **Why** The unitsBilled property no longer exists on the TokenUsage type
 - **Fix** Read the quantity from billed on TokenUsage and check its unit
 
-### Change 43
+### Change 46
 
 `unitsBilled` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 

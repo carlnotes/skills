@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/ec4cb335-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 43 of 399 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
+Covers 46 of 398 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
@@ -52,12 +52,15 @@ Covers 43 of 399 listed changes. See the [official guide](https://github.com/Tan
 - [`getVideoUrl`](references/changes-2.md#change-35) · The VideoAdapter type no longer declares getVideoUrl · `>=1.0.0 <2.0.0`
 - [`onMessagesChange`](references/changes-2.md#change-36) · The onMessagesChange callback is not called when TOOL_CALL_RESULT repeats a result the chat already shows · `>=1.17.0 <2.0.0`
 - [`onMessagesChange`](references/changes-2.md#change-37) · stays silent when a MESSAGES_SNAPSHOT repeats the messages already held · `>=1.17.0 <2.0.0`
-- [`startAssistantMessage`](references/changes-2.md#change-38) · Reading an id from startAssistantMessage throws because the method is gone. · `>=1.0.0 <2.0.0`
-- [`summarize`](references/changes-2.md#change-39) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
-- [`threadId`](references/changes-2.md#change-40) · The chat options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
-- [`toolName`](references/changes-2.md#change-41) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
-- [`unitsBilled`](references/changes-2.md#change-42) · The unitsBilled property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
-- [`unitsBilled`](references/changes-2.md#change-43) · TokenUsage no longer declares unitsBilled, so reading it fails type checking · `>=1.0.0 <2.0.0`
+- [`outputSchema`](references/changes-2.md#change-38) · The first RUN_FINISHED event now arrives after the tool turn and before the response text · `>=1.17.0 <2.0.0`
+- [`startAssistantMessage`](references/changes-2.md#change-39) · Reading an id from startAssistantMessage throws because the method is gone. · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-40) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`threadId`](references/changes-2.md#change-41) · The chat options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-2.md#change-42) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-2.md#change-43) · The type of a TOOL_CALL_START chunk no longer declares the toolName property. · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-2.md#change-44) · The toolName property no longer exists on the ToolCallStartEvent type · `>=1.0.0 <2.0.0`
+- [`unitsBilled`](references/changes-2.md#change-45) · The unitsBilled property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
+- [`unitsBilled`](references/changes-2.md#change-46) · TokenUsage no longer declares unitsBilled, so reading it fails type checking · `>=1.0.0 <2.0.0`
 
 ## Other guides
 
