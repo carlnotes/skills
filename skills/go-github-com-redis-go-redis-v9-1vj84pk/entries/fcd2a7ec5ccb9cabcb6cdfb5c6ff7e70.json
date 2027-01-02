@@ -1,0 +1,16 @@
+{
+  "api": "ParseURL",
+  "changedAt": "v9.24.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "Use a database number of zero or higher in the URL",
+  "id": "fcd2a7ec5ccb9cabcb6cdfb5c6ff7e70",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "ParseURL with a negative database number in the URL",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.24.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.24.0",
+  "why": "ParseURL returns an error for a negative database number"
+}

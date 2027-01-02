@@ -1,0 +1,8 @@
+{
+  "after": "value:[\"FT.EXPLAIN\",\"idx\",\"*\",\"DIALECT\",2]",
+  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTExplainWithArgs(context.Background(), \"idx\", \"*\", &pkg.FTExplainOptions{}).Args()",
+  "before": "value:[\"FT.EXPLAIN\",\"idx\",\"*\"]",
+  "corrected": "value:[\"FT.EXPLAIN\",\"idx\",\"*\",\"DIALECT\",\"1\"]",
+  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTExplainWithArgs(context.Background(), \"idx\", \"*\", &pkg.FTExplainOptions{Dialect: \"1\"}).Args()",
+  "mode": "example"
+}

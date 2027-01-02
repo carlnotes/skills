@@ -1,0 +1,8 @@
+{
+  "after": "value:[\"q\",\"DIALECT\",2]",
+  "bad": "pkg.FTAggregateQuery(\"q\", &pkg.FTAggregateOptions{})",
+  "before": "value:[\"q\"]",
+  "corrected": "value:[\"q\",\"DIALECT\",1]",
+  "good": "pkg.FTAggregateQuery(\"q\", &pkg.FTAggregateOptions{DialectVersion: 1})",
+  "mode": "example"
+}

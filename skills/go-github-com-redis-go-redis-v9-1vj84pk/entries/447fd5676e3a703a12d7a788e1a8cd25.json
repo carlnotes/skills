@@ -1,0 +1,16 @@
+{
+  "api": "DIALECT",
+  "changedAt": "v9.8.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "The Dialect field of FTExplainOptions can state the DIALECT version that the query was written for",
+  "id": "447fd5676e3a703a12d7a788e1a8cd25",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "FTExplainWithArgs calls whose FTExplainOptions leave Dialect unset",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.8.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.8.0",
+  "why": "FTExplainWithArgs includes DIALECT 2 in its arguments when Dialect is unset"
+}
