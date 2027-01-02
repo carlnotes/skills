@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/ec4cb335-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 46 of 398 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
+Covers 46 of 401 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
