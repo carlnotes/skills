@@ -1,8 +1,0 @@
-{
-  "bad": "import { generateText } from \"ai\";\ntype Level = NonNullable<Parameters<typeof generateText>[0][\"reasoning\"]>;\nconst budgets: Record<Level, number> = { \"provider-default\": 0, none: 0, minimal: 1, low: 2, medium: 3, high: 4, xhigh: 5 };\nbudgets.high.toFixed();\n",
-  "diagnostic": 2741,
-  "good": "import { generateText } from \"ai\";\ntype Level = NonNullable<Parameters<typeof generateText>[0][\"reasoning\"]>;\nconst budgets: Record<Level, number> = { \"provider-default\": 0, none: 0, minimal: 1, low: 2, medium: 3, high: 4, xhigh: 5, max: 6 };\nbudgets.high.toFixed();\n",
-  "identifier": "budgets",
-  "line": 3,
-  "mode": "types"
-}

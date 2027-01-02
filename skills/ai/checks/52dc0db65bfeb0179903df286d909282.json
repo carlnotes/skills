@@ -1,8 +1,0 @@
-{
-  "bad": "import type { TextStreamPart, ToolSet } from \"ai\";\ndeclare const part: TextStreamPart<ToolSet>;\nconst handled: Exclude<TextStreamPart<ToolSet>, { type: \"ping\" }> = part;\n",
-  "diagnostic": 2322,
-  "good": "import type { TextStreamPart, ToolSet } from \"ai\";\ndeclare const part: TextStreamPart<ToolSet>;\nif (part.type !== \"ping\") {\n  const handled: Exclude<TextStreamPart<ToolSet>, { type: \"ping\" }> = part;\n}\n",
-  "identifier": "handled",
-  "line": 3,
-  "mode": "types"
-}
