@@ -1,0 +1,16 @@
+{
+  "api": "Response",
+  "changedAt": "1.169.0",
+  "checkedThrough": "1.170.3",
+  "fix": "Remove the setResponseStatus call where the status of the returned Response is the intended one",
+  "id": "356c4b73c64fc11721b8d8f6fc3c7a25",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Handlers that call setResponseStatus and also return a Response with its own status",
+  "name": "@tanstack/react-start",
+  "range": ">=1.169.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/router/blob/4f53fbb99af789d748c49571662b2cf2c3754f35/packages/react-start/CHANGELOG.md",
+  "why": "The status set by the helper replaces the status of the returned Response"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "headers",
+  "changedAt": "1.169.0",
+  "checkedThrough": "1.170.3",
+  "fix": "Remove the setResponseHeader call where the headers of the returned error Response hold the intended value",
+  "id": "ec1413e450a9ee457f2e7257e7662a81",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Handlers that call setResponseHeader and return an error Response whose headers include the same name",
+  "name": "@tanstack/react-start",
+  "range": ">=1.169.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/router/blob/4f53fbb99af789d748c49571662b2cf2c3754f35/packages/react-start/CHANGELOG.md",
+  "why": "The header value set by the helper replaces the value on the returned error Response"
+}

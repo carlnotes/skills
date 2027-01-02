@@ -1,0 +1,16 @@
+{
+  "api": "transferResponseBodyOwnership",
+  "changedAt": "1.169.0",
+  "checkedThrough": "1.170.3",
+  "fix": "Return the derived response directly from request middleware",
+  "id": "22a74a6ece2d558626983fa819c7118c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of transferResponseBodyOwnership.",
+  "name": "@tanstack/react-start",
+  "range": ">=1.169.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/router/blob/4f53fbb99af789d748c49571662b2cf2c3754f35/packages/react-start/CHANGELOG.md",
+  "why": "transferResponseBodyOwnership was removed."
+}
