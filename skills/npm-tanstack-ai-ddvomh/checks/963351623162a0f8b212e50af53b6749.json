@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { StreamProcessor } from \"@tanstack/ai\";\nexport default async () => {\n  const processor = new StreamProcessor();\n  const id = processor.startAssistantMessage();\n  return processor.getMessages()[0].id === id;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { StreamProcessor, EventType } from \"@tanstack/ai\";\nexport default async () => {\n  const processor = new StreamProcessor();\n  processor.prepareAssistantMessage();\n  processor.processChunk({ type: EventType.TEXT_MESSAGE_START, messageId: \"reply\", role: \"assistant\", timestamp: 1 });\n  processor.processChunk({ type: EventType.TEXT_MESSAGE_CONTENT, messageId: \"reply\", delta: \"Hello\", timestamp: 2 });\n  return processor.getMessages()[0].id === \"reply\";\n};",
+  "mode": "runtime"
+}

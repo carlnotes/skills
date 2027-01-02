@@ -1,0 +1,16 @@
+{
+  "api": "StreamProcessor",
+  "changedAt": "1.17.0",
+  "checkedThrough": "1.17.0",
+  "fix": "The supplied time can be read from the stream event itself",
+  "id": "22ac3c048e6e230ed74be15c45497007",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Stream events that set the message time through metadata.tanstack.createdAt",
+  "name": "@tanstack/ai",
+  "range": ">=1.17.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/packages/ai/CHANGELOG.md",
+  "why": "The message built by StreamProcessor does not carry the time given in metadata.tanstack.createdAt"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { generationParamsFromRequest } from '@tanstack/ai';\nexport default async () => {\n  const request = new Request('https://app.example/image', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: 'A red kite' }) });\n  try {\n    const params = await generationParamsFromRequest('image', request);\n    return params.input.prompt === 'A red kite';\n  } catch {\n    return false;\n  }\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { generationParamsFromRequest } from '@tanstack/ai';\nexport default async () => {\n  const request = new Request('https://app.example/image', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ threadId: 'thread-1', runId: 'run-1', state: {}, messages: [], tools: [], context: [], forwardedProps: { prompt: 'A red kite' } }) });\n  try {\n    const params = await generationParamsFromRequest('image', request);\n    return params.input.prompt === 'A red kite';\n  } catch {\n    return false;\n  }\n};",
+  "mode": "runtime"
+}

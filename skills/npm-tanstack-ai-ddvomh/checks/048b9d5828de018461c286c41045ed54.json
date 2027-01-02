@@ -1,0 +1,8 @@
+{
+  "bad": "import { BaseVideoAdapter } from \"@tanstack/ai/adapters\"\ndeclare const adapter: BaseVideoAdapter\nadapter.getVideoUrl(\"job\")\n",
+  "diagnostic": 2551,
+  "good": "import { getVideoJobStatus } from \"@tanstack/ai\"\nimport { BaseVideoAdapter } from \"@tanstack/ai/adapters\"\ndeclare const adapter: BaseVideoAdapter\ngetVideoJobStatus({ adapter, jobId: \"job\" })\n",
+  "identifier": "getVideoUrl",
+  "line": 3,
+  "mode": "types"
+}

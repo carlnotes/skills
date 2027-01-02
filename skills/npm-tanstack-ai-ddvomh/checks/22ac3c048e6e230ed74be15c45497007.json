@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { StreamProcessor } from \"@tanstack/ai\";\nexport default async () => {\n  const p = new StreamProcessor({});\n  const start: any = { type: \"TEXT_MESSAGE_START\", messageId: \"m1\", role: \"assistant\", metadata: { tanstack: { createdAt: \"2001-02-03T00:00:00.000Z\" } } };\n  const text: any = { type: \"TEXT_MESSAGE_CONTENT\", messageId: \"m1\", delta: \"Hello\" };\n  p.processChunk(start);\n  p.processChunk(text);\n  return String(JSON.stringify(p.getMessages()[0].createdAt)).includes(\"2001-02-03\");\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { StreamProcessor } from \"@tanstack/ai\";\nexport default async () => {\n  const p = new StreamProcessor({});\n  const start: any = { type: \"TEXT_MESSAGE_START\", messageId: \"m1\", role: \"assistant\", metadata: { tanstack: { createdAt: \"2001-02-03T00:00:00.000Z\" } } };\n  const text: any = { type: \"TEXT_MESSAGE_CONTENT\", messageId: \"m1\", delta: \"Hello\" };\n  p.processChunk(start);\n  p.processChunk(text);\n  return p.getMessages()[0].id === start.messageId && String(start.metadata.tanstack.createdAt).includes(\"2001-02-03\");\n};",
+  "mode": "runtime"
+}

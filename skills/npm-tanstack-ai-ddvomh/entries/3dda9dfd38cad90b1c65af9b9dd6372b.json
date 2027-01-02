@@ -1,0 +1,16 @@
+{
+  "api": "chat",
+  "changedAt": "1.12.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Subagent text can be read from the chunks property by selecting text events that have subagentRunId",
+  "id": "3dda9dfd38cad90b1c65af9b9dd6372b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that calls chat with stream set to false and reads subagent output from the text property",
+  "name": "@tanstack/ai",
+  "range": ">=1.12.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/packages/ai/CHANGELOG.md",
+  "why": "The text property no longer includes text events that carry subagentRunId from a subagent started by a tool call"
+}

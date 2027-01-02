@@ -1,0 +1,16 @@
+{
+  "api": "conversationId",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Rename the option to threadId and pass the thread id of the conversation.",
+  "id": "332082aa25b65e2ea3f7801a2fffe1a0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "chat calls that pass the conversationId option",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The chat options type rejects conversationId as an unknown property."
+}

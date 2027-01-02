@@ -1,0 +1,16 @@
+{
+  "api": "generationParamsFromRequest",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Have the caller post the AG-UI envelope with threadId and runId around the input.",
+  "id": "0af29798d761eb65ea918514a2e04f5b",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "generationParamsFromRequest routes that receive a body with only the generation input",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/docs/migration/v1.md",
+  "why": "generationParamsFromRequest throws for a body that holds only the input."
+}
