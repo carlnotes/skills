@@ -1,0 +1,16 @@
+{
+  "api": "safeValidateUIMessages",
+  "changedAt": "7.0.171",
+  "checkedThrough": "7.1.23",
+  "fix": "Validate each part in its own safeValidateUIMessages call when the issues of every invalid part are needed",
+  "id": "dc07a2ff42c3cab5baa07591590af6a7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that counts or lists the issues from safeValidateUIMessages for a message with several invalid parts",
+  "name": "ai",
+  "range": ">=7.0.171 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "safeValidateUIMessages stops at the first invalid part of a message"
+}

@@ -1,0 +1,8 @@
+{
+  "bad": "import type { FinishReason } from 'ai';\ndeclare const reason: FinishReason;\nconst saved: 'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other' = reason;\n",
+  "diagnostic": 2322,
+  "good": "import type { FinishReason } from 'ai';\ndeclare const reason: FinishReason;\nconst saved: 'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other' | 'interrupted' = reason;\n",
+  "identifier": "saved",
+  "line": 3,
+  "mode": "types"
+}

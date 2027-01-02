@@ -1,0 +1,17 @@
+{
+  "api": "generateText",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Set allowSystemInMessages to true on generateText calls whose system messages come only from trusted server code",
+  "id": "c5f9ac822a80df8629687fe28d4b4396",
+  "kinds": [
+    "upgrades",
+    "security"
+  ],
+  "lookFor": "generateText calls whose messages include a system role entry",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "generateText rejects a system role entry in messages when allowSystemInMessages is unset"
+}

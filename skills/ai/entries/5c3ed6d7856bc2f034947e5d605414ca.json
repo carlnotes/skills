@@ -1,0 +1,16 @@
+{
+  "api": "mediaType",
+  "changedAt": "7.0.163",
+  "checkedThrough": "7.1.23",
+  "fix": "Handle a missing audio.mediaType before using it as a string",
+  "id": "5c3ed6d7856bc2f034947e5d605414ca",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Telemetry code that assigns TranscriptionEndEvent audio.mediaType to a string",
+  "name": "ai",
+  "range": ">=7.0.163 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The type of audio.mediaType now includes undefined"
+}

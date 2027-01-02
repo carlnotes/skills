@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { safeValidateUIMessages } from 'ai';\nexport default async () => {\n  const r: any = await safeValidateUIMessages({ messages: [{ id: 'm', role: 'user', parts: [{ type: 'text', text: 1 }] }] });\n  return Array.isArray(r.error.cause.issues[0].errors);\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { safeValidateUIMessages } from 'ai';\nexport default async () => {\n  const r: any = await safeValidateUIMessages({ messages: [{ id: 'm', role: 'user', parts: [{ type: 'text', text: 1 }] }] });\n  return r.error.cause.issues[0].path.includes('text');\n};",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "safeValidateUIMessages",
+  "changedAt": "7.0.171",
+  "checkedThrough": "7.1.23",
+  "fix": "Read the path of the issue from safeValidateUIMessages to find the invalid field of the text part",
+  "id": "9efc75bffdee01ac0048a647f877dc18",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the nested errors array on an issue from safeValidateUIMessages for an invalid text part",
+  "name": "ai",
+  "range": ">=7.0.171 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The issue for an invalid text part has no nested errors array"
+}

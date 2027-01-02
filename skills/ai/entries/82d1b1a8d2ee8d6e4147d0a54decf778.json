@@ -1,0 +1,16 @@
+{
+  "api": "FinishReason",
+  "changedAt": "7.0.149",
+  "checkedThrough": "7.1.23",
+  "fix": "Add an interrupted entry to the Record keyed by FinishReason",
+  "id": "82d1b1a8d2ee8d6e4147d0a54decf778",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A Record keyed by FinishReason that lists only the earlier finish reasons",
+  "name": "ai",
+  "range": ">=7.0.149 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The Record declaration fails type checking because the interrupted key required by FinishReason is missing"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { safeValidateUIMessages } from \"ai\";\nexport default async () => {\n  const result: any = await safeValidateUIMessages({ messages: [{ id: \"m\", role: \"assistant\", parts: [{ type: \"text\", text: \"hello\", providerMetadata: { custom: { value: () => 1 } } }] }] });\n  const issue = result.error.cause.issues[0];\n  return Array.isArray(issue.errors);\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { safeValidateUIMessages } from \"ai\";\nexport default async () => {\n  const result: any = await safeValidateUIMessages({ messages: [{ id: \"m\", role: \"assistant\", parts: [{ type: \"text\", text: \"hello\", providerMetadata: { custom: { value: () => 1 } } }] }] });\n  const issue = result.error.cause.issues[0];\n  return issue.message.length > 0;\n};",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "byteLength",
+  "changedAt": "7.0.163",
+  "checkedThrough": "7.1.23",
+  "fix": "Handle a missing audio.byteLength before using it as a number",
+  "id": "054c24302dc53d4553b8f86a4d10c373",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Telemetry code that assigns TranscriptionEndEvent audio.byteLength to a number",
+  "name": "ai",
+  "range": ">=7.0.163 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The type of audio.byteLength now includes undefined"
+}

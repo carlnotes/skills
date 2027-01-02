@@ -1,0 +1,16 @@
+{
+  "api": "ModelCallStreamPart",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "Import the LanguageModelStreamPart type from ai and use that name in annotations",
+  "id": "493cad566ffd70b21917063b8835951a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ModelCallStreamPart from ai",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The ai package no longer exports the ModelCallStreamPart type"
+}

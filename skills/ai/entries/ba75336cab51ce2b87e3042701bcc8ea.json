@@ -1,0 +1,16 @@
+{
+  "api": "safeValidateUIMessages",
+  "changedAt": "7.0.171",
+  "checkedThrough": "7.1.23",
+  "fix": "Read the message of the issue itself in place of its nested errors array",
+  "id": "ba75336cab51ce2b87e3042701bcc8ea",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the nested errors array of an issue from safeValidateUIMessages when providerMetadata holds a value that is not JSON",
+  "name": "ai",
+  "range": ">=7.0.171 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The issue for a non-JSON value in providerMetadata no longer has a nested errors array"
+}

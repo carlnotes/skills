@@ -1,0 +1,8 @@
+{
+  "after": "error:Error",
+  "bad": "import { DefaultChatTransport } from 'ai'; export default async () => { const t = new DefaultChatTransport({ api: 'data:text/event-stream,ok', prepareReconnectToStreamRequest: () => ({}) }); const r = await t.reconnectToStream({ chatId: '.' }); return r !== null; };",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { DefaultChatTransport } from 'ai'; export default async () => { const t = new DefaultChatTransport({ api: 'data:text/event-stream,ok', prepareReconnectToStreamRequest: () => ({ api: 'data:text/event-stream,ok' }) }); const r = await t.reconnectToStream({ chatId: '.' }); return r !== null; };",
+  "mode": "runtime"
+}
