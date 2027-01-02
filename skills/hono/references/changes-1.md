@@ -68,11 +68,19 @@
 
 `PatternRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
+- Look for PatternRouter routes with a * at the end of a segment that also has literal text
+- **Why** PatternRouter returns a handler when the path has only the literal text of the wildcard segment
+- **Fix** Use a named parameter with a pattern that requires more text after the literal part
+
+### Change 10
+
+`PatternRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
+
 - Look for PatternRouter routes with an optional parameter right after a wildcard, such as /files/*/:name?
 - **Why** PatternRouter throws an Error when a route with an optional parameter after a wildcard is registered and matched
 - **Fix** Register /files/* and /files/*/:name as two separate PatternRouter routes
 
-### Change 10
+### Change 11
 
 `PropsWithChildren` applies to `>=4.0.0 <5.0.0`. Checked through `4.13.28`. Guide 3.
 
@@ -80,7 +88,7 @@
 - **Why** The props type of Layout declared with FC has no children property.
 - **Fix** Wrap the props type of Layout in PropsWithChildren.
 
-### Change 11
+### Change 12
 
 `RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -88,7 +96,7 @@
 - **Why** RegExpRouter throws an Error when /x*/y and /x/* are registered together on one instance
 - **Fix** Both routes can be registered on SmartRouter with RegExpRouter and TrieRouter as its routers
 
-### Change 12
+### Change 13
 
 `RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
@@ -96,7 +104,7 @@
 - **Why** RegExpRouter throws an Error when a route with an optional parameter after a wildcard is registered and matched
 - **Fix** Register /files/* in RegExpRouter without the optional parameter
 
-### Change 13
+### Change 14
 
 `RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -104,7 +112,7 @@
 - **Why** RegExpRouter returns one handler for a path with nothing after x in the wildcard segment
 - **Fix** Use the named parameter p with a pattern for x followed by one or more characters
 
-### Change 14
+### Change 15
 
 `RegExpRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -112,7 +120,7 @@
 - **Why** RegExpRouter finds no handler for a path that relied on * in the middle of a segment
 - **Fix** The RegExpRouter route can use a named parameter with a regular expression for the whole segment
 
-### Change 15
+### Change 16
 
 `SmartRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -120,7 +128,7 @@
 - **Why** A SmartRouter app with the route /files/*/:name? throws when it handles a request
 - **Fix** The route in the SmartRouter app can be registered as /files/* without the optional parameter
 
-### Change 16
+### Change 17
 
 `TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -128,7 +136,7 @@
 - **Why** TrieRouter returns a handler for a path with other text in place of the * at the end of a segment
 - **Fix** The TrieRouter route can use a named parameter whose regular expression accepts only a literal star
 
-### Change 17
+### Change 18
 
 `TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
 
@@ -136,7 +144,15 @@
 - **Why** TrieRouter throws an Error when a route with an optional parameter after a wildcard is registered and matched
 - **Fix** Register /files/* and /files/*/:name as two separate TrieRouter routes
 
-### Change 18
+### Change 19
+
+`TrieRouter` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
+
+- Look for TrieRouter routes with a * at the end of a segment that also has literal text
+- **Why** TrieRouter returns a handler when the path has only the literal text of the wildcard segment
+- **Fix** Use a named parameter with a pattern that requires more text after the literal part
+
+### Change 20
 
 `UnOfficalStatusCode` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -144,7 +160,7 @@
 - **Why** The module hono/utils/http-status has no exported member UnOfficalStatusCode
 - **Fix** Import UnofficialStatusCode from hono/utils/http-status
 
-### Change 19
+### Change 21
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -152,7 +168,7 @@
 - **Why** toSSG does not call an afterGenerateHook set directly in its options
 - **Fix** Pass afterGenerateHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 20
+### Change 22
 
 `afterGenerateHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
@@ -160,7 +176,7 @@
 - **Why** The toSSG options type no longer has an afterGenerateHook property
 - **Fix** Move afterGenerateHook into a plugin object in the plugins option of toSSG
 
-### Change 21
+### Change 23
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
@@ -168,7 +184,7 @@
 - **Why** The toSSG options type no longer has an afterResponseHook property
 - **Fix** Move afterResponseHook into a plugin object in the plugins option of toSSG
 
-### Change 22
+### Change 24
 
 `afterResponseHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -176,7 +192,7 @@
 - **Why** toSSG does not call an afterResponseHook set directly in its options
 - **Fix** Pass afterResponseHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 23
+### Change 25
 
 `auth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 3.
 
@@ -184,7 +200,7 @@
 - **Why** The rejection response from the nested auth call is lost when the outer handler does not return it
 - **Fix** The outer handler needs to return the result of auth(c, next)
 
-### Change 24
+### Change 26
 
 `basicAuth` applies to `>=2.3.0 <3.0.0`. Checked through `2.7.8`. Guide 3.
 
@@ -192,7 +208,7 @@
 - **Why** The response status check for 401 returns false with the awaited basicAuth call
 - **Fix** Return the result of the nested basicAuth middleware from the handler
 
-### Change 25
+### Change 27
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -200,7 +216,7 @@
 - **Why** toSSG does not call a beforeRequestHook set directly in its options
 - **Fix** Pass beforeRequestHook as a plugin in plugins and add defaultPlugin() to keep skipping non-200 responses
 
-### Change 26
+### Change 28
 
 `beforeRequestHook` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
@@ -208,7 +224,7 @@
 - **Why** The toSSG options type no longer has a beforeRequestHook property
 - **Fix** Move beforeRequestHook into a plugin object in the plugins option of toSSG
 
-### Change 27
+### Change 29
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -216,7 +232,7 @@
 - **Why** c.json throws a TypeError when passed undefined
 - **Fix** Pass null to c.json as a JSON serializable value
 
-### Change 28
+### Change 30
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -224,7 +240,7 @@
 - **Why** c.json throws a TypeError when its argument is a symbol
 - **Fix** A string argument in place of the symbol gives c.json a serializable value
 
-### Change 29
+### Change 31
 
 `c.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -232,26 +248,10 @@
 - **Why** c.json throws a TypeError when its argument is a function
 - **Fix** The handler can call the function and give its serializable result to c.json
 
-### Change 30
+### Change 32
 
 `c.req` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 3.
 
 - Look for Handlers that treat c.req as a native Request object
 - **Why** c.req instanceof Request evaluates to false inside the route handler
 - **Fix** Use c.req.raw where the native Request is needed
-
-### Change 31
-
-`c.req.json` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
-
-- Look for c.req.json called without an explicit type before body.name is read
-- **Why** Reading body.name from the untyped c.req.json result fails strict type checking
-- **Fix** Pass the expected body type explicitly to c.req.json
-
-### Change 32
-
-`c.req.queries` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
-
-- Look for Values read from c.req.queries called without a key and assigned to a string array
-- **Why** The tags value from c.req.queries may be undefined and cannot be assigned to the string array list
-- **Fix** Provide an empty array fallback for tags before assigning it to list

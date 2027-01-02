@@ -1,0 +1,8 @@
+{
+  "after": "value:1",
+  "bad": "import { PatternRouter } from 'hono/router/pattern-router'\nexport default async () => {\n  const r = new PatternRouter()\n  r.add('GET', '/x*/y', 'h')\n  return r.match('GET', '/x/y')[0].length\n}",
+  "before": "value:0",
+  "corrected": "value:0",
+  "good": "import { PatternRouter } from 'hono/router/pattern-router'\nexport default async () => {\n  const r = new PatternRouter()\n  r.add('GET', '/:name{x[a-z]+}/y', 'h')\n  return r.match('GET', '/x/y')[0].length\n}",
+  "mode": "runtime"
+}
