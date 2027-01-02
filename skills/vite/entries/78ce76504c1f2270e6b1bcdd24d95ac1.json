@@ -1,0 +1,16 @@
+{
+  "api": "moduleType",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "Add moduleType: 'js' to the object returned by the load hook",
+  "id": "78ce76504c1f2270e6b1bcdd24d95ac1",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Plugin load hooks that return JavaScript for a .txt id without moduleType",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "Rolldown sets the module type from the .txt extension, so the JavaScript returned by the load hook is missing from the bundle as running code"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "renderChunk",
+  "changedAt": "8.0.0",
+  "checkedThrough": "8.4.6",
+  "fix": "A plugin can read comments in its transform hook and keep the result for use in renderChunk",
+  "id": "a93199164191a7e9fb838e18c04273e4",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A plugin renderChunk hook that searches the chunk code for ordinary comments",
+  "name": "vite",
+  "range": ">=8.0.0 <9.0.0",
+  "registry": "npm",
+  "source": "https://vite.dev/guide/migration",
+  "why": "The renderChunk hook receives chunk code after ordinary comments have been removed"
+}
