@@ -1,8 +1,0 @@
-{
-  "bad": "import type { ImageUsage } from \"@tanstack/ai\";\ndeclare const usage: ImageUsage;\nconst value: ImageUsage = usage;",
-  "diagnostic": 2305,
-  "good": "import type { TokenUsage } from \"@tanstack/ai\";\ndeclare const usage: TokenUsage;\nconst value: TokenUsage = usage;",
-  "identifier": "ImageUsage",
-  "line": 1,
-  "mode": "types"
-}

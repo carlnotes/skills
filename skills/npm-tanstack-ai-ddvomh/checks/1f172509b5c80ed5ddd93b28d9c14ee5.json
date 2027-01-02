@@ -1,8 +1,0 @@
-{
-  "bad": "import { chat } from \"@tanstack/ai\";\ndeclare const options: Parameters<typeof chat>[0];\nchat({ adapter: options.adapter, messages: [], conversationId: \"support\" });",
-  "diagnostic": 2353,
-  "good": "import { chat } from \"@tanstack/ai\";\ndeclare const options: Parameters<typeof chat>[0];\nchat({ adapter: options.adapter, messages: [], threadId: \"support\" });",
-  "identifier": "conversationId",
-  "line": 3,
-  "mode": "types"
-}

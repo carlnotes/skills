@@ -1,5 +1,0 @@
-{
-  "member": "BaseVideoAdapter.prototype.getVideoUrl",
-  "mode": "export",
-  "path": "@tanstack/ai/adapters"
-}

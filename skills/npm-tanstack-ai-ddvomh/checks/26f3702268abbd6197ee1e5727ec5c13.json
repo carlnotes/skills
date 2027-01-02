@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { StreamProcessor } from '@tanstack/ai'; export default async () => { const p = new StreamProcessor(); p.processChunk({ type: 'TEXT_MESSAGE_START', messageId: 'm', role: 'assistant' } as any); p.processChunk({ type: 'STEP_STARTED', stepName: 's', stepId: 's', stepType: 'thinking' } as any); p.processChunk({ type: 'STEP_FINISHED', stepName: 's', stepId: 's', delta: 'plan', content: 'plan' } as any); return p.getMessages().some((m: any) => m.parts.some((q: any) => q.type === 'thinking' && q.content === 'plan')); }",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { StreamProcessor } from '@tanstack/ai'; export default async () => { const p = new StreamProcessor(); p.processChunk({ type: 'TEXT_MESSAGE_START', messageId: 'm', role: 'assistant' } as any); p.processChunk({ type: 'REASONING_START', messageId: 's' } as any); p.processChunk({ type: 'REASONING_MESSAGE_START', messageId: 's', role: 'reasoning' } as any); p.processChunk({ type: 'REASONING_MESSAGE_CONTENT', messageId: 's', delta: 'plan' } as any); return p.getMessages().some((m: any) => m.parts.some((q: any) => q.type === 'thinking' && q.content === 'plan')); }",
-  "mode": "runtime"
-}

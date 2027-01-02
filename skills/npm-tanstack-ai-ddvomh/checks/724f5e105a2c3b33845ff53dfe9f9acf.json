@@ -1,8 +1,0 @@
-{
-  "after": "value:2",
-  "bad": "import { StreamProcessor } from \"@tanstack/ai\";\nexport default async () => {\n  const p = new StreamProcessor({});\n  p.processChunk({ type: \"RUN_STARTED\", runId: \"r1\", threadId: \"t1\", timestamp: 1 } as any);\n  p.processChunk({ type: \"TEXT_MESSAGE_START\", messageId: \"m1\", role: \"assistant\", timestamp: 1 } as any);\n  p.processChunk({ type: \"STEP_STARTED\", stepName: \"model-call-1\", stepId: \"s1\", timestamp: 1 } as any);\n  p.processChunk({ type: \"TEXT_MESSAGE_CONTENT\", messageId: \"m1\", delta: \"Hello\", timestamp: 1 } as any);\n  p.processChunk({ type: \"STEP_FINISHED\", stepName: \"model-call-1\", stepId: \"s1\", timestamp: 1 } as any);\n  p.processChunk({ type: \"TEXT_MESSAGE_CONTENT\", messageId: \"m1\", delta: \" there\", timestamp: 1 } as any);\n  return p.getMessages().length;\n};",
-  "before": "value:1",
-  "corrected": "value:1",
-  "good": "import { StreamProcessor } from \"@tanstack/ai\";\nexport default async () => {\n  const p = new StreamProcessor({});\n  p.processChunk({ type: \"RUN_STARTED\", runId: \"r1\", threadId: \"t1\", timestamp: 1 } as any);\n  p.processChunk({ type: \"TEXT_MESSAGE_START\", messageId: \"m1\", role: \"assistant\", timestamp: 1 } as any);\n  p.processChunk({ type: \"STEP_STARTED\", stepName: \"lookup\", stepId: \"s1\", timestamp: 1 } as any);\n  p.processChunk({ type: \"TEXT_MESSAGE_CONTENT\", messageId: \"m1\", delta: \"Hello\", timestamp: 1 } as any);\n  p.processChunk({ type: \"STEP_FINISHED\", stepName: \"lookup\", stepId: \"s1\", timestamp: 1 } as any);\n  p.processChunk({ type: \"TEXT_MESSAGE_CONTENT\", messageId: \"m1\", delta: \" there\", timestamp: 1 } as any);\n  return p.getMessages().length;\n};",
-  "mode": "runtime"
-}

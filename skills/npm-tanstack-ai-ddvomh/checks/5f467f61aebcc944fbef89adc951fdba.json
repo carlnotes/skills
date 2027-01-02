@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { StreamProcessor } from '@tanstack/ai';\nexport default async () => {\n  const processor = new StreamProcessor({});\n  processor.processChunk({ type: 'TEXT_MESSAGE_START', timestamp: 1, messageId: 'm1', role: 'assistant' } as any);\n  processor.processChunk({ type: 'STEP_STARTED', timestamp: 2, stepName: 'thinking', stepId: 's1', stepType: 'thinking' } as any);\n  processor.processChunk({ type: 'STEP_FINISHED', timestamp: 3, stepName: 'thinking', stepId: 's1', delta: 'Checking', content: 'Checking' } as any);\n  return processor.getMessages().some((m: any) => m.parts.some((part: any) => part.type === 'thinking' && part.content === 'Checking'));\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { StreamProcessor } from '@tanstack/ai';\nexport default async () => {\n  const processor = new StreamProcessor({});\n  processor.processChunk({ type: 'TEXT_MESSAGE_START', timestamp: 1, messageId: 'm1', role: 'assistant' } as any);\n  processor.processChunk({ type: 'REASONING_START', timestamp: 2, messageId: 'r1' } as any);\n  processor.processChunk({ type: 'REASONING_MESSAGE_START', timestamp: 3, messageId: 'r1', role: 'reasoning' } as any);\n  processor.processChunk({ type: 'REASONING_MESSAGE_CONTENT', timestamp: 4, messageId: 'r1', delta: 'Checking' } as any);\n  processor.processChunk({ type: 'REASONING_MESSAGE_END', timestamp: 5, messageId: 'r1' } as any);\n  processor.processChunk({ type: 'REASONING_END', timestamp: 6, messageId: 'r1' } as any);\n  return processor.getMessages().some((m: any) => m.parts.some((part: any) => part.type === 'thinking' && part.content === 'Checking'));\n};",
-  "mode": "runtime"
-}
