@@ -66,13 +66,21 @@
 
 ### Change 9
 
+`STEP_STARTED` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
+
+- Look for Code that treats a STEP_STARTED event from chat as the start of thinking
+- **Why** The chat stream contains a STEP_STARTED event for a model call that has no reasoning
+- **Fix** Detect thinking from event types that start with REASONING_
+
+### Change 10
+
 `StreamChunkType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
 - Look for Type imports of StreamChunkType from @tanstack/ai
 - **Why** The package no longer exports the StreamChunkType type.
 - **Fix** Type the chunk kind with the EventType enum.
 
-### Change 10
+### Change 11
 
 `StreamChunkType` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -80,7 +88,7 @@
 - **Why** The StreamChunkType import no longer compiles
 - **Fix** Import EventType and use it to type the chunk type value
 
-### Change 11
+### Change 12
 
 `StreamProcessor` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -88,7 +96,7 @@
 - **Why** The message built by StreamProcessor does not carry the time given in metadata.tanstack.createdAt
 - **Fix** The supplied time can be read from the stream event itself
 
-### Change 12
+### Change 13
 
 `StreamProcessor` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -96,7 +104,7 @@
 - **Why** StreamProcessor starts a new message for thinking that arrives after the STEP_FINISHED of a model call
 - **Fix** Read text and thinking parts across all messages returned by getMessages
 
-### Change 13
+### Change 14
 
 `ToolInputAvailableEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -104,7 +112,7 @@
 - **Why** The package no longer exports the ToolInputAvailableEvent type.
 - **Fix** Read the interrupt outcome on the RUN_FINISHED event.
 
-### Change 14
+### Change 15
 
 `ToolInputAvailableEvent` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -112,7 +120,7 @@
 - **Why** The ToolInputAvailableEvent import no longer compiles
 - **Fix** Type the event as RunFinishedEvent and read the interrupt from its outcome
 
-### Change 15
+### Change 16
 
 `UsageTotals` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -120,7 +128,7 @@
 - **Why** The UsageTotals import no longer compiles
 - **Fix** Import TokenUsage and use it to type the usage value
 
-### Change 16
+### Change 17
 
 `UsageTotals` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -128,7 +136,7 @@
 - **Why** The package no longer exports the UsageTotals type.
 - **Fix** Type usage data with TokenUsage.
 
-### Change 17
+### Change 18
 
 `chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -136,7 +144,15 @@
 - **Why** The chat options type rejects the conversationId property.
 - **Fix** Rename the conversationId option to threadId in the chat call and review the value it receives.
 
-### Change 18
+### Change 19
+
+`chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
+
+- Look for Calls to chat whose options object has no threadId
+- **Why** The options type of chat rejects an object that has no threadId.
+- **Fix** Include the conversation id as threadId in the options passed to chat.
+
+### Change 20
 
 `chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 3.
 
@@ -144,7 +160,7 @@
 - **Why** The chat options type rejects an options object that has no threadId
 - **Fix** Pass a stable threadId for the conversation in the chat options
 
-### Change 19
+### Change 21
 
 `chat` applies to `>=1.12.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
 
@@ -152,7 +168,7 @@
 - **Why** The text property no longer includes text events that carry subagentRunId from a subagent started by a tool call
 - **Fix** Subagent text can be read from the chunks property by selecting text events that have subagentRunId
 
-### Change 20
+### Change 22
 
 `chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
 
@@ -160,7 +176,7 @@
 - **Why** The first event of the resumed chat stream is RUN_STARTED instead of a tool event
 - **Fix** Read the tool events after the RUN_STARTED event
 
-### Change 21
+### Change 23
 
 `chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -168,7 +184,15 @@
 - **Why** The chat options type rejects an object that has no threadId.
 - **Fix** Include threadId in the chat options. In a chat route, take it from the params returned by chatParamsFromRequest.
 
-### Change 22
+### Change 24
+
+`chat` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 2.
+
+- Look for Code that treats the opening event of a chat stream as model output when a custom adapter sends no RUN_STARTED
+- **Why** The opening event of the chat stream is now RUN_STARTED instead of the event the adapter yields
+- **Fix** Skip the RUN_STARTED event before reading the opening model event from the chat stream
+
+### Change 25
 
 `chat` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 1.
 
@@ -176,7 +200,7 @@
 - **Why** The chat call throws an Error when its options omit threadId.
 - **Fix** Pass the threadId of the conversation in the chat options.
 
-### Change 23
+### Change 26
 
 `chatParamsFromRequest` applies to `>=1.7.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
 
@@ -184,7 +208,7 @@
 - **Why** chatParamsFromRequest no longer returns an app metadata key that the client put on a tool message
 - **Fix** Carry client app data in forwardedProps and read it from the forwardedProps result of chatParamsFromRequest
 
-### Change 24
+### Change 27
 
 `chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -192,7 +216,7 @@
 - **Why** The result of chatParamsFromRequestBody no longer holds the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 25
+### Change 28
 
 `chatParamsFromRequestBody` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -200,7 +224,7 @@
 - **Why** The result of chatParamsFromRequestBody no longer has the request context array under context
 - **Fix** Read aguiContext from the result of chatParamsFromRequestBody
 
-### Change 26
+### Change 29
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -208,7 +232,7 @@
 - **Why** The middleware context no longer exposes the configured conversation identifier as conversationId.
 - **Fix** Pass threadId to chat and read ctx.threadId in the middleware hook.
 
-### Change 27
+### Change 30
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
 
@@ -216,7 +240,7 @@
 - **Why** The middleware context type has no conversationId property.
 - **Fix** Middleware reads the identifier from ctx.threadId.
 
-### Change 28
+### Change 31
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
@@ -224,34 +248,10 @@
 - **Why** The chat options type rejects conversationId as an unknown property.
 - **Fix** Rename the option to threadId and pass the thread id of the conversation.
 
-### Change 29
+### Change 32
 
 `conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
 
 - Look for Code that reads or sets conversationId on a TextOptions value
 - **Why** The TextOptions type no longer declares conversationId
 - **Fix** Use the threadId property on TextOptions in place of conversationId
-
-### Change 30
-
-`conversationId` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 4.
-
-- Look for chat calls that pass the conversationId option
-- **Why** The chat options type rejects conversationId as an unknown property.
-- **Fix** The chat call compiles when the option is named threadId.
-
-### Change 31
-
-`convertMessagesToModelMessages` applies to `>=1.17.0 <2.0.0`. Checked through `1.17.0`. Guide 5.
-
-- Look for Code that reads content from convertMessagesToModelMessages as a string for a user message sent with empty text
-- **Why** convertMessagesToModelMessages returns null content for a wire user message with empty text
-- **Fix** Handle null content in the result of convertMessagesToModelMessages before using it as text
-
-### Change 32
-
-`durationSeconds` applies to `>=1.0.0 <2.0.0`. Checked through `1.17.0`. Guide 6.
-
-- Look for Code that reads durationSeconds from a TokenUsage value
-- **Why** The durationSeconds property no longer exists on the TokenUsage type
-- **Fix** Read billed from TokenUsage and use its quantity when its unit is seconds
