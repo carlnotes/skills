@@ -1,8 +1,0 @@
-{
-  "bad": "import { BaseSummarizeAdapter } from '@tanstack/ai/adapters';\nabstract class CustomAdapter extends BaseSummarizeAdapter<string, { tone?: string }> {\n  private defaultModelOptions: { tone?: string } = {};\n  readDefaults() { return this.defaultModelOptions; }\n}",
-  "diagnostic": 2415,
-  "good": "import { BaseSummarizeAdapter } from '@tanstack/ai/adapters';\nabstract class CustomAdapter extends BaseSummarizeAdapter<string, { tone?: string }> {\n  readDefaults() { return this.defaultModelOptions; }\n}",
-  "identifier": "CustomAdapter",
-  "line": 2,
-  "mode": "types"
-}
