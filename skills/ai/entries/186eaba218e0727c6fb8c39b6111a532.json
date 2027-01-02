@@ -1,0 +1,16 @@
+{
+  "api": "TelemetryIntegration",
+  "changedAt": "7.0.0",
+  "checkedThrough": "7.1.23",
+  "fix": "The type import and its annotations use the name Telemetry",
+  "id": "186eaba218e0727c6fb8c39b6111a532",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of TelemetryIntegration from ai",
+  "name": "ai",
+  "range": ">=7.0.0 <8.0.0",
+  "registry": "npm",
+  "source": "https://github.com/vercel/ai/blob/e41be63e22146a69a7984c87ffa13d500832bb49/packages/ai/CHANGELOG.md",
+  "why": "The TelemetryIntegration type is no longer exported from ai"
+}

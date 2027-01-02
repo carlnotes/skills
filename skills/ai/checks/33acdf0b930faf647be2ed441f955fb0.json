@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ContentPart, ToolSet } from \"ai\";\ndeclare const part: ContentPart<ToolSet>;\nconst kind: \"text\" | \"reasoning\" | \"source\" | \"file\" | \"tool-call\" | \"tool-result\" | \"tool-error\" | \"tool-approval-request\" = part.type;",
+  "diagnostic": 2322,
+  "good": "import type { ContentPart, ToolSet } from \"ai\";\ndeclare const part: ContentPart<ToolSet>;\nconst kind: \"text\" | \"custom\" | \"reasoning\" | \"reasoning-file\" | \"source\" | \"file\" | \"tool-call\" | \"tool-result\" | \"tool-error\" | \"tool-approval-request\" | \"tool-approval-response\" = part.type;",
+  "identifier": "kind",
+  "line": 3,
+  "mode": "types"
+}

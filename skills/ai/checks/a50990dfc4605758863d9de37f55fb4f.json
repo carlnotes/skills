@@ -1,0 +1,8 @@
+{
+  "after": "value:\"string\"",
+  "bad": "import { streamText, simulateReadableStream, Output } from \"ai\";\nexport default async () => {\n  const model: any = { specificationVersion: \"v3\", provider: \"local\", modelId: \"local\", supportedUrls: {}, doStream: async () => ({ stream: simulateReadableStream({ chunks: [{ type: \"stream-start\", warnings: [] }, { type: \"text-start\", id: \"t\" }, { type: \"text-delta\", id: \"t\", delta: \"{}\" }, { type: \"text-end\", id: \"t\" }, { type: \"finish\", finishReason: { unified: \"stop\", raw: \"stop\" }, usage: { inputTokens: { total: 1, noCache: 1 }, outputTokens: { total: 1, text: 1 } } }] as any[] }) }) };\n  const result = streamText({ model, prompt: \"hi\", experimental_output: Output.json() } as any);\n  const output: any = await result.output;\n  return typeof output;\n};",
+  "before": "value:\"object\"",
+  "corrected": "value:\"object\"",
+  "good": "import { streamText, simulateReadableStream, Output } from \"ai\";\nexport default async () => {\n  const model: any = { specificationVersion: \"v3\", provider: \"local\", modelId: \"local\", supportedUrls: {}, doStream: async () => ({ stream: simulateReadableStream({ chunks: [{ type: \"stream-start\", warnings: [] }, { type: \"text-start\", id: \"t\" }, { type: \"text-delta\", id: \"t\", delta: \"{}\" }, { type: \"text-end\", id: \"t\" }, { type: \"finish\", finishReason: { unified: \"stop\", raw: \"stop\" }, usage: { inputTokens: { total: 1, noCache: 1 }, outputTokens: { total: 1, text: 1 } } }] as any[] }) }) };\n  const result = streamText({ model, prompt: \"hi\", output: Output.json() } as any);\n  const output: any = await result.output;\n  return typeof output;\n};",
+  "mode": "runtime"
+}
