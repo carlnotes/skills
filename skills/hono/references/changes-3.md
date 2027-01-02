@@ -106,13 +106,21 @@
 
 ### Change 78
 
+`router` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
+
+- Look for A LinearRouter route with a segment that is only * and a request path whose segment in that position is empty
+- **Why** LinearRouter finds no handler when the segment in the * position is empty
+- **Fix** Register a separate route for the path with the empty segment, because a * segment now needs a non-empty segment
+
+### Change 79
+
 `serveStatic` applies to `>=4.0.0 <4.12.19`. Checked through `4.12.18`. Guide 3.
 
 - Look for serveStatic from hono/cloudflare-workers called with options that omit manifest
 - **Why** The options object passed to serveStatic lacks the required manifest property
 - **Fix** Add the manifest property to the options passed to serveStatic
 
-### Change 79
+### Change 80
 
 `timingSafeEqual` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -120,7 +128,7 @@
 - **Why** A boolean argument to timingSafeEqual fails type checking
 - **Fix** Convert the value to a string before the timingSafeEqual call
 
-### Change 80
+### Change 81
 
 `timingSafeEqual` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
@@ -128,7 +136,7 @@
 - **Why** timingSafeEqual rejects an object argument at type check
 - **Fix** Convert each object to a string before it reaches timingSafeEqual
 
-### Change 81
+### Change 82
 
 `validator` applies to `>=3.0.0 <4.0.0`. Checked through `3.12.12`. Guide 3.
 

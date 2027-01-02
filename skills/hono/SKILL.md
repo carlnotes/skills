@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/98ac307a-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 81 of 150 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
+Covers 82 of 157 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
 
 ## Changes
 
@@ -92,10 +92,11 @@ Covers 81 of 150 listed changes. See the [official guide](https://github.com/hon
 - [`parseSigned`](references/changes-3.md#change-75) · in v5 does not return the value of a signed cookie string issued by v4 · `>=5.0.0 <6.0.0`
 - [`pathResolve`](references/changes-3.md#change-76) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
 - [`router`](references/changes-3.md#change-77) · The app returns a not found status for a path with an empty segment in the * position · `>=5.0.0 <6.0.0`
-- [`serveStatic`](references/changes-3.md#change-78) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
-- [`timingSafeEqual`](references/changes-3.md#change-79) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
-- [`timingSafeEqual`](references/changes-3.md#change-80) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
-- [`validator`](references/changes-3.md#change-81) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
+- [`router`](references/changes-3.md#change-78) · LinearRouter finds no handler when the segment in the * position is empty · `>=5.0.0 <6.0.0`
+- [`serveStatic`](references/changes-3.md#change-79) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
+- [`timingSafeEqual`](references/changes-3.md#change-80) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
+- [`timingSafeEqual`](references/changes-3.md#change-81) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
+- [`validator`](references/changes-3.md#change-82) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
 
 ## Other guides
 

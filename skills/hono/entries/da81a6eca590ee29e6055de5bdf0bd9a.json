@@ -1,0 +1,16 @@
+{
+  "api": "router",
+  "changedAt": "5.0.0",
+  "checkedThrough": "5.0.8",
+  "fix": "Register a separate route for the path with the empty segment, because a * segment now needs a non-empty segment",
+  "id": "da81a6eca590ee29e6055de5bdf0bd9a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A LinearRouter route with a segment that is only * and a request path whose segment in that position is empty",
+  "name": "hono",
+  "range": ">=5.0.0 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md",
+  "why": "LinearRouter finds no handler when the segment in the * position is empty"
+}
