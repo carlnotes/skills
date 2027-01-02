@@ -1,8 +1,9 @@
 {
   "after": "value:202",
-  "bad": "import { requestHandler, setResponseStatus } from '@tanstack/react-start/server';\nexport default async () => {\n  const handle = requestHandler(async () => {\n    setResponseStatus(202);\n    return new Response('ok', { status: 201 });\n  });\n  const res = await handle(new Request('http://localhost/'), {});\n  return res.status;\n};",
+  "bad": "import { version } from 'react-dom';\nimport { requestHandler, setResponseStatus } from '@tanstack/react-start/server';\nexport default async () => {\n  const handle = requestHandler(async () => {\n    setResponseStatus(202);\n    return new Response(version, { status: 201 });\n  });\n  const res = await handle(new Request('http://localhost/'), {});\n  return res.status;\n};",
   "before": "value:201",
   "corrected": "value:201",
-  "good": "import { requestHandler } from '@tanstack/react-start/server';\nexport default async () => {\n  const handle = requestHandler(async () => {\n    return new Response('ok', { status: 201 });\n  });\n  const res = await handle(new Request('http://localhost/'), {});\n  return res.status;\n};",
-  "mode": "runtime"
+  "good": "import { version } from 'react-dom';\nimport { requestHandler } from '@tanstack/react-start/server';\nexport default async () => {\n  const handle = requestHandler(async () => {\n    return new Response(version, { status: 201 });\n  });\n  const res = await handle(new Request('http://localhost/'), {});\n  return res.status;\n};",
+  "mode": "runtime",
+  "peerPackage": "react-dom"
 }
