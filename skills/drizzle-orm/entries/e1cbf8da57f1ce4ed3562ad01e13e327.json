@@ -1,0 +1,16 @@
+{
+  "api": "timestamp",
+  "changedAt": "0.41.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Read the column through db.select with a timestamp array column, which decodes the value into an array",
+  "id": "e1cbf8da57f1ce4ed3562ad01e13e327",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "SQL string queries on the node-postgres driver whose result rows have a timestamp array column used as an array",
+  "name": "drizzle-orm",
+  "range": ">=0.41.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.41.0",
+  "why": "The timestamp array column in the result rows of a SQL string query is no longer an array"
+}

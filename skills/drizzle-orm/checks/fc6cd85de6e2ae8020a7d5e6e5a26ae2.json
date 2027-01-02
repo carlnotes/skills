@@ -1,0 +1,9 @@
+{
+  "after": "value:\"object\"",
+  "bad": "import postgres from \"postgres\";\nimport { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const client = postgres({ host: \"localhost\", username: \"app\" });\n  const direct = postgres({ host: \"localhost\", username: \"app\" });\n  drizzle(client);\n  const { 1184: parse } = direct.options.parsers;\n  const { 1184: serialize } = client.options.serializers;\n  const date = parse(\"2024-01-01T00:00:00.000Z\");\n  return typeof serialize(date);\n};",
+  "before": "value:\"string\"",
+  "corrected": "value:\"string\"",
+  "good": "import postgres from \"postgres\";\nimport { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const client = postgres({ host: \"localhost\", username: \"app\" });\n  drizzle(client);\n  const { 1184: serialize } = client.options.serializers;\n  return typeof serialize(\"2024-01-01T00:00:00.000Z\");\n};",
+  "mode": "runtime",
+  "peerPackage": "postgres"
+}

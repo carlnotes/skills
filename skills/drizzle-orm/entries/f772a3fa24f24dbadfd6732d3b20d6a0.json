@@ -1,0 +1,16 @@
+{
+  "api": "serializers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "The caller can format the time value as a string before the serializers entry receives it",
+  "id": "f772a3fa24f24dbadfd6732d3b20d6a0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A postgres client with a custom time serializer in its options that is given to Drizzle",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "The serializers entry for the time type returns its input unchanged after Drizzle receives the client"
+}

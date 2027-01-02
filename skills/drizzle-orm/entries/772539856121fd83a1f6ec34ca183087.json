@@ -1,0 +1,16 @@
+{
+  "api": "parsers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Convert the time string in the calling code after the parsers entry returns it",
+  "id": "772539856121fd83a1f6ec34ca183087",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A postgres client with a custom time entry in parsers that is passed to drizzle",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "The time entry in parsers returns an unconverted string after the client is passed to drizzle"
+}

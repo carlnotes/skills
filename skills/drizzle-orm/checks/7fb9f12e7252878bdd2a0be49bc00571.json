@@ -1,0 +1,9 @@
+{
+  "after": "error:TypeError",
+  "bad": "import postgres from \"postgres\";\nimport { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const client = postgres({ host: \"localhost\" });\n  drizzle(client);\n  return client.options.parsers[1082](\"2024-01-02\").getTime();\n};",
+  "before": "value:1704153600000",
+  "corrected": "value:1704153600000",
+  "good": "import postgres from \"postgres\";\nimport { drizzle } from \"drizzle-orm/postgres-js\";\nimport { date, pgTable } from \"drizzle-orm/pg-core\";\nexport default async () => {\n  const client = postgres({ host: \"localhost\" });\n  drizzle(client);\n  const events = pgTable(\"events\", { day: date(\"day\", { mode: \"date\" }) });\n  const raw = client.options.parsers[1082](\"2024-01-02\");\n  return events.day.mapFromDriverValue(raw).getTime();\n};",
+  "mode": "runtime",
+  "peerPackage": "postgres"
+}

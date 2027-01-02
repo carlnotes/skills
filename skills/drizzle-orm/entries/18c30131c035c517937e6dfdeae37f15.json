@@ -1,0 +1,16 @@
+{
+  "api": "select",
+  "changedAt": "0.29.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Call $dynamic on the select query builder before the repeated having calls",
+  "id": "18c30131c035c517937e6dfdeae37f15",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A select query builder on which having is called more than once",
+  "name": "drizzle-orm",
+  "range": ">=0.29.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0",
+  "why": "The select query builder type has no having method after having has been called"
+}

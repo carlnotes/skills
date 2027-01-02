@@ -1,0 +1,9 @@
+{
+  "after": "value:false",
+  "bad": "import { drizzle } from \"drizzle-orm/node-postgres\";\nexport default async () => {\n  const client = { query: async (config: any) => ({ rows: [{ visits: config.types.getTypeParser(1115, \"text\")('{\"2024-01-02 03:04:05\"}') }] }) };\n  const db = drizzle({ client: client as any });\n  const result = await db.execute(\"select visits from guests\");\n  return Array.isArray(result.rows[0].visits);\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { drizzle } from \"drizzle-orm/node-postgres\";\nimport { pgTable, timestamp } from \"drizzle-orm/pg-core\";\nexport default async () => {\n  const guests = pgTable(\"guests\", { visits: timestamp(\"visits\").array() });\n  const client = { query: async (config: any) => ({ rows: [[config.types.getTypeParser(1115, \"text\")('{\"2024-01-02 03:04:05\"}')]] }) };\n  const db = drizzle({ client: client as any });\n  const rows = await db.select({ visits: guests.visits }).from(guests);\n  return Array.isArray(rows[0].visits);\n};",
+  "mode": "runtime",
+  "peerPackage": "pg"
+}

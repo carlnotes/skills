@@ -1,0 +1,16 @@
+{
+  "api": "interval",
+  "changedAt": "0.41.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Read the column through db.select with an interval array column, which decodes the value into an array",
+  "id": "d90942e401f0af42cfaa3cd72d570327",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code on node-postgres that treats an interval array column in a raw SQL result as an array",
+  "name": "drizzle-orm",
+  "range": ">=0.41.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.41.0",
+  "why": "An interval array column in a raw SQL result on node-postgres is not decoded into an array"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "date",
+  "changedAt": "0.41.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Read the column through db.select with a date array column, which decodes the value into an array",
+  "id": "6d97590cb0bbe5bfc0b38c1acf6419bb",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Raw SQL results on node-postgres where the code reads a date array column as an array",
+  "name": "drizzle-orm",
+  "range": ">=0.41.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.41.0",
+  "why": "The date array column in a raw SQL result on node-postgres is not decoded into a JavaScript array"
+}

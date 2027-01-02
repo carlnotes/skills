@@ -1,0 +1,16 @@
+{
+  "api": "select",
+  "changedAt": "0.29.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Call $dynamic on the select query builder before the repeated orderBy calls",
+  "id": "65b5896614ba9359783ea882ae78d51c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A select query builder on which orderBy is called more than once",
+  "name": "drizzle-orm",
+  "range": ">=0.29.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.29.0",
+  "why": "The select query builder type has no orderBy method after orderBy has been called"
+}
