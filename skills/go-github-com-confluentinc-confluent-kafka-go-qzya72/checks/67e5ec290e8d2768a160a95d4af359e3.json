@@ -1,0 +1,9 @@
+{
+  "after": "diagnostic:cannot use",
+  "bad": "pkg.Config{SchemaRegistryURL: \"mock://\"}.SchemaRegistryURL",
+  "before": "value:\"mock://\"",
+  "corrected": "value:\"mock://\"",
+  "good": "pkg.NewConfig(\"mock://\").SchemaRegistryURL",
+  "mode": "example",
+  "packagePart": "schemaregistry"
+}
