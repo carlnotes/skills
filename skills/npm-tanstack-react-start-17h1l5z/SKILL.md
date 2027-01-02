@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/0cfff737-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 7 of 50 listed changes. See the [official guide](https://github.com/TanStack/router/blob/7d0c668aa25625fa5e4a7c66cbe9e941bc9c624e/packages/react-start/CHANGELOG.md) (Guide 1) for details.
+Covers 6 of 50 listed changes. See the [official guide](https://github.com/TanStack/router/blob/7d0c668aa25625fa5e4a7c66cbe9e941bc9c624e/packages/react-start/CHANGELOG.md) (Guide 1) for details.
 
 ## Changes
 
@@ -20,8 +20,7 @@ Covers 7 of 50 listed changes. See the [official guide](https://github.com/TanSt
 - [`createMiddleware`](#change-3) · Calling inputValidator on a createMiddleware builder throws a TypeError · `>=1.169.0 <2.0.0`
 - [`createStartHandler`](#change-4) · A createStartHandler handler now rejects when its callback throws · `>=1.169.0 <2.0.0`
 - [`inputValidator`](#change-5) · Calling inputValidator on a createServerFn builder throws a TypeError · `>=1.169.0 <2.0.0`
-- [`transferResponseBodyOwnership`](#change-6) · was removed. · `>=1.169.0 <2.0.0`
-- [`useSession`](#change-7) · was removed. · `>=1.169.0 <2.0.0`
+- [`useSession`](#change-6) · was removed. · `>=1.169.0 <2.0.0`
 
 ## Other guides
 
@@ -69,16 +68,8 @@ Covers 7 of 50 listed changes. See the [official guide](https://github.com/TanSt
 
 ### Change 6
 
-`transferResponseBodyOwnership` applies to `>=1.169.0 <2.0.0`. Checked through `1.170.3`. Guide 1.
-
-- Look for Uses of transferResponseBodyOwnership.
-- **Why** transferResponseBodyOwnership was removed.
-- **Fix** Return the derived response directly from request middleware
-
-### Change 7
-
 `useSession` applies to `>=1.169.0 <2.0.0`. Checked through `1.170.3`. Guide 1.
 
 - Look for Uses of useSession.
 - **Why** useSession was removed.
-- **Fix** A session library such as iron-session, connected through getCookie and setCookie, with explicit saves before returning or redirecting
+- **Fix** A session library such as iron-session, with a cookie adapter through getCookie and setCookie

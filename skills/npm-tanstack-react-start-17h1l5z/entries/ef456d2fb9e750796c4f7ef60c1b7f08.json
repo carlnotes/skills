@@ -2,7 +2,7 @@
   "api": "useSession",
   "changedAt": "1.169.0",
   "checkedThrough": "1.170.3",
-  "fix": "A session library such as iron-session, connected through getCookie and setCookie, with explicit saves before returning or redirecting",
+  "fix": "A session library such as iron-session, with a cookie adapter through getCookie and setCookie",
   "id": "ef456d2fb9e750796c4f7ef60c1b7f08",
   "kinds": [
     "upgrades"
