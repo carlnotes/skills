@@ -1,0 +1,16 @@
+{
+  "api": "isFlushableLogger",
+  "changedAt": "1.26.0",
+  "checkedThrough": "1.28.0",
+  "fix": "No replacement export is named, so define the check in application code",
+  "id": "2c038c6c42a2a8b828a1bfd012ec982a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of isFlushableLogger.",
+  "name": "@temporalio/worker",
+  "range": ">=1.26.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.26.0",
+  "why": "isFlushableLogger was removed."
+}

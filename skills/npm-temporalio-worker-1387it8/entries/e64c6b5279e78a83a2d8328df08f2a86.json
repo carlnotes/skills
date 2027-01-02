@@ -1,0 +1,16 @@
+{
+  "api": "@temporalio/worker/lib/worker.js",
+  "changedAt": "1.25.0",
+  "checkedThrough": "1.28.0",
+  "fix": "Public exports of @temporalio/worker",
+  "id": "e64c6b5279e78a83a2d8328df08f2a86",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Imports of @temporalio/worker/lib/worker.js.",
+  "name": "@temporalio/worker",
+  "range": ">=1.25.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.25.0",
+  "why": "The @temporalio/worker/lib/worker.js subpath no longer resolves."
+}

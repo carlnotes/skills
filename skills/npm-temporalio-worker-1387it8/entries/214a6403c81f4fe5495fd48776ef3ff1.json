@@ -1,0 +1,16 @@
+{
+  "api": "engines",
+  "changedAt": "1.19.0",
+  "checkedThrough": "1.28.0",
+  "fix": "Node.js 20.3.0 or later",
+  "id": "214a6403c81f4fe5495fd48776ef3ff1",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Node.js below 20.3.0.",
+  "name": "@temporalio/worker",
+  "range": ">=1.19.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.19.0",
+  "why": "Node.js 20.3.0 is required."
+}

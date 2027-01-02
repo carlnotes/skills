@@ -1,0 +1,16 @@
+{
+  "api": "appendDefaultInterceptors",
+  "changedAt": "1.9.0",
+  "checkedThrough": "1.28.0",
+  "fix": "With a custom logger as the second argument, appendDefaultInterceptors returns an activityInbound list that contains one interceptor",
+  "id": "6680e325675e12fb66e4390e5184342e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that calls appendDefaultInterceptors without a logger argument and relies on the activity interceptor in the result",
+  "name": "@temporalio/worker",
+  "range": ">=1.9.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.9.0",
+  "why": "appendDefaultInterceptors without a logger argument returns an empty activityInbound list"
+}

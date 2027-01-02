@@ -1,0 +1,16 @@
+{
+  "api": "close",
+  "changedAt": "1.26.0",
+  "checkedThrough": "1.28.0",
+  "fix": "The application can keep a reference to its own logger and invoke the close method on it after Runtime shutdown completes",
+  "id": "e4c0bd0c003f967359f0c9713762454a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A custom runtime logger whose close method is expected to be invoked by the SDK during Runtime shutdown",
+  "name": "@temporalio/worker",
+  "range": ">=1.26.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.26.0",
+  "why": "Runtime shutdown leaves the close method of the custom logger uncalled"
+}

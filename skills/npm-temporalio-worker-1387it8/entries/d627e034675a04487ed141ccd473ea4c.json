@@ -1,0 +1,16 @@
+{
+  "api": "NexusInboundCallsInterceptor",
+  "changedAt": "1.16.0",
+  "checkedThrough": "1.28.0",
+  "fix": "Move start handling to executeStartOperation and cancel handling to executeCancelOperation",
+  "id": "d627e034675a04487ed141ccd473ea4c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Nexus inbound interceptors typed as NexusInboundCallsInterceptor with one generic handler method",
+  "name": "@temporalio/worker",
+  "range": ">=1.16.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.16.0",
+  "why": "The NexusInboundCallsInterceptor type no longer declares the single generic handler method"
+}

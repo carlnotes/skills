@@ -1,0 +1,16 @@
+{
+  "api": "Duration",
+  "changedAt": "1.8.0",
+  "checkedThrough": "1.28.0",
+  "fix": "Validate the string before use, then cast it to Duration when building the worker options.",
+  "id": "590a28c4308bda95e0b1e7c02fdb7628",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Worker options that receive a duration from a variable typed as string",
+  "name": "@temporalio/worker",
+  "range": ">=1.8.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.8.0",
+  "why": "A variable typed as string no longer compiles where a worker option expects Duration."
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:40",
+  "bad": "import { addDefaultWorkerOptions } from \"@temporalio/worker/lib/worker-options\";\nexport default async () => {\n  const options = addDefaultWorkerOptions({ taskQueue: \"orders\" });\n  return options.maxConcurrentWorkflowTaskExecutions;\n};",
+  "before": "value:100",
+  "corrected": "value:100",
+  "good": "import { addDefaultWorkerOptions } from \"@temporalio/worker/lib/worker-options\";\nexport default async () => {\n  const options = addDefaultWorkerOptions({ taskQueue: \"orders\", maxConcurrentWorkflowTaskExecutions: 100 });\n  return options.maxConcurrentWorkflowTaskExecutions;\n};",
+  "mode": "runtime"
+}

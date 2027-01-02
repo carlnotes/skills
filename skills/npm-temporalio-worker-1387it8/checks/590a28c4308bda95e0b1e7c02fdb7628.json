@@ -1,0 +1,8 @@
+{
+  "bad": "import type { WorkerOptions } from '@temporalio/worker';\nconst grace: string = '10 seconds';\nconst options: WorkerOptions = { taskQueue: 'orders', shutdownGraceTime: grace };",
+  "diagnostic": 2322,
+  "good": "import type { WorkerOptions } from '@temporalio/worker';\ntype Duration = WorkerOptions['shutdownGraceTime'];\nconst grace: string = '10 seconds';\nconst options: WorkerOptions = { taskQueue: 'orders', shutdownGraceTime: grace as Duration };",
+  "identifier": "shutdownGraceTime",
+  "line": 3,
+  "mode": "types"
+}

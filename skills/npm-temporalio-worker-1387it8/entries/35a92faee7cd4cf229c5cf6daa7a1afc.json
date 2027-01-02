@@ -1,0 +1,16 @@
+{
+  "api": "NexusInboundCallsInterceptor",
+  "changedAt": "1.16.0",
+  "checkedThrough": "1.28.0",
+  "fix": "Move start handling to executeStartOperation and cancel handling to executeCancelOperation",
+  "id": "35a92faee7cd4cf229c5cf6daa7a1afc",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Nexus interceptors typed as NexusInboundCallsInterceptor that rely on the single generic operation hook",
+  "name": "@temporalio/worker",
+  "range": ">=1.16.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://github.com/temporalio/sdk-typescript/releases/tag/v1.16.0",
+  "why": "NexusInboundCallsInterceptor no longer declares the generic operation hook"
+}

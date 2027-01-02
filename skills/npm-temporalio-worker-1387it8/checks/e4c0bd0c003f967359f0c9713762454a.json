@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { Runtime, DefaultLogger } from \"@temporalio/worker\";\nclass AppLogger extends DefaultLogger {\n  closed = false;\n  flush() {}\n  close() { this.closed = true; }\n}\nexport default async () => {\n  const logger = new AppLogger(\"INFO\", () => {});\n  const runtime = Runtime.install({ logger });\n  await runtime.shutdown();\n  return logger.closed;\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { Runtime, DefaultLogger } from \"@temporalio/worker\";\nclass AppLogger extends DefaultLogger {\n  closed = false;\n  flush() {}\n  close() { this.closed = true; }\n}\nexport default async () => {\n  const logger = new AppLogger(\"INFO\", () => {});\n  const runtime = Runtime.install({ logger });\n  await runtime.shutdown();\n  logger.close();\n  return logger.closed;\n};",
+  "mode": "runtime"
+}

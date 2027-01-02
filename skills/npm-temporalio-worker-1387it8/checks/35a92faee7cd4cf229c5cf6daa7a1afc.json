@@ -1,0 +1,8 @@
+{
+  "bad": "import type { NexusInboundCallsInterceptor } from \"@temporalio/worker\";\ndeclare const interceptor: NexusInboundCallsInterceptor;\nconst hook = interceptor.execute;\n",
+  "diagnostic": 2339,
+  "good": "import type { NexusInboundCallsInterceptor } from \"@temporalio/worker\";\ndeclare const interceptor: NexusInboundCallsInterceptor;\nconst startHook = interceptor.executeStartOperation;\nconst cancelHook = interceptor.executeCancelOperation;\n",
+  "identifier": "execute",
+  "line": 3,
+  "mode": "types"
+}
