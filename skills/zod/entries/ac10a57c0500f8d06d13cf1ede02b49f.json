@@ -1,0 +1,16 @@
+{
+  "api": "z.map",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the value schema issue code from the nested issues array of the z.map issue.",
+  "id": "ac10a57c0500f8d06d13cf1ede02b49f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling that reads the issue code for a rejected z.map value stored under an object key",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The top-level issue code for a rejected z.map value under an object key is invalid_element."
+}

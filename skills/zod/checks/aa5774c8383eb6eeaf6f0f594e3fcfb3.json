@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => z.function().returns(z.number()).implement(() => 4)();",
+  "before": "value:4",
+  "corrected": "value:4",
+  "good": "import { z } from \"zod\";\nexport default async () => z.function({ input: [], output: z.number() }).implement(() => 4)();",
+  "mode": "runtime"
+}

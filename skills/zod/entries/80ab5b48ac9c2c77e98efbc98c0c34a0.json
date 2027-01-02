@@ -1,0 +1,16 @@
+{
+  "api": "z.undefined",
+  "changedAt": "4.4.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Include the key in the input with an explicit undefined value",
+  "id": "80ab5b48ac9c2c77e98efbc98c0c34a0",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Object schemas with a z.undefined property that validate input where the key is absent",
+  "name": "zod",
+  "range": ">=4.4.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/colinhacks/zod/releases/tag/v4.4.0",
+  "why": "An object schema with a z.undefined property rejects input that omits the key"
+}

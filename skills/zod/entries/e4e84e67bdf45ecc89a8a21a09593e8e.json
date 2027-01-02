@@ -1,0 +1,16 @@
+{
+  "api": "errors",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Callers can read the issues property on the error from safeParse in place of errors.",
+  "id": "e4e84e67bdf45ecc89a8a21a09593e8e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the errors property on the error from a failed safeParse",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Reading the length of errors on the error from a failed safeParse throws a TypeError."
+}

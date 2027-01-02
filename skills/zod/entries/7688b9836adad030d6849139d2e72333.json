@@ -1,0 +1,16 @@
+{
+  "api": "refine",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the refinement from the _def.checks array on the refined schema",
+  "id": "7688b9836adad030d6849139d2e72333",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads _def.effect.type on a schema returned by refine",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Reading _def.effect.type on a refined string schema throws a TypeError"
+}

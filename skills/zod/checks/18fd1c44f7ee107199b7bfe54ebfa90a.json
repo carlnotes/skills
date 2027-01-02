@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => z.number().safe().safeParse(1.5).success;",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => z.number().safeParse(1.5).success;",
+  "mode": "runtime"
+}

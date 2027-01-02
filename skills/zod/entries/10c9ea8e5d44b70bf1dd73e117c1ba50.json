@@ -1,0 +1,16 @@
+{
+  "api": "defaultError",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Remove the ctx parameter from the error map and return undefined to yield to the next error map",
+  "id": "10c9ea8e5d44b70bf1dd73e117c1ba50",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error maps passed to setErrorMap that read ctx.defaultError as the fallback message",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "safeParse throws a TypeError when the global error map reads ctx.defaultError for a rejected input"
+}

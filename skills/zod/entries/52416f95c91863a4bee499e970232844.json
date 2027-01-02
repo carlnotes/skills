@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidUnionDiscriminatorIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Remove the import and type union issues as z.core.$ZodIssueInvalidUnion.",
+  "id": "52416f95c91863a4bee499e970232844",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodInvalidUnionDiscriminatorIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodInvalidUnionDiscriminatorIssue type import fails to compile because zod no longer exports that name."
+}

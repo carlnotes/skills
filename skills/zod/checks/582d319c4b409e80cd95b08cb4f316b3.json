@@ -1,0 +1,8 @@
+{
+  "bad": "import { z } from \"zod\";\nconst schema = z.function();\ndeclare const callback: z.infer<typeof schema>;\ncallback();",
+  "diagnostic": 18046,
+  "good": "import { z } from \"zod\";\nconst schema = z.custom<() => unknown>((value) => typeof value === \"function\");\ndeclare const callback: z.infer<typeof schema>;\ncallback();",
+  "identifier": "callback",
+  "line": 4,
+  "mode": "types"
+}

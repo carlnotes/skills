@@ -1,0 +1,16 @@
+{
+  "api": "transform",
+  "changedAt": "4.4.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the parsed record with the key returned by the transform",
+  "id": "2204af0423f554ca2b7e08c8b33ef100",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Record schemas whose enum key schema has a transform, where later code reads the original key",
+  "name": "zod",
+  "range": ">=4.4.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/colinhacks/zod/releases/tag/v4.4.0",
+  "why": "The parsed record no longer has a value under the original key because the key transform now runs"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "preprocess",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The schema kind can be read from _def.type on the ZodPipe instance that z.preprocess returns.",
+  "id": "4070a8cb7764fb0a669f457d151e4d10",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads _def.typeName on a z.preprocess result to identify the schema kind",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The _def.typeName property no longer identifies the kind of schema returned by z.preprocess."
+}

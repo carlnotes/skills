@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => { return z.enum([\"draft\", \"live\"])._def.values.length; };",
+  "before": "value:2",
+  "corrected": "value:2",
+  "good": "import { z } from \"zod\";\nexport default async () => { return Object.keys(z.enum([\"draft\", \"live\"])._zod.def.entries).length; };",
+  "mode": "runtime"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Pass the argument schemas in the input option of z.function.",
+  "id": "0bde0907a98f7c2832269e024233accc",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to z.function followed by args",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling args on the result of z.function throws a TypeError."
+}

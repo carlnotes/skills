@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidUnionDiscriminatorIssue } from \"zod\";\ndeclare const issue: ZodInvalidUnionDiscriminatorIssue;\nconst text: string = issue.message;",
+  "diagnostic": 2305,
+  "good": "import { z } from \"zod\";\ndeclare const issue: z.core.$ZodIssueInvalidUnion;\nconst text: string = issue.message;",
+  "identifier": "ZodInvalidUnionDiscriminatorIssue",
+  "line": 1,
+  "mode": "types"
+}

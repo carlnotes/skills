@@ -1,0 +1,16 @@
+{
+  "api": "error",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Replace required_error with an error function that returns the custom message when the issue input is undefined",
+  "id": "2216194a795a01a348b69e371c1bd988",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas created with a required_error option to customize the message for a missing value",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The required_error message is absent from the issue reported when the value is undefined"
+}

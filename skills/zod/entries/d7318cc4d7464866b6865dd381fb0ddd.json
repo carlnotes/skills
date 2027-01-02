@@ -1,0 +1,16 @@
+{
+  "api": "enum",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the member through the enum property of the schema.",
+  "id": "d7318cc4d7464866b6865dd381fb0ddd",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads members through Values on a z.enum schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Reading a member through Values on a z.enum schema throws a TypeError."
+}

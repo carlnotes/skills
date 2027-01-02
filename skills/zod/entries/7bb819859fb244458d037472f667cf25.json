@@ -1,0 +1,16 @@
+{
+  "api": "transform",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "An instanceof check against ZodPipe recognizes the schema returned by transform",
+  "id": "7bb819859fb244458d037472f667cf25",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads _def.typeName to recognize a schema returned by transform",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The _def.typeName comparison for the old effects class is false for a schema returned by transform"
+}

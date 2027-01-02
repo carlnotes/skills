@@ -1,0 +1,16 @@
+{
+  "api": "safeParse",
+  "changedAt": "4.5.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The error thrown by parse still carries call frames, so code that needs them can catch that error",
+  "id": "7bbf360f19c3ce143ef0396880614a7f",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the stack of the error from a failed safeParse result",
+  "name": "zod",
+  "range": ">=4.5.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/colinhacks/zod/releases/tag/v4.5.0",
+  "why": "The error from a failed safeParse no longer holds a captured stack trace"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:1",
+  "bad": "import { z } from \"zod\";\nexport default async () => Object.keys(z.object({ a: z.string().default(\"tuna\").optional() }).parse({})).length;",
+  "before": "value:0",
+  "corrected": "value:0",
+  "good": "import { z } from \"zod\";\nexport default async () => Object.keys(z.object({ a: z.string().optional() }).parse({})).length;",
+  "mode": "runtime"
+}

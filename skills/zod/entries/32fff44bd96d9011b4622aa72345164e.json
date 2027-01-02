@@ -1,0 +1,16 @@
+{
+  "api": "default",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The fallback value reaches the transform when the schema calls prefault in place of default.",
+  "id": "32fff44bd96d9011b4622aa72345164e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Schemas that call default after transform",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "A missing input makes parse return the default value untransformed."
+}

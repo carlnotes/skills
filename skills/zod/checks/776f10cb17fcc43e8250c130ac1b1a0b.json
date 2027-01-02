@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodInvalidStringIssue } from \"zod\";\ntype TextIssue = ZodInvalidStringIssue;",
+  "diagnostic": 2305,
+  "good": "import type { z } from \"zod\";\ntype TextIssue = z.core.$ZodIssueInvalidStringFormat;",
+  "identifier": "ZodInvalidStringIssue",
+  "line": 1,
+  "mode": "types"
+}

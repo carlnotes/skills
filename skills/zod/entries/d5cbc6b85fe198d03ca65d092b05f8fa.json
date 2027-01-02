@@ -1,0 +1,16 @@
+{
+  "api": "ZodEffects",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Call transform on the base schema with the same callback",
+  "id": "d5cbc6b85fe198d03ca65d092b05f8fa",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to z.ZodEffects.create that build a transform schema from a base schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Calling z.ZodEffects.create throws a TypeError because the ZodEffects class is gone"
+}

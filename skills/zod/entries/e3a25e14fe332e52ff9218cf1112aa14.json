@@ -1,0 +1,16 @@
+{
+  "api": "preprocess",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the type of the input side through _def.in on the ZodPipe, where a preprocess step is reported as a transform.",
+  "id": "e3a25e14fe332e52ff9218cf1112aa14",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads _def.effect.type on the schema returned by z.preprocess",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Reading _def.effect.type on a z.preprocess result throws a TypeError."
+}

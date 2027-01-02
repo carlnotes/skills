@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => Object.keys(z.object({ a: z.string() }).nonstrict().parse({ a: \"x\", b: 1 })).length;",
+  "before": "value:2",
+  "corrected": "value:2",
+  "good": "import { z } from \"zod\";\nexport default async () => Object.keys(z.looseObject({ a: z.string() }).parse({ a: \"x\", b: 1 })).length;",
+  "mode": "runtime"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.preprocess((val) => val, z.string());\n  return schema._def.typeName === \"ZodEffects\";\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.preprocess((val) => val, z.string());\n  return schema._def.type === \"pipe\";\n};",
+  "mode": "runtime"
+}

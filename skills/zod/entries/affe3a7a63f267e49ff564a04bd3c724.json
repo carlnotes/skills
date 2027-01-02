@@ -1,0 +1,16 @@
+{
+  "api": "refine",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Start from a schema that already has the wanted type before calling refine.",
+  "id": "affe3a7a63f267e49ff564a04bd3c724",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to refine that pass a type predicate to narrow the parsed type",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The parsed value keeps the type of the schema before refine and cannot be assigned to the narrowed type."
+}

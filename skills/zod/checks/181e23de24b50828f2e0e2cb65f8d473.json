@@ -1,0 +1,8 @@
+{
+  "after": "value:false",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const user = z.object({ name: z.string() }).meta({ id: \"User\" });\n  const out = z.toJSONSchema(z.object({ a: user, b: user }));\n  const defs = out.$defs as any;\n  return defs.User.id === \"User\";\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const user = z.object({ name: z.string() }).meta({ id: \"User\" });\n  const out = z.toJSONSchema(z.object({ a: user, b: user }));\n  const defs = out.$defs as any;\n  return Object.keys(defs).includes(\"User\");\n};",
+  "mode": "runtime"
+}

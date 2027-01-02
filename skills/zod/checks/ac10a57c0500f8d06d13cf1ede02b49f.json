@@ -1,0 +1,8 @@
+{
+  "after": "value:\"invalid_element\"",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.map(z.object({ id: z.string() }), z.number());\n  const input = new Map([[{ id: \"u\" }, \"many\"]]);\n  const issue = schema.safeParse(input).error?.issues[0] as any;\n  return issue.code;\n};",
+  "before": "value:\"invalid_type\"",
+  "corrected": "value:\"invalid_type\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.map(z.object({ id: z.string() }), z.number());\n  const input = new Map([[{ id: \"u\" }, \"many\"]]);\n  const issue = schema.safeParse(input).error?.issues[0] as any;\n  return issue.issues[0].code;\n};",
+  "mode": "runtime"
+}

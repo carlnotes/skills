@@ -1,0 +1,16 @@
+{
+  "api": "ZodMiniType.prototype.refine",
+  "changedAt": "4.3.4",
+  "checkedThrough": "4.6.7",
+  "fix": "The check method with the refine function from zod/mini",
+  "id": "f57077cae2b56998e616e4b3c84c4fe5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Uses of ZodMiniType.prototype.refine.",
+  "name": "zod",
+  "range": ">=4.3.4 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/colinhacks/zod/releases/tag/v4.3.4",
+  "why": "ZodMiniType.prototype.refine was removed."
+}

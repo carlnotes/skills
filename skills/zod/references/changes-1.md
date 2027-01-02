@@ -98,13 +98,21 @@
 
 ### Change 13
 
+`$defs` applies to `>=4.4.0 <5.0.0`. Checked through `4.6.7`. Guide 4.
+
+- Look for Code that reads the id property from $defs entries in generated JSON Schema
+- **Why** Generated $defs entries no longer include the redundant id property
+- **Fix** Read the schema identifier from the key in $defs
+
+### Change 14
+
 `Enum` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Member reads through the Enum property of a schema created with z.enum
 - **Why** Reading a member through Enum on a ZodEnum schema throws a TypeError
 - **Fix** The member read moves to the lowercase enum property of the schema
 
-### Change 14
+### Change 15
 
 `Error` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -112,7 +120,7 @@
 - **Why** safeParse on a z.intersection with unmergeable results throws a regular Error
 - **Fix** Catch the regular Error around safeParse where the results of z.intersection may not merge
 
-### Change 15
+### Change 16
 
 `Values` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -120,7 +128,7 @@
 - **Why** Reading a member through Values on a ZodEnum schema throws a TypeError
 - **Fix** The member read moves to the lowercase enum property of the schema
 
-### Change 16
+### Change 17
 
 `ZodBranded` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -128,7 +136,15 @@
 - **Why** ZodBranded was removed.
 - **Fix** Branding applied directly to the inferred type through the unchanged user-facing API
 
-### Change 17
+### Change 18
+
+`ZodCustomIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodCustomIssue from zod
+- **Why** The ZodCustomIssue type import fails to compile because zod no longer exports that name.
+- **Fix** Type the issue as z.core.$ZodIssueCustom.
+
+### Change 19
 
 `ZodCustomIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -136,7 +152,7 @@
 - **Why** The ZodCustomIssue type import no longer compiles
 - **Fix** Change the annotation to z.core.$ZodIssueCustom
 
-### Change 18
+### Change 20
 
 `ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -144,7 +160,15 @@
 - **Why** Checking a refined string schema with instanceof z.ZodEffects throws a TypeError
 - **Fix** Check the refined string schema against z.ZodString
 
-### Change 19
+### Change 21
+
+`ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Calls to z.ZodEffects.create that build a transform schema from a base schema
+- **Why** Calling z.ZodEffects.create throws a TypeError because the ZodEffects class is gone
+- **Fix** Call transform on the base schema with the same callback
+
+### Change 22
 
 `ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -152,7 +176,7 @@
 - **Why** The _def.typeName comparison with ZodEffects is false for a refined string schema
 - **Fix** Check the refined string schema with instanceof z.ZodString
 
-### Change 20
+### Change 23
 
 `ZodEffects` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -160,7 +184,15 @@
 - **Why** The ZodEffects type import fails to compile because zod no longer exports that name
 - **Fix** The refined string schema can be annotated as ZodString, since the refinement now lives inside the schema
 
-### Change 21
+### Change 24
+
+`ZodInvalidArgumentsIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidArgumentsIssue from zod
+- **Why** The ZodInvalidArgumentsIssue type import fails to compile because zod no longer exports that name.
+- **Fix** The ZodInvalidArgumentsIssue import can be replaced by the general validation error type that zod still exports, with message read from that type.
+
+### Change 25
 
 `ZodInvalidArgumentsIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -168,7 +200,7 @@
 - **Why** The ZodInvalidArgumentsIssue type is no longer exported by zod
 - **Fix** Type annotations that used ZodInvalidArgumentsIssue can change to the public z.core.$ZodIssue type
 
-### Change 22
+### Change 26
 
 `ZodInvalidDateIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -176,7 +208,23 @@
 - **Why** The named type import of ZodInvalidDateIssue from zod no longer compiles
 - **Fix** The issue annotation can use core.$ZodIssueInvalidType through the core export of zod
 
-### Change 23
+### Change 27
+
+`ZodInvalidDateIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidDateIssue from zod
+- **Why** The ZodInvalidDateIssue type import fails to compile because zod no longer exports that name.
+- **Fix** Type the issue as z.core.$ZodIssueInvalidType.
+
+### Change 28
+
+`ZodInvalidEnumValueIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
+
+- Look for Type imports of ZodInvalidEnumValueIssue from zod
+- **Why** The ZodInvalidEnumValueIssue type import fails to compile because zod no longer exports that name.
+- **Fix** Type the issue as z.core.$ZodIssueInvalidValue.
+
+### Change 29
 
 `ZodInvalidEnumValueIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -184,7 +232,7 @@
 - **Why** The ZodInvalidEnumValueIssue type import no longer compiles
 - **Fix** Change the annotation to z.core.$ZodIssueInvalidValue
 
-### Change 24
+### Change 30
 
 `ZodInvalidEnumValueIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -192,7 +240,7 @@
 - **Why** A failed enum parse no longer reports the ZodInvalidEnumValueIssue code
 - **Fix** Match the code declared by z.core.$ZodIssueInvalidValue in enum error handling
 
-### Change 25
+### Change 31
 
 `ZodInvalidIntersectionTypesIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
@@ -200,58 +248,10 @@
 - **Why** The ZodInvalidIntersectionTypesIssue type import no longer compiles
 - **Fix** Remove ZodInvalidIntersectionTypesIssue and type shared issue fields with z.core.$ZodIssueBase
 
-### Change 26
+### Change 32
 
 `ZodInvalidLiteralIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
 
 - Look for Type imports of ZodInvalidLiteralIssue from zod
 - **Why** The ZodInvalidLiteralIssue type import no longer compiles
 - **Fix** Change the annotation to z.core.$ZodIssueInvalidValue
-
-### Change 27
-
-`ZodInvalidLiteralIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Literal error handling that matches the ZodInvalidLiteralIssue code
-- **Why** A failed literal parse no longer reports the ZodInvalidLiteralIssue code
-- **Fix** Match the code declared by z.core.$ZodIssueInvalidValue in literal error handling
-
-### Change 28
-
-`ZodInvalidLiteralIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Reads of the expected property on an issue typed as ZodInvalidLiteralIssue
-- **Why** The expected property read through ZodInvalidLiteralIssue no longer holds the literal after a failed literal parse
-- **Fix** Type the issue as z.core.$ZodIssueInvalidValue and read the allowed literal from its values array
-
-### Change 29
-
-`ZodInvalidReturnTypeIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Named type imports of ZodInvalidReturnTypeIssue
-- **Why** The named type import of ZodInvalidReturnTypeIssue no longer compiles
-- **Fix** The annotation can use the element type of the public issues property in place of ZodInvalidReturnTypeIssue
-
-### Change 30
-
-`ZodInvalidStringIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Issues typed as ZodInvalidStringIssue whose code property is compared with the old string format code
-- **Why** The code property of an issue typed as ZodInvalidStringIssue no longer matches the old string format code
-- **Fix** Type the issue as z.core.$ZodIssueInvalidStringFormat and compare its code property with the new string format code
-
-### Change 31
-
-`ZodInvalidStringIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Type imports of ZodInvalidStringIssue from zod
-- **Why** The ZodInvalidStringIssue type import fails to compile because zod has no named export with that name
-- **Fix** The issue annotation can use z.core.$ZodIssueInvalidStringFormat
-
-### Change 32
-
-`ZodInvalidTypeIssue` applies to `>=4.0.0 <5.0.0`. Checked through `4.6.7`. Guide 1.
-
-- Look for Type imports of ZodInvalidTypeIssue from zod
-- **Why** The ZodInvalidTypeIssue type import no longer compiles
-- **Fix** The issue annotation can use z.core.$ZodIssueInvalidType

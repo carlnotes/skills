@@ -1,0 +1,16 @@
+{
+  "api": "ZodInvalidArgumentsIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The ZodInvalidArgumentsIssue import can be replaced by the general validation error type that zod still exports, with message read from that type.",
+  "id": "91a7abfca96274d07a37e4e83d20e465",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodInvalidArgumentsIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodInvalidArgumentsIssue type import fails to compile because zod no longer exports that name."
+}

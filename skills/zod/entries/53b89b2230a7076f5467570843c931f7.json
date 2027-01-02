@@ -1,0 +1,16 @@
+{
+  "api": "z.function",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Declare the callback field with z.custom() and a check that the value is a function",
+  "id": "53b89b2230a7076f5467570843c931f7",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "z.function() used as a field schema inside z.object()",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "Parsing an object throws an Error when one of its fields is the result of z.function()"
+}

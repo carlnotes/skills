@@ -1,0 +1,16 @@
+{
+  "api": "ZodCustomIssue",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Type the issue as z.core.$ZodIssueCustom.",
+  "id": "46e513fc53a738e39c3e5d3b0bcb1bec",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Type imports of ZodCustomIssue from zod",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The ZodCustomIssue type import fails to compile because zod no longer exports that name."
+}

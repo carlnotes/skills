@@ -1,0 +1,17 @@
+{
+  "api": "fromJSONSchema",
+  "changedAt": "4.3.4",
+  "checkedThrough": "4.6.7",
+  "fix": "The caller can define that field with z.iso.time, which rejects malformed text",
+  "id": "1da279dbe5858c5b7bf44dc49ce91165",
+  "kinds": [
+    "upgrades",
+    "quality"
+  ],
+  "lookFor": "fromJSONSchema called with a string schema that declares the time format",
+  "name": "zod",
+  "range": ">=4.3.4 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/colinhacks/zod/releases/tag/v4.3.4",
+  "why": "fromJSONSchema returns a schema that accepts malformed text for a string field declared with the time format"
+}

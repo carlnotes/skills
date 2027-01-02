@@ -1,0 +1,8 @@
+{
+  "bad": "import type { ZodNotFiniteIssue } from \"zod\";\ntype NumberIssue = ZodNotFiniteIssue;",
+  "diagnostic": 2305,
+  "good": "import type { z } from \"zod\";\ntype NumberIssue = z.core.$ZodIssueInvalidType;",
+  "identifier": "ZodNotFiniteIssue",
+  "line": 1,
+  "mode": "types"
+}

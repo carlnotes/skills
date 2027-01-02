@@ -1,0 +1,8 @@
+{
+  "after": "error:Error",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.object({ callback: z.function() });\n  const result = schema.parse({ callback: () => 1 });\n  return typeof result.callback;\n};",
+  "before": "value:\"function\"",
+  "corrected": "value:\"function\"",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.object({ callback: z.custom((value) => typeof value === \"function\") });\n  const result = schema.parse({ callback: () => 1 });\n  return typeof result.callback;\n};",
+  "mode": "runtime"
+}

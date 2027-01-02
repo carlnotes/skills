@@ -1,0 +1,16 @@
+{
+  "api": "literal",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Match the invalid value code when handling a z.literal mismatch.",
+  "id": "2eeb0b6657ec6d53ab1b4fd342771749",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error handling that matches the issue code of a z.literal mismatch",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The issue code for a z.literal mismatch no longer matches the dedicated literal code."
+}

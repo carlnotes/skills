@@ -1,0 +1,16 @@
+{
+  "api": "_def",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the literal from the values array under _zod.def",
+  "id": "94c6f9eb43832dcbc78c42e39a253a8e",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the literal from the value field under _def of a literal schema",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The value field under _def of a literal schema no longer matches the literal passed to the schema"
+}

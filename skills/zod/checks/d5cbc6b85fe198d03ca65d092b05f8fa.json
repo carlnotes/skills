@@ -1,0 +1,8 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.ZodEffects.create(z.string(), { type: \"transform\", transform: (v) => v.length });\n  return schema.parse(\"abc\");\n};",
+  "before": "value:3",
+  "corrected": "value:3",
+  "good": "import { z } from \"zod\";\nexport default async () => {\n  const schema = z.string().transform((v) => v.length);\n  return schema.parse(\"abc\");\n};",
+  "mode": "runtime"
+}

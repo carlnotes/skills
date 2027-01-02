@@ -1,0 +1,16 @@
+{
+  "api": "$defs",
+  "changedAt": "4.4.0",
+  "checkedThrough": "4.6.7",
+  "fix": "Read the schema identifier from the key in $defs",
+  "id": "181e23de24b50828f2e0e2cb65f8d473",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads the id property from $defs entries in generated JSON Schema",
+  "name": "zod",
+  "range": ">=4.4.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://github.com/colinhacks/zod/releases/tag/v4.4.0",
+  "why": "Generated $defs entries no longer include the redundant id property"
+}

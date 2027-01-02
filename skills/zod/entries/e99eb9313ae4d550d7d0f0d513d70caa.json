@@ -1,0 +1,16 @@
+{
+  "api": "defaultError",
+  "changedAt": "4.0.0",
+  "checkedThrough": "4.6.7",
+  "fix": "The error map can drop the ctx parameter and return its own message as a plain string",
+  "id": "e99eb9313ae4d550d7d0f0d513d70caa",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Error maps passed to setErrorMap that read ctx.defaultError from a second parameter",
+  "name": "zod",
+  "range": ">=4.0.0 <5.0.0",
+  "registry": "npm",
+  "source": "https://zod.dev/v4/changelog",
+  "why": "The compiler rejects an error map with a required ctx parameter when it is passed to setErrorMap"
+}
