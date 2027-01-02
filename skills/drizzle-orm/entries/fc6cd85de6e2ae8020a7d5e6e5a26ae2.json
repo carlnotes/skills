@@ -1,0 +1,16 @@
+{
+  "api": "serializers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Timestamp parameters on the shared client need to be strings before they reach serializers",
+  "id": "fc6cd85de6e2ae8020a7d5e6e5a26ae2",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Date objects used as timestamp parameters on a Postgres client that is also passed to drizzle",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "The timestamp entry in serializers returns a Date object unchanged once the client has been passed to drizzle"
+}

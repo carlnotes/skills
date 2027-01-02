@@ -1,0 +1,9 @@
+{
+  "after": "error:TypeError",
+  "bad": "import { drizzle } from 'drizzle-orm/libsql';\nexport default async () => { const db = drizzle({} as any); return typeof db.select; };",
+  "before": "value:\"function\"",
+  "corrected": "value:\"function\"",
+  "good": "import { drizzle } from 'drizzle-orm/libsql';\nexport default async () => { const db = drizzle.mock(); return typeof db.select; };",
+  "mode": "runtime",
+  "peerPackage": "@libsql/client"
+}

@@ -1,0 +1,16 @@
+{
+  "api": "parsers",
+  "changedAt": "0.30.0",
+  "checkedThrough": "0.45.4",
+  "fix": "A separate postgres client that is not passed to drizzle has a timestamp entry in parsers that produces Date objects",
+  "id": "71d5e5d12258eec984e4a2692231e850",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that passes a postgres client to drizzle and also relies on the timestamp entry in its parsers option to produce Date objects",
+  "name": "drizzle-orm",
+  "range": ">=0.30.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.30.0",
+  "why": "The timestamp entry in parsers returns a string after the client is passed to drizzle"
+}

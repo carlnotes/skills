@@ -1,0 +1,16 @@
+{
+  "api": "drizzle",
+  "changedAt": "0.35.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Create the driverless instance with drizzle.mock() in place of the empty placeholder object",
+  "id": "d2412bdf06639d9548bd66fa07bc3066",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to drizzle that pass an empty object cast to any in place of a driver",
+  "name": "drizzle-orm",
+  "range": ">=0.35.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.35.0",
+  "why": "With the libsql adapter, drizzle throws a TypeError when it receives an empty placeholder object"
+}
