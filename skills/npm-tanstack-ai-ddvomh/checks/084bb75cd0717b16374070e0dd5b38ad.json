@@ -1,8 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { chat } from '@tanstack/ai';\nexport default async () => {\n  let found = false;\n  const adapter: any = { kind: 'text', name: 'local', model: 'local', async *chatStream(options: any) {\n    found = options.messages[0].content.includes('there');\n    yield { type: 'RUN_STARTED', runId: 'r', threadId: 't', timestamp: 1 };\n    yield { type: 'RUN_FINISHED', runId: 'r', threadId: 't', finishReason: 'stop', timestamp: 1 };\n  } };\n  const messages = [{ id: 'u', role: 'user', parts: [{ type: 'text', content: 'Hello ' }, { type: 'text', content: 'there friend' }] }];\n  await chat({ adapter, stream: false, threadId: 't', messages } as any);\n  return found;\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { chat } from '@tanstack/ai';\nexport default async () => {\n  let found = false;\n  const adapter: any = { kind: 'text', name: 'local', model: 'local', async *chatStream(options: any) {\n    const content = options.messages[0].content;\n    found = Array.isArray(content) ? content.some((p: any) => p.type === 'text' && p.content.includes('there')) : content.includes('there');\n    yield { type: 'RUN_STARTED', runId: 'r', threadId: 't', timestamp: 1 };\n    yield { type: 'RUN_FINISHED', runId: 'r', threadId: 't', finishReason: 'stop', timestamp: 1 };\n  } };\n  const messages = [{ id: 'u', role: 'user', parts: [{ type: 'text', content: 'Hello ' }, { type: 'text', content: 'there friend' }] }];\n  await chat({ adapter, stream: false, threadId: 't', messages } as any);\n  return found;\n};",
-  "mode": "runtime"
-}

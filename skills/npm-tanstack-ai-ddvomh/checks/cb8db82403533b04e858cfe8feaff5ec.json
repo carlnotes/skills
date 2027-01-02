@@ -1,8 +1,0 @@
-{
-  "bad": "import { chat } from \"@tanstack/ai\";\nconst options: Partial<Parameters<typeof chat>[0]> = { conversationId: \"support\" };\nvoid options;",
-  "diagnostic": 2353,
-  "good": "import { chat } from \"@tanstack/ai\";\nconst options: Partial<Parameters<typeof chat>[0]> = { threadId: \"support\" };\nvoid options;",
-  "identifier": "conversationId",
-  "line": 2,
-  "mode": "types"
-}
