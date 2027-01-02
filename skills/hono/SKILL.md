@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/98ac307a-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 73 of 144 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
+Covers 75 of 144 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
 
 ## Changes
 
@@ -69,26 +69,28 @@ Covers 73 of 144 listed changes. See the [official guide](https://github.com/hon
 - [`hono/router/static-router`](references/changes-2.md#change-52) · The hono/router/static-router subpath no longer resolves. · `>=3.0.0 <4.0.0`
 - [`hono/serve-static`](references/changes-2.md#change-53) · The hono/serve-static subpath no longer resolves. · `>=3.0.0 <4.0.0`
 - [`hono/service-worker`](references/changes-2.md#change-54) · The hono/service-worker subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/vercel`](references/changes-2.md#change-55) · The hono/vercel subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`invalidAuthenticationHeaderMessage`](references/changes-2.md#change-56) · The response body does not equal the invalidAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
-- [`invalidTokenMessage`](references/changes-2.md#change-57) · The invalidTokenMessage option no longer sets the response text of a rejected request · `>=5.0.0 <6.0.0`
-- [`matchedRoutes`](references/changes-2.md#change-58) · c.req.matchedRoutes is not an array in the handler · `>=5.0.0 <6.0.0`
-- [`noAuthenticationHeaderMessage`](references/changes-2.md#change-59) · The response body does not equal the noAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
-- [`node10`](references/changes-2.md#change-60) · The node10 configuration reports TS2307 for this import. · `>=5.0.0 <6.0.0`
-- [`node16`](references/changes-2.md#change-61) · The node16 configuration reports TS1479 for this import. · `>=5.0.0 <6.0.0`
-- [`onError`](references/changes-2.md#change-62) · The string thrown by the handler goes to onError and the middleware catch block around next does not receive it · `>=5.0.0 <6.0.0`
-- [`onError`](references/changes-2.md#change-63) · A string thrown by middleware now goes to onError, so the catch block around app.request does not receive it · `>=5.0.0 <6.0.0`
-- [`onError`](references/changes-2.md#change-64) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-3.md#change-65) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-3.md#change-66) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-3.md#change-67) · in v5 does not return the value of a signed cookie string issued by v4 · `>=5.0.0 <6.0.0`
-- [`pathResolve`](references/changes-3.md#change-68) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
-- [`router`](references/changes-3.md#change-69) · The app returns a not found status for a path with an empty segment in the * position · `>=5.0.0 <6.0.0`
-- [`serveStatic`](references/changes-3.md#change-70) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
-- [`timingSafeEqual`](references/changes-3.md#change-71) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
-- [`timingSafeEqual`](references/changes-3.md#change-72) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
-- [`validator`](references/changes-3.md#change-73) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
+- [`hono/tiny`](references/changes-2.md#change-55) · Adding a route with a backreference in its parameter regex throws an error in hono/tiny · `>=5.0.2 <6.0.0`
+- [`hono/tiny`](references/changes-2.md#change-56) · Adding a route with a named group in its parameter regex throws an Error in hono/tiny · `>=5.0.2 <6.0.0`
+- [`hono/vercel`](references/changes-2.md#change-57) · The hono/vercel subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`invalidAuthenticationHeaderMessage`](references/changes-2.md#change-58) · The response body does not equal the invalidAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
+- [`invalidTokenMessage`](references/changes-2.md#change-59) · The invalidTokenMessage option no longer sets the response text of a rejected request · `>=5.0.0 <6.0.0`
+- [`matchedRoutes`](references/changes-2.md#change-60) · c.req.matchedRoutes is not an array in the handler · `>=5.0.0 <6.0.0`
+- [`noAuthenticationHeaderMessage`](references/changes-2.md#change-61) · The response body does not equal the noAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
+- [`node10`](references/changes-2.md#change-62) · The node10 configuration reports TS2307 for this import. · `>=5.0.0 <6.0.0`
+- [`node16`](references/changes-2.md#change-63) · The node16 configuration reports TS1479 for this import. · `>=5.0.0 <6.0.0`
+- [`onError`](references/changes-2.md#change-64) · The string thrown by the handler goes to onError and the middleware catch block around next does not receive it · `>=5.0.0 <6.0.0`
+- [`onError`](references/changes-3.md#change-65) · A string thrown by middleware now goes to onError, so the catch block around app.request does not receive it · `>=5.0.0 <6.0.0`
+- [`onError`](references/changes-3.md#change-66) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-3.md#change-67) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-3.md#change-68) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-3.md#change-69) · in v5 does not return the value of a signed cookie string issued by v4 · `>=5.0.0 <6.0.0`
+- [`pathResolve`](references/changes-3.md#change-70) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
+- [`router`](references/changes-3.md#change-71) · The app returns a not found status for a path with an empty segment in the * position · `>=5.0.0 <6.0.0`
+- [`serveStatic`](references/changes-3.md#change-72) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
+- [`timingSafeEqual`](references/changes-3.md#change-73) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
+- [`timingSafeEqual`](references/changes-3.md#change-74) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
+- [`validator`](references/changes-3.md#change-75) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
 
 ## Other guides
 
-[Guide 2](https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md) · [Guide 3](https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md)
+[Guide 2](https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md) · [Guide 3](https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md) · [Guide 4](https://github.com/honojs/hono/releases/tag/v5.0.2)

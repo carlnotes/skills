@@ -1,0 +1,8 @@
+{
+  "after": "error:Error",
+  "bad": "import { Hono } from 'hono/tiny'\nexport default async () => {\n  const app = new Hono()\n  const path = '/:id{(a)' + String.fromCharCode(92) + '1}'\n  app.get('/ok', (c) => c.text('ok'))\n  app.get(path, (c) => c.text('matched'))\n  const res = await app.request('/ok')\n  return await res.text()\n}",
+  "before": "value:\"ok\"",
+  "corrected": "value:\"ok\"",
+  "good": "import { Hono } from 'hono/tiny'\nexport default async () => {\n  const app = new Hono()\n  app.get('/ok', (c) => c.text('ok'))\n  app.get('/:id{aa}', (c) => c.text('matched'))\n  const res = await app.request('/ok')\n  return await res.text()\n}",
+  "mode": "runtime"
+}

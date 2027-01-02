@@ -178,13 +178,29 @@
 
 ### Change 55
 
+`hono/tiny` applies to `>=5.0.2 <6.0.0`. Checked through `5.0.8`. Guide 4.
+
+- Look for Routes in a hono/tiny app whose parameter regex contains a backreference
+- **Why** Adding a route with a backreference in its parameter regex throws an error in hono/tiny
+- **Fix** Write the parameter regex without a backreference
+
+### Change 56
+
+`hono/tiny` applies to `>=5.0.2 <6.0.0`. Checked through `5.0.8`. Guide 4.
+
+- Look for Routes in a hono/tiny app whose parameter regex contains a named group
+- **Why** Adding a route with a named group in its parameter regex throws an Error in hono/tiny
+- **Fix** Write the parameter regex without a named group and read the value through the route parameter
+
+### Change 57
+
 `hono/vercel` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
 - Look for Imports of hono/vercel.
 - **Why** The hono/vercel subpath no longer resolves.
 - **Fix** @hono/vercel
 
-### Change 56
+### Change 58
 
 `invalidAuthenticationHeaderMessage` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -192,7 +208,7 @@
 - **Why** The response body does not equal the invalidAuthenticationHeaderMessage text
 - **Fix** Set message inside the invalidAuthenticationHeader option
 
-### Change 57
+### Change 59
 
 `invalidTokenMessage` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -200,7 +216,7 @@
 - **Why** The invalidTokenMessage option no longer sets the response text of a rejected request
 - **Fix** Replace invalidTokenMessage with the invalidToken option and put the custom text in its message property
 
-### Change 58
+### Change 60
 
 `matchedRoutes` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -208,7 +224,7 @@
 - **Why** c.req.matchedRoutes is not an array in the handler
 - **Fix** Call matchedRoutes from hono/route with the context
 
-### Change 59
+### Change 61
 
 `noAuthenticationHeaderMessage` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -216,7 +232,7 @@
 - **Why** The response body does not equal the noAuthenticationHeaderMessage text
 - **Fix** Set message inside the noAuthenticationHeader option
 
-### Change 60
+### Change 62
 
 `node10` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -224,7 +240,7 @@
 - **Why** The node10 configuration reports TS2307 for this import.
 - **Fix** Use bundler module resolution with ES modules.
 
-### Change 61
+### Change 63
 
 `node16` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
 
@@ -232,26 +248,10 @@
 - **Why** The node16 configuration reports TS1479 for this import.
 - **Fix** Use nodenext for module and moduleResolution.
 
-### Change 62
+### Change 64
 
 `onError` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 1.
 
 - Look for Middleware that wraps next in a catch block to handle strings thrown by a handler
 - **Why** The string thrown by the handler goes to onError and the middleware catch block around next does not receive it
 - **Fix** Move the handling into app.onError and read the original thrown string from err.cause
-
-### Change 63
-
-`onError` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 2.
-
-- Look for Middleware registered with app.use that throws a string, with a catch block around app.request reading it
-- **Why** A string thrown by middleware now goes to onError, so the catch block around app.request does not receive it
-- **Fix** Move the handling of the thrown string into app.onError, where err.cause holds the original value
-
-### Change 64
-
-`onError` applies to `>=5.0.0 <6.0.0`. Checked through `5.0.8`. Guide 3.
-
-- Look for A catch block around app.request that expects a string thrown by a handler
-- **Why** The string thrown by the handler no longer reaches the catch block around app.request
-- **Fix** Register an onError handler and read the original string from err.cause
