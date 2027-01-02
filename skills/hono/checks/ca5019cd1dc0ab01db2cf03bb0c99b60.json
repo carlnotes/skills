@@ -1,0 +1,8 @@
+{
+  "after": "error:UnsupportedPathError",
+  "bad": "import { Hono } from 'hono/tiny'\nexport default async () => {\n  const app = new Hono()\n  app.get('/:id{(?<n>[0-9]+)}', (c) => c.text(c.req.param('id')))\n  const res = await app.request('/12')\n  return await res.text()\n}",
+  "before": "value:\"12\"",
+  "corrected": "value:\"12\"",
+  "good": "import { Hono } from 'hono/tiny'\nexport default async () => {\n  const app = new Hono()\n  app.get('/:id{[0-9]+}', (c) => c.text(c.req.param('id')))\n  const res = await app.request('/12')\n  return await res.text()\n}",
+  "mode": "runtime"
+}

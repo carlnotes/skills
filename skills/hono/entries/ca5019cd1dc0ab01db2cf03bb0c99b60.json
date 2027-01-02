@@ -1,0 +1,16 @@
+{
+  "api": "hono/tiny",
+  "changedAt": "5.0.2",
+  "checkedThrough": "5.0.8",
+  "fix": "Write the parameter regex without a named group and read the value through the route parameter",
+  "id": "ca5019cd1dc0ab01db2cf03bb0c99b60",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Routes in a hono/tiny app whose parameter regex contains a named group",
+  "name": "hono",
+  "range": ">=5.0.2 <6.0.0",
+  "registry": "npm",
+  "source": "https://github.com/honojs/hono/releases/tag/v5.0.2",
+  "why": "Adding a route with a named group in its parameter regex throws UnsupportedPathError in hono/tiny"
+}

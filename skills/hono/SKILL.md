@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/98ac307a-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 68 of 89 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
+Covers 74 of 78 listed changes. See the [official guide](https://github.com/honojs/hono/blob/62afa2ad9d617db720ba97a1bec20aa75116f615/docs/MIGRATION.md) (Guide 1) for details.
 
 ## Changes
 
@@ -27,63 +27,69 @@ Covers 68 of 89 listed changes. See the [official guide](https://github.com/hono
 - [`RegExpRouter`](references/changes-1.md#change-10) · throws an Error when /x*/y and /x/* are registered together on one instance · `>=5.0.0 <6.0.0`
 - [`RegExpRouter`](references/changes-1.md#change-11) · returns one handler for a path with nothing after x in the wildcard segment · `>=5.0.0 <6.0.0`
 - [`RegExpRouter`](references/changes-1.md#change-12) · finds no handler for a path that relied on * in the middle of a segment · `>=5.0.0 <6.0.0`
-- [`SmartRouter`](references/changes-1.md#change-13) · A SmartRouter app with the route /files/*/:name? throws when it handles a request · `>=5.0.0 <6.0.0`
-- [`TrieRouter`](references/changes-1.md#change-14) · returns a handler for a path with other text in place of the * at the end of a segment · `>=5.0.0 <6.0.0`
-- [`UnOfficalStatusCode`](references/changes-1.md#change-15) · The module hono/utils/http-status has no exported member UnOfficalStatusCode · `>=5.0.0 <6.0.0`
-- [`afterGenerateHook`](references/changes-1.md#change-16) · toSSG does not call an afterGenerateHook set directly in its options · `>=5.0.0 <6.0.0`
-- [`afterGenerateHook`](references/changes-1.md#change-17) · The toSSG options type no longer has an afterGenerateHook property · `>=5.0.0 <6.0.0`
-- [`afterResponseHook`](references/changes-1.md#change-18) · The toSSG options type no longer has an afterResponseHook property · `>=5.0.0 <6.0.0`
-- [`afterResponseHook`](references/changes-1.md#change-19) · toSSG does not call an afterResponseHook set directly in its options · `>=5.0.0 <6.0.0`
-- [`auth`](references/changes-1.md#change-20) · The rejection response from the nested auth call is lost when the outer handler does not return it · `>=2.3.0 <3.0.0`
-- [`basicAuth`](references/changes-1.md#change-21) · The response status check for 401 returns false with the awaited basicAuth call · `>=2.3.0 <3.0.0`
-- [`beforeRequestHook`](references/changes-1.md#change-22) · toSSG does not call a beforeRequestHook set directly in its options · `>=5.0.0 <6.0.0`
-- [`beforeRequestHook`](references/changes-1.md#change-23) · The toSSG options type no longer has a beforeRequestHook property · `>=5.0.0 <6.0.0`
-- [`c.json`](references/changes-1.md#change-24) · throws a TypeError when passed undefined · `>=5.0.0 <6.0.0`
-- [`c.json`](references/changes-1.md#change-25) · throws a TypeError when its argument is a symbol · `>=5.0.0 <6.0.0`
-- [`c.json`](references/changes-1.md#change-26) · throws a TypeError when its argument is a function · `>=5.0.0 <6.0.0`
-- [`c.req`](references/changes-1.md#change-27) · instanceof Request evaluates to false inside the route handler · `>=3.0.0 <4.0.0`
-- [`c.req.json`](references/changes-1.md#change-28) · Reading body.name from the untyped c.req.json result fails strict type checking · `>=5.0.0 <6.0.0`
-- [`c.req.queries`](references/changes-1.md#change-29) · The tags value from c.req.queries may be undefined and cannot be assigned to the string array list · `>=5.0.0 <6.0.0`
-- [`c.req.query`](references/changes-1.md#change-30) · The name value from c.req.query may be undefined and cannot be assigned to the string text · `>=5.0.0 <6.0.0`
-- [`checkOptionalParameter`](references/changes-1.md#change-31) · was removed. · `>=5.0.0 <6.0.0`
-- [`docType`](references/changes-1.md#change-32) · The rendered response text starts with a doctype when docType is omitted. · `>=4.0.0 <5.0.0`
-- [`engines`](references/changes-2.md#change-33) · Node.js 22.12.0 is required. · `>=5.0.0 <6.0.0`
-- [`getColorEnabledAsync`](references/changes-2.md#change-34) · was removed. · `>=5.0.0 <6.0.0`
-- [`getQueryStrings`](references/changes-2.md#change-35) · was removed. · `>=5.0.0 <6.0.0`
-- [`getSignedCookie`](references/changes-2.md#change-36) · in v5 does not verify a signed cookie issued by v4 · `>=5.0.0 <6.0.0`
-- [`getSignedCookie`](references/changes-2.md#change-37) · does not return a value that was signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`hashFunction`](references/changes-2.md#change-38) · A Basic Auth Middleware hashFunction that returns a number fails type checking · `>=5.0.0 <6.0.0`
-- [`hashFunction`](references/changes-2.md#change-39) · A Basic Auth Middleware hashFunction with an object parameter fails to compile · `>=5.0.0 <6.0.0`
-- [`hashFunction`](references/changes-2.md#change-40) · The bearerAuth hashFunction option rejects a function with an object parameter at type check · `>=5.0.0 <6.0.0`
-- [`hashFunction`](references/changes-2.md#change-41) · A Bearer Auth Middleware hashFunction that returns a number fails type checking · `>=5.0.0 <6.0.0`
-- [`hono/aws-lambda`](references/changes-2.md#change-42) · The hono/aws-lambda subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/bun`](references/changes-2.md#change-43) · The hono/bun subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/cloudflare-pages`](references/changes-2.md#change-44) · The hono/cloudflare-pages subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/cloudflare-workers`](references/changes-2.md#change-45) · The hono/cloudflare-workers subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/deno`](references/changes-2.md#change-46) · The hono/deno subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/lambda-edge`](references/changes-2.md#change-47) · The hono/lambda-edge subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/netlify`](references/changes-2.md#change-48) · The hono/netlify subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/router/static-router`](references/changes-2.md#change-49) · The hono/router/static-router subpath no longer resolves. · `>=3.0.0 <4.0.0`
-- [`hono/serve-static`](references/changes-2.md#change-50) · The hono/serve-static subpath no longer resolves. · `>=3.0.0 <4.0.0`
-- [`hono/service-worker`](references/changes-2.md#change-51) · The hono/service-worker subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`hono/vercel`](references/changes-2.md#change-52) · The hono/vercel subpath no longer resolves. · `>=5.0.0 <6.0.0`
-- [`invalidAuthenticationHeaderMessage`](references/changes-2.md#change-53) · The response body does not equal the invalidAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
-- [`invalidTokenMessage`](references/changes-2.md#change-54) · The invalidTokenMessage option no longer sets the response text of a rejected request · `>=5.0.0 <6.0.0`
-- [`matchedRoutes`](references/changes-2.md#change-55) · c.req.matchedRoutes is not an array in the handler · `>=5.0.0 <6.0.0`
-- [`noAuthenticationHeaderMessage`](references/changes-2.md#change-56) · The response body does not equal the noAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
-- [`node10`](references/changes-2.md#change-57) · The node10 configuration reports TS2307 for this import. · `>=5.0.0 <6.0.0`
-- [`node16`](references/changes-2.md#change-58) · The node16 configuration reports TS1479 for this import. · `>=5.0.0 <6.0.0`
-- [`onError`](references/changes-2.md#change-59) · The string thrown by the handler goes to onError and the middleware catch block around next does not receive it · `>=5.0.0 <6.0.0`
-- [`onError`](references/changes-2.md#change-60) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-2.md#change-61) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-2.md#change-62) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
-- [`parseSigned`](references/changes-2.md#change-63) · in v5 does not return the value of a signed cookie string issued by v4 · `>=5.0.0 <6.0.0`
-- [`pathResolve`](references/changes-2.md#change-64) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
-- [`serveStatic`](references/changes-3.md#change-65) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
-- [`timingSafeEqual`](references/changes-3.md#change-66) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
-- [`timingSafeEqual`](references/changes-3.md#change-67) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
-- [`validator`](references/changes-3.md#change-68) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
+- [`SSG_DISABLED_RESPONSE`](references/changes-1.md#change-13) · was removed. · `>=5.0.0 <6.0.0`
+- [`SmartRouter`](references/changes-1.md#change-14) · A SmartRouter app with the route /files/*/:name? throws when it handles a request · `>=5.0.0 <6.0.0`
+- [`TrieRouter`](references/changes-1.md#change-15) · returns a handler for a path with other text in place of the * at the end of a segment · `>=5.0.0 <6.0.0`
+- [`TrieRouter`](references/changes-1.md#change-16) · returns no handler when the segment in the * position is empty · `>=5.0.0 <6.0.0`
+- [`UnOfficalStatusCode`](references/changes-1.md#change-17) · The module hono/utils/http-status has no exported member UnOfficalStatusCode · `>=5.0.0 <6.0.0`
+- [`afterGenerateHook`](references/changes-1.md#change-18) · toSSG does not call an afterGenerateHook set directly in its options · `>=5.0.0 <6.0.0`
+- [`afterGenerateHook`](references/changes-1.md#change-19) · The toSSG options type no longer has an afterGenerateHook property · `>=5.0.0 <6.0.0`
+- [`afterResponseHook`](references/changes-1.md#change-20) · The toSSG options type no longer has an afterResponseHook property · `>=5.0.0 <6.0.0`
+- [`afterResponseHook`](references/changes-1.md#change-21) · toSSG does not call an afterResponseHook set directly in its options · `>=5.0.0 <6.0.0`
+- [`auth`](references/changes-1.md#change-22) · The rejection response from the nested auth call is lost when the outer handler does not return it · `>=2.3.0 <3.0.0`
+- [`basicAuth`](references/changes-1.md#change-23) · The response status check for 401 returns false with the awaited basicAuth call · `>=2.3.0 <3.0.0`
+- [`beforeRequestHook`](references/changes-1.md#change-24) · toSSG does not call a beforeRequestHook set directly in its options · `>=5.0.0 <6.0.0`
+- [`beforeRequestHook`](references/changes-1.md#change-25) · The toSSG options type no longer has a beforeRequestHook property · `>=5.0.0 <6.0.0`
+- [`c.json`](references/changes-1.md#change-26) · throws a TypeError when passed undefined · `>=5.0.0 <6.0.0`
+- [`c.json`](references/changes-1.md#change-27) · throws a TypeError when its argument is a symbol · `>=5.0.0 <6.0.0`
+- [`c.json`](references/changes-1.md#change-28) · throws a TypeError when its argument is a function · `>=5.0.0 <6.0.0`
+- [`c.req`](references/changes-1.md#change-29) · instanceof Request evaluates to false inside the route handler · `>=3.0.0 <4.0.0`
+- [`c.req.json`](references/changes-1.md#change-30) · Reading body.name from the untyped c.req.json result fails strict type checking · `>=5.0.0 <6.0.0`
+- [`c.req.json`](references/changes-1.md#change-31) · An edit to the object returned by c.req.json is visible in the next c.req.json result · `>=5.0.0 <6.0.0`
+- [`c.req.queries`](references/changes-1.md#change-32) · The tags value from c.req.queries may be undefined and cannot be assigned to the string array list · `>=5.0.0 <6.0.0`
+- [`c.req.query`](references/changes-2.md#change-33) · The name value from c.req.query may be undefined and cannot be assigned to the string text · `>=5.0.0 <6.0.0`
+- [`checkOptionalParameter`](references/changes-2.md#change-34) · was removed. · `>=5.0.0 <6.0.0`
+- [`cloneRawRequest`](references/changes-2.md#change-35) · The cloneRawRequest result has no Content-Length header when a BOM body was first read as text · `>=5.0.0 <6.0.0`
+- [`docType`](references/changes-2.md#change-36) · The rendered response text starts with a doctype when docType is omitted. · `>=4.0.0 <5.0.0`
+- [`engines`](references/changes-2.md#change-37) · Node.js 22.12.0 is required. · `>=5.0.0 <6.0.0`
+- [`getColorEnabledAsync`](references/changes-2.md#change-38) · was removed. · `>=5.0.0 <6.0.0`
+- [`getQueryStrings`](references/changes-2.md#change-39) · was removed. · `>=5.0.0 <6.0.0`
+- [`getSignedCookie`](references/changes-2.md#change-40) · in v5 does not verify a signed cookie issued by v4 · `>=5.0.0 <6.0.0`
+- [`getSignedCookie`](references/changes-2.md#change-41) · does not return a value that was signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`hashFunction`](references/changes-2.md#change-42) · A Basic Auth Middleware hashFunction that returns a number fails type checking · `>=5.0.0 <6.0.0`
+- [`hashFunction`](references/changes-2.md#change-43) · A Basic Auth Middleware hashFunction with an object parameter fails to compile · `>=5.0.0 <6.0.0`
+- [`hashFunction`](references/changes-2.md#change-44) · The bearerAuth hashFunction option rejects a function with an object parameter at type check · `>=5.0.0 <6.0.0`
+- [`hashFunction`](references/changes-2.md#change-45) · A Bearer Auth Middleware hashFunction that returns a number fails type checking · `>=5.0.0 <6.0.0`
+- [`hono/aws-lambda`](references/changes-2.md#change-46) · The hono/aws-lambda subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/bun`](references/changes-2.md#change-47) · The hono/bun subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/cloudflare-pages`](references/changes-2.md#change-48) · The hono/cloudflare-pages subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/cloudflare-workers`](references/changes-2.md#change-49) · The hono/cloudflare-workers subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/deno`](references/changes-2.md#change-50) · The hono/deno subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/lambda-edge`](references/changes-2.md#change-51) · The hono/lambda-edge subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/netlify`](references/changes-2.md#change-52) · The hono/netlify subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/router/static-router`](references/changes-2.md#change-53) · The hono/router/static-router subpath no longer resolves. · `>=3.0.0 <4.0.0`
+- [`hono/serve-static`](references/changes-2.md#change-54) · The hono/serve-static subpath no longer resolves. · `>=3.0.0 <4.0.0`
+- [`hono/service-worker`](references/changes-2.md#change-55) · The hono/service-worker subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`hono/tiny`](references/changes-2.md#change-56) · Adding a route with a backreference in its parameter regex throws UnsupportedPathError in hono/tiny · `>=5.0.2 <6.0.0`
+- [`hono/tiny`](references/changes-2.md#change-57) · Adding a route with a named group in its parameter regex throws UnsupportedPathError in hono/tiny · `>=5.0.2 <6.0.0`
+- [`hono/vercel`](references/changes-2.md#change-58) · The hono/vercel subpath no longer resolves. · `>=5.0.0 <6.0.0`
+- [`invalidAuthenticationHeaderMessage`](references/changes-2.md#change-59) · The response body does not equal the invalidAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
+- [`invalidTokenMessage`](references/changes-2.md#change-60) · The invalidTokenMessage option no longer sets the response text of a rejected request · `>=5.0.0 <6.0.0`
+- [`matchedRoutes`](references/changes-2.md#change-61) · c.req.matchedRoutes is not an array in the handler · `>=5.0.0 <6.0.0`
+- [`noAuthenticationHeaderMessage`](references/changes-2.md#change-62) · The response body does not equal the noAuthenticationHeaderMessage text · `>=5.0.0 <6.0.0`
+- [`node10`](references/changes-2.md#change-63) · The node10 configuration reports TS2307 for this import. · `>=5.0.0 <6.0.0`
+- [`node16`](references/changes-2.md#change-64) · The node16 configuration reports TS1479 for this import. · `>=5.0.0 <6.0.0`
+- [`onError`](references/changes-3.md#change-65) · The string thrown by the handler goes to onError and the middleware catch block around next does not receive it · `>=5.0.0 <6.0.0`
+- [`onError`](references/changes-3.md#change-66) · The string thrown by the handler no longer reaches the catch block around app.request · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-3.md#change-67) · does not verify a cookie that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-3.md#change-68) · does not verify a value that serializeSigned signed under a different cookie name · `>=5.0.0 <6.0.0`
+- [`parseSigned`](references/changes-3.md#change-69) · in v5 does not return the value of a signed cookie string issued by v4 · `>=5.0.0 <6.0.0`
+- [`pathResolve`](references/changes-3.md#change-70) · The pathResolve option fails type checking as an unknown property · `>=5.0.0 <6.0.0`
+- [`serveStatic`](references/changes-3.md#change-71) · The options object passed to serveStatic lacks the required manifest property · `>=4.0.0 <4.12.19`
+- [`timingSafeEqual`](references/changes-3.md#change-72) · A boolean argument to timingSafeEqual fails type checking · `>=5.0.0 <6.0.0`
+- [`timingSafeEqual`](references/changes-3.md#change-73) · rejects an object argument at type check · `>=5.0.0 <6.0.0`
+- [`validator`](references/changes-3.md#change-74) · The route handler is not reached when validator receives only a callback · `>=3.0.0 <4.0.0`
 
 ## Other guides
 
-[Guide 2](https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md)
+[Guide 2](https://github.com/honojs/hono/blob/68b134ab1736c650e1124561d2a8a83f559968a4/docs/MIGRATION.md) · [Guide 3](https://github.com/honojs/hono/blob/e0073a74542142b9c104cafe10b10d7118cdf3bf/docs/MIGRATION.md) · [Guide 4](https://github.com/honojs/hono/releases/tag/v5.0.2)
