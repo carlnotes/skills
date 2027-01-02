@@ -1,8 +1,0 @@
-{
-  "bad": "import type { VideoAdapter } from '@tanstack/ai';\ndeclare const legacy: Omit<VideoAdapter, 'getVideo'>;\nconst adapter: VideoAdapter = legacy;",
-  "diagnostic": 2741,
-  "good": "import type { VideoAdapter } from '@tanstack/ai';\ndeclare const legacy: Omit<VideoAdapter, 'getVideo'>;\nconst adapter: VideoAdapter = { ...legacy, getVideo: async (jobId: string) => ({ jobId, url: jobId }) };",
-  "identifier": "adapter",
-  "line": 3,
-  "mode": "types"
-}

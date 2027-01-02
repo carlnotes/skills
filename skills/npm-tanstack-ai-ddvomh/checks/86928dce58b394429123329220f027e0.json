@@ -1,8 +1,8 @@
 {
-  "bad": "import { generateImage } from '@tanstack/ai';\ndeclare const options: Omit<Parameters<typeof generateImage>[0], 'threadId'>;\ngenerateImage(options);",
+  "bad": "import { generateImage } from '@tanstack/ai';\ndeclare const adapter: Parameters<typeof generateImage>[0]['adapter'];\nconst options = { adapter, prompt: 'A lighthouse' };\ngenerateImage(options);",
   "diagnostic": 2345,
-  "good": "import { generateImage } from '@tanstack/ai';\ndeclare const options: Omit<Parameters<typeof generateImage>[0], 'threadId'>;\ngenerateImage({ ...options, threadId: 'conversation' });",
+  "good": "import { generateImage } from '@tanstack/ai';\ndeclare const adapter: Parameters<typeof generateImage>[0]['adapter'];\nconst options = { adapter, prompt: 'A lighthouse', threadId: 'conversation' };\ngenerateImage(options);",
   "identifier": "options",
-  "line": 3,
+  "line": 4,
   "mode": "types"
 }

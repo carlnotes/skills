@@ -7,7 +7,7 @@
   "kinds": [
     "upgrades"
   ],
-  "lookFor": "Calls to chat with options that have no threadId",
+  "lookFor": "Calls to chat with an adapter and messages but no threadId",
   "name": "@tanstack/ai",
   "range": ">=1.0.0 <2.0.0",
   "registry": "npm",

@@ -1,8 +1,8 @@
 {
-  "bad": "import { summarize } from '@tanstack/ai';\ndeclare const options: Omit<Parameters<typeof summarize>[0], 'threadId'>;\nsummarize(options);",
+  "bad": "import { summarize } from '@tanstack/ai';\ndeclare const adapter: Parameters<typeof summarize>[0]['adapter'];\nconst options = { adapter, text: 'Article text' };\nsummarize(options);",
   "diagnostic": 2345,
-  "good": "import { summarize } from '@tanstack/ai';\ndeclare const options: Omit<Parameters<typeof summarize>[0], 'threadId'>;\nsummarize({ ...options, threadId: 'conversation' });",
+  "good": "import { summarize } from '@tanstack/ai';\ndeclare const adapter: Parameters<typeof summarize>[0]['adapter'];\nconst options = { adapter, text: 'Article text', threadId: 'conversation' };\nsummarize(options);",
   "identifier": "options",
-  "line": 3,
+  "line": 4,
   "mode": "types"
 }
