@@ -1,0 +1,16 @@
+{
+  "api": "conversationId",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Use the threadId property on TextOptions in place of conversationId",
+  "id": "86a94dc68905b09e28ec006a042937b5",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that reads or sets conversationId on a TextOptions value",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The TextOptions type no longer declares conversationId"
+}

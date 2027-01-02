@@ -11,7 +11,7 @@ Tested and kept up to date by [CarlNotes](https://carlnotes.com/topics/ec4cb335-
 2. Use only entries whose range contains that version.
 3. For an upgrade, use the target version instead.
 
-Covers 46 of 401 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) (Guide 1) for details.
+Covers 66 of 421 listed changes. See the [official guide](https://github.com/TanStack/ai/blob/372be2998c006349bd08506a3d0e3c42f7d7a156/docs/migration/v1.md) (Guide 1) for details.
 
 ## Changes
 
@@ -19,49 +19,70 @@ Covers 46 of 401 listed changes. See the [official guide](https://github.com/Tan
 - [`AGUIEventType`](references/changes-1.md#change-2) · The AGUIEventType import no longer compiles · `>=1.0.0 <2.0.0`
 - [`ApprovalRequestedEvent`](references/changes-1.md#change-3) · The package no longer exports the ApprovalRequestedEvent type. · `>=1.0.0 <2.0.0`
 - [`ApprovalRequestedEvent`](references/changes-1.md#change-4) · The ApprovalRequestedEvent import no longer compiles · `>=1.0.0 <2.0.0`
-- [`OtelSpanKind`](references/changes-1.md#change-5) · The otel middleware module no longer exports the OtelSpanKind type. · `>=1.0.0 <2.0.0`
-- [`OtelSpanKind`](references/changes-1.md#change-6) · The OtelSpanKind import no longer compiles · `>=1.0.0 <2.0.0`
-- [`RUN_ERROR`](references/changes-1.md#change-7) · The client does not read the message nested inside the error object of a RUN_ERROR event · `>=1.0.0 <2.0.0`
-- [`RUN_ERROR`](references/changes-1.md#change-8) · The client ignores the text inside the nested error object of a RUN_ERROR event · `>=1.0.0 <2.0.0`
-- [`StreamChunkType`](references/changes-1.md#change-9) · The package no longer exports the StreamChunkType type. · `>=1.0.0 <2.0.0`
-- [`StreamChunkType`](references/changes-1.md#change-10) · The StreamChunkType import no longer compiles · `>=1.0.0 <2.0.0`
-- [`StreamProcessor`](references/changes-1.md#change-11) · starts a new message for thinking that arrives after the STEP_FINISHED of a model call · `>=1.17.0 <2.0.0`
-- [`ToolInputAvailableEvent`](references/changes-1.md#change-12) · The package no longer exports the ToolInputAvailableEvent type. · `>=1.0.0 <2.0.0`
-- [`ToolInputAvailableEvent`](references/changes-1.md#change-13) · The ToolInputAvailableEvent import no longer compiles · `>=1.0.0 <2.0.0`
-- [`UsageTotals`](references/changes-1.md#change-14) · The UsageTotals import no longer compiles · `>=1.0.0 <2.0.0`
-- [`UsageTotals`](references/changes-1.md#change-15) · The package no longer exports the UsageTotals type. · `>=1.0.0 <2.0.0`
-- [`chat`](references/changes-1.md#change-16) · The chat options type rejects the conversationId property. · `>=1.0.0 <2.0.0`
-- [`chat`](references/changes-1.md#change-17) · The chat options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
-- [`chat`](references/changes-1.md#change-18) · The first event of the resumed chat stream is RUN_STARTED instead of a tool event · `>=1.17.0 <2.0.0`
-- [`chatParamsFromRequest`](references/changes-1.md#change-19) · no longer returns an app metadata key that the client put on a tool message · `>=1.7.0 <2.0.0`
-- [`chatParamsFromRequestBody`](references/changes-1.md#change-20) · The result of chatParamsFromRequestBody no longer holds the request context array under context · `>=1.0.0 <2.0.0`
-- [`chatParamsFromRequestBody`](references/changes-1.md#change-21) · The result of chatParamsFromRequestBody no longer has the request context array under context · `>=1.0.0 <2.0.0`
-- [`conversationId`](references/changes-1.md#change-22) · The middleware context type has no conversationId property. · `>=1.0.0 <2.0.0`
-- [`conversationId`](references/changes-1.md#change-23) · The chat options type rejects conversationId as an unknown property. · `>=1.0.0 <2.0.0`
-- [`convertMessagesToModelMessages`](references/changes-1.md#change-24) · returns null content for a wire user message with empty text · `>=1.17.0 <2.0.0`
-- [`durationSeconds`](references/changes-1.md#change-25) · The durationSeconds property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
-- [`durationSeconds`](references/changes-1.md#change-26) · TokenUsage no longer declares durationSeconds, so reading it fails type checking · `>=1.0.0 <2.0.0`
-- [`generateImage`](references/changes-1.md#change-27) · The options type of generateImage rejects an object that has no threadId. · `>=1.0.0 <2.0.0`
-- [`generationParamsFromBody`](references/changes-1.md#change-28) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
-- [`generationParamsFromBody`](references/changes-1.md#change-29) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
-- [`generationParamsFromBody`](references/changes-1.md#change-30) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
-- [`generationParamsFromRequest`](references/changes-1.md#change-31) · rejects a request body that has no AG-UI envelope · `>=1.0.0 <2.0.0`
-- [`getVideoJobStatus`](references/changes-1.md#change-32) · no longer returns the expected url when the adapter defines only getVideoUrl · `>=1.0.0 <2.0.0`
-- [`getVideoJobStatus`](references/changes-2.md#change-33) · no longer returns the url from an adapter that only implements getVideoUrl. · `>=1.0.0 <2.0.0`
-- [`getVideoUrl`](references/changes-2.md#change-34) · The VideoAdapter type no longer declares getVideoUrl · `>=1.0.0 <2.0.0`
-- [`getVideoUrl`](references/changes-2.md#change-35) · The VideoAdapter type no longer declares getVideoUrl · `>=1.0.0 <2.0.0`
-- [`onMessagesChange`](references/changes-2.md#change-36) · The onMessagesChange callback is not called when TOOL_CALL_RESULT repeats a result the chat already shows · `>=1.17.0 <2.0.0`
-- [`onMessagesChange`](references/changes-2.md#change-37) · stays silent when a MESSAGES_SNAPSHOT repeats the messages already held · `>=1.17.0 <2.0.0`
-- [`outputSchema`](references/changes-2.md#change-38) · The first RUN_FINISHED event now arrives after the tool turn and before the response text · `>=1.17.0 <2.0.0`
-- [`startAssistantMessage`](references/changes-2.md#change-39) · Reading an id from startAssistantMessage throws because the method is gone. · `>=1.0.0 <2.0.0`
-- [`summarize`](references/changes-2.md#change-40) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
-- [`threadId`](references/changes-2.md#change-41) · The chat options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
-- [`toolName`](references/changes-2.md#change-42) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
-- [`toolName`](references/changes-2.md#change-43) · The type of a TOOL_CALL_START chunk no longer declares the toolName property. · `>=1.0.0 <2.0.0`
-- [`toolName`](references/changes-2.md#change-44) · The toolName property no longer exists on the ToolCallStartEvent type · `>=1.0.0 <2.0.0`
-- [`unitsBilled`](references/changes-2.md#change-45) · The unitsBilled property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
-- [`unitsBilled`](references/changes-2.md#change-46) · TokenUsage no longer declares unitsBilled, so reading it fails type checking · `>=1.0.0 <2.0.0`
+- [`BaseVideoAdapter`](references/changes-1.md#change-5) · A concrete BaseVideoAdapter subclass without getVideo no longer compiles · `>=1.0.0 <2.0.0`
+- [`ImageUsage`](references/changes-1.md#change-6) · The ImageUsage type is no longer exported from @tanstack/ai · `>=1.0.0 <2.0.0`
+- [`ImageUsage`](references/changes-1.md#change-7) · The package no longer exports the ImageUsage type, so the import fails to compile. · `>=1.0.0 <2.0.0`
+- [`OtelSpanKind`](references/changes-1.md#change-8) · The otel middleware module no longer exports the OtelSpanKind type. · `>=1.0.0 <2.0.0`
+- [`OtelSpanKind`](references/changes-1.md#change-9) · The OtelSpanKind import no longer compiles · `>=1.0.0 <2.0.0`
+- [`RUN_ERROR`](references/changes-1.md#change-10) · The client does not read the message nested inside the error object of a RUN_ERROR event · `>=1.0.0 <2.0.0`
+- [`RUN_ERROR`](references/changes-1.md#change-11) · The client ignores the text inside the nested error object of a RUN_ERROR event · `>=1.0.0 <2.0.0`
+- [`StreamChunkType`](references/changes-1.md#change-12) · The package no longer exports the StreamChunkType type. · `>=1.0.0 <2.0.0`
+- [`StreamChunkType`](references/changes-1.md#change-13) · The StreamChunkType import no longer compiles · `>=1.0.0 <2.0.0`
+- [`StreamProcessor`](references/changes-1.md#change-14) · starts a new message for thinking that arrives after the STEP_FINISHED of a model call · `>=1.17.0 <2.0.0`
+- [`ToolInputAvailableEvent`](references/changes-1.md#change-15) · The package no longer exports the ToolInputAvailableEvent type. · `>=1.0.0 <2.0.0`
+- [`ToolInputAvailableEvent`](references/changes-1.md#change-16) · The ToolInputAvailableEvent import no longer compiles · `>=1.0.0 <2.0.0`
+- [`UsageTotals`](references/changes-1.md#change-17) · The UsageTotals import no longer compiles · `>=1.0.0 <2.0.0`
+- [`UsageTotals`](references/changes-1.md#change-18) · The package no longer exports the UsageTotals type. · `>=1.0.0 <2.0.0`
+- [`VideoAdapter`](references/changes-1.md#change-19) · An object without getVideo is no longer assignable to VideoAdapter · `>=1.0.0 <2.0.0`
+- [`chat`](references/changes-1.md#change-20) · The chat options type rejects the conversationId property. · `>=1.0.0 <2.0.0`
+- [`chat`](references/changes-1.md#change-21) · The options type of chat rejects an object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`chat`](references/changes-1.md#change-22) · The chat options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`chat`](references/changes-1.md#change-23) · The first event of the resumed chat stream is RUN_STARTED instead of a tool event · `>=1.17.0 <2.0.0`
+- [`chat`](references/changes-1.md#change-24) · The chat stream contains a STEP_STARTED event for a model call that has no reasoning · `>=1.0.0 <2.0.0`
+- [`chatParamsFromRequest`](references/changes-1.md#change-25) · no longer returns an app metadata key that the client put on a tool message · `>=1.7.0 <2.0.0`
+- [`chatParamsFromRequestBody`](references/changes-1.md#change-26) · The result of chatParamsFromRequestBody no longer holds the request context array under context · `>=1.0.0 <2.0.0`
+- [`chatParamsFromRequestBody`](references/changes-1.md#change-27) · The result of chatParamsFromRequestBody no longer has the request context array under context · `>=1.0.0 <2.0.0`
+- [`conversationId`](references/changes-1.md#change-28) · The middleware context type has no conversationId property. · `>=1.0.0 <2.0.0`
+- [`conversationId`](references/changes-1.md#change-29) · The chat options type rejects conversationId as an unknown property. · `>=1.0.0 <2.0.0`
+- [`conversationId`](references/changes-1.md#change-30) · The TextOptions type no longer declares conversationId · `>=1.0.0 <2.0.0`
+- [`conversationId`](references/changes-1.md#change-31) · ctx.conversationId does not hold the conversation id inside chat middleware. · `>=1.0.0 <2.0.0`
+- [`conversationId`](references/changes-1.md#change-32) · The chat options type rejects conversationId as an unknown property. · `>=1.0.0 <2.0.0`
+- [`conversationId`](references/changes-2.md#change-33) · The options type of chat no longer has a conversationId property · `>=1.0.0 <2.0.0`
+- [`convertMessagesToModelMessages`](references/changes-2.md#change-34) · returns null content for a wire user message with empty text · `>=1.17.0 <2.0.0`
+- [`durationSeconds`](references/changes-2.md#change-35) · The durationSeconds property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
+- [`durationSeconds`](references/changes-2.md#change-36) · TokenUsage no longer declares durationSeconds, so reading it fails type checking · `>=1.0.0 <2.0.0`
+- [`generateImage`](references/changes-2.md#change-37) · The options type of generateImage rejects an object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`generateImage`](references/changes-2.md#change-38) · The generateImage options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](references/changes-2.md#change-39) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](references/changes-2.md#change-40) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`generationParamsFromBody`](references/changes-2.md#change-41) · rejects a body that holds only the generation input · `>=1.0.0 <2.0.0`
+- [`generationParamsFromRequest`](references/changes-2.md#change-42) · throws for a body that holds only the input. · `>=1.0.0 <2.0.0`
+- [`generationParamsFromRequest`](references/changes-2.md#change-43) · rejects a request body that has no AG-UI envelope · `>=1.0.0 <2.0.0`
+- [`getVideo`](references/changes-2.md#change-44) · BaseVideoAdapter now requires getVideo, so a subclass without that method fails type checking · `>=1.0.0 <2.0.0`
+- [`getVideoJobStatus`](references/changes-2.md#change-45) · no longer returns the expected url when the adapter defines only getVideoUrl · `>=1.0.0 <2.0.0`
+- [`getVideoJobStatus`](references/changes-2.md#change-46) · no longer returns the url from an adapter that only implements getVideoUrl. · `>=1.0.0 <2.0.0`
+- [`getVideoUrl`](references/changes-2.md#change-47) · BaseVideoAdapter no longer declares getVideoUrl, so the direct call fails type checking · `>=1.0.0 <2.0.0`
+- [`getVideoUrl`](references/changes-2.md#change-48) · The VideoAdapter type no longer declares getVideoUrl · `>=1.0.0 <2.0.0`
+- [`getVideoUrl`](references/changes-2.md#change-49) · The VideoAdapter type no longer declares getVideoUrl · `>=1.0.0 <2.0.0`
+- [`getVideoUrl`](references/changes-2.md#change-50) · The BaseVideoAdapter type no longer declares getVideoUrl · `>=1.0.0 <2.0.0`
+- [`onMessagesChange`](references/changes-2.md#change-51) · The onMessagesChange callback is not called when TOOL_CALL_RESULT repeats a result the chat already shows · `>=1.17.0 <2.0.0`
+- [`onMessagesChange`](references/changes-2.md#change-52) · stays silent when a MESSAGES_SNAPSHOT repeats the messages already held · `>=1.17.0 <2.0.0`
+- [`outputSchema`](references/changes-2.md#change-53) · The first RUN_FINISHED event now arrives after the tool turn and before the response text · `>=1.17.0 <2.0.0`
+- [`startAssistantMessage`](references/changes-2.md#change-54) · The removed startAssistantMessage method on StreamProcessor fails with a TypeError · `>=1.0.0 <2.0.0`
+- [`startAssistantMessage`](references/changes-2.md#change-55) · Reading an id from startAssistantMessage throws because the method is gone. · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-56) · The options type of summarize requires threadId, so a call with only an adapter and text does not compile. · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-57) · The summarize options type rejects an options object that has no threadId · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-58) · The summarize options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`summarize`](references/changes-2.md#change-59) · The options type of summarize rejects an object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`threadId`](references/changes-2.md#change-60) · The chat options type rejects an options object that lacks threadId. · `>=1.0.0 <2.0.0`
+- [`threadId`](references/changes-2.md#change-61) · The chat options type rejects an options object that has no threadId. · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-2.md#change-62) · The toolName property no longer exists on the TOOL_CALL_START chunk type · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-2.md#change-63) · The type of a TOOL_CALL_START chunk no longer declares the toolName property. · `>=1.0.0 <2.0.0`
+- [`toolName`](references/changes-2.md#change-64) · The toolName property no longer exists on the ToolCallStartEvent type · `>=1.0.0 <2.0.0`
+- [`unitsBilled`](references/changes-3.md#change-65) · The unitsBilled property no longer exists on the TokenUsage type · `>=1.0.0 <2.0.0`
+- [`unitsBilled`](references/changes-3.md#change-66) · TokenUsage no longer declares unitsBilled, so reading it fails type checking · `>=1.0.0 <2.0.0`
 
 ## Other guides
 
-[Guide 2](https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md) · [Guide 3](https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md) · [Guide 4](https://tanstack.com/ai/latest/docs/migration/v1)
+[Guide 2](https://github.com/TanStack/ai/blob/53d3fffee2c6e622a734baefaad667fd0f4f4505/packages/ai/CHANGELOG.md) · [Guide 3](https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/docs/migration/v1.md) · [Guide 4](https://github.com/TanStack/ai/blob/9ef238130d64ce40bb5a2f0f9b671ba9d82f1cec/packages/ai/CHANGELOG.md)
+[Guide 5](https://tanstack.com/ai/latest/docs/migration/v1)

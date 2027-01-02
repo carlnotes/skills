@@ -1,0 +1,16 @@
+{
+  "api": "getVideoUrl",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Use getVideo on the BaseVideoAdapter value in adapter code",
+  "id": "f0aaf80ecbbcb240dd4c121111d9410a",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to getVideoUrl on a value typed as BaseVideoAdapter",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The BaseVideoAdapter type no longer declares getVideoUrl"
+}

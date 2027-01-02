@@ -1,0 +1,8 @@
+{
+  "bad": "import type { TextOptions } from '@tanstack/ai';\ndeclare const options: TextOptions;\nconst id = options.conversationId;\nString(id);",
+  "diagnostic": 2339,
+  "good": "import type { TextOptions } from '@tanstack/ai';\ndeclare const options: TextOptions;\nconst id = options.threadId;\nString(id);",
+  "identifier": "conversationId",
+  "line": 3,
+  "mode": "types"
+}

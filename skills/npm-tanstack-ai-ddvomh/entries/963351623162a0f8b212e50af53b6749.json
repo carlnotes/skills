@@ -1,0 +1,16 @@
+{
+  "api": "startAssistantMessage",
+  "changedAt": "1.0.0",
+  "checkedThrough": "1.17.0",
+  "fix": "Call prepareAssistantMessage, which returns nothing, and read the id from getMessages after the first content arrives",
+  "id": "963351623162a0f8b212e50af53b6749",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Code that keeps the message id returned by startAssistantMessage on a StreamProcessor",
+  "name": "@tanstack/ai",
+  "range": ">=1.0.0 <2.0.0",
+  "registry": "npm",
+  "source": "https://tanstack.com/ai/latest/docs/migration/v1",
+  "why": "The removed startAssistantMessage method on StreamProcessor fails with a TypeError"
+}
