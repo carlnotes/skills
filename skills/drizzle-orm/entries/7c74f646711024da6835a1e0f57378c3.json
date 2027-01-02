@@ -1,0 +1,16 @@
+{
+  "api": "SQLiteTextBuilderInitial",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Supply the column length type as the third type argument of SQLiteTextBuilderInitial",
+  "id": "7c74f646711024da6835a1e0f57378c3",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom wrappers that reference SQLiteTextBuilderInitial with only name and enum types",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "SQLiteTextBuilderInitial with only name and enum types no longer compiles"
+}

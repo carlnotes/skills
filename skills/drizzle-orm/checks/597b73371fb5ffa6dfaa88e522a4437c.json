@@ -1,0 +1,9 @@
+{
+  "after": "value:false",
+  "bad": "import postgres from \"postgres\";\nimport { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const client = postgres(\"postgres://localhost/app\");\n  drizzle(client);\n  return client.options.serializers[3802]({ theme: \"dark\" }) === '{\"theme\":\"dark\"}';\n};",
+  "before": "value:true",
+  "corrected": "value:true",
+  "good": "import postgres from \"postgres\";\nimport { drizzle } from \"drizzle-orm/postgres-js\";\nexport default async () => {\n  const client = postgres(\"postgres://localhost/app\");\n  drizzle(client);\n  return client.options.serializers[3802](JSON.stringify({ theme: \"dark\" })) === '{\"theme\":\"dark\"}';\n};",
+  "mode": "runtime",
+  "peerPackage": "postgres"
+}

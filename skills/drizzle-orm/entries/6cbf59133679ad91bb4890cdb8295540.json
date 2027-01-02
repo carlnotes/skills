@@ -1,0 +1,16 @@
+{
+  "api": "PgCharBuilderInitial",
+  "changedAt": "0.38.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Supply the column length type as the third type argument of PgCharBuilderInitial",
+  "id": "6cbf59133679ad91bb4890cdb8295540",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Custom wrappers that reference PgCharBuilderInitial with only a name type and an enum type",
+  "name": "drizzle-orm",
+  "range": ">=0.38.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.38.0",
+  "why": "PgCharBuilderInitial no longer compiles when the length type is missing"
+}

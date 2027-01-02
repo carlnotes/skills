@@ -1,0 +1,16 @@
+{
+  "api": "drizzle",
+  "changedAt": "0.33.0",
+  "checkedThrough": "0.45.4",
+  "fix": "Pass the object through JSON.stringify before giving it to the shared client as a jsonb parameter",
+  "id": "597b73371fb5ffa6dfaa88e522a4437c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "A postgres-js client that is passed to drizzle and also used directly with objects as jsonb parameters",
+  "name": "drizzle-orm",
+  "range": ">=0.33.0 <1.0.0",
+  "registry": "npm",
+  "source": "https://github.com/drizzle-team/drizzle-orm/releases/tag/0.33.0",
+  "why": "After drizzle receives the client, its jsonb serializer returns an object unchanged instead of JSON text"
+}

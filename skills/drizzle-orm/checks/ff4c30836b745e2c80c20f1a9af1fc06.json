@@ -1,0 +1,8 @@
+{
+  "bad": "import type { PgVarcharBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const column: PgVarcharBuilderInitial<\"code\", [string, ...string[]]>;\nconst current = column;\n",
+  "diagnostic": 2314,
+  "good": "import type { PgVarcharBuilderInitial } from \"drizzle-orm/pg-core\";\ndeclare const column: PgVarcharBuilderInitial<\"code\", [string, ...string[]], number>;\nconst current = column;\n",
+  "identifier": "PgVarcharBuilderInitial",
+  "line": 2,
+  "mode": "types"
+}
