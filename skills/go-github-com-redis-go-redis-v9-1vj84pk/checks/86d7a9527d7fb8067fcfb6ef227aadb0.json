@@ -1,0 +1,8 @@
+{
+  "after": "value:{\"error\":true,\"message\":\"redis: invalid read_buffer_size number: must not be negative\",\"value\":null}",
+  "bad": "pkg.ParseURL(\"redis://localhost:6379/0?read_buffer_size=-1\")",
+  "before": "value:{\"error\":false,\"value\":{\"type\":\"*redis.Options\"}}",
+  "corrected": "value:{\"error\":false,\"value\":{\"type\":\"*redis.Options\"}}",
+  "good": "pkg.ParseURL(\"redis://localhost:6379/0?read_buffer_size=32768\")",
+  "mode": "example"
+}

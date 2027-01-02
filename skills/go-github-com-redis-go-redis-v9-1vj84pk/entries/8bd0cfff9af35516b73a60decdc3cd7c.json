@@ -1,0 +1,16 @@
+{
+  "api": "WithArgs",
+  "changedAt": "v9.2.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "Rename CFReserveArgs to CFReserveWithArgs, which carries the WithArgs suffix",
+  "id": "8bd0cfff9af35516b73a60decdc3cd7c",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "Calls to CFReserveArgs on a Client, which use the old Args suffix instead of WithArgs",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.2.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.2.0",
+  "why": "The CFReserveArgs method no longer compiles on Client because the suffix is now WithArgs"
+}

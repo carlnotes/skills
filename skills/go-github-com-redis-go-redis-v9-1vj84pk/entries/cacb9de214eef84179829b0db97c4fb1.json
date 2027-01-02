@@ -1,0 +1,16 @@
+{
+  "api": "WithArgs",
+  "changedAt": "v9.2.0",
+  "checkedThrough": "v9.24.1",
+  "fix": "Rename BFReserveArgs to BFReserveWithArgs on the Client",
+  "id": "cacb9de214eef84179829b0db97c4fb1",
+  "kinds": [
+    "upgrades"
+  ],
+  "lookFor": "BFReserveArgs called on a Client",
+  "name": "github.com/redis/go-redis/v9",
+  "range": ">=v9.2.0 <v10.0.0",
+  "registry": "go",
+  "source": "https://github.com/redis/go-redis/releases/tag/v9.2.0",
+  "why": "The BFReserveArgs method is undefined on Client now that the suffix is WithArgs"
+}

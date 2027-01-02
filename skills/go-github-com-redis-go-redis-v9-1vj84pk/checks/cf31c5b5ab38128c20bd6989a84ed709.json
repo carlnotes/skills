@@ -1,0 +1,8 @@
+{
+  "after": "value:[\"FT.SPELLCHECK\",\"idx\",\"word\",\"DIALECT\",2]",
+  "bad": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTSpellCheckWithArgs(context.Background(), \"idx\", \"word\", &pkg.FTSpellCheckOptions{}).Args()",
+  "before": "value:[\"FT.SPELLCHECK\",\"idx\",\"word\"]",
+  "corrected": "value:[\"FT.SPELLCHECK\",\"idx\",\"word\",\"DIALECT\",1]",
+  "good": "pkg.NewClient(&pkg.Options{Addr: \"localhost:1\"}).Pipeline().FTSpellCheckWithArgs(context.Background(), \"idx\", \"word\", &pkg.FTSpellCheckOptions{Dialect: 1}).Args()",
+  "mode": "example"
+}

@@ -1,0 +1,8 @@
+{
+  "after": "value:{\"error\":true,\"message\":\"redis: invalid read_buffer_size number: must not be negative\",\"value\":null}",
+  "bad": "pkg.ParseFailoverURL(\"redis://localhost:26379?master_name=mymaster&read_buffer_size=-1\")",
+  "before": "value:{\"error\":false,\"value\":{\"type\":\"*redis.FailoverOptions\"}}",
+  "corrected": "value:{\"error\":false,\"value\":{\"type\":\"*redis.FailoverOptions\"}}",
+  "good": "pkg.ParseFailoverURL(\"redis://localhost:26379?master_name=mymaster&read_buffer_size=32768\")",
+  "mode": "example"
+}
