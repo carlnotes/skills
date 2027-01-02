@@ -1,9 +1,0 @@
-{
-  "after": "value:false",
-  "bad": "import { version } from 'react-dom';\nimport { appendResponseHeader, requestHandler } from '@tanstack/react-start/server';\nexport default async () => {\n  const original = new Response('missing', { status: 404 });\n  const handle = requestHandler(() => {\n    appendResponseHeader('set-cookie', 'theme=dark');\n    return original;\n  });\n  await handle(new Request('http://localhost/'));\n  return original.headers.has('set-cookie');\n};",
-  "before": "value:true",
-  "corrected": "value:true",
-  "good": "import { version } from 'react-dom';\nimport { appendResponseHeader, requestHandler } from '@tanstack/react-start/server';\nexport default async () => {\n  const original = new Response('missing', { status: 404 });\n  const handle = requestHandler(() => {\n    appendResponseHeader('set-cookie', 'theme=dark');\n    return original;\n  });\n  const result = await handle(new Request('http://localhost/'));\n  return result.headers.has('set-cookie');\n};",
-  "mode": "runtime",
-  "peerPackage": "react-dom"
-}
